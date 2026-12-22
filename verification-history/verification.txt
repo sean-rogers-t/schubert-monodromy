@@ -1,0 +1,809 @@
+Special Schubert problems | Grassmannian representability and global incidence
+PowerShell Verify.ps1
+
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Scanned 212 Lean source files.
+✔ [5441/5482] Built Schubert.AtlasOverlap (6.0s)
+✔ [5453/5488] Built Schubert.AtlasCover (3.5s)
+✔ [5455/5488] Built Schubert.AtlasGluing (3.5s)
+✔ [5593/5652] Built Schubert.AtlasPoints (9.8s)
+✔ [5645/5696] Built Schubert.AffineChartRing (49s)
+✔ [5666/5710] Built Schubert.PivotChart (44s)
+✔ [5674/5710] Built Schubert.PlaneGlueLocal (4.0s)
+✔ [5675/5710] Built Schubert.PivotBasis (4.1s)
+✔ [5684/5718] Built Schubert.AffineChartPoint (4.1s)
+✔ [5685/5718] Built Schubert.PlaneGluePatch (4.0s)
+✔ [5694/5720] Built Schubert.PivotMap (3.0s)
+✔ [5695/5720] Built Schubert.AffineChart (3.6s)
+✔ [5701/5728] Built Schubert.PlaneGlue (3.8s)
+✔ [5703/5728] Built Schubert.PivotOpen (3.4s)
+✔ [5710/5734] Built Schubert.AffineTransitionBlock (3.4s)
+✔ [5717/5754] Built Schubert.AtlasGrassmannian (3.9s)
+✔ [5730/5754] Built Schubert.AffineTransition (3.5s)
+✔ [5856/5874] Built Schubert.AffineTransitionBoundary (3.2s)
+✔ [5974/5990] Built Schubert.AffineTransitionScheme (3.4s)
+✔ [6640/6811] Built Schubert.PivotPolynomial (3.0s)
+✔ [6674/6811] Built Schubert.RelationIdeal (3.2s)
+✔ [6699/6811] Built Schubert.QuotientPointsLinear (3.4s)
+✔ [6712/6811] Built Schubert.RelativeGrass (3.7s)
+✔ [6803/6811] Built Schubert.QuotientPoints (4.4s)
+✔ [6805/6811] Built Schubert.Representability (3.2s)
+✔ [6807/6811] Built Schubert.AtlasIncidence (6.9s)
+✔ [6809/6811] Built Schubert (10s)
+Build completed successfully (6811 jobs).
+Guide.lean checked successfully.
+'Schubert.recovery_and_simple_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.finite_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.RankChart.rank_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.RankChart.chartEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.RankChart.eliminated_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Dependence.span_or_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Bounds.residual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Bounds.common_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Residual.exists_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Family.injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.simple_det_of_general_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Branch.simple_det_of_one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Variation.simple_det_of_active_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Tangent.compatibleEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Tangent.velocity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Pairing.relation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Pairing.annihilates_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Conormal.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Conormal.unique_of_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Conormal.unique_of_same_tangents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Conormal.exists_transverse_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Conormal.exists_rank_one_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.meets_line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.meets_map_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.quotientSolutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Pencil.projection_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Pencil.movingPointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Pencil.chart_exhausts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Pencil.finite_chart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Coloring.cyclic_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchubertPermutations.normal_contains_transposition' depends on axioms: [propext, Quot.sound]
+'SchubertPermutations.transitive_generated_by_transpositions' depends on axioms: [propext, Quot.sound]
+'Schubert.Derivative.genericPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Derivative.GenericDivisor.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Derivative.GenericDivisor.simple_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Derivative.algebraic_of_finite_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Derivative.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Derivative.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Derivative.target_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Derivative.target_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Derivative.image_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Normal.two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Infinitesimal.TangentPair.defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Infinitesimal.bounds_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Framed.divisorBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Framed.full_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Framed.recovery_and_simple_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Slice.divisorBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Slice.divisor_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Slice.unique_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Motion.active_codim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Augmented.exists_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Augmented.divisor_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Param.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Param.unique_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.ChartInputs.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.ChartInputs.mem_ker_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.ChartInputs.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.ChartInputs.raw_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameInputs.inputs_eq_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Chart.input_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Chart.ramification_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Chart.unique_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.BlockForm.block_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.DetBridge.associated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.RamificationIndex.index_eq_two_of_jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Branch.hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Branch.pullback_order_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.differential_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.differential_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.unique_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.finite_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.algebraic_of_finite_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.differentiate_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.common_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.image_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.unique_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.birational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.scaled_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.derivative_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.eval_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.velocity_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.scaled_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.Survives.unique_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.Survives.local_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.Survives.unique_ramified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.Survives.exactly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.Survives.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.Survives.index_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.ramification_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.GrassGraph.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.GrassGraph.frameEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.GrassGraph.variationEquiv' depends on axioms: [propext, Quot.sound]
+'Schubert.GrassGraph.assemble_square_zero' depends on axioms: [propext, Quot.sound]
+'Schubert.GrassGraph.exists_adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.GrassGraph.projection_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.incidenceEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.incidenceEquiv_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.incidenceEquiv_symm_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.existsUnique_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.openTail_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.projectedFrame_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.FrameMap.meetsChart_iff_maximalMinorsVanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.GrassIncidence.targetEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.GrassIncidence.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.GrassIncidence.meetsLine_iff_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.GrassField.subspaceEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.GrassField.surjective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Intrinsic.regular_iff_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Intrinsic.allowed_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Intrinsic.derive_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Intrinsic.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Intrinsic.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Intrinsic.unique_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Intrinsic.intrinsic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Intrinsic.one_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Intrinsic.regular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Intrinsic.regular_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Intrinsic.all_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Jet.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Jet.not_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Jet.not_mem_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Jet.slice_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Jet.slice_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Jet.local_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Jet.localPull_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Jet.localPull_isLocalHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Jet.local_lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Jet.read_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.has_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.slice_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.source_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.target_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.compatible_extendSplittings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.slice_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.targetI_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.sourceI_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.sliced_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.local_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.exists_ramified_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.unmark_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.incidence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.sourcePoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.targetPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.projection_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.projection_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.reduces_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.reduces_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.based_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.lift_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.lift_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.toInputs_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.toIncidence_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.forgetPlane_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.inputs_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.incidence_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.ramification_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.mapPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.mapPlane_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Descent.mapPlane_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.ProperOpen.restrict_isFinite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.ProperOpen.finiteOpen_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.ProperOpen.finite_lifts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.ProperOpen.mem_iff_finite_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.incidenceMorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.containmentIdeal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.incidenceIdeal_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.totalEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.closed_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.affineYoneda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.marked_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.finite_marked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.finite_fiber_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.fiber_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.FiniteGeometric.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.intersection_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.meetsLine_iff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.localForget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.survives_of_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.valuation_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.total_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.existsUnique_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.liftsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.valuative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.quasiCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.proj_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.finite_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.finite_inputs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.finite_iff_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.unmarkedLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.linePoint_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.basedForget_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.based_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.scheme_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.base_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.amb_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.equations_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.exists_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.markedEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.marked_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.proj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.finite_open_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.finite_open_base_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.co_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.ramification_on_finite_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.matrix_leftInverse_of_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.ker_mapResidualPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.line_eq_intersection_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.field_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.Model.lines_at_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.rankOne_kernel_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.rankOne_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.unit_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.rankOne_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.singular_of_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.stacked_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.det_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.line_of_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.det_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.det_iff_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.isClosedImmersion_forgetToProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.isPullback_forgetToProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.lift_closed_local_scheme_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.iso_of_closed_local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.solutionMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.unmark_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.local_unmark_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.unmark_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.unmarked_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Global.GrassModels.iso_unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.chart_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.chartBasis_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.chart_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.chart_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.chart_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.chartRing_evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.chart_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.mapped_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.chart_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.pivotPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.freeEntry_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.repeated_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.chartRing_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.plane_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.plane_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.plane_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.plane_trivial_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.plane_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.boundary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.chart_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.overlap_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.transition_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.transition_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.transition_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.transition_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.transition_adjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.exists_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.plane_ext_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.gluedSubmodule_localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.plane_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.exists_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.transition_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.same_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.chart_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Patch.refine_opens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Patch.exists_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.chart_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.matches_of_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.exists_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.exists_morphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Data.points_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.pivotLocus_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.pivot_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.grass_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.grassPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.grassPoints_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.grassModels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.grass_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.grass_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.grassPoints_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.relationIdeal_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.relationIdeal_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Relations.exists_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Relations.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.Relations.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.quotientPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.quotientPoints_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.presentationIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.grassmannian_representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.finite_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.finite_base_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schubert.Atlas.ramification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 309 dependency lists.
+replaying Schubert
+replaying Schubert.Vertical
+replaying Schubert.Variation
+replaying Schubert.ValuationPlane
+replaying Schubert.ValuationIncidence
+replaying Schubert.UnmarkedScheme
+replaying Schubert.UniversalKernel
+replaying Schubert.UniversalFrame
+replaying Schubert.UniquePrime
+replaying Schubert.UniqueLift
+replaying Schubert.Unframed
+replaying Schubert.TwoEstimates
+replaying Schubert.Transverse
+replaying Schubert.Transfer
+replaying Schubert.TotalDescent
+replaying Schubert.TestPoint
+replaying Schubert.TargetTest
+replaying Schubert.TargetHeight
+replaying Schubert.TargetEquation
+replaying Schubert.Tangent
+replaying Schubert.TailLift
+replaying Schubert.Support
+replaying Schubert.StackedDet
+replaying Schubert.Stacked
+replaying Schubert.Specialization
+replaying Schubert.Spanning
+replaying Schubert.SourceTangent
+replaying Schubert.Slots
+replaying Schubert.SliceTests
+replaying Schubert.SliceOrder
+replaying Schubert.SliceIdeal
+replaying Schubert.SliceCoordinates
+replaying Schubert.Slice
+replaying Schubert.SimpleFactor
+replaying Schubert.SecondJet
+replaying Schubert.RowsParam
+replaying Schubert.RowMotion
+replaying Schubert.RingFrames
+replaying Schubert.Rigidity
+replaying Schubert.Residue
+replaying Schubert.Residual
+replaying Schubert.RepresentProducts
+replaying Schubert.Represented
+replaying Schubert.Representability
+replaying Schubert.RelativeGrass
+replaying Schubert.RelationIdeal
+replaying Schubert.Recovery
+replaying Schubert.RecoverPlane
+replaying Schubert.RawInputs
+replaying Schubert.Rational
+replaying Schubert.RankOneDet
+replaying Schubert.RankChart
+replaying Schubert.RamificationIndex
+replaying Schubert.Ramification
+replaying Schubert.QuotientPointsLinear
+replaying Schubert.QuotientPoints
+replaying Schubert.Pullback
+replaying Schubert.ProperOpen
+replaying Schubert.Projector
+replaying Schubert.ProductPoints
+replaying Schubert.ProductPlane
+replaying Schubert.PlaneMotion
+replaying Schubert.PlaneGluePatch
+replaying Schubert.PlaneGlueLocal
+replaying Schubert.PlaneGlue
+replaying Schubert.PivotRows
+replaying Schubert.PivotPolynomial
+replaying Schubert.PivotOpen
+replaying Schubert.PivotMap
+replaying Schubert.PivotChart
+replaying Schubert.PivotBasis
+replaying Schubert.Permutations
+replaying Schubert.Pencil
+replaying Schubert.Parametrization
+replaying Schubert.Pairing
+replaying Schubert.OrderTwo
+replaying Schubert.OrderLocal
+replaying Schubert.NormalizeRelation
+replaying Schubert.NormalizeParam
+replaying Schubert.NormalizedSlots
+replaying Schubert.NormalizedPrime
+replaying Schubert.NormalizedDivisor
+replaying Schubert.Normal
+replaying Schubert.Naturality
+replaying Schubert.Multiplicity
+replaying Schubert.MovingPrime
+replaying Schubert.Motion
+replaying Schubert.ModelType
+replaying Schubert.ModelOpen
+replaying Schubert.ModelDiagonal
+replaying Schubert.ModelComparison
+replaying Schubert.ModelCompact
+replaying Schubert.MatrixModel
+replaying Schubert.MarkedIncidence
+replaying Schubert.LocalPull
+replaying Schubert.LocalPoint
+replaying Schubert.LocalLine
+replaying Schubert.LocalIntersection
+replaying Schubert.LocalFiber
+replaying Schubert.LocalDescent
+replaying Schubert.LocalClosed
+replaying Schubert.Local
+replaying Schubert.LinearSlice
+replaying Schubert.KernelTransfer
+replaying Schubert.IntrinsicVelocity
+replaying Schubert.IntrinsicGraph
+replaying Schubert.Intrinsic
+replaying Schubert.IntersectionRank
+replaying Schubert.Infinitesimal
+replaying Schubert.Independent
+replaying Schubert.IncidenceIdeal
+replaying Schubert.IncidenceCoordinates
+replaying Schubert.Incidence
+replaying Schubert.Hyperplane
+replaying Schubert.Height
+replaying Schubert.GrassIncidence
+replaying Schubert.GrassGraph
+replaying Schubert.GrassField
+replaying Schubert.GrassDescent
+replaying Schubert.GrassCritical
+replaying Schubert.GrassBaseChange
+replaying Schubert.GraphLift
+replaying Schubert.GlobalTheorem
+replaying Schubert.GlobalProjection
+replaying Schubert.GlobalPlane
+replaying Schubert.GlobalIntersection
+replaying Schubert.GeometricOpen
+replaying Schubert.GeometricFiber
+replaying Schubert.GenericPoint
+replaying Schubert.GenericFiber
+replaying Schubert.Generation
+replaying Schubert.Gauge
+replaying Schubert.FullSupport
+replaying Schubert.FrameReduction
+replaying Schubert.FrameProduct
+replaying Schubert.FrameMap
+replaying Schubert.FrameInputs
+replaying Schubert.FrameDerivative
+replaying Schubert.Framed
+replaying Schubert.FrameBase
+replaying Schubert.Frame
+replaying Schubert.ForgetLocal
+replaying Schubert.FiniteTarget
+replaying Schubert.FiniteMarks
+replaying Schubert.FiniteFrames
+replaying Schubert.FiniteDescent
+replaying Schubert.FieldVelocity
+replaying Schubert.FieldLine
+replaying Schubert.FieldFaithful
+replaying Schubert.FiberCriterion
+replaying Schubert.Family
+replaying Schubert.Extend
+replaying Schubert.EqualityIdeal
+replaying Schubert.Embeddings
+replaying Schubert.EliminateMark
+replaying Schubert.Divisor
+replaying Schubert.Discriminant
+replaying Schubert.Differential
+replaying Schubert.Determinantal
+replaying Schubert.DetBridge
+replaying Schubert.DescentTheorem
+replaying Schubert.DescendRank
+replaying Schubert.DescendPlane
+replaying Schubert.Derivative
+replaying Schubert.Dependence
+replaying Schubert.Decode
+replaying Schubert.Cut
+replaying Schubert.Conormal
+replaying Schubert.CommonTangent
+replaying Schubert.Coloring
+replaying Schubert.ClosedRule
+replaying Schubert.ClosedIncidence
+replaying Schubert.ClosedForget
+replaying Schubert.ClosedFiber
+replaying Schubert.ChooseFrames
+replaying Schubert.ChartInputs
+replaying Schubert.ChartEquations
+replaying Schubert.ChartBase
+replaying Schubert.Chart
+replaying Schubert.Budget
+replaying Schubert.BranchPrime
+replaying Schubert.Branch
+replaying Schubert.Bounds
+replaying Schubert.Blocks
+replaying Schubert.BlockForm
+replaying Schubert.Birational
+replaying Schubert.BaseSpan
+replaying Schubert.BaseRecovery
+replaying Schubert.BasedScheme
+replaying Schubert.BasedLift
+replaying Schubert.Augmented
+replaying Schubert.AtlasPoints
+replaying Schubert.AtlasOverlap
+replaying Schubert.AtlasIncidence
+replaying Schubert.AtlasGrassmannian
+replaying Schubert.AtlasGluing
+replaying Schubert.AtlasCover
+replaying Schubert.AllLines
+replaying Schubert.AffineYoneda
+replaying Schubert.AffineTransitionScheme
+replaying Schubert.AffineTransitionBoundary
+replaying Schubert.AffineTransitionBlock
+replaying Schubert.AffineTransition
+replaying Schubert.AffineChartRing
+replaying Schubert.AffineChartPoint
+replaying Schubert.AffineChart
+replaying Schubert.Adjugate
+replaying Schubert.AdaptedSplit
+replaying Schubert.ActualPoints
+replaying Schubert.ActiveImage
+Kernel replay passed for Schubert.
+
+Independent examples | python checks/exact.py, python checks/descent.py, python checks/global_fiber.py and python checks/atlas.py
+
+Python 3.11.7 | packaged by Anaconda, Inc. | (main, Dec 15 2023, 18:05:47) [MSC v.1916 64 bit (AMD64)] SymPy 1.12
+For four lines, det J = det A = 2*(z - 3). Slope 2 recovers z=3.
+  All four marks are active and span the plane at z=3.
+  The Pluecker restrictions at 3 and 4 are -t**2 and t*(s - 3*t).
+  Local discriminant pulls back to 144*(z - 3)**2*(3*z - 11)**2.
+  Its target derivative at the double solution is 13824.
+For mixed weights (3,1,2), det J (30 x 30) = det A = -16.
+For the infinite fiber, det J = det A = -z. At 0 two active marks span a line.
+z=3: one double plane, rank 3, four active conormal lines recover H.
+  Second derivative divided by transverse pairing = -12.
+  Modulo t^3 the first-order plane lift requires input shear 6*t^2.
+  All four normalized ambient conormal maps agree across charts.
+z=4: both solutions have rank 4 in both choices of input charts.
+Z/4: 4096 matrices of size 3 by 2 verified by exhaustive line enumeration.
+  Counts (residue rank, number of markings): [((0, 0), 42), ((0, 2), 21), ((0, 6), 1), ((1, 0), 1008), ((1, 1), 336), ((2, 0), 2688)]
+Finite example: both fibers equal Spec QQ[d]/(d^2). Unique marks lift.
+Boundary example: unmarked double point, marked projective line.
+Verified all six solution charts and all 16 marking charts over the support in each case.
+Z/1800: 3,240,000 pairs checked. Correct charts recover all 1,800 kernel vectors.
+  Residue-only agreement yields 360 vectors and fails to recover either chart.
+Z[s]/(s^2+5): exact index, norm obstruction, splitting and pivot identities checked.
+  Modulo 30: 810,000 pairs checked. Gluing recovers the 900-vector kernel.
+  Replacing I/30I by its image in R/30R would give 1,800 vectors.
+Rank two over Z/4: 256 matrices, 13440 valid ordered triples, 7440 detect reversed matrix order.
+  Excluded 656 pivot choices of determinant 2.
+Z/4 + Z/2: two presentations agree on all rank-one quotients over Z/2^j, j=1..4.
+
+SHA-256 | source files in this package
+
+09462f9c1cbb787ec43aa19aa8ffb0c367b8a512eff16a42fe6e901c11fd11f1  Schubert/ActiveImage.lean
+545ac707f124b5cf552bbf0295a321ba62d327da7c61c2a2b63175043777ccc7  Schubert/ActualPoints.lean
+f31b31d3e2c0b55441565e328a5ba5ad8ed238f4a648311bb0f03795e7b1d98c  Schubert/AdaptedSplit.lean
+748d87f9e4399529c2f32ff03dddac7b5e9dbf559e10a5accfac846d0b9f4331  Schubert/Adjugate.lean
+0b75e3bbbbc742665a1c542db5be02f8fa0638a1e2c8f5a8cc00e02d58229168  Schubert/AffineChart.lean
+44ae0d61bff4099d6c84c268cb94e5121840f0fdcea2fbb8d7004b650701a468  Schubert/AffineChartPoint.lean
+8491eb44eb2c502237e515494d1d9fe8c96664b1b48dba3981f1cd1db5ae06b4  Schubert/AffineChartRing.lean
+7ca31fe29b05f218eede99c7f7c497ae67faed58c44598c74fb0cfbf864da883  Schubert/AffineTransition.lean
+1e99faad69e7b8227e2376cb6315463892afed410d529c15db6a0d07abffc4c8  Schubert/AffineTransitionBlock.lean
+12b28748d68b64d16c1d7b7ac4674e63bc61d484d10af34047acf218f503a95d  Schubert/AffineTransitionBoundary.lean
+b995383a17c9404c43638c713cb3bbaa8b3b1a97d234c5e36c2220471b928c9b  Schubert/AffineTransitionScheme.lean
+9c94f2ae4babcf148e0924710a1249094e97daebc0467e964525860d60c628a6  Schubert/AffineYoneda.lean
+433b81596937cdb0363d53ff92c0b7e2bbacf61320dcc7edc3ffeb76b0eec79e  Schubert/AllLines.lean
+5ee812ad59a6cfbb585211ef4c0e746df5b70216c9e2db935c7083b7f4894de6  Schubert/AtlasCover.lean
+d993331de811d3f9b0abeb368fbae6f2d5c0c7c19dc0b72730cfddb6e464acc5  Schubert/AtlasGluing.lean
+6fa7c7d25d8787c38c0ba313552c97714b025a6caa25d47c71a9ee7c19556e67  Schubert/AtlasGrassmannian.lean
+58f519ead5147114af3d0b08a244be0757db71c8fc6d5ce3f06f3ad27614f71d  Schubert/AtlasIncidence.lean
+a77cafe35f1013cda47f1372d543416dbe1bb7f603423b3e3bee2abc57742f29  Schubert/AtlasOverlap.lean
+9a4cde9730b4e2c7bba4103df6aaeb1d7c662244aa39e5462c69416fb1aa8997  Schubert/AtlasPoints.lean
+11fa01bd8013b71a33d45a082922c1c9de8d4d042defe6ddc96a685cd309e97e  Schubert/Augmented.lean
+894bb90da2d472e858c617fbbd740162651e247b098fda7bf91cc8b4ed791f4c  Schubert/BasedLift.lean
+2a8e3194ce688ba02369a080308ea61f3d78f91b2c5a89de825afd898b72228b  Schubert/BasedScheme.lean
+0699ad484ba0776dce89a235a93850ce7051aa21e1b50fb660b42c4790168725  Schubert/BaseRecovery.lean
+81e78ca13d3f53a3e234e5485ae4ec8cbb4d8c8ee930c3afc90d6c0b8b76c3d8  Schubert/BaseSpan.lean
+0f14242f9270b291ca6256e10721e80d856a79d7ba682e6f2139a91eb1ed6c9e  Schubert/Birational.lean
+1b398e28ec3c72076b861c18de18e3059d8981299f1707f2c7ca27a61035e783  Schubert/BlockForm.lean
+10ae1d5cd0737c159b972deead5be767bc32b5f133c14f3d925c687d9506685a  Schubert/Blocks.lean
+171aa79cc9b90fa878d688e6431c4cfb0769dad6f7338e4caeee3eb0d0dfb22c  Schubert/Bounds.lean
+1487d91aef8562ebd777197c0e6408a1bdf8c1febfb08d28f36611200704a6f8  Schubert/Branch.lean
+19286b3536881e460096f13d322e390b15d98371df01574073aa92af2a701f55  Schubert/BranchPrime.lean
+269e95785e795f78f50c2bf63ad30f56a6f20313a5d2ff14a59ae85163ae369c  Schubert/Budget.lean
+c5c47dc95e58bf33038442dc573631a6c5b401a93fd9a20af0b6b54565b5cbda  Schubert/Chart.lean
+0ddb037ac7ccb420cb59e3d476b877e64b3a2c4929787e1144f94f45d0ff6601  Schubert/ChartBase.lean
+f2ad54b423b22ec2affc72716120b747a27e83c002eb5353801d93e42b4b8223  Schubert/ChartEquations.lean
+77e86df8b8e708fdc209fee3c48f10c44c59eb161008d8652a963573598d79c5  Schubert/ChartInputs.lean
+ca21650efb15e180279737b020a78124617a118370b6ba17b23ab70106157db3  Schubert/ChooseFrames.lean
+286c044c2c6b4ebc27c35cd9448e4f3035213a981e2524700c49a3dcc1841933  Schubert/ClosedFiber.lean
+8300e2a6d32389fd9d3e4ef82878fce96951b254c4c380fc54d95e8fb94c270d  Schubert/ClosedForget.lean
+f2a78d10f3a0f41e7065013e47dd75b883d0041c9055d89c577524a3daee2c1f  Schubert/ClosedIncidence.lean
+e3ad9ab09b9a9d66fd116b5ac3f4017b4bbb4961ec8656518e135b1ad55d6e11  Schubert/ClosedRule.lean
+0666fa947b4a775ce96bd3e1df56641672a74269e8f3346173a2d402c1cf6299  Schubert/Coloring.lean
+e4f8e8618e263c8351ca2d9767060996e67b73dc2fbf2f31ee236ec1d382614d  Schubert/CommonTangent.lean
+039adb60743282787e5c475ec26787ab711d0c23acba704268e3caaea76c2cbd  Schubert/Conormal.lean
+9aba2105f9a940d55e36a3151fd8dd481789bab055013514afca95e392abe8dd  Schubert/Cut.lean
+592c294da0191c418066ca7e7a696b6932f86a5aca81036b991e9d8d6acaa2cd  Schubert/Decode.lean
+ef89e9644972de0648367191276e26e4fe74432ca1ac30c7e4bc80eb60f5adaa  Schubert/Dependence.lean
+2f78f87fc754bf774f1890eba52d3652a94c67901bc6b25b18110c660d396b54  Schubert/Derivative.lean
+18affd204d99a61b43a257cb7403e3f533b4d016f0808b95061ea5aaccfb677e  Schubert/DescendPlane.lean
+9b97d45fe92f9bc45ebec66fd54952dd504779d9c1adc141a573b6135997a0b8  Schubert/DescendRank.lean
+5db52699b4c5a19a6cf037ccc6f59508e3a7e0f413d70a773070c48172a56467  Schubert/DescentTheorem.lean
+f4befadb1ae9664ef0fea0f6d554d3787aef2929ec76f8e91e0c2ed3dc9e88a5  Schubert/DetBridge.lean
+63b706877388430f48bca4931702e3775713c20c268dd1934ac7c05ff558cc1b  Schubert/Determinantal.lean
+efc1356316e7bec6dec0bef6b2c7c60f391be5a63ff71acb6afcc6d0a2c69268  Schubert/Differential.lean
+826ff0940e3d7752c1bfdb0ef78644a1ba58c9b3fe1b427eecf87631aead915b  Schubert/Discriminant.lean
+21a65603f3156312cab15f879e447f7325bdefe541d1c9a07f2b49cfac28ed41  Schubert/Divisor.lean
+2bc0ca5d429d9d2093ca4d89c063bae7b66cd2f4995cc483e80ced8bdc298efa  Schubert/EliminateMark.lean
+b32952f1f32987a17023ad7a21e5ee283fa980c3317998b707e02b143c92c23b  Schubert/Embeddings.lean
+c6b564872bf6e93958371f92e3c1e8bd96fd4d87fc115d99b6e8735cc1fb13f5  Schubert/EqualityIdeal.lean
+b162552c3414643e8a9f715467154bec04ea905c141581589c2d2d073c6e9f64  Schubert/Extend.lean
+e7ff4808325b9f440d92f1f0af4759b75aa4b5f6ef0740c70f6e79ebaa1db903  Schubert/Family.lean
+26a998ef8fb17fe32c3bc5094f4aeac79c3111861d882777944fa1e1271c9cf5  Schubert/FiberCriterion.lean
+bb41047624985169b7dc9052067b623aad9d8341774120f5fbd8a797f7bdb7c0  Schubert/FieldFaithful.lean
+a06ce6dbc4271317bc8e173c747b938cc0e1c9bbf51205b90430f751b856f1ab  Schubert/FieldLine.lean
+0d011a2172a2d38dc96f2d290f587ead783ce98151764ff41110cf9659db1c8c  Schubert/FieldVelocity.lean
+06f3a9bfbf79eea1821278e0ef452dbf9d376ee9f9b2db053c65be79fdb4e0b0  Schubert/FiniteDescent.lean
+3f6bc089d28c63fe0959a53916c4fd346276dff28905359e7953a5de16c39fde  Schubert/FiniteFrames.lean
+2b4104caac63348deebeda68cf3349022beffcbd3f57a980f2b612883e9ae7a8  Schubert/FiniteMarks.lean
+efccacedabb74e8e6a6742bbc7acf930d346ff28e5f5c5b8744f98d256ba6936  Schubert/FiniteTarget.lean
+a6273a0a78afa6ca2a1823d853e3507f365b72e41b61662cf263cdeae43524d1  Schubert/ForgetLocal.lean
+62d242371fa99a52622f27c0fba98615e5d714810e7b73f24e3ea1d88f81e23a  Schubert/Frame.lean
+1feca6da97ab47fe0c257dc2e85f22aead644c1eafa7dfc4e29e84b93a253c38  Schubert/FrameBase.lean
+621ebb1424d6a17f2251dc8ee9febf7a414d5d97e72788ef83dbae3659c3ae33  Schubert/Framed.lean
+400832ec49f9b3209c099c9981e7d546ad1fdcf3411e97cf6656251eca7d1822  Schubert/FrameDerivative.lean
+979d82323bb8ead1ba0b592a12560dc5c06c20af695f86fb61db3eb275c8e46c  Schubert/FrameInputs.lean
+35f64eb7cc6f0df028d790c56dd609137e154d39ac97e131f0c535712b5eecc2  Schubert/FrameMap.lean
+faf45a8917636728f6c377a9e3253e66db619117a315a4fb74021f4c8fe68ae3  Schubert/FrameProduct.lean
+94fa3a5b01c246311cc8187bcbd7739baae8e4a3d920ef5226f0380fa5ae2a75  Schubert/FrameReduction.lean
+da3bb7191a66216265723117aae09c426051bfc2c16c14d51992683e109ec812  Schubert/FullSupport.lean
+0c1236db17dd4d41fcc6706a6dfc6f8852bd4a55fa4e31cda07750672fa4f9e2  Schubert/Gauge.lean
+0c7c0c28f48caa5d9dfa45305bc2df09b1dda81bc0de1fd00670ee7a4735c9e3  Schubert/Generation.lean
+5c9ce66e19dadd02e9d6a9d7f0490c1852fd0b34b346c7c9f99ebad84dc5b1e4  Schubert/GenericFiber.lean
+f066fcf6fca83fc9cbe3cbbd58f507eab1fe913f538453ea44363437ded9b8f3  Schubert/GenericPoint.lean
+f2e3d85c6c2c63eca8b8eb8c5fac3148dffb76ef4231cc93ec90b38033af9228  Schubert/GeometricFiber.lean
+d1311dd56547a08b2a1a1fdb9d42b9e8d861132827195defd7de24895df9173d  Schubert/GeometricOpen.lean
+3d8f69de3bc3da29f0fcc047f799742a399957e5ac00bf458c0de8654e30b2e0  Schubert/GlobalIntersection.lean
+a318a3f87aadb613cc8926ab7527d9d561dd78bd8f2875ceca8c9b5c585a0ed8  Schubert/GlobalPlane.lean
+4faa9ceb72abe19e5586f03cc39ecacb1d03248eec2a646d070705450c98ad82  Schubert/GlobalProjection.lean
+9b89fd3bf5f023f9d8a1a549c870e6dd69b104ae2b8a1d2bbf3514d930bd5c1c  Schubert/GlobalTheorem.lean
+d327ddee138810cdf2432962fbaac97968de43c8d4dd016c5544e50e8c8ecab4  Schubert/GraphLift.lean
+60a06cde706c6138ea7a1db6d8377f2dc3585deb09cd3f0223e3cbd59d3144fc  Schubert/GrassBaseChange.lean
+fbc63b03be68c1963af36ff5e8effb8b119962ffe345a081bfd41ec87b8200a3  Schubert/GrassCritical.lean
+23bcb0fd5bd30b9f1aa5f10efe6591031837f5da75c6403f56a5bdb1811ba7af  Schubert/GrassDescent.lean
+fe64569c89a3b980a7b165956de9b6408ec8f65e1213c09711a1e15f8ebe1664  Schubert/GrassField.lean
+91958f4169f06e8d44c75046a721add98ee110d6a0652ebf1fa5677d496da7cd  Schubert/GrassGraph.lean
+cbad1d90a2dc06595d0c289e0be9b4d4c1543563f99ab8379b3f6d2637702ca4  Schubert/GrassIncidence.lean
+d26336f6c35cdaed2978568302d4bdc2bc8d5d8323b8d73dec661d4823f1c7b2  Schubert/Height.lean
+8ed78583c3f49f387193d1803765a46ed4ab7a5d7ddfde005c0e12d692cc7dda  Schubert/Hyperplane.lean
+8d3b85d8c8035b6accd72f57604d4cc45ea5bb93052ad41f6dd164fadbdceaa5  Schubert/Incidence.lean
+47c474994d9ada7b3526fcd7be081bd2e809da17b21eb9c8a79da15c81ec8cfc  Schubert/IncidenceCoordinates.lean
+bb97544609aad982ceef25994a21e4085a65d607e6eb50b2ccdc4d1ddb7c598b  Schubert/IncidenceIdeal.lean
+012d31aad371ff63f4d87d22234bab0706136c2cd67d61715aa64dc1d3aee7ba  Schubert/Independent.lean
+1320e9241d203dd3f4b6733b91c3c0ee468a5ff985c533ae2803b2ac151a2c05  Schubert/Infinitesimal.lean
+9c6884b27db79c10bc410d41308331dd7a18b57309490c077513b6d1e1d8e4ea  Schubert/IntersectionRank.lean
+7d9d32416bde4c42e69a3707e26af2d8c1c2039f68217408acf82804bacc2142  Schubert/Intrinsic.lean
+75acbd641341b88ff03cef146bd658e1a11d390315de938350c452816226d633  Schubert/IntrinsicGraph.lean
+0fd49cbe019a3b33bfbb0a3997a6f3452e8641217c4719477cf8073a958675ee  Schubert/IntrinsicVelocity.lean
+63a2f25ec92196800867d9702ad6fc348c61ef6daf32c7cc063a6bb5eaf98bc2  Schubert/KernelTransfer.lean
+eba9ddc3ea5d9fd5e83ecf77b55205df82ca2e1c043e0be1dd54588be36348bc  Schubert/LinearSlice.lean
+218b6b812d0c43db4e37dedd5dc4a33751b1e93686b031ba3b7510155b01391d  Schubert/Local.lean
+3b992c84d5b9e64deea7c237d2fcd2b63b1818a133b54850535bdbb6ddada49b  Schubert/LocalClosed.lean
+f9d86f1e451b262bdf6835fc2c01de3c7cf10ec46efca4798fa7f13b8196a9ea  Schubert/LocalDescent.lean
+072d55760051e7d5cae393b5bfbc7a82ac5e4b861d0c29f41248341c1d266298  Schubert/LocalFiber.lean
+b05393eefd55e016efb98aab0865e21516a80d97db7b25b4e96e09ad71bbf8b7  Schubert/LocalIntersection.lean
+2e4ae47c92d6149fca9307c14b689227925af6489fc4762d971ba7169735462b  Schubert/LocalLine.lean
+f1884c6b5793b4a2b4d995d39a2f11445df49dc92b6ccb340ed8552a204cae1d  Schubert/LocalPoint.lean
+b3e98aa38d11b07a8daa09520276370ea28d1ef86b6c73b2dab3483a089788e2  Schubert/LocalPull.lean
+12ae495293da980f3184574f42ea47545317fa91ad2bac577ffc772f5d357e28  Schubert/MarkedIncidence.lean
+9992278ab7c616f23922b939e2caf7054bdbd1544de7b2b63e978b349a8692d2  Schubert/MatrixModel.lean
+8cb2d9a066c414fc9beb5b4846104a01565ebce3c0c5b51d563634b7f2683296  Schubert/ModelCompact.lean
+ba04d15e8f5970123123337c91af6dcbd9c8bdd3c3fc37c1819280d3a8e4c275  Schubert/ModelComparison.lean
+302506626ce241b0ba6282af41343304bca970c5ac955b910397873835fb9ef7  Schubert/ModelDiagonal.lean
+fd8bf19daf5fd699b45e735a60343e37dfb5d825e25ddb1471db3ddf3b0b41f6  Schubert/ModelOpen.lean
+7ca70b200b1d5d3e68d2bbbf12d4cb63c6ac83996ac25059dbcb1996e848ff4c  Schubert/ModelType.lean
+4ea1821f81983f2685ca0c38b8a270e3f64d2be6d3dfa40f5178d744a6eb01ee  Schubert/Motion.lean
+51b2cbfdfa59ccc7d222ff3f567d1e357dee96ad2d2c342f539b986706d5a729  Schubert/MovingPrime.lean
+5a78f6c9b9a807c71f871e34e376c8273b1db700dbfff591fc88479031539106  Schubert/Multiplicity.lean
+ccede993a1da903e0f147de7e65d9e4c651d55c90e6002d1578001f7dc32c221  Schubert/Naturality.lean
+76c4fe98f071b7074616f6725746b07f526ffc6d2e176e3430e1c4f8d083b490  Schubert/Normal.lean
+ef19a1e4c37c7a9d7acd6a0911d304cc79d7e8851d100fd33066d304b8704ac9  Schubert/NormalizedDivisor.lean
+3c39d6c19a1002a2a1c45354cb4670aa3f59f682b8956d1f024ae946fbc89f7e  Schubert/NormalizedPrime.lean
+7a91171acac7b80c3e1f19f65eb79e5378a87d353b226bc1fec5e7314c8312c0  Schubert/NormalizedSlots.lean
+b3f00648f03dee6c7216973327e0cdaaceedf808bcd73bcdf279cdf1a25c8d63  Schubert/NormalizeParam.lean
+bece5214a43a8d2a48141cb553f771c31cf1dd041883f696de23ad6f33d1a269  Schubert/NormalizeRelation.lean
+9626704bc8bbfd56ec55a2d42bfd519cab5625b8726b2c6ab4f4bec38438badb  Schubert/OrderLocal.lean
+0c639b54085364ac6d41dc656416f4ce59653c8109fd32dc195d17dd647bcc66  Schubert/OrderTwo.lean
+58d5f0403c54c7be3928dac259671bd25a8de9eb5d74a0cd2e8813694104cd95  Schubert/Pairing.lean
+9b675b652fdaa656325b02122f1b34db9076a69a35cf94fb45683b56dfa52efb  Schubert/Parametrization.lean
+12d7167bb2fde5d0226d16f117e08467c25e833e23c4f32b266c12b03038f02f  Schubert/Pencil.lean
+471c5936d731f6e03977fb6ca08e3e8627f798c115ba9ab69d04f29057a5e193  Schubert/Permutations.lean
+be7d8a3cd1a46e14721a2aa120ba853f7c2a29d606a9d074aa19d245b76ce18d  Schubert/PivotBasis.lean
+9a6a58826b15c8468d45a7d6e571a17c455442ef06e6fc9350d911f10cc5f101  Schubert/PivotChart.lean
+868f0c4403b566d8ec4ba47bb018a2cea03a1783f29ed43cb7d38ec877077d51  Schubert/PivotMap.lean
+a10cd4bca2a5a3e345938ccf9d79de48a39683308d6fefc64eb0758ee6684dc9  Schubert/PivotOpen.lean
+a399e219bac9332e7c4a191dad0d76f631b0fce094747bdb2e534210894b4c56  Schubert/PivotPolynomial.lean
+d1c63df724bd6dc46b70bc92222e85dc41c650954be8f495500cfafa26e41776  Schubert/PivotRows.lean
+04205399106f0051543dfb1adb12ea8bd05c23c726ecc5f25e38b4e5ba51379a  Schubert/PlaneGlue.lean
+75dc88e6fd328df1f1e56950a998840720674199db730480521af405b9207b5c  Schubert/PlaneGlueLocal.lean
+160baae69ae70f10b6f924398260ec3c86134e335b97816c940efe24b26bdff0  Schubert/PlaneGluePatch.lean
+c544be70ffe24c3539b6b6b683a3f769e00667189e7cee9417784981663261cf  Schubert/PlaneMotion.lean
+cb26a431b333d66f35c39caf2d877343e3723236ce6b1d2e7f3bf1f964a60b23  Schubert/ProductPlane.lean
+6e5813a842f58c96678137b3be6317a20702aae856c7f2731f12f9b463ae48aa  Schubert/ProductPoints.lean
+a985d82463b5bb255da6dea7aaef8ef294d7547e3301e8a2764e1cca15d858d7  Schubert/Projector.lean
+53b8e85f2869d54670726a6f5dd4155c2e0abad81263aac20c7a59e807c5538d  Schubert/ProperOpen.lean
+59c9bfdb7f0efad6b11634365206d751abeb56e5cfd82318a1509a9ef8f270a2  Schubert/Pullback.lean
+1a678033783152e7d5cce1e7a38670c676117715634388c4f82b39bf01795ad2  Schubert/QuotientPoints.lean
+3c68cc20dace83b84e8953dfff4a68abaabb50b2b4122e0b7a01634c21a45541  Schubert/QuotientPointsLinear.lean
+56a7739a4a02395940ce9fe1c5f6271c353e11570ed509d56f69b80a8deb03f3  Schubert/Ramification.lean
+011c4c4312cdc0a99fd2a1328bf316321a0a631fc368e6d2e231a0518503d76b  Schubert/RamificationIndex.lean
+3c75699d0cbfc3baad2c753a36e5db8c915f9724ed37f2437df034ca93ed0e14  Schubert/RankChart.lean
+94dca1723f1d47042affb652a7cd33ce9327e84e7b61811501094f173bab4ece  Schubert/RankOneDet.lean
+ada40c9c75f161d667e233c2887a1a41542432ba8f55fb0a533073b98778807e  Schubert/Rational.lean
+98bd941002cdbf73fe4d0049d26790ab9a2fed1c4fd1681de1fb5fdde303dc3d  Schubert/RawInputs.lean
+64cf919ed2e65cf2058ac4be739c3f174f7b6f1e861c57d2139da785a8e57d2e  Schubert/RecoverPlane.lean
+e69bae29d3d02ad45d8773410e4cc6e841ab933480e8ddc02d3c7ed64ab2cbfc  Schubert/Recovery.lean
+d301c85380503a8f5cba60596cbc353c8edf17e1a5fb48c92ee6636a77de2aa1  Schubert/RelationIdeal.lean
+a1c581542f15a14cb52aabd0670163c6b9ade9b0f08d242fee030723a9a97711  Schubert/RelativeGrass.lean
+080661df688785dce265763260d5de3fd9078dd8e8dd9f483ac489582691e98f  Schubert/Representability.lean
+1a9eccc646537f46b5a4877e2ed68f608c575117be842f276f6bf00e1ee02747  Schubert/Represented.lean
+9e78c6dd907964ef05c58f53a0b05e45deb5c0ac7bccfa5e0be35da6ff644e98  Schubert/RepresentProducts.lean
+428eff2ca79f3642ef8b6000efae69bd6539525741c6412f4913e7d21f8faa28  Schubert/Residual.lean
+d2332f9ef75f8437a2102baee80941a2ae9d08e17562e3ec116bb5c9a8a0f43c  Schubert/Residue.lean
+0db23f1962cb24155691bd88c885067876820d49420660028977ee63c4a7b3c7  Schubert/Rigidity.lean
+6d2e4f30de439ffc0b55600cdc892514d32934cf0e04665284cb78461b625d27  Schubert/RingFrames.lean
+78c185836ca596d5b91d21a78b6ff2809f3a43ad99089e768bff56f7a8b528cf  Schubert/RowMotion.lean
+22cf39aceb7c7a664cae015f44b853f0bd1fa1707edc66c85cf53152014afc1b  Schubert/RowsParam.lean
+0c56542d9b1945cc98cf0cb87c246f91c163e2689a80fac71d2fa20081671c86  Schubert/SecondJet.lean
+782973986deff8efd504f357bf9f6c90afeda8a268906edd2f8cae55e923e743  Schubert/SimpleFactor.lean
+5f79de1a6fee64a1c44c50a419fbdb8948278c2f96ba7af0d553f0bb23289e75  Schubert/Slice.lean
+e6d3cecbf2440d3dd50d30d8ad98435506ba077da96a5e9a4b9c7ca815d3117d  Schubert/SliceCoordinates.lean
+ad8afd511eafdee82a428fc683f254102f9bb79b5b68d014968a9860fba1f427  Schubert/SliceIdeal.lean
+fa8832fa1881e824927941925895a4a839c01820d585ee10052ff170293e3c2d  Schubert/SliceOrder.lean
+18804107687e1ab9629cbbbab377515ebe6373bd0951967e227d56bf6a32c933  Schubert/SliceTests.lean
+6e970a69bcb9f27d6602bfeb289f3daa59b8cdefaa223ca0b6ed47be6baf5cf2  Schubert/Slots.lean
+8b07c922af250dbfa5c7cb48fcf71ea75ac5836ffc2021a14dc70e613cd1686e  Schubert/SourceTangent.lean
+b3bf401bb65b16f8b416042bdc2d4784ade76458fe4b31fd6544a502c5aa4901  Schubert/Spanning.lean
+7a93f9123524a296c1748102011ed3835a90df9615f18ff1bcf76e08410e9f8a  Schubert/Specialization.lean
+1c301aac8ce188175ef714d15231f92b1b8664b438bda33a8fb66f294e49dc6a  Schubert/Stacked.lean
+dd076a79d80711c178e03b27ad016479acb79dd41bc1d7424cd6de9656c99d70  Schubert/StackedDet.lean
+ac9ad710c935d39fee445dc9751146bfb3a2dc00cc9d96fe5a1330dbb77521a7  Schubert/Support.lean
+26513419632fc4e30e7b0d1a49b91e8aa345f0fa4269d6d1989d5834481ed746  Schubert/TailLift.lean
+7297834f5de9239fdcf41f9acb50b6d8d65253376d44609e4e7e1ccc8a36e5c1  Schubert/Tangent.lean
+88bd5b94a9f67b4c4c2a063d6d3ccd6d7b14a4b3d8edbeaa2aa21e26d361fda0  Schubert/TargetEquation.lean
+db07d540503ce0bc3c5525082d0effa19d80eed481fdd48502ccf5d29a2d82ba  Schubert/TargetHeight.lean
+fcebc41ab9b78e17db7a8dd862c815709d22fffad3b79db32115221b6ca7db85  Schubert/TargetTest.lean
+081c84517bd463959f2a0c9e3f09f98b2f16388db3b4ddfe7374a549c0d23333  Schubert/TestPoint.lean
+f223d2ce9a7e183c4bbfa4e9c7313708870750edb32149582d5aaa0f43f77c7e  Schubert/TotalDescent.lean
+a354ed3bd6a1f3a754fa2de894e7991402054dd0e2c96f2993c52a05580515b1  Schubert/Transfer.lean
+0c0f60964cd6700391e466577cc1cfaef5b821f099ada799c20cd877fde5640b  Schubert/Transverse.lean
+628693ea2e2987b2c8db90aa58a9ea2ae71b4d1898ae8dc0b7d9e04b2b458016  Schubert/TwoEstimates.lean
+cd804f68bc04070c4b6d8efad72ddbe37e66713c87409b67f857937c9c609db6  Schubert/Unframed.lean
+775b378115f03f5e21d111886e53316703196abd776be9b1f78eae4a7f33a249  Schubert/UniqueLift.lean
+74f3c2f0d18af90b34930e9437442e3f48147709c66d002e695afbf6b89c6788  Schubert/UniquePrime.lean
+10c5561420862f08f8f77df728c12b683efb3ead199f80bc171ec211542b02cd  Schubert/UniversalFrame.lean
+aa1334ac7023f93c417c963e7ecf5b2de802536511db712f6e98bd06b580c6b7  Schubert/UniversalKernel.lean
+90d77177a1f1d4a86344049e0d6845f133a89c4d3c030b05eafdd1d8802cbfe6  Schubert/UnmarkedScheme.lean
+3a8103c1a630beea7769771e89d8fb7004a482764d2f3b9e3bb0ab78c7f75c2a  Schubert/ValuationIncidence.lean
+3407284162ef6923a3f873c95ad0aae7cff7fb129114d7c189db489d0c65415a  Schubert/ValuationPlane.lean
+ce3ed0dbbaa068d87ce390ab38e07aef6595110319ed2f4bd1912dcd6e385bf2  Schubert/Variation.lean
+8d3f7ef3d71c7705dfec3eeb18e8e55a2a5a7d0cf3651d03e877038491e88e40  Schubert/Vertical.lean
+e6b1d02bf09a11a833dbd5a0df836d2ea8d73fbde8bb2e6498b98feb7a7a8dda  Schubert.lean
+c87d599667e539bdc9d1194fb78acfe5299eb13bcda20a5ac4b916c28ac2fa44  Guide.lean
+019ca8c9d25e23b6c4a512b1f1f06ae895630bdd08a955c4098bdf3502606fe4  Audit.lean
+b3298f2eb1563baa78817adb326c006801db7902f5ab8e387b5437058a4e64d2  .gitignore
+b82425d17f7affd8183aa76ecdf34b04e48dfe3e33570285d9cb016a5536619e  lakefile.toml
+a06f7c65317cd9e1008ab47c3d57d9f7c096b82188dc0d7c3c0e4933ae7d3f89  lean-toolchain
+3f9983d0d42064d34c65647ac8650267b352d15ae44865d5c0de84486eafe48e  lake-manifest.json
+31e1847a188e12ef4e4bf10916c56337a6a8656697c55fadaf3347444b12b0e7  Verify.ps1
+3ecbf04eede4cf52a4f4ba5907bfd0fb27235ee5a4cac60027656da7e51a22ef  README.md
+657a05141fe8352aae62483e467cd7340d18ba125f230cf0cc297d1bf7106533  checks/exact.py
+d5c710da804dacf34c000a02de48e2d5f42fe88b04aa773c68d81d0990578934  checks/descent.py
+746880e3cdb52ba39f2fa95d687473f15cc1eb6f512c4f44ac41ccaba20d65fb  checks/global_fiber.py
+68be308f63809839d09dbdfc6540c5c8e1ae5eec8976f5acf518613051baab62  checks/atlas.py

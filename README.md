@@ -1,0 +1,202 @@
+# Schubert monodromy
+
+**How much of a Schubert problem has to move to permute all its solutions?**
+For special Schubert problems on complex Grassmannians, one input suffices.
+Choose any input, fix the others generally, and move the chosen one along a
+general projective line in its parameter space. Loops avoiding the branch
+values realize every permutation of the solutions.
+
+The choice of input can still change the geometry. Consider the two solutions
+of the problem $(2,1,1,1,1)$ on $\operatorname{Gr}(3,5)$.
+
+| Moving condition | Degree | Genus of the solution curve | Distinct branch values | Monodromy |
+| --- | ---: | ---: | ---: | --- |
+| The size-two condition | 2 | 1 | 4 | $S_2$ |
+| Any size-one condition | 2 | 0 | 2 | $S_2$ |
+
+[Lean proofs of both rows](PencilExample.lean) · [Explicit discriminants](docs/BranchPair.md) · [Compute the numbers](#reproduce-the-example)
+
+## The problem
+
+Let $k,m\ge 1$, let $V=\mathbb C^{k+m}$ and choose an ordered list
+$a=(a_1,\ldots,a_s)$ with $1\le a_j\le m$ and $\sum_j a_j=km$.
+The input $K_j\subset V$ has dimension $h_j=m+1-a_j$. A solution is a
+$k$-plane $H\subset V$ satisfying
+
+$$
+H\cap K_j\ne 0\qquad\text{for every }j.
+$$
+
+Each condition has codimension $a_j$ and represents a single-row Schubert
+class $\sigma_{a_j}$. For transverse data the number of solutions is
+
+$$
+d=D(a),\qquad D(c)=\int_{\operatorname{Gr}(k,k+m)}\prod_j\sigma_{c_j}.
+$$
+
+One can compute $D(c)$ by counting ways to fill the $k$-by-$m$ rectangle
+with successive horizontal strips of sizes $c_j$. Set $\sigma_0=1$ and
+$\sigma_p=0$ for $p>m$.
+
+## Monodromy and branching
+
+**All inputs moving.** At every base point of the transverse locus, lifting
+loops through the solution cover gives the full symmetric group $S_d$.
+For $d>1$ the branch divisor is irreducible and rational. Here the divisor
+is the reduced closure of the branch locus over the maximal finite open
+of the incidence map that marks a line in each intersection. Over a general
+branch value exactly one solution has ramification index two.
+
+**One input moving.** Choose any position $i$. First choose the other
+subspaces generally. Then choose a general flag $A\subset M$ of dimensions
+$h_i-1$ and $h_i+1$. The intermediate spaces $A\subset K_i\subset M$
+form a pencil $\mathbb P(M/A)\cong\mathbb P^1$. This includes $a_i=m$,
+when $K_i$ is a moving line in a two-dimensional space.
+
+The pencil still has monodromy $S_d$. When $d>1$, **every** branch
+value has exactly one simply ramified solution and $d-2$ other solutions. A small loop
+around it exchanges two solutions. The branch set is empty exactly when
+$d=1$, equivalently when $s\le k+1$ or at least $k-1$ inputs are maximal.
+
+**Why can any one input work?** For $d>1$ the local model at a simple
+ramification point is $z\mapsto z^2$. At a general point of the branch
+divisor, a nonzero normal covector restricts to a nonzero functional on
+the tangent space of *each* input factor. Thus the chosen factor admits
+a transverse motion that realizes a swap, even if it prescribes a point. The
+[pencil argument](PENCIL.md) transports loops in families of pencils to
+obtain all conjugates of that swap on a single general pencil. These
+transpositions generate $S_d$.
+
+In the literature, [Brooks, Martín del Campo and Sottile](https://arxiv.org/abs/1207.4280)
+established an alternating-group lower bound for problems of lines, and
+[Sottile and White](https://doi.org/10.14231/AG-2015-018) proved double
+transitivity for special Schubert problems. The [monodromy manuscript](papers/monodromy/schubert-monodromy-pencils.pdf)
+explains how the geometry of the branch divisor supplies transpositions.
+
+## A formula for every pencil
+
+Let $Y_i$ be the curve of pairs consisting of a pencil member and a solution
+$H$. Write $g_i$ for its genus and $B_i$ for the number of distinct branch
+values. Lower the moving part by one, retaining its position even if it
+becomes zero. With $e_i$ the $i$th unit vector, set
+
+$$
+b=a-e_i,\qquad h=D(b,1),\qquad q_j=D(b+e_j).
+$$
+
+Here $D(b,1)$ appends a single box and $q_i=d$. The formulas are
+
+$$
+\boxed{\displaystyle g_i=1+(s-k)h-\sum_{j=1}^s q_j,\qquad
+B_i=2(d+g_i-1).}
+$$
+
+The second equality is Riemann–Hurwitz. Each branch value contributes exactly
+one to the ramification degree, so it counts distinct values here.
+
+For the first row of the example, $h=5$ and all five $q_j$ equal two.
+Thus $g_i=1+2\cdot5-10=1$ and $B_i=4$.
+
+**Which input gives the most branching?** Moving a largest part maximizes
+both invariants. For $a_i>a_j$ put $\delta=d-D(a+e_i-e_j)$. Then
+
+$$
+g_i-g_j\ge\max(0,\delta-1),\qquad
+B_i-B_j=2(g_i-g_j),\qquad
+B_i>B_j\ \Longleftrightarrow\ \delta\ge 2.
+$$
+
+The [genus guide](GENUS.md) also gives a test for genus zero using only the
+parts of the list.
+
+## What Lean verifies
+
+The main theorems take the numerical hypotheses above. The proofs establish
+the geometric generality conditions, including the order in which the fixed
+inputs and moving flag are chosen. The monodromy action is on the actual
+solution subspaces. Import `Gap` to access the entire library.
+
+| Statement | Lean declaration in `Schubert.Special` |
+| --- | --- |
+| Degree, global loop action, reduced branch divisor and simple generic branching | [`schubert`](Schubert/SpecialSchubert.lean) |
+| Full symmetric monodromy and simple branching on one general pencil | [`one_input`](Schubert/PenTheorem.lean) |
+| Genus, distinct branch count and the Hurwitz equality | [`one_input_genus`](Schubert/BGenTheorem.lean) |
+| Order, strictness criterion and quantitative lower bound | [`one_input_order`](Schubert/BKPTheorem.lean) · [`one_input_gap`](Gap.lean) |
+| Genus-zero criterion and the all-divisor formula | [`one_input_minimum` and `one_input_divisors`](Schubert/BKPMinimal.lean) |
+| Correctness of the executable triple $(d,g_i,B_i)$ | [`one_input_evaluate`](Schubert/BGenFinal.lean) |
+
+**Scope.** Lean computes the degree in an [explicit Schubert presentation](Schubert/PresentationNumber.lean)
+and [identifies it with the solution count](Schubert/SpecialDegree.lean).
+The genus is the complex dimension of holomorphic one-forms, with a separate
+Euler characteristic calculation. A general comparison with geometric Chow
+rings or algebraic sheaf cohomology lies outside these proofs. So do arbitrary
+partitions, nongeneral pencils, and positive characteristic.
+
+The papers contain additional arguments, including an alternative curve proof
+and the reduction of general projective-line problems to special conditions.
+The table identifies the formal endpoints. It does not claim a formal
+translation of every argument in the papers.
+
+## Papers and proof guides
+
+| Research document | Files | Guide |
+| --- | --- | --- |
+| Full symmetric monodromy for special Schubert problems | [PDF](papers/monodromy/schubert-monodromy-pencils.pdf) · [LaTeX](papers/monodromy/schubert-monodromy-pencils.tex) | [Global proof](FORMALIZATION.md) · [One moving input](PENCIL.md) |
+| Genus and branching of one-input Schubert pencils | [PDF](papers/genus/Schubert-pencil-genus.pdf) · [LaTeX](papers/genus/Schubert-pencil-genus.tex) | [Formulas, comparisons and proofs](GENUS.md) |
+| Internal review of the branch and pencil arguments | [PDF](papers/branch-review/schubert-branch-review.pdf) · [LaTeX](papers/branch-review/schubert-branch-review.tex) | [Exact checks](papers/branch-review/README.md) |
+
+These are research drafts and internal checks. The December 19 manuscript
+describes the earlier permutation lemmas. The formalization has since grown
+to include the geometric theorems above. OpenAI Codex contributed to the
+research, writing and Lean development. External peer review and priority
+are separate questions.
+
+## Reproduce the example
+
+From the repository root, the Python calculator needs only the standard
+library. It uses **one-based** input positions.
+
+```sh
+python -B checks/branch_euler.py 3 2 1 2 1 1 1 1
+python -B checks/branch_euler.py 3 2 2 2 1 1 1 1
+```
+
+The first three fields are `d=2 genus=1 branches=4` and
+`d=2 genus=0 branches=2`. Lean uses **zero-based** positions.
+After building, try the following in a Lean file or run
+`lake env lean PencilExample.lean` for the geometric statements.
+
+```lean
+import Gap
+
+#eval Schubert.BEval.evaluate 3 2 ![2,1,1,1,1] 0  -- (2, 1, 4)
+#eval Schubert.BEval.evaluate 3 2 ![2,1,1,1,1] 1  -- (2, 0, 2)
+```
+
+## Build and verify
+
+Use Git and Elan. On Windows, choose a short checkout path and run the checks
+sequentially to limit memory use. The [toolchain](lean-toolchain) and [Mathlib dependency](lake-manifest.json)
+are pinned to version 4.37.1. Run these commands from the repository root.
+
+```sh
+lake exe cache get
+lake build
+lake env lean Guide.lean
+lake env lean GenusGuide.lean
+lake env lean PencilExample.lean
+lake env lean checks/AllDependencies.lean
+lake env lean --run checks/ReplayProject.lean Gap
+```
+
+The [verification record](verification-genus.txt) covers **914 library modules**.
+The [kernel replay](verification-genus/replay.txt) checked **9,402 constant entries**.
+The [dependency audit](checks/AllDependencies.lean) examined **7,270 theorem
+declarations** and allowed only `propext`, `Classical.choice` and `Quot.sound`.
+The [global](Audit.lean) and [genus](GenusAudit.lean) audits print dependencies
+for selected statements.
+
+* `python -B checks/verify_record.py` matches the sources to the saved SHA-256 digests and replay log. It does not run Lean.
+* `lake env python -B checks/branch_cross.py` compares Lean with an independent inverse Pieri calculation.
+* `lake env python -B checks/fresh_genus.py --workers 1` rebuilds the project modules in a new directory and replays them using the existing external dependencies.
+* In PowerShell, `./VerifyGenus.ps1 -Controls` runs the integrated checks and sample computations. Use Python 3.11 with SymPy for the polynomial checks. The `-Quick` option skips kernel replay.

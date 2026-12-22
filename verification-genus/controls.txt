@@ -1,0 +1,77 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Scanned 919 Lean source files.
+✔ [9861/9983] Built Gap.Sum (5.5s)
+✔ [9954/9983] Built Gap.Rec (3.0s)
+✔ [9957/9983] Built Gap.Prefix (3.9s)
+✔ [9960/9983] Built Gap.Corner (4.3s)
+✔ [9963/9983] Built Gap.Apply (5.1s)
+✔ [9966/9983] Built Gap.Bound (4.1s)
+✔ [9981/9983] Built Gap (5.1s)
+Build completed successfully (9983 jobs).
+(2, 1, 4)
+(2, 0, 2)
+(4, 1, 8)
+(4, 1, 8)
+(5, 1, 10)
+(7, 7, 26)
+Checked 56 explicit dependency lists.
+Checked dependencies of 7270 theorem declarations in 906 project modules.
+Quick mode skips kernel replay. The default mode includes it.
+Moving maximal (3,2) verified quartic by two routes: s**4 - 2*s**2*t**2 + 5*t**4
+Four simple branch values, transverse infinity, no missing projective parameter.
+Four lines verified two simple branch values: 4*(s - t)*(s + t)
+Negative control verified a double fiber at a crossing with trivial sheet action.
+k=2 m=2 a=(1, 1, 1, 1) i=1  (d,g,branches)=(2, 0, 2)
+k=3 m=2 a=(2, 1, 1, 1, 1) i=1  (d,g,branches)=(2, 1, 4)
+k=3 m=2 a=(2, 1, 1, 1, 1) i=2  (d,g,branches)=(2, 0, 2)
+k=1 m=1 a=(1,) i=1  (d,g,branches)=(1, 0, 0)
+k=4 m=3 a=(3, 3, 3, 3) i=3  (d,g,branches)=(1, 0, 0)
+1 <= k,m <= 5: 1009 multisets, 3016 distinct moving choices.
+K-Pieri, interpolation, row and column identities, and degree-one tests passed.
+Stationary incidence: smooth y^2=x^3-x+1 with one smooth infinity, genus 1.
+Pluecker degree 5, stationary mark degrees 3, moving mark degree 5.
+Five simple poles. Ten simple branch values, roots of 108*t**10 + 36*t**8 - 544*t**7 + 875*t**6 + 86*t**5 - 101*t**4 - 4706*t**3 - 1174*t**2 + 464*t + 5519
+Section weights (0,1,1,1,2). Squared evaluation determinant = -branch.
+The x-eliminant alone has an extra squared factor (t^3+t^2-1)^2.
+k, m, a, d, x, y, shifted degree, (g_x, B_x), (g_y, B_y)
+equal sizes with loss > 1 (2, 3, (1, 1, 1, 1, 1, 1), 5, 1, 1, 3, (1, 10), (1, 10))
+strict with interior sizes (2, 4, (3, 2, 1, 1, 1), 3, 3, 2, 1, (1, 6), (0, 4))
+genus gain differs from loss minus one (2, 4, (3, 1, 1, 1, 1, 1), 4, 3, 1, 1, (3, 12), (0, 6))
+loss zero in degree > 1 (2, 5, (4, 3, 2, 1), 2, 3, 2, 2, (0, 2), (0, 2))
+loss one at positive genus (2, 5, (3, 3, 2, 1, 1), 4, 3, 2, 3, (1, 8), (1, 8))
+strict with maximal size (3, 2, (2, 1, 1, 1, 1), 2, 2, 1, 0, (1, 4), (0, 2))
+Checked {'problems': 3763, 'moving_sizes': 12325, 'divisors': 42, 'unequal_pairs': 95283}
+k=2 m=5 x=3 y=2 c=(1, 4)  (d,d_shift,D,g_y,g_x)=(2, 2, 0, 0, 0)
+k=2 m=3 x=2 y=1 c=(1, 2)  (d,d_shift,D,g_y,g_x)=(2, 1, 1, 0, 0)
+k=3 m=2 x=2 y=1 c=(1, 1, 1)  (d,d_shift,D,g_y,g_x)=(2, 0, 2, 0, 1)
+k=3 m=4 x=3 y=2 c=(1, 1, 2, 3)  (d,d_shift,D,g_y,g_x)=(7, 3, 4, 4, 7)
+Negative control k=4 m=3 start=(2, 2, 1, 0) c=(2, 2, 2)  (D,N,E)=(2, 2, 0), gain=0
+1 <= k <= 6, 1 <= m <= 7. 19830 multisets, 139953 distinct unequal size pairs.
+138333 strict, 415 ties at D=0, 1205 ties at D=1.
+Degree, prefix threshold, genus and experimental lower bound checks passed.
+
+Additional independent controls
+Gr(3,5), (2,1,1,1,1), same ordinary tuple, both discriminants 5.
+Moving 2 gives four distinct branch values: s**4 - 2*s**2*t**2 + 5*t**4
+Moving 1 gives two distinct branch values: 5*lambda**2 + 2*lambda*mu + mu**2
+Tableaux: {'instances': 112649, 'strict': 42762, 'corners': 283897, 'saturated': 38715, 'multiple upper fillings': 2713, 'failed dominance': 31172}
+Two-slot comparisons: {'pairs': 12565, 'x=m': 4075, 'stationary full width': 6490, 'y=1': 5004, 'x=y+1': 4507, 'delta=0': 164, 'delta=1': 591, 'delta>=2': 11810, 'sharp lower bound': 1575}
+All branch gap checks passed.
+Published plane-directrix family by inverse Pieri, 283 lists.
+Lean and inverse Pieri agree for 67 multisets and all 273 moving positions, k<=4, m<=5, km<=9.
+
+Separate LeanChecker run (replayFromImports)
+replayed Schubert.BGenTheorem
+replayed Schubert.BGenFinal
+replayed Schubert.BDiffGenus
+replayed Schubert.BGenEuler
+replayed Schubert.BKPTheorem
+replayed Schubert.BKPMinimal
+replayed Gap.Apply
+replayed Gap.Bound
+replayed Gap.Corner
+replayed Gap.Prefix
+replayed Gap.Rec
+replayed Gap.Sum
+replayed Gap
+Passed 13 focused replays

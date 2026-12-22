@@ -1,0 +1,976 @@
+% Self-contained manuscript. Compile twice with pdfLaTeX.
+% Insert the approved human byline in \paperauthor before public circulation.
+% All references are inline. No bibliography processor or shell escape is needed.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.16in,textheight=8.68in,headheight=15pt,headsep=16pt,footskip=26pt,top=1.17in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{accent}{RGB}{18,83,94}
+\definecolor{slate}{RGB}{62,78,90}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  bookmarksnumbered=true,pdftitle={Full symmetric monodromy for special Schubert problems},
+  pdfsubject={Geometric monodromy and branching on complex Grassmannians}]{hyperref}
+\newcommand{\paperauthor}{}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lem}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[prop]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[prop]{Remark}
+\newcommand{\subhead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\makeatletter
+\def\ps@manuscript{%
+  \def\@oddhead{\small\color{slate}\textsc{Full symmetric monodromy for special Schubert problems}\hfill
+      \textbf{\thepage}}%
+  \let\@evenhead\@oddhead
+  \let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\sectionmark##1{\markright{##1}}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+   {-3.0ex plus -0.7ex minus -0.3ex}{1.4ex plus 0.2ex}%
+   {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}%
+   {-2.6ex plus -0.6ex minus -0.2ex}{1.05ex plus 0.2ex}%
+   {\normalfont\normalsize\bfseries}}
+\makeatother
+\pagestyle{manuscript}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parskip}{1.3pt plus 0.4pt}
+\linespread{1.035}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Full symmetric monodromy for\\[3pt] special Schubert problems\par}
+\ifx\paperauthor\empty\else\medskip{\large\paperauthor\par}\fi
+\medskip
+{\small\color{slate}\textsc{Research draft}\enspace\(\cdot\)\enspace 19 December 2026}
+\end{center}
+\begin{abstract}
+We study the \(k\)-planes meeting prescribed subspaces of a complex vector
+space. When general data give \(d\) solutions, their geometric monodromy is
+\(S_d\). For each index, varying that subspace in a general pencil while
+keeping the other inputs fixed and general already gives the full group. For \(d>1\) the divisorial
+branch locus is irreducible and rational. Its general conormal recovers
+the unique ramified solution, which has index two. We give a second proof
+for a moving nonmaximal condition by projecting a curve of marked
+solutions, and compute the branch degrees by adjunction. The result
+implies the full-symmetry conjecture of Brooks, Mart\'in del Campo and
+Sottile for Schubert problems of projective lines.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+The two lines meeting four general lines in projective three-space are
+exchanged when the data travel once around a simple collision. For a
+problem with many solutions there are two obstacles to this argument.
+A collision may involve more than two solutions, and several collisions
+may occur over the same branch value. We address both questions by
+recovering a solution from the tangent hyperplane to the branch divisor.
+
+Throughout, \(V\) is a complex vector space of dimension \(n=k+m\), with
+\(k,m\geq 1\), and \(\Gr(k,V)\) parametrizes vector subspaces of dimension
+\(k\). We write \(\PP(W)\) for the lines in \(W\). Fix positive integers
+\[
+   1\leq a_i\leq m,\qquad \sum_{i=1}^s a_i=km,\qquad h_i=m+1-a_i .
+\]
+For ordered data \(b=(K_1,\ldots,K_s)\) in \(B=\prod_i\Gr(h_i,V)\),
+the solutions are the \(H\in\Gr(k,V)\) satisfying
+\begin{equation}\label{eq:conditions}
+                    H\cap K_i\ne 0\qquad(1\leq i\leq s).
+\end{equation}
+The \(i\)-th condition represents the special Schubert class
+\(\sigma_{a_i}=c_{a_i}(\cQ)\), where \(\cQ\) is the universal quotient
+bundle. We call this condition \emph{maximal} if \(a_i=m\), so that it
+prescribes a point of \(\PP(H)\). Put
+\[
+              d=\int_{\Gr(k,V)}\prod_{i=1}^s\sigma_{a_i}.
+\]
+Our group is the image of the topological fundamental group of the open
+set of transverse instances in its action on the \(d\) solutions. It is
+well defined up to conjugacy. General choices are taken in dense
+Zariski open sets.
+
+\begin{mainthm}\label{thm:main}
+The geometric monodromy of \eqref{eq:conditions} is \(S_d\).
+If \(d>1\), the branch divisor is irreducible and rational. Above its
+general point just one solution ramifies, with index two.
+\end{mainthm}
+
+By the branch divisor we mean the reduced closure of the branch locus
+over the finite locus of the marked incidence map defined in
+Section~\ref{sec:diff}. A pencil in the \(i\)-th factor is a line in its
+Pl\"ucker embedding, given by
+\begin{equation}\label{eq:pencil}
+ A\subset K_i\subset M,\qquad \dim A=h_i-1,\qquad \dim M=h_i+1 .
+\end{equation}
+It is parametrized by \(\PP(M/A)\). When \(h_i=1\) this means that a
+prescribed projective point moves on a line.
+
+\begin{mainthm}\label{thm:pencil}
+Choose any \(i\). Fix general \(K_j\) for \(j\ne i\) and a general flag
+\(A\subset M\) as in \eqref{eq:pencil}. The induced degree-\(d\) cover
+of the pencil has monodromy \(S_d\). It is simply branched, with one
+ramified point over each branch value. In particular, varying \(K_i\)
+alone in its Grassmannian suffices.
+\end{mainthm}
+
+\begin{maincor}\label{thm:lines}
+Every Schubert problem of projective lines with a positive number \(d\)
+of solutions has geometric monodromy \(S_d\).
+\end{maincor}
+
+\subhead{Relation to previous work}
+Brooks, Mart\'in del Campo and Sottile proved the alternating lower
+bound for lines, proved full symmetry in two infinite families and
+conjectured it in general \cite[Theorem~1, p.~3 and \S2.3]{BMS}.
+Their scroll construction already allows one input to vary.
+Sottile and White proved double transitivity for special Schubert
+problems \cite[Theorem~5.1]{SW}. The reduction of an arbitrary line
+problem to special conditions is classical. We recall the reduction
+in Section~\ref{sec:lines} to specify what happens to loops in the data.
+The broader conjecture in \cite[Conjecture~24]{SY} includes problems
+with several nontrivial rows on higher Grassmannians. Those cases lie
+outside our assertions.
+
+Pratt, Sodomaco and Sturmfels use conormals with all components
+nonzero to study multigraded Hurwitz loci \cite[pp.~11--12]{PSS}.
+Our contribution is to control the support at \emph{every}
+divisorial branch of the finite Schubert cover, including cases where
+their codimension-one transversality hypothesis fails. We show that active
+intersection lines span the ramified solution, and then that every
+input is active. The first fact gives simple
+ramification and uniqueness. The second gives a rational parametrization
+of the branch divisor and explains why even an input prescribing a point
+can detect a transposition.
+
+For a nonmaximal input we give an independent curve proof. Its geometric
+ingredients are known. Debarre's theorem \cite{Debarre} gives
+irreducibility. The projection argument is in the proof of
+\cite[Theorem~3.1, p.~12]{PSS}, and classical sectional monodromy gives the
+symmetric group. We make the application to the Schubert cover explicit,
+including the identification of its sheets. When the moving input is
+maximal, the projection need no longer be birational. In that case we
+combine the marked curve with the first proof. We also give a direct
+restriction argument using the branch conormal.
+
+\section{The marked incidence and its differential}\label{sec:diff}
+
+Mark each intersection by a vector line. This gives a proper map
+\[
+ f\colon Z\longrightarrow B,\qquad
+ Z=\{(H,(\ell_i),(K_i)):\ell_i\subset H\cap K_i,\ \dim\ell_i=1\},
+\]
+which forgets \(H\) and the marks. We can choose first \(H\), then the
+marks, and finally the \(K_i\) containing the chosen lines. Thus \(Z\) is
+a smooth irreducible tower of Grassmannian bundles. A mark adds \(k-1\)
+parameters and requiring \(K_i\) to contain it costs \(n-h_i=k-1+a_i\).
+Consequently \(\dim Z=\dim B\).
+
+On the open set \(Z^1\) where \(H\cap K_i=\ell_i\) for all \(i\), put
+\[
+ Q=V/H,\qquad U_i=(H+K_i)^\perp\subset Q^*,\qquad
+ E_i=\Hom(\ell_i,V/(H+K_i)).
+\]
+Both \(U_i\) and \(E_i\) have dimension \(a_i\). Choose
+\(0\ne v_i\in\ell_i\). We use the map
+\begin{equation}\label{eq:L}
+ L\colon\Hom(H,Q)\longrightarrow\bigoplus_i E_i,\qquad
+ X\longmapsto \bigl(X|_{\ell_i}\bmod (H+K_i)\bigr)_i .
+\end{equation}
+
+\begin{lem}\label{lem:diff}
+Locally on \(Z^1\), the differential \(df\) is equivalent by invertible
+changes of frames to the direct sum of \(L\) and an identity. The dual
+of \(L\), in the chosen generators, is
+\begin{equation}\label{eq:tensor}
+              L^*\colon\bigoplus_i U_i\longrightarrow H\otimes Q^*,
+             \qquad (u_i)\longmapsto\sum_i v_i\otimes u_i .
+\end{equation}
+For fixed \(H\) and marks the subspaces \(U_i\) vary independently and
+freely in \(\Gr(a_i,Q^*)\).
+\end{lem}
+
+\begin{proof}
+For a velocity \(Y=(Y_i)\in T_b B=\bigoplus_i\Hom(K_i,V/K_i)\), let
+\(\Theta(Y)\) be its restriction to the marks followed by the quotient
+to \(\bigoplus_i E_i\). This map is surjective by linear extension.
+The velocities \(X\) of \(H\) and \(Y_i\) of \(K_i\) prescribe compatible
+velocities for \(\ell_i\) precisely when \(L(X)=\Theta(Y)\). Indeed, the
+fiber product of \(V/H\) and \(V/K_i\) over \(V/(H+K_i)\) is
+\(V/\ell_i\). Thus the compatible velocity of the mark is unique.
+Splitting \(\Theta\) locally gives the asserted block form, and duality
+gives \eqref{eq:tensor}.
+
+Choose a splitting of \(V\to Q\). The image of \(K_i/\ell_i\) in \(Q\)
+is \(U_i^\perp\), and \(K_i/\ell_i\) is the graph of an arbitrary map
+\(U_i^\perp\to H/\ell_i\). This description works in families after
+local choices of splittings.
+\end{proof}
+
+\begin{lem}\label{lem:finite}
+The map \(f\) is dominant and generically finite of degree \(d>0\).
+There is an open \(B^f\subset B\) whose complement has codimension at
+least two such that \(f\) is finite over \(B^f\) and \(f^{-1}(B^f)\subset Z^1\).
+Over this open forgetting the marks identifies the marked and unmarked
+incidence schemes.
+\end{lem}
+
+\begin{proof}
+Choose the marks in linear general position in \(H\). Divide \(km\)
+consecutive slots into blocks of lengths \(a_1,\ldots,a_s\), and label
+the slots cyclically by \(1,\ldots,m\). For a basis of \(Q^*\), take
+\(U_i\) to be spanned by the basis vectors labelled by the \(i\)-th
+block. A block contains no repeated label. Each label appears at \(k\)
+distinct marks, whose generators form a basis of \(H\). Grouping terms
+by label shows that \eqref{eq:tensor} is invertible. The differential
+is therefore invertible somewhere, proving dominance and generic
+finiteness.
+
+The positive-dimensional fiber locus is closed by properness. If it
+contained a divisor, its inverse image would have dimension at least
+\(\dim B=\dim Z\), contrary to irreducibility and dominance. On the
+complement \(B^f\) the proper quasi-finite map is finite. A larger
+intersection \(H\cap K_i\) would let the mark vary, so all intersections
+there are lines.
+
+For the scheme assertion consider \(H\to V/K_i\). On a chart with a
+nonzero minor of size \(k-1\), elimination solves uniquely for the kernel
+line. The remaining entries after pivoting are precisely the equations
+for rank at most \(k-1\), up to invertible operations. This also covers
+\(k=1\) with the empty minor. Hence forgetting the marks is an isomorphism
+there. A general fiber is transverse in characteristic zero, and the
+intersection of the special classes counts its points.
+\end{proof}
+
+\section{The branch conormal and simple ramification}\label{sec:branch}
+Write \(Z^f=f^{-1}(B^f)\). On this open the zeros of the Jacobian form
+a divisor if they occur. Each of its components maps finitely onto a
+divisor in \(B^f\). Fix one such image \(D\) with its reduced structure.
+
+We first specify an open set of \(D\) on which the argument applies to
+\emph{every} point above the same value. Remove the singular locus of
+\(D\) and its intersections with other branch divisors. For all reduced
+components of \(f^{-1}(D)\), remove the images of their singularities,
+their pairwise intersections and the loci where their maps to \(D\) are
+not \'etale. Each reduced component dominates \(D\) by finiteness and
+purity of a principal divisor on a smooth variety. Generic separability
+makes all these exceptions proper in \(D\). We may further impose any
+finite collection of generic open conditions on the components by
+discarding the images of the exceptional sets. The exclusions have
+codimension at least two in \(B\).
+
+At a ramified point \(z\) above such a \(b\in D\), the image of \(df_z\)
+contains \(T_bD\) and is a proper subspace of \(T_bB\). Hence it equals
+\(T_bD\). By Lemma~\ref{lem:diff} there is a unique relation up to scale
+\begin{equation}\label{eq:rel}
+             \sum_i v_i\otimes u_i=0,\qquad
+              u_i\in U_i,\qquad (u_i)_i\ne 0.
+\end{equation}
+Let \(S=\{i:u_i\ne0\}\), the \emph{support} of the relation. The lines
+with indices in \(S\) will be called active. We can take the support
+and the dimension of the span of the active lines constant on a dense
+open of each ramification component.
+
+\begin{lem}[Spanning]\label{lem:span}
+At a general point of every ramification component in \(Z^f\) the active
+lines span \(H\).
+\end{lem}
+
+\begin{proof}
+Put \(p=|S|\) and \(r=\dim\langle v_i:i\in S\rangle\). The relation
+forces \(p>r\). If \(r<k\), the rank condition on these \(p\) lines has
+codimension \((k-r)(p-r)\) in \(Z\). Indeed the lines in \(H\) are
+free, and the locus of rank at most \(r\) is the image obtained by
+first choosing an \(r\)-plane and then \(p\) lines on it. This locus
+is irreducible, and the choice of the \(r\)-plane is unique at rank
+\(r\). Adding the remaining marks and the Grassmannian fibers does
+not change its codimension.
+
+A divisor can be contained in this locus only if \(r=k-1\) and \(p=k\).
+In that case the closure of our component in \(Z\) must equal the
+entire rank divisor. In particular the \(U_i\) at its general point
+are still independent general subspaces, by Lemma~\ref{lem:diff}.
+The \(k\) vectors have a one-dimensional space of scalar relations.
+It follows by taking coordinates in \(Q^*\) in \eqref{eq:rel} that their
+\(u_i\) are all proportional to a common nonzero element of
+\(\bigcap_{i\in S}U_i\). For general subspaces this requires
+\[
+      \sum_{i\in S}(m-a_i)<m,
+      \qquad\text{or equivalently}\qquad \sum_{j\notin S}a_j<m .
+\]
+Let \(P\subset H\) be the \((k-1)\)-plane spanned by the active lines.
+All \(k\)-planes containing \(P\) satisfy the active conditions.
+They form \(\PP(V/P)\simeq\PP^m\). For \(j\notin S\), meeting \(K_j\)
+is automatic if it meets \(P\), and otherwise amounts to lying in the
+projective linear space \(\PP((K_j+P)/P)\) of codimension \(a_j\).
+The displayed inequality leaves a positive-dimensional family of
+solutions. This contradicts finiteness over \(b\).
+\end{proof}
+
+\begin{lem}[Full support]\label{lem:full}
+At the points of Lemma~\ref{lem:span}, after shrinking the open set, every
+index is active. If a ramification divisor exists in \(Z^f\), its reduced
+support is irreducible and rational.
+\end{lem}
+
+\begin{proof}
+Fix a possible support \(S\) of size \(p\), and work over the open set of
+marked \(H\)'s where its lines span \(H\). Before imposing \(u_i\in U_i\),
+the projective relations of this support form an open part of the
+projectivization of
+\[
+  \ker\left(\bigoplus_{i\in S}\ell_i\otimes Q^*
+                        \longrightarrow H\otimes Q^*\right).
+\]
+The arrow is surjective, so the fiber dimension after projectivizing is
+\(m(p-k)-1\) when nonempty. We require each indicated component to be
+nonzero. For a fixed such relation, requiring \(U_i\) to contain the
+prescribed line in \(Q^*\) costs \(m-a_i\) parameters in
+\(\Gr(a_i,Q^*)\). The graph parameters of Lemma~\ref{lem:diff} are
+unrestricted. Thus the incidence with a chosen projective relation has
+dimension
+\begin{align*}
+  \dim Z +m(p-k)-1-\sum_{i\in S}(m-a_i)
+                  &=\dim Z-1-\sum_{j\notin S}a_j .
+\end{align*}
+Every omitted weight is positive. By Lemma~\ref{lem:span} only the
+full support can therefore give a ramification divisor in \(Z^f\).
+
+For full support the incidence just constructed is irreducible and
+rational when nonempty. Its base is open in a product of projective
+bundles over a Grassmannian. The successive choices are an open in a
+projective bundle, Grassmannian bundles for the \(U_i\) containing
+prescribed lines, and locally trivial affine spaces of graphs. All are
+rational by trivializing over dense opens. Its image closure contains
+every ramification component in \(Z^f\) and has dimension at most
+\(\dim Z-1\). There is therefore at most one such component. Over its
+general point the relation is unique and can be read off from maximal
+nonzero minors. This gives a birational parametrization.
+\end{proof}
+
+\begin{prop}\label{prop:simple}
+Over a general point \(b\) of \(D\) exactly one solution ramifies,
+with index two. If \(\lambda=(\lambda_i)\) generates the conormal line
+of \(D\) at \(b\), then all \(\lambda_i\colon V/K_i\to K_i\) have rank
+one and the ramified solution is
+\begin{equation}\label{eq:recover}
+                         H=\sum_i\im\lambda_i\subset V .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Pair the tangent equation \(L(X)=\Theta(Y)\) with the relation
+\eqref{eq:rel}. This gives \(\sum_i u_i(Y_iv_i)=0\) for every
+\(Y\in\im df_z\). Since \(u_i\) annihilates \(K_i\), the expression is
+well defined on \(V/K_i\). Under the trace pairing, a conormal generator
+is therefore
+\[
+        \lambda=(v_i\otimes u_i)_i\in\bigoplus_i\Hom(V/K_i,K_i).
+\]
+Its nonzero components have images \(\ell_i\). The two lemmas give
+full support and \eqref{eq:recover}. All ramified lifts of this \(b\)
+give the same conormal line. Hence they give the same \(H\), and then
+the same marks by finiteness. This proves uniqueness and gives a rational
+inverse from \(D\) to the reduced ramification divisor on dense opens.
+
+It remains to determine the index. Take \(0\ne X\in\ker L\).
+By spanning, some active \(i\) satisfies \(Xv_i\ne0\). Since
+\(U_i\) annihilates \(Xv_i\), a covector \(\beta\in Q^*\) with
+\(\beta(Xv_i)\ne0\) lies outside \(U_i\). Extend \(u_i\) to a basis
+of \(U_i\), and replace this basis vector by \(u_i+t\beta\), keeping
+the other vectors fixed. By the graph description this variation lifts
+to \(Z^1\) with \(H\) and the marks fixed.
+
+In these moving frames, applying the derivative of \(L^*\) to the kernel
+vector \((u_j)_j\) and pairing with the cokernel functional \(X\) gives
+\(\beta(Xv_i)\ne0\). For a square matrix of corank one this means the
+determinant has nonzero derivative, as is seen by putting the matrix
+at \(t=0\) in the form \(\operatorname{diag}(1,\ldots,1,0)\).
+Lemma~\ref{lem:diff} gives the same assertion for the Jacobian of \(f\).
+
+Choose analytic coordinates along \(D\) and pull them back. These give
+coordinates \(w\) along the reduced inverse component because its map to
+\(D\) is \'etale here. A local equation of \(D\) pulls back to a unit
+times the \(e\)-th power of a transverse coordinate \(t\), since no other
+component passes through the point. Thus locally
+\[
+             f(w,t)=(w,t^e u(w,t)),\qquad u(w,0)\ne0 .
+\]
+The Jacobian vanishes to order \(e-1\). Its simple zero gives \(e=2\).
+Taking an analytic square root of the unit gives the local model
+\((w,t)\mapsto(w,t^2)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The Grassmannian product \(B\) is simply connected, for instance by
+its cell decomposition with a single vertex and only even real cell
+dimensions. A loop in the unbranched open bounds a disk in \(B\).
+By transversality to a stratification, the disk can be chosen to miss
+the exceptional sets of complex codimension at least two and to meet
+the smooth branch divisor transversely in finitely many points.
+Removing small disks around them expresses the loop as a product of
+conjugates of meridians. Each meridian acts by a single transposition
+by Proposition~\ref{prop:simple}, since finiteness separates the local
+sheets and all other lifts are unramified.
+
+The cover is transitive by irreducibility of \(Z\). A transitive group
+generated by transpositions is symmetric. Indeed the graph of their
+edges is connected, and conjugation along paths gives every
+transposition. If the branch were empty this argument would give
+\(d=1\). For \(d>1\), Lemma~\ref{lem:full} and the inverse
+\eqref{eq:recover} show that its reduced closure is irreducible and
+rational.
+\end{proof}
+
+\section{The curve proof for a moving condition}\label{sec:curves}
+We now prove the monodromy assertion of Theorem~\ref{thm:pencil} for
+\(a_i<m\) independently of the branch calculation. In particular this
+gives another proof of the unrestricted group, since all conditions
+can be maximal only when \(d=1\).
+
+\subsection{A consequence of known projection results}
+Let \(X\subset\prod_{j=1}^s\PP^{N_j}\) be an integral projective variety of
+dimension \(D_0\) over \(\CC\), with \(s\geq2\). Take \(c_j>0\) with
+\(\sum_jc_j=D_0\). For \(T\subseteq\{1,\ldots,s\}\) write
+\(r(T)=\dim\pi_T(X)\) for the dimension of the projection and
+\(c(T)=\sum_{j\in T}c_j\).
+
+\begin{prop}\label{prop:curve}
+Suppose
+\begin{equation}\label{eq:strict}
+                r(T)>c(T)\quad\text{for every nonempty proper }T .
+\end{equation}
+Let \(\delta\) be the number of points of \(X\cap\prod_j L_j\) for
+general linear spaces of codimensions \(c_j\). Fix \(i\), general
+\(L_j\) for \(j\ne i\), and a general codimension-\((c_i-1)\) space
+\(M_i\) in the \(i\)-th factor. A general pencil of hyperplanes
+\(L_i\) in \(M_i\) gives the full symmetric group \(S_\delta\).
+\end{prop}
+
+\noindent
+We include the argument to isolate the part of
+\cite[proof of Theorem~3.1]{PSS} that is needed. Its strict projection
+inequality (13) is \eqref{eq:strict} upon setting
+\(\alpha_j=N_j-c_j\). We use the projection argument there, without
+its subsequent immersion or Hurwitz degree assertions.
+
+\begin{proof}
+By \cite[Theorem~1.3]{Debarre}, the weak inequalities for all subsets
+give a nonempty zero-dimensional general intersection. The universal
+incidence of points and cuts is a product of Grassmannian bundles over
+\(X\), of dimension equal to the dimension of the space of cuts.
+The projection to that space is generically finite and generically
+\'etale. In fact a general full intersection avoids any fixed proper
+closed subset of \(X\), since cuts through one point cost \(D_0\)
+conditions. Thus \(\delta>0\), and the intersections can be taken
+transverse on the smooth locus.
+
+Replace \(c_i\) by \(c_i-1\). The projection inequalities are now
+strict for every nonempty subset, including the full set. The same
+theorem gives an irreducible partial intersection of dimension one,
+whose reduced curve we denote by \(C\).
+
+\subhead{Separation}
+We give the dimension count of \cite[p.~12]{PSS}. Restrict to a dense
+smooth open of \(X\) where each projection has its generic fiber
+dimension. For two distinct points \(x,y\) there, let \(T\) be the
+exact set of coordinates in which they agree. These pairs have
+dimension at most \(2D_0-r(T)\), by first fixing \(x\). A cut containing
+both points costs \(c_j\) conditions in factors with \(j\in T\), and
+\(2c_j\) elsewhere, where it must contain a projective line.
+The singleton inequalities give \(c_j<N_j\). Thus the dimension of
+the pair incidence minus that of the full cut space is at most
+\[
+        2D_0-r(T)-\bigl(2D_0-c(T)\bigr)=c(T)-r(T).
+\]
+For nonempty \(T\) the bound is negative, because \(T\) is proper.
+No two points of a general full section share even one coordinate.
+
+\subhead{Passage to a pencil}
+The flag space for \(L_i\subset M_i\) with the other cuts maps onto
+the full cut space. Forgetting \(L_i\) is a projective bundle, so a
+dense open of good full cuts gives a dense open of hyperplanes for
+general fixed partial data. At each good point the cut equations
+are local parameters on \(X\). The partial equations therefore cut a
+smooth curve there. Passing to \(C\) retains all \(\delta\) sheets.
+
+The projection \(C\to M_i\) is nonconstant since a general hyperplane
+has a nonempty finite inverse image. A generic degree greater than one
+would give several distinct preimages of a general image point by
+separability, contradicting separation on a general full section.
+Thus \(C\) maps birationally to an integral curve of degree \(\delta\).
+Away from finite sets it is an isomorphism. The two covers over a
+general pencil agree after removing finitely many parameters.
+
+Classical sectional monodromy in characteristic zero gives the full
+symmetric group \cite[Proposition~1.1]{Kadets}. The general-pencil
+version follows from \cite[Proposition~2.4]{PS}, or from the uniform
+position principle for projection of a curve. Work in the linear span
+of the image. Restriction of linear forms is surjective, so a general
+ambient pencil induces a general pencil there. A line as image gives
+\(\delta=1\). Removing further points from the parameter line preserves
+the monodromy image since loops can avoid a finite set.
+\end{proof}
+
+\begin{remark}\label{rem:OT}
+There is an older route to separation. Set \(\beta=c+e_i\), where
+\(e_i\) is the \(i\)-th coordinate vector. Then \(|\beta|=D_0+1\) and
+\(r(T)\geq\sum_{j\in T}\beta_j\) for each proper \(T\).
+By \cite[Proposition~5.3]{OT}, general cuts of type \(\beta\) through a
+general \(x\in X\) meet \(X\) only at \(x\). Apply this after one extra
+hyperplane cut of \(L_i\) through \(x_i\). These nested cuts dominate
+the incidence of type \(\beta\), since the smaller subspace can be
+enlarged freely. A second point sharing \(x_i\) would survive the extra
+cut. The incidence of type \(c\) is irreducible and generically finite
+over the full cut space, so the conclusion for a general incident pair
+holds for every point of a general full cut.
+\end{remark}
+
+\subsection{Configurations of marked points}
+Suppose first that \(a_j<m\) for all \(j\), so \(s>k\). In \(\PP(V)^s\)
+take the variety
+\[
+        X=\{(\ell_1,\ldots,\ell_s):\dim(\ell_1+\cdots+\ell_s)\leq k\}.
+\]
+The points here are vector lines. Its resolution
+\[
+     Y=\{(H,(\ell_j)):\ell_j\subset H\}
+        =\PP(\cS)\times_{\Gr(k,V)}\cdots\times_{\Gr(k,V)}\PP(\cS)
+\]
+uses the universal subbundle \(\cS\) and has \(s\) projective factors.
+A spanning tuple recovers \(H\), so \(X\) is integral of dimension
+\(km+s(k-1)\). This marked description is closely related to the
+construction in \cite[proof of Theorem~8.4]{Debarre}.
+
+For \(T\) of size \(t\), the projection consists of all tuples of
+\(t\) lines of span at most \(k\). For \(t\leq k\) any tuple occurs,
+and for \(t\geq k\) a general tuple recovers its \(k\)-plane. Thus
+\[
+ r(T)=\min\{t(n-1),\ km+t(k-1)\},\qquad
+ c_j=\codim_{\PP(V)}\PP(K_j)=k-1+a_j.
+\]
+The sum of the \(c_j\) is \(\dim X\), and
+\begin{equation}\label{eq:slack}
+ r(T)-c(T)=\min\left\{\sum_{j\in T}(m-a_j),\
+                              \sum_{j\notin T}a_j\right\}.
+\end{equation}
+Both sums are positive for every nonempty proper \(T\). The pencil
+in Proposition~\ref{prop:curve} is precisely \eqref{eq:pencil}.
+
+To identify the covers, a general full cut avoids the proper locus
+of tuples of rank less than \(k\). Every solution of
+\eqref{eq:conditions} supplies a tuple, and an intersection of dimension
+greater than one would supply infinitely many. Conversely, a tuple of
+rank \(k\) determines its solution by taking its span. These operations
+are morphisms on the indicated opens. Taking the span is regular on a
+fixed rank locus, and the inverse is obtained by solving for the kernel
+lines on nonvanishing minor charts. They also identify the schemes,
+as in the final paragraph of Lemma~\ref{lem:finite}. The flag-space
+argument in Proposition~\ref{prop:curve} ensures that this same open
+meets a general pencil in a dense open. In particular \(\delta=d\).
+
+\subsection{Removing fixed points}
+Suppose \(a_i<m\) and \(t\) of the fixed conditions are maximal. The
+corresponding general vector lines span a \(t\)-plane \(F\subset V\),
+and \(t<k\). Quotient by \(F\) to obtain a special problem on
+\(\Gr(k-t,V/F)\) with the same \(m\). Indeed, for \(H\supset F\) and
+\(K_j\cap F=0\) the condition becomes
+\[
+             (H/F)\cap\overline K_j\ne0,\qquad
+             \overline K_j=(K_j+F)/F .
+\]
+The fixed inclusions cut out \(\Gr(k-t,V/F)\) transversely, since the
+restrictions of \(H\to V/H\) to independent lines can be prescribed
+freely. On this Grassmannian the remaining maps \(K_j\to V/H\)
+identify with the quotient maps from \(\overline K_j\). Hence the rank
+conditions agree scheme-theoretically.
+
+The projected inputs are general. After a splitting, the choices of a
+lift of \(\overline K_j\) disjoint from \(F\) are the graphs of maps
+\(\overline K_j\to F\). Moreover
+\(\dim M=m+2-a_i\leq m+1\leq\dim(V/F)\), so a general \(M\) is disjoint
+from \(F\). Projection takes \(A\subset M\) isomorphically onto a
+general flag of the same dimensions in \(V/F\), identifying the pencils.
+The preceding configuration argument now proves the asserted group
+whenever \(a_i<m\).
+
+\section{Pencils, including prescribed points}\label{sec:all}
+For \(a_i=m\) the \(i\)-th mark of a full cut is prescribed. It is
+therefore shared by all solutions. The separation step in the curve
+proof fails as soon as \(d>1\). We give two ways to handle this case.
+
+\subsection{Restriction of the branch calculation}
+Let \(P_i\) parametrize the other inputs and flags \(A\subset M\)
+as in \eqref{eq:pencil}. Let \(T_i\) parametrize these data with
+\(K_i\) inserted between \(A\) and \(M\). We have maps
+\[
+                   B\xleftarrow{\ e\ } T_i
+                        \xrightarrow{\ \rho\ } P_i ,
+\]
+where \(e\) remembers the input tuple and \(\rho\) is a
+\(\PP^1\)-bundle. The map \(e\) is a smooth, locally trivial morphism
+with fiber \(\PP(K_i^*)\times\PP(V/K_i)\), in particular with
+connected fibers.
+
+\begin{lem}\label{lem:pencil}
+A general pencil misses the nonfinite and exceptional loci of
+Section~\ref{sec:branch} and meets the branch divisor transversely
+at its good points. If \(d>1\), this intersection is nonempty for
+every choice of moving index.
+\end{lem}
+
+\begin{proof}
+A closed subset of codimension at least two in \(B\) pulls back under
+\(e\) to one of the same codimension, whose image under \(\rho\) is
+proper since \(\rho\) has relative dimension one. For \(d>1\), let
+\(\Delta\subset B\) be the branch divisor. At a general point \(b\)
+of \(\Delta\), its conormal has \(i\)-th component \(v_i\otimes u_i\ne0\).
+Tangent directions of pencils through \(K_i\) are the rank-one maps
+\(K_i\to V/K_i\) up to scalar. Their kernels and image lines specify
+\(A\) and \(M/K_i\), respectively. Such maps span the tangent space,
+so a general one pairs nontrivially with the conormal. Thus the
+vertical tangent of \(\rho\) is transverse to \(e^{-1}\Delta\) at a
+general point of that divisor.
+
+The divisor \(e^{-1}\Delta\) is irreducible, since \(e\) is locally a
+product with an irreducible fiber. The restriction of \(\rho\) to it
+is dominant and generically finite by the tangent calculation and
+equality of dimensions. Being proper, it is finite \'etale of positive
+degree over a dense open. If \(d=1\), a finite birational map to the
+smooth \(B^f\) is an isomorphism there, so the branch is empty.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pencil}]
+A transverse restriction of the local form in
+Proposition~\ref{prop:simple} gives simple branching on the pencil,
+and its pullback is smooth at the ramified point. At all other points
+the assertion follows from \'etaleness. We can assume \(d>1\).
+Pull the unbranched cover of Theorem~\ref{thm:main} back by \(e\).
+The monodromy is still \(S_d\), since loops lift and can be closed
+in connected fibers. Shrinking the smooth total parameter space to
+a dense Zariski open preserves this image, by perturbing loops off
+a proper complex subvariety.
+
+Shrink \(P_i\) as in Lemma~\ref{lem:pencil}. The complement of the
+pulled-back branch in the resulting \(\PP^1\)-bundle is a locally
+trivial topological bundle of punctured spheres. Indeed, locally in
+the analytic topology the finite \'etale divisor is a disjoint union
+of sections, and their positions can be trivialized by moving points
+inside disjoint disks. The homotopy exact sequence shows that the
+image of the fundamental group of a fiber is normal in the fundamental
+group of the total space. Its monodromy image is therefore normal
+in \(S_d\). It contains a transposition by Lemma~\ref{lem:pencil}
+and Proposition~\ref{prop:simple}. All transpositions are conjugate
+and together generate \(S_d\), proving the assertion.
+\end{proof}
+
+The last step is a special case of a familiar restriction principle.
+Compare the argument in \cite[\S3]{PS} and the general result of
+Barnhart, Brysiewicz, Burr and Yahl \cite[Theorem~1.1]{BBBY}.
+Here it is the full support of the conormal that supplies the
+transposition in each restricted group.
+
+\subsection{A connected curve for every pencil}
+There is a second way to finish using the curve itself. Remove the
+fixed maximal inputs as in Section~\ref{sec:curves}, now allowing the
+moving condition to be maximal. Use \(k,n,s\) for the reduced data
+in this paragraph. In the marked space \(Y\) impose
+\begin{equation}\label{eq:partial}
+       \ell_j\subset K_j\quad(j\ne i),\qquad \ell_i\subset M.
+\end{equation}
+These are product cuts of codimensions \(b_j=c_j-\delta_{ij}\)
+on the mark map \(Y\to\PP(V)^s\). For every nonempty \(T\), the
+right side of \eqref{eq:slack} gains one if \(i\in T\) on replacing
+\(c\) by \(b\). If \(i\notin T\), both sums are already positive
+because the fixed weights are all less than \(m\). Hence the strict
+inequalities hold even for the full set. By Debarre's theorem for
+a morphism \cite[Theorem~1.3]{Debarre}, \eqref{eq:partial} cuts out
+an irreducible curve in \(Y\). This also covers the case in which all
+the reduced inputs are maximal and only the moving one remains.
+
+Its \(i\)-th mark has image of dimension at most one in \(\PP(M)\), so
+a general codimension-two center \(\PP(A)\) misses that image. For
+\(h_i=1\) the center is empty. Each marked solution determines a unique
+pencil member \(K_i=A+\ell_i\), regularly in the mark. Thus the curve
+is the incidence over the pencil. Its irreducibility gives transitivity.
+Simple branching follows by transverse restriction as above, so the
+punctured sphere gives a transitive group generated by transpositions.
+This route uses spanning and uniqueness from the direct proof. For
+transversality alone, each pulled-back branch component either misses
+a general pencil or maps generically \'etale to \(P_i\) by generic
+smoothness. The assertion that every conormal component is nonzero is
+therefore unnecessary for this second route.
+
+\section{Schubert problems of projective lines}\label{sec:lines}
+We give the reduction with its parameter spaces, following
+\cite[Remarks~3 and~5]{BMS} and \cite[Proposition~3.4 and \S6]{SW}.
+Use a vector space of dimension \(N\) and let \(H\) have dimension two.
+A partition \((u_j,v_j)\) with \(N-2\geq u_j\geq v_j\geq0\) imposes
+\[
+ H\subset B_j,\qquad H\cap E_j\ne0,\qquad
+ E_j\subset B_j,\qquad
+ \dim B_j=N-v_j,\quad\dim E_j=N-1-u_j .
+\]
+The total codimension is \(\sum_j(u_j+v_j)=2(N-2)\).
+
+\begin{proof}[Proof of Corollary~\ref{thm:lines}]
+Fix general \(B_j\) and put \(W=\bigcap_j B_j\). Positivity of the
+problem implies \(N'=\dim W=N-\sum_jv_j\geq2\). If \(N'=2\)
+there is just one solution. Otherwise take general \(E_j\subset B_j\).
+Inside \(W\), the condition is to meet
+\[
+            K_j=E_j\cap W,\qquad
+            \dim K_j=N'-1-(u_j-v_j).
+\]
+Indeed this is the expected intersection dimension inside \(B_j\).
+If it were nonpositive, a general intersection would be zero, contrary
+to positivity. When \(u_j=v_j\) the requirement is automatic. The
+other weights are at most \(N'-2\), and
+\[
+           \sum_j(u_j-v_j)=2(N-2)-2\sum_jv_j=2(N'-2).
+\]
+This is a special problem on \(\Gr(2,W)\).
+
+To compare covers, choose complements \(B_j=W\oplus D_j\). A tuple of
+the reduced subspaces can be lifted by setting \(E_j=K_j\oplus D_j\),
+using any fixed hyperplane of \(W\) at the automatic indices. The
+containments \(H\subset B_j\) cut out \(\Gr(2,W)\) transversely since
+the normal spaces of the \(B_j\) are independent. On this Grassmannian
+the remaining equations are the original rank equations under
+\(W/K_j\simeq B_j/E_j\). Thus the lift of a transverse instance is
+transverse, with the same solutions. Loops lift by the displayed
+choice of \(E_j\). If complete flags are used, the forgotten steps
+form connected flag-variety fibers, so lifted paths can be closed
+inside a fiber. The original group contains the reduced group \(S_d\)
+by Theorem~\ref{thm:main}, proving the corollary.
+\end{proof}
+
+\section{Degrees of the branch divisor}\label{sec:degree}
+Return to the original \(k,m,s\), with all inputs retained. Write
+\(b_i\) for the number of branch values of a general pencil in the
+\(i\)-th factor. Equivalently, \(b_i\) is the coefficient of the
+\(i\)-th Pl\"ucker class in the reduced branch divisor. Set
+\(\sigma_0=1\) and \(\sigma_{m+1}=0\), and define the intersection
+numbers
+\[
+ N_i=\int_{\Gr(k,V)}\sigma_1\sigma_{a_i-1}
+                       \prod_{j\ne i}\sigma_{a_j},\qquad
+ R_{ij}=\int_{\Gr(k,V)}\sigma_{a_i-1}\sigma_{a_j+1}
+                       \prod_{\ell\ne i,j}\sigma_{a_\ell}
+       \quad (j\ne i).
+\]
+
+\begin{prop}\label{prop:degree}
+The branch degrees are
+\begin{equation}\label{eq:degree}
+ \boxed{\displaystyle b_i=a_i d+(s-n)N_i
+                          +\sum_{j\ne i}(a_j-1)R_{ij}.}
+\end{equation}
+The genus of the curve of solutions over the pencil is
+\(1-d+b_i/2\).
+\end{prop}
+
+\begin{proof}
+Work in the smooth marked space \(Y=\PP(\cS)^{\times_{\Gr(k,V)}s}\).
+Denote the pullback of the Pl\"ucker class by \(h=c_1(\cS^*)\), and
+write \(\xi_j=c_1(\ell_j^*)\) for the hyperplane class of the \(j\)-th
+mark. The partial incidence \eqref{eq:partial} has class
+\[
+                    [C_i]=\prod_j\xi_j^{k-1+a_j-\delta_{ij}} .
+\]
+To see this without removing fixed points, the mark conditions
+are general members of base point free hyperplane systems, taken
+successively with the indicated multiplicities. Bertini and the
+existence of transverse full cuts give a smooth complete intersection
+of dimension one. A general center misses its image in \(\PP(M)\).
+The inverse \(K_i=A+\ell_i\) identifies \(C_i\) scheme-theoretically
+with the curve of the pencil. It is connected by Theorem~\ref{thm:pencil}.
+The pencil map is given by two sections of \(\ell_i^*\) with no common
+zero, so the pullback of \(\cO_{\PP^1}(1)\) has class \(\xi_i\).
+
+The canonical class of \(\Gr(k,V)\) is \(-nh\). Each bundle of lines
+in \(\cS\) contributes \(h-k\xi_j\) to the relative canonical class.
+By adjunction,
+\[
+ K_Y=(s-n)h-k\sum_j\xi_j,\qquad
+ K_{C_i}=\left((s-n)h+\sum_j(a_j-1)\xi_j-\xi_i\right)\big|_{C_i}.
+\]
+Since the branch values are simple and distinct, Riemann--Hurwitz gives
+\begin{equation}\label{eq:RH}
+ b_i=2g(C_i)-2+2d
+    =\int_Y\left((s-n)h+\sum_j(a_j-1)\xi_j+\xi_i\right)[C_i].
+\end{equation}
+For \(\pi\colon\PP(\cS)\to\Gr(k,V)\), the projective bundle formula
+gives \(\pi_*\xi^{k-1+a}=s_a(\cS)=c_a(\cQ)=\sigma_a\), using the
+Segre class \(s(\cS)=c(\cS)^{-1}\). Applying it to all factors gives
+\eqref{eq:degree}.
+\end{proof}
+
+The equality \(b_i=2g(C_i)+2d-2\) is the usual Hurwitz calculation.
+Compare \cite[Theorem~3.1]{PSS}. The point of using the smooth marked
+space is that \eqref{eq:degree} applies even when the configuration
+variety does not satisfy the transversality hypothesis of that theorem.
+We count the reduced branch of the finite cover, without asserting an
+identification with every component of a discriminant defined on a
+different compactification.
+
+\begin{example}[A prescribed point]\label{ex:point}
+On \(\Gr(3,5)\) take weights \((2,1,1,1,1)\). Quotienting by the first
+line gives the problem of four lines in projective three-space, of
+degree two. If that first line moves, the old quotient now varies.
+For \(i=1\), we have \(s=n\) and all the other weights equal one.
+Formula~\eqref{eq:degree} gives \(b_1=4\). The curve of solutions has
+genus one. Its projection to the moving mark has degree two, illustrating
+the failure of birationality discussed in Section~\ref{sec:all}.
+
+Here is a direct check on a concrete pencil. Write a string of five
+digits for a column in the basis \(e_0,\ldots,e_4\). Move
+\(p=e_0+t e_4\) and take \(K_1=\langle p\rangle\). Choose the following
+ordered bases for \(K_2,\ldots,K_5\), respectively,
+\[
+\begin{array}{cc@{\qquad}cc}
+ (10011,10100)&(01101,00010)&(00101,01110)&(11100,01001).
+\end{array}
+\]
+On \(\bigwedge^2(V/\langle p\rangle)\) the wedge product, evaluated
+using \(p\) and the volume form, is a nondegenerate symmetric pairing.
+The projected pairs give four bivectors with Gram matrix
+\[
+ G(t)=\bigl(\det[p,K_j,K_\ell]\bigr)_{2\leq j,\ell\leq5}
+ =\begin{pmatrix}
+ 0&1-t&t+1&-1\\
+ 1-t&0&1&t+1\\
+ t+1&1&0&t+2\\
+ -1&t+1&t+2&0
+ \end{pmatrix}.
+\]
+\par\newpage
+\noindent In the quotient the solutions are the isotropic lines in the orthogonal
+complement of those bivectors. Indeed, the isotropic quadric is the
+Pl\"ucker quadric, and orthogonality expresses incidence. Over
+\(\CC(t)\) the pairing on the six-space has constant determinant in
+the basis induced by \(e_1,\ldots,e_4\). By orthogonal decomposition,
+the determinant of the complementary binary form has the same square
+class as \(\det G(t)\), since constants are squares. The field of
+the two solutions is therefore obtained by adjoining the square root of
+\[
+             \det G(t)=4t^4+12t^3+5t^2-4t+8 .
+\]
+This quartic has discriminant \(4211712\). Its four simple roots, with
+no ramification at infinity, give the predicted four branch values on
+the normalization.
+\end{example}
+
+\begin{example}[Failure of transversality in codimension one]\label{ex:six}
+On \(\Gr(3,7)\) take weights \((3,3,3,1,1,1)\). On the smooth
+rank-three locus of the configuration variety, dependence of the first
+three marks defines a divisor. Generically these marks span a two-plane
+\(P\subset H\). Their velocities inside \(H\) have dimension six.
+The normal velocities are the restrictions of \(\Hom(H,V/H)\) to
+\(P\), of dimension eight. Thus the projection to the first three
+marks has differential of rank \(14\). The first three cuts require
+\(3(2+3)=15\) independent equations. No product cut of the specified
+type can be transverse there in the sense of
+\cite[Definition~3.3]{PSS}, although \eqref{eq:strict} holds.
+
+The Pieri rule gives \(d=6\). For \(i=6\), \(N_6=6\) and
+\(R_{6j}=2\) for \(j=1,2,3\). For the latter count the weights,
+after reordering and deleting a zero, are \((4,3,3,1,1)\). Removing
+the prescribed point gives \((3,3,1,1)\) on \(\Gr(2,6)\), of degree
+two. Thus \(b_6=6-6+3\cdot2\cdot2=12\). The curve has genus one,
+and its six sheets have group \(S_6\).
+\end{example}
+
+\subhead{Scope of the results}
+The subspaces in the universal family are independently general.
+The pencil theorem fixes general data and restricts one factor to
+a general Pl\"ucker line. It makes no assertion about a prescribed
+pencil, osculating flags, positive characteristic or the Galois group
+of an individual arithmetic specialization.
+
+\subhead{Preparation and verification}
+OpenAI's Codex was used substantially in developing the arguments,
+searching the literature, testing examples and drafting this manuscript.
+The two elementary permutation-group implications used in the
+proofs were checked in Lean 4.37.1 with the standard library. The
+algebraic geometry and topology have not been formalized. The examples
+are independent of the proofs of the general results.
+
+\clearpage
+\begingroup
+\normalsize
+\begin{thebibliography}{BBBY}
+\raggedright
+\setlength{\itemsep}{8pt plus 0.7pt}
+\bibitem[BBBY]{BBBY}
+J.~Barnhart, T.~Brysiewicz, M.~Burr and T.~Yahl,
+\emph{Restricted monodromy containing transpositions},
+\arx{2609.23238} (2026).
+
+\bibitem[BMS]{BMS}
+C.~J.~Brooks, A.~Mart\'in del Campo and F.~Sottile,
+\emph{Galois groups of Schubert problems of lines are at least alternating},
+Trans. Amer. Math. Soc. \textbf{367} (2015), 4183--4206.
+\arx{1207.4280v3}.
+
+\bibitem[Deb]{Debarre}
+O.~Debarre, \emph{Th\'eor\`emes de connexit\'e pour les produits
+d'espaces projectifs et les grassmanniennes},
+Amer. J. Math. \textbf{118} (1996), 1347--1367.
+\arx{alg-geom/9503020v2}.
+
+\bibitem[Kad]{Kadets}
+B.~Kadets, \emph{Sectional monodromy groups of projective curves},
+J. Lond. Math. Soc. (2) \textbf{103} (2021), 314--335.
+\arx{1809.07293}.
+
+\bibitem[OT]{OT}
+B.~Osserman and M.~Trager, \emph{Multigraded Cayley--Chow forms},
+Adv. Math. \textbf{348} (2019), 583--606.
+\arx{1708.03335}.
+
+\bibitem[PS]{PS}
+G.~P.~Pirola and E.~Schlesinger, \emph{Monodromy of projective curves},
+J. Algebraic Geom. \textbf{14} (2005), 623--642.
+\arx{math/0312375v2}.
+
+\bibitem[PSS]{PSS}
+E.~Pratt, L.~Sodomaco and B.~Sturmfels,
+\emph{Multigraded Hurwitz forms},
+\arx{2602.19563v2} (15 December 2026).
+
+\bibitem[SW]{SW}
+F.~Sottile and J.~White,
+\emph{Double transitivity of Galois groups in Schubert calculus of
+Grassmannians}, Algebr. Geom. \textbf{2} (2015), 422--445.
+\href{https://doi.org/10.14231/AG-2015-018}{doi:10.14231/AG-2015-018}.
+
+\bibitem[SY]{SY}
+F.~Sottile and T.~Yahl,
+\emph{Galois groups in enumerative geometry and applications}.
+Preprint, \arx{2108.07905v2} (2025).
+\end{thebibliography}
+\noindent\textit{Reference convention.}
+Page and result numbers refer to the linked versions. For
+\cite{SW} they refer to the journal version.
+\endgroup
+\end{document}

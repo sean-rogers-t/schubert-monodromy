@@ -1,0 +1,316 @@
+% Compile as a standalone file using Tectonic, XeLaTeX or pdfLaTeX.
+% The accompanying PDF uses a running head and folios added in a separate pass.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.13in,right=1.13in,top=1.04in,bottom=1.00in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{teal}{RGB}{17,86,92}
+\definecolor{slate}{RGB}{51,68,78}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdftitle={Genus and branching of one-input Schubert pencils},
+ pdfsubject={Special Schubert problems on complex Grassmannians}]{hyperref}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\emptysh}{\varnothing}
+\newcommand{\First}[1]{\par\smallskip\noindent\textbf{\color{teal}#1.}\enspace}
+\newcommand{\head}[2]{\newpage\pdfbookmark[1]{#2}{#1}
+ {\noindent\color{teal}\sffamily\bfseries\Large #2\par}\vspace{6pt}}
+\newcommand{\marker}[1]{{\color{teal}\bfseries #1.}\enspace}
+\newcommand{\refpaper}[2]{\href{#1}{#2}}
+\newcommand{\lnm}[1]{\texttt{\small #1}}
+\newcommand{\codes}[1]{\par\medskip\noindent{\color{slate}\small\textsf{\textbf{Lean}}\qquad #1\par}}
+\setlength{\parindent}{1.24em}
+\setlength{\parskip}{3.5pt plus .5pt}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.098}
+\raggedbottom
+\ifdefined\externalfolio\pagestyle{empty}\else\pagestyle{plain}\fi
+\begin{document}
+\pdfbookmark[1]{The formulas}{start}
+{\noindent\color{teal}\sffamily\bfseries\fontsize{22}{25}\selectfont
+Genus and branching of\\[1pt]one-input Schubert pencils\par}
+\vspace{7pt}
+\noindent
+How many singular members occur when only one subspace of a special Schubert problem moves along a general line? The answer uses ordinary Schubert numbers. It also tells us which subspace to move if we want to see the most branching.
+
+\First{The problem}
+Fix a complex vector space $V$ of dimension $k+m$, with $k,m\ge1$, and let $G=\Gr(k,V)$. Take an ordered list $a=(a_1,\ldots,a_s)$ with $1\le a_j\le m$ and $\sum a_j=km$. We seek $k$-planes $H$ meeting each given $(m+1-a_j)$-plane $K_j$ nontrivially. Write
+\[
+ D(c)=\int_G\prod_j\sigma_{c_j},\qquad d=D(a).
+\]
+Here $\sigma_p$ is the class of the special meeting condition of codimension $p$. For lists of total size $km$, $D(c)$ counts chains of horizontal strips of sizes $c_j$ filling a $k$-by-$m$ rectangle. We allow a zero strip and set the count to zero if a strip exceeds $m$.
+
+\First{The pencil}
+Choose any slot $i$. First fix general $K_j$ for $j\ne i$. Then choose a general flag $A\subset M$ of dimensions $m-a_i$ and $m+2-a_i$. The variable $K_i$ runs through all intermediate subspaces, parametrized by $\PP(M/A)$. Denote by $Y_i$ the curve of pairs consisting of a pencil member and a solution $H$. Let $g_i$ be its genus and $B_i$ the number of distinct branch values of $\pi:Y_i\to\PP(M/A)$.
+
+\First{Theorem 1}
+Lower the chosen entry by one, keeping the slot even if it becomes zero. Put $b=a-e_i$, $h=D(b,1)$ and $q_j=D(b+e_j)$. Then $q_i=d$ and
+\[
+ \boxed{\displaystyle
+ \begin{aligned}
+ g_i&=1+(s-k)h-\sum_j q_j,\\
+ B_i&=2\left((s-k)h-\sum_{j\ne i}q_j\right)=2(d+g_i-1).
+ \end{aligned}}
+\]
+These hold for each moving choice, including $a_i=m$. The genus is computed on the actual unmarked incidence of solution planes.
+
+\First{Example}
+For $(k,m)=(3,2)$ and $a=(2,1,1,1,1)$ there are two solutions. Moving the $2$ gives a genus-one double cover with four branch values. Moving a $1$ gives a genus-zero double cover with two. Pages 4--7 give an exact comparison for all lists and characterize genus zero.
+
+\codes{\lnm{Schubert.Special.one\_input\_genus} and \lnm{one\_input\_evaluate}. Throughout, general means on a nonempty dense Zariski open. Different slots may have different opens.}
+
+\head{curve}{1\quad The curve and its canonical degree}
+\noindent
+\marker{Input from the one-input theorem}
+The project theorem \lnm{Schubert.Special.one\_input} gives a connected cover of degree $d$ with simple branching. Above each branch value exactly one point has local index two. All other points have index one. The branch values are precisely the members at which the Schubert intersection fails to be regular. The proof here uses the local branching and connectedness. The earlier theorem also gives full symmetric monodromy.
+
+\First{Relax the moving slot}
+Put $W_i=M$ and $W_j=K_j$ for $j\ne i$. Then $W_j$ has dimension $m+1-b_j$. In $G$ impose the relaxed meeting conditions to obtain $X$. A stratum with $\dim(H\cap W_j)=t$ has codimension $t(b_j-1+t)$ whenever nonempty. Indeed, one chooses the intersection, its complementary image in $V/W_j$, and a linear lift modulo the intersection. In particular, moving from $t=1$ to $t=2$ costs $b_j+2\ge2$ extra conditions, even when $b_j=0$.
+
+Kleiman transversality applied to the finitely many strata makes $X$ a smooth curve with every intersection a line. Nonemptiness follows from the pencil theorem. If $A\ne0$, replacing $M$ by $A$ costs two additional conditions. Thus $H\cap A=0$ everywhere. The kernel line $L_i=H\cap M$ projects to a line in $M/A$, recovering the unique member $K_i=A+L_i$. Thus $Y_i$ is the graph of a morphism from $X$. This is also a scheme statement. On eliminating $A$ and writing the two remaining columns as $u,v$, the pencil equations are $u+tv=0$. A unit entry of $v$ eliminates $t$ and leaves precisely the $2\times2$ minors of $[u\ v]$. The second affine chart covers the complementary case.
+
+\First{Adjunction}
+Write $P=\det\cS^\vee$ for the Pl\"ucker bundle on $G$, and $\cQ$ for the rank-$m$ quotient. Mark each line $L_j=H\cap W_j$. On $G\times\prod_j\PP(W_j)$ the equations $L_j\to\cQ$ cut out this same curve. This is a regular section of $\bigoplus_j L_j^\vee\otimes\cQ$ since the smooth zero locus has the expected codimension $sm$. With $H_0=c_1(P)$ and $h_j=c_1(L_j^\vee)$ we obtain
+\[
+ K_X=(s-k-m)H_0+\sum_j(b_j-1)h_j .
+\]
+Indeed $K_G=-(k+m)H_0$, each projective factor contributes $-(m+1-b_j)h_j$, and its summand in the equation bundle contributes $H_0+mh_j$.
+
+A general Pl\"ucker hyperplane has degree $h$ on $X$. Requiring $L_j$ to lie in a general hyperplane in $W_j$ raises $b_j$ by one and has degree $q_j$. A fixed one-dimensional $W_j$ gives zero. Consequently
+\[
+ 2g_i-2=(s-k-m)h+\sum_j(b_j-1)q_j. \tag{1}
+\]
+Riemann--Hurwitz and the stated simple branching give $B_i=2g_i-2+2d$. This last step counts distinct branch values because only one simple ramification lies above each.
+
+\head{numbers}{2\quad From adjunction to ordinary degrees}
+\noindent
+We give the numerical calculation explicitly. Write $h_p$ for the complete homogeneous symmetric polynomial in $k$ variables and $\Delta$ for the Vandermonde determinant with descending exponents $k-1,\ldots,0$. Set $F=\prod_j h_{b_j}$. The rectangle coefficient is the coefficient of
+\[
+ x_1^{m+k-1}x_2^{m+k-2}\cdots x_k^m
+\]
+in $\Delta$ times the symmetric polynomial to be integrated. This follows by the alternant formula and ordinary Pieri. In particular, multiplying $F$ by $h_1$ gives $h$, and raising its $j$th factor gives $q_j$.
+
+\First{A weighted identity}
+Apply the derivation $\delta=\sum_\ell x_\ell^2\partial_{x_\ell}$. Directly from the generating series for $h_p$, or by collecting monomials, one gets
+\[
+ \delta h_p=(p+1)h_{p+1}-h_1h_p,\qquad
+ \delta\Delta=(k-1)h_1\Delta.
+\]
+For the second equation, differentiating any column except the highest power creates duplicate columns in the determinant. Thus the indicated rectangle coefficient in $\delta(\Delta F)$ is
+\[
+ (k-1-s)h+\sum_j(b_j+1)q_j .
+\]
+Compute it a second way. A contributing monomial of $\Delta F$ must have one exponent lower by one. Lowering any but the last produces two equal exponents, whose coefficient in an alternating polynomial is zero. Lowering the last gives the shape one box short of the rectangle. That coefficient is $h$ since the last box is forced, and differentiation multiplies it by $m-1$. Comparing the two answers gives
+\[
+ \sum_j(b_j+1)q_j=(s+m-k)h. \tag{2}
+\]
+Combining (1) and (2) proves Theorem 1. It also gives $g_i=1-mh+\sum_j b_jq_j$. This version makes invariance under insertion of a zero part immediate.
+
+\First{All divisors}
+If all $a_j=1$, then $s=km$, $h=q_i=d$ and the sole nonzero coefficient $b_j-1$ occurs at $i$. Consequently
+\[
+ \boxed{\quad B_i=(k-1)(m-1)d,\qquad
+ 2g_i-2=(km-k-m-1)d.\quad}
+\]
+Six divisors on $\Gr(2,5)$ give $d=5$, $g=1$, $B=10$. In a mixed example, moving either $3$ in $(3,3,2,2,1,1)$ on $\Gr(3,7)$ gives $h=17$ and, for the first slot, $q=(7,4,7,7,10,10)$. Thus $d=7$, $g=7$ and $B=26$.
+
+\codes{\lnm{BAlt.identity}, \lnm{BGen.canonical\_eq}, \lnm{BGen.g\_dual} and \lnm{Special.one\_input\_divisors}. The signed formulas are equalities in $\mathbb Z$, including at the width boundary.}
+
+\head{orders}{3\quad Comparing two moving conditions}
+\noindent
+\marker{Theorem 2}
+For a fixed top problem write $a=(x,y,c)$ with $x>y$ and remaining list $c$. Let $g_x,B_x$ and $g_y,B_y$ refer to moving the indicated slots. Define
+\[
+ d'=D(x+1,y-1,c),\qquad \delta_0=d-d'.
+\]
+Then $g_x\ge g_y$ and $B_x-B_y=2(g_x-g_y)$. More precisely,
+\[
+ \boxed{\quad B_x>B_y\quad\Longleftrightarrow\quad \delta_0\ge2.\quad}
+\]
+If $x=m$ the shifted degree vanishes. Two equal sizes always give the same answer, and the strictness test requires $x>y$.
+
+\First{An auxiliary curve}
+Here is a geometric proof. A separate combinatorial proof in Lean is described on page 8. Rank one is immediate, so take $k\ge2$. Use the partitions $\lambda=(x-1,y)$, $\mu=(x,y)$ and a general partial flag $L\subset R$ of dimensions $m+2-x,m+2-y$. Let $C$ be the intersection of $\Omega_\lambda$ with the special conditions $c$, all independently general. The two conditions defining $\Omega_\lambda$ ask that $H$ meet $L$ in at least a line and $R$ in at least a two-plane.
+
+The expected dimension of $C$ is one. It can be empty. Otherwise general transversality makes it smooth. In particular, the rank jumps for $L$ and $R$ have extra codimension at least two. The first costs at least $2x-(x+y-1)=x-y+1$. The second forces the shape $(\max(x-1,y+1),y+1,y+1)$ when possible. On the exact-rank stratum the intersection line and two-plane are unique and vary regularly.
+
+\First{A signed difference}
+Ordinary Pieri identifies $\delta_0$ with the nonnegative intersection number of $\sigma_\mu$ against the remaining factors. Write $O_\nu$ for a Schubert structure sheaf class. Lenart's $K$-Pieri rule gives
+\[
+ O_{x-1}O_y-O_xO_{y-1}=O_\lambda-O_\mu .
+\]
+Indeed from one row, the second strip can meet at most two rows. The ordinary terms have coefficient one. A strip with one extra box meeting both rows has coefficient $-1$. Subtracting the two products cancels all common terms and leaves exactly the two displayed shapes. This includes $y=1$ and $x=m$.
+
+General transversality lets these products represent the actual intersections. Locally the smooth factors have concatenated regular sequences, and away from the intersection the derived product vanishes. Multiply by the remaining factors and take Euler characteristics. Using $1-g$ for a smooth connected curve gives
+\[
+ \boxed{\quad g_x-g_y=\delta_0-\chi(\oo_C).\quad} \tag{3}
+\]
+
+\head{ties}{4\quad Why the threshold is two}
+\noindent
+\marker{Emptiness}
+The complements of $\lambda,\mu$ in the rectangle, rotated through a half turn, are
+\[
+ (m^{k-2},m-y,m-x+1),\qquad(m^{k-2},m-y,m-x).
+\]
+Pieri identifies the associated counts with Kostka numbers. Positivity means that, for every prefix, the sum of the largest strip sizes is bounded by the corresponding sum of the shape's rows. If $C$ is nonempty its Pl\"ucker degree is positive, so $(c,1)$ satisfies these inequalities for the first complement. Removing the extra $1$ preserves the inequalities for the second. The first $k-1$ bounds are unchanged and the totals agree. Conversely $\Omega_\mu\subset\Omega_\lambda$ for compatible flags. Thus $\delta_0=0$ exactly when $C$ is empty.
+
+\First{Degree one}
+Mapping $H$ to $H\cap L$ defines $C\to\PP(L)$. Cutting by a general hyperplane replaces $\lambda$ by $\mu$, so the degree is $\delta_0$. Work first over the function field of the independent translating matrices. The generic curve is integral when nonempty. Indeed the universal incidence is a locally trivial family over $G$ with integral fibers, products of inverse images of Schubert varieties under the quotient from the general linear group. It dominates the parameter space when $\delta_0>0$. For $\delta_0=1$, a general projection to $\PP^1$ has degree one and is an isomorphism of smooth projective curves over this function field. The Euler characteristic is therefore one and stays one on a general open by flatness. Equation (3) gives a tie.
+
+\First{Larger degree}
+Suppose $\delta_0>1$. Remove every full part in $c$ by quotienting by the span of its required lines. This lowers $k$ but preserves both intersections and leaves $k\ge2$, by the second complement's prefix bound. All residual parts are shorter than $m$. The prefix inequalities for $c$ at lengths $1,\ldots,k-1$ are now strict. Only the last could be equality. In that case the first $k-1$ letters would fill exactly the first $k-1$ rows. Full columns are forced. Any shorter column there omits one letter, and the omissions are fixed in number and weakly decreasing in order. The last row is sorted. There would be at most one tableau.
+
+Hence increasing \emph{any} remaining part by one gives a nonempty intersection with $\Omega_\lambda$. Impose the conditions in succession. On an integral intermediate variety $Z$, the image of $\PP(\cS|_Z)\to\PP(V)$ has dimension at least $k+c_j$, since it meets a general subspace of that codimension. Take $k-1+c_j$ general hyperplane pullbacks, reducing after each cut. Each image is the preceding image intersected with the hyperplane. Thus the image dimension before each cut is at least two, and Bertini gives irreducibility. Projection to $Z$ gives the next intersection. Induction gives an irreducible $C$. Thus $\chi(\oo_C)\le1$, proving $g_x-g_y\ge\delta_0-1>0$.
+
+\codes{The stronger bound is also proved by strip counting in \lnm{Special.one\_input\_gap}. The geometric proof on this page is independent. See \lnm{BranchOrderAudit.md} for details.}
+
+\head{vanishing}{5\quad Which pencils have the minimum branching?}
+\noindent
+\marker{Theorem 3}
+Start with the lowered list $b=a-e_i$. Discard zeros. Remove every part $m$, decreasing the rank by one for each such part. Write $r$ for the remaining rank and $n$ for the number of remaining parts. Then
+\[
+\boxed{\quad g_i>0\quad\Longleftrightarrow\quad
+\begin{aligned}
+ &r\ge3\ \text{ and }\ n\ge r+2,\\[-1pt]
+ &\text{or}\quad r=2,\ n\ge5\ \text{ and no remaining part equals }m-1.
+\end{aligned}\quad}
+\]
+All other pencils attain $B_i=2d-2$. The test requires no intersection numbers.
+
+\First{A geometric proof of positivity}
+The removal of full parts is the quotient by fixed independent lines. General remaining subspaces project to independently general subspaces with the same dimensions. Use the reduced list and write $\xi_j=L_j^\vee$ for its line bundles, using additive notation. With $t=n-r$ and $u=m-t$, adjunction from page 2 gives
+\[
+ K_X=-uH_0+\sum_j(b_j-1)\xi_j .
+\]
+Here $X$ is smooth and irreducible. For a relaxed list this follows directly from the one-input theorem, by adding a moving divisor if necessary. All the line bundles $H_0,\xi_j$ are globally generated. When $u\le0$ this already produces a nonzero section.
+
+For any $r$ chosen indices, the determinant of their marked lines gives a section of $\sum_{j\in I}\xi_j-H_0$ which is nonzero generically. To see this, consider the universal marked incidence. Over a fixed solution plane first choose its lines freely, then the input spaces containing them. This is an irreducible tower of projective and Grassmann bundles. The failure of independence of the chosen lines is a proper closed subset. Since the general incidence fiber has dimension one, the failure subset meets it in dimension at most zero.
+
+For $u>0$ we can cancel all $u$ negative copies of $H_0$ if
+\[
+ \sum_j\min(b_j-1,u)\ \ge\ ru .
+\]
+Indeed, decrease these capacities to total $ru$. Write the indices with the prescribed multiplicities in consecutive blocks, then deal them cyclically into $u$ groups. Each group has $r$ distinct indices because each block has length at most $u$. Multiply the corresponding determinant sections and fill the unused powers with sections of $\xi_j$.
+
+Before capping, the surplus over $ru$ is $(r-1)t-r-1$. If $r$ terms reach the cap we are done. Otherwise in rank $r\ge3$ we lose at most $(r-1)(t-2)$ since $b_j\le m-1$. The surplus left is at least $r-3$. In rank two, $t\ge3$ and $b_j\le m-2$, so at most one term loses at most $t-3$, exactly the available surplus. In each positive case $K_X$ has a nonzero section.
+
+\head{rational}{6\quad The rational cases and examples}
+\noindent
+\marker{Rank one}
+The intersection is linear, of projective dimension one. This includes width one after removing the full parts. In rank $r\ge2$ each remaining part is shorter than $m$ and the total is $rm-1$, so $n\ge r+1$.
+
+\First{Exactly $r+1$ parts}
+Call the input spaces $W_j$. Their dimensions sum to $\dim V+2$ in the reduced ambient space. Each has dimension at least two. Thus any $r$ of these general spaces form a direct sum and together all $r+1$ span $V$. The addition map $\bigoplus W_j\to V$ has a two-dimensional kernel. Every nonzero relation has all components nonzero and their span is an $r$-plane meeting all the inputs. Conversely the $r+1$ marked lines in a solution admit a unique relation up to scale among their representatives. These constant-rank constructions identify the curve with the projectivized kernel.
+
+\First{Rank two and a part $m-1$}
+Its input space $W_j$ has dimension two. For a general line $L\subset W_j$, project the other spaces into $V/L$. Their codimensions sum to $m$ in dimension $m+1$. Thus their general images intersect in one line. Its inverse image is the unique solution containing $L$. This gives a rational inverse to the projection to $\PP(W_j)$.
+
+\First{Rank two and four parts}
+Use four ordered points $\infty,0,1,z$ of the projective line over $\C(z)$, represented by lines $U_j$ in a two-dimensional vector space. A linear map into $V$ carrying $U_j$ into $W_j$ satisfies at most $\sum(1+b_j)=2m+3$ linear equations in $2m+4$ unknowns. Any nonzero solution has rank two. A rank-one image would lie in at least three $W_j$, whereas a general triple intersects trivially by the codimension sum. This constructs a rational map from $\PP^1$ into the curve. The four marked intersection lines are exactly the prescribed images, because no intersection jumps to dimension two. Their cross-ratio recovers $z$, proving birationality. This finishes the converse of Theorem 3.
+
+\First{Computational controls}
+The larger of two unequal inputs need not give a strict increase. The middle row below is a tie at positive genus.
+\begin{center}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{c c c c c c}
+\hline
+$(k,m)$ & $(x,y)$ & remaining parts & $(d,d')$ & $(g_x,g_y)$ & $(B_x,B_y)$\\
+\hline
+$(2,5)$ & $(3,2)$ & $4,1$     & $(2,2)$ & $(0,0)$ & $(2,2)$\\
+$(2,5)$ & $(3,2)$ & $3,1,1$   & $(4,3)$ & $(1,1)$ & $(8,8)$\\
+$(2,4)$ & $(2,1)$ & $1,1,1,1,1$ & $(9,4)$ & $(8,3)$ & $(32,22)$\\
+\hline
+\end{tabular}
+\end{center}
+\noindent
+The separate degree-five example in \lnm{BranchControl.md} computes the map from its equations on $y^2=x^3-x+1$. A single-coordinate discriminant has three spurious values. The determinant from a basis separating fiber jets gives exactly ten.
+
+\head{comb}{7\quad How the formal comparison works}
+\noindent
+The Lean proof avoids any irreducibility assumption for the auxiliary two-row curve. Its ingredients are incidence geometry for the original pencils and an inequality for strips. We give the main steps here. See \lnm{BranchBalance.md} and \lnm{BranchGap.md} for details.
+
+\First{One extra box}
+Index matrices by partitions inside the rectangle $R$. With starting shapes indexing rows, let $H_p$ count horizontal strips of length $p$, and let $E_p$ count strips of length $p+1$ weighted by the number of rows touched minus one. Let $W$ add one box with weight its row index minus one. Write $P(c)=\prod H_{c_j}$, and let $F(c)$ sum the products obtained by replacing exactly one $H_{c_j}$ with $E_{c_j}$. Then
+\[
+ H_1H_p=H_pH_1,\qquad E_p=WH_p-H_pW+H_pH_1-H_{p+1}.
+\]
+In a combined horizontal strip the singleton can be put first or last in any occupied row. If a column occurs twice, the singleton moves down one row. Telescoping and using the forced final box gives $g(b)=1+F(b)_{\emptysh,R}-D(b,1)$.
+
+\First{Propagating a mark}
+Let $U$ count one-box additions with an unfinished row strictly above the added box. Then $A_p=E_p+H_pU-UH_p$ is entrywise nonnegative. In a horizontal strip the highest occupied row preserves its mark status, and each other row loses at most one. In a repeated column a marked upper box forces a marked lower box by interlacing. On subtracting the two initial pairs of strips as on page 4, $g_x-g_y$ becomes the $(\lambda,R)$ entry of $F(c)$ with $E_p$ replaced throughout by $A_p$.
+
+\First{Detecting strictness}
+Delete full strips of $c$ and adjust the rank $k$ accordingly. Sort the remaining $n$ strips increasingly. Outside degree one and $k=n=2$, strictness is equivalent to the smallest $n+1-k$ sizes having sum greater than $m-x$. Below or at this threshold all initial boxes must fill the top row. The weighted excess is zero and at most one ordinary completion from $\mu$ is possible. Above it, the proof constructs a positive first transition from $\lambda$ and two distinct completions from $\mu$ using the prefix capacities of the remaining rows.
+
+\First{The quantitative bound}
+Above the threshold, $(H_1P(c)-F(c))_{\lambda,R}\le1$. Induct on the strips. Each first strip bypassing a row with space can be enlarged in the first such row. The row it skips is above a row that grew, so the excess coefficient pays for this choice. A simultaneous induction bounds the residual count by completions after the extra box. Only the greedy strip needs a separate unit. See \lnm{Gap/Bound.lean}.
+
+\First{Testing genus zero}
+After the reductions of Theorem 3, pair the largest part $P$ with the smallest $q$. In the positive cases apply the strict comparison to $x=P+1$ and $y=q$. If the prefix sum were at most $m-P-1$, it would be at least $q$ and the other $r-1$ sizes would be at most $P$. This would force $rm\le m+q+(r-1)P<rm$. Thus the given genus strictly exceeds another nonnegative genus. The formal converse uses degree-one pencils and the two-strip vanishing in rank two.
+
+\codes{\lnm{Special.one\_input\_order}, \lnm{Special.one\_input\_gap}, \lnm{Special.one\_input\_minimum}.}
+
+\head{hol}{8\quad What the Lean genus measures}
+\noindent
+The formalization computes the dimension of global holomorphic one-forms. On the actual solution incidence, immersed Grassmannian graph charts define the analytic structure. A form consists of analytic functions on the chart domains transforming by the first derivative on overlaps. The code stores center coefficients and proves both directions of the equivalence with these full chart data. The dimension statement holds for every such atlas and an atlas is supplied.
+
+\First{Ramification}
+The formal proof of (1) compares determinants in local frames. The derivative of the incidence equations with marks has a one-dimensional kernel. Adding the derivative of the moving parameter to the matrix gives a determinant of order $e-1$ at a point of index $e$. Dividing by explicit powers of the Pl\"ucker and line cuts cancels the changes of frames. The signed orders of the resulting scalar sum to zero. Coincident cuts are allowed. This proves the branch formula without a formal adjunction theorem.
+
+\First{Two independent counts}
+One proof constructs a finite CW structure on the cover. Lifting two hemispheres gives $d$ times the cell counts on the sphere, with a deficit of one vertex at each branch value. The Euler sum is $2d-B_i$.
+
+For the dimension proof, choose an ordinary fiber over infinity, with affine coordinate $p$ on the base. At height $r$ the leading vector of $f$ consists of the $d$ values of $p^{-r}f$ over infinity. Among $d$ meromorphic functions $f_j$ having poles only there and independent leading vectors at their respective heights $r_j$, minimize $\sum r_j$. Pl\"ucker separation ensures existence. An exchange argument gives
+\[
+ \dim H^0(Y_i,\oo(n\pi^*\infty))=\sum_j\max(n+1-r_j,0).
+\]
+At every finite fiber their evaluation matrix is invertible when a repeated row is replaced by its derivative. Otherwise align heights by powers of $p-b+1$ at the offending fiber $b$, then divide a vanishing combination by $p-b$. This lowers a height, contradicting minimality. The squared determinant on ordinary fibers consequently has a simple zero at each branch value and pole order $2\sum r_j$ at infinity. Hence $B_i=2\sum r_j$.
+
+Write a form as $\alpha\,dp$ on the ordinary affine locus. The trace coordinates $\sum_{\pi(y)=p} f_j(y)\alpha(y)$ extend exactly when the required local coefficients do. At a double point $p-b=t^2$, subtract the two rows and divide their difference by $t$. The dual unknowns are $\alpha(t)+\alpha(-t)$ and $t\alpha(-t)$. At infinity the trace coordinates become polynomials of degrees at most $r_j-2$, with zero space for $r_j<2$. There is exactly one zero height by compactness and connectedness. Thus
+\[
+ \dim H^0(Y_i,\Omega^1)=\sum_j\max(r_j-1,0)=1-d+B_i/2 .
+\]
+\codes{See \lnm{BHol.analytic\_hurwitz} and \lnm{BGen.pencil\_hurwitz}. The analytic dimension proof needs no comparison with algebraic sheaf cohomology.}
+
+\head{context}{9\quad Inputs, scope and references}
+\noindent
+\marker{Scope}
+All variable conditions in the main theorems are special, indexed by single rows, and the field is $\C$. The parameter line varies one input. The results concern a general such pencil, with the stationary inputs chosen generally first. They do not count singular values for arbitrary specializations of the flags. Nor does the two-row comparison automatically extend to arbitrary partitions.
+
+\First{What is used}
+The earlier one-input theorem in the accompanying project supplies the simple branching and connectedness of this restricted cover. The present work determines its numerical invariants and compares different choices of moving input. We give no priority claim. Here are the main external inputs and close comparisons.
+
+\smallskip
+\begingroup\small
+\noindent\marker{General intersections}
+S.~Kleiman, \refpaper{https://www.numdam.org/article/CM_1974__28_3_287_0.pdf\#page=5}{The transversality of a general translate}, Theorem 2.
+R.~Hern\'andez and I.~Sols, \refpaper{https://doi.org/10.1007/BF02567610}{Connectedness of intersections of special Schubert varieties}, Theorem 1.1, is cited for irreducibility of general special intersections in the accompanying notes. See also O.~Debarre, \refpaper{https://arxiv.org/pdf/alg-geom/9503020\#page=21}{Th\'eor\`emes de connexit\'e pour les produits d'espaces projectifs et les grassmanniennes}, Theorem 8.4 and Remark 8.5.
+
+\smallskip\noindent\marker{Curves and irreducibility}
+The Stacks Project, \refpaper{https://stacks.math.columbia.edu/tag/0C1B}{Riemann--Hurwitz}.
+B.~Poonen and K.~Slavov, \refpaper{https://arxiv.org/pdf/2001.08672\#page=2}{The exceptional locus in the Bertini irreducibility theorem for a morphism}, Theorem 1.8. For a nonempty general partial intersection on page 5 the bound on image dimension applies at every successive cut.
+
+\smallskip\noindent\marker{Combinatorics}
+A.~Buch and V.~Ravikumar, \refpaper{https://arxiv.org/pdf/1005.2605\#page=9}{Pieri rules for the $K$-theory of cominuscule Grassmannians}, equation (6), for Lenart's rule. M.~Fayers, \refpaper{https://webspace.maths.qmul.ac.uk/m.fayers/papers/kostka.pdf}{A note on Kostka numbers}, Theorem 1.1, for tableau positivity under dominance.
+
+\smallskip\noindent\marker{Related curve formulas}
+J.~Levinson, \refpaper{https://arxiv.org/pdf/1504.06542\#page=27}{One-dimensional Schubert problems with respect to osculating flags}, Section 5, relates Euler characteristics and excess-one terms for osculating flags. R.~Cid-Mu\~noz and M.~Pedreira study incidence scrolls for lines in \refpaper{https://arxiv.org/pdf/math/0005272\#page=12}{Part I, Section 4}, and \refpaper{https://arxiv.org/pdf/math/0204166\#page=8}{Part II, Proposition 2.2}. In particular their recurrence includes a rank-two instance of (3). See the accompanying audits for the precise overlaps.
+
+\smallskip\noindent\marker{Branch degrees}
+\refpaper{https://arxiv.org/pdf/2602.19563\#page=9}{Pratt, Sodomaco and Sturmfels, Multigraded Hurwitz forms, Theorem 3.1}, treats multiprojective Hurwitz degrees under additional transversality and projection hypotheses. Here the branch count is obtained on the specified one-input pencil itself.
+\endgroup
+
+\First{Checking the project}
+Start with \lnm{GENUS.md}. The source archive contains the main proofs, geometric audits, reproducible controls and the pinned Lean project. Run \lnm{lake build} and \lnm{lake env lean GenusGuide.lean} in that project after obtaining the Mathlib dependencies.
+\end{document}

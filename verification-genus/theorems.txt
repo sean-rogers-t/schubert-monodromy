@@ -1,0 +1,271 @@
+Schubert.Special.one_input_genus (k m s : ℕ) (a : Fin s → ℕ) (hk : 0 < k) (hm : 0 < m) (pos : ∀ (i : Fin s), 0 < a i)
+  (cap : ∀ (i : Fin s), a i ≤ m) (total : ∑ i, a i = k * m) :
+  have d := Presentation.number k m a;
+  ∀ (i : Fin s),
+    ∃ γ B,
+      ↑γ = BGen.g k m (BCut.reduced a i) ∧
+        ↑B = 2 * BGen.half k m a i ∧
+          B + 2 = 2 * (d + γ) ∧
+            BGen.InOrder i d γ B ∧
+              ∃ U, OneInput.General U ∧ (∃ W, U = PenScheme.point ⁻¹' ↑W) ∧ ∀ P ∈ U, BGen.Result P d γ B
+def Schubert.BGen.InOrder : {α β ι : Type} →
+  [Fintype α] → [Fintype β] → [Fintype ι] → {a : ι → ℕ} → ι → ℕ → ℕ → ℕ → Prop :=
+fun {α β ι} [Fintype α] [Fintype β] [Fintype ι] {a} i d γ B =>
+  ∃ S,
+    S.Nonempty ∧
+      OneInput.FixedOpen S ∧
+        (∀ (T : Set (OneInput.Fixed α β a i)), OneInput.FixedOpen T → T.Nonempty → (S ∩ T).Nonempty) ∧
+          ∀ F ∈ S,
+            ∃ U,
+              OneInput.General U ∧
+                (∀ (P Q : PenFlag.Flag ℂ α β a i), P.lo = Q.lo → P.hi = Q.hi → (P ∈ U ↔ Q ∈ U)) ∧
+                  ∀ P ∈ U, BGen.Result (OneInput.withStationary F P) d γ B
+structure Schubert.BGen.Result {α β ι : Type} [Fintype α] [Fintype β] [Fintype ι] {a : ι → ℕ} {i : ι}
+  (P : PenFlag.Flag ℂ α β a i) (d γ B : ℕ) : Prop
+number of parameters: 12
+fields:
+  Schubert.BGen.Result.pencil : OneInput.PencilTheorem P d
+  Schubert.BGen.Result.surface : BGen.AnalyticPencil P
+  Schubert.BGen.Result.genus : BHol.HasGenus P γ
+  Schubert.BGen.Result.sections : BHol.HasGrowth P d γ
+  Schubert.BGen.Result.canonical_degree : BForm.HasCanonical P (2 * ↑γ - 2)
+  Schubert.BGen.Result.euler : BGen.HasEuler (OneInput.Total P) (2 - 2 * ↑γ)
+  Schubert.BGen.Result.branch : (OneInput.branchValues P).ncard = B
+  Schubert.BGen.Result.hurwitz : B + 2 = 2 * (d + γ)
+constructor:
+  Schubert.BGen.Result.mk {α β ι : Type} [Fintype α] [Fintype β] [Fintype ι] {a : ι → ℕ} {i : ι}
+    {P : PenFlag.Flag ℂ α β a i} {d γ B : ℕ} (pencil : OneInput.PencilTheorem P d) (surface : BGen.AnalyticPencil P)
+    (genus : BHol.HasGenus P γ) (sections : BHol.HasGrowth P d γ) (canonical_degree : BForm.HasCanonical P (2 * ↑γ - 2))
+    (euler : BGen.HasEuler (OneInput.Total P) (2 - 2 * ↑γ)) (branch : (OneInput.branchValues P).ncard = B)
+    (hurwitz : B + 2 = 2 * (d + γ)) : BGen.Result P d γ B
+structure Schubert.OneInput.PencilTheorem {α β ι : Type} [Fintype α] [Fintype β] {a : ι → ℕ} {i : ι} [Fintype ι]
+  (P : PenFlag.Flag ℂ α β a i) (d : ℕ) : Prop
+number of parameters: 10
+fields:
+  Schubert.OneInput.PencilTheorem.line : Nonempty (OnePoint ℂ ≃ₜ OneInput.Base P)
+  Schubert.OneInput.PencilTheorem.compact : CompactSpace (OneInput.Total P)
+  Schubert.OneInput.PencilTheorem.pathConnected : PathConnectedSpace (OneInput.Total P)
+  Schubert.OneInput.PencilTheorem.proper : IsProperMap (OneInput.projection P)
+  Schubert.OneInput.PencilTheorem.covering : IsCoveringMapOn (OneInput.projection P) (OneInput.ordinaryBase P)
+  Schubert.OneInput.PencilTheorem.monodromy : OneInput.FullMonodromy P d
+  Schubert.OneInput.PencilTheorem.finite : (OneInput.branchValues P).Finite
+  Schubert.OneInput.PencilTheorem.nonempty_iff : (OneInput.branchValues P).Nonempty ↔ 1 < d
+  Schubert.OneInput.PencilTheorem.branch_iff : ∀ (b : OneInput.Base P),
+      b ∈ OneInput.branchValues P ↔ ∃ z, OneInput.projection P z = b ∧ ¬IsLocalHomeomorphOn (OneInput.projection P) {z}
+  Schubert.OneInput.PencilTheorem.simple : ∀ b ∈ OneInput.branchValues P, OneInput.SimpleBranchAt P d b
+  Schubert.OneInput.PencilTheorem.degree : ∀ (b : OneInput.Base P), Special.DegreeAt (↑b) d
+  Schubert.OneInput.PencilTheorem.analytic : ∃ x v,
+      ∃ (h : PenFlag.Adapted i x v), PenFlag.flagOf i x v h = P ∧ OneInput.BranchControl i x v h d
+constructor:
+  Schubert.OneInput.PencilTheorem.mk {α β ι : Type} [Fintype α] [Fintype β] {a : ι → ℕ} {i : ι} [Fintype ι]
+    {P : PenFlag.Flag ℂ α β a i} {d : ℕ} (line : Nonempty (OnePoint ℂ ≃ₜ OneInput.Base P))
+    (compact : CompactSpace (OneInput.Total P)) (pathConnected : PathConnectedSpace (OneInput.Total P))
+    (proper : IsProperMap (OneInput.projection P))
+    (covering : IsCoveringMapOn (OneInput.projection P) (OneInput.ordinaryBase P))
+    (monodromy : OneInput.FullMonodromy P d) (finite : (OneInput.branchValues P).Finite)
+    (nonempty_iff : (OneInput.branchValues P).Nonempty ↔ 1 < d)
+    (branch_iff :
+      ∀ (b : OneInput.Base P),
+        b ∈ OneInput.branchValues P ↔
+          ∃ z, OneInput.projection P z = b ∧ ¬IsLocalHomeomorphOn (OneInput.projection P) {z})
+    (simple : ∀ b ∈ OneInput.branchValues P, OneInput.SimpleBranchAt P d b)
+    (degree : ∀ (b : OneInput.Base P), Special.DegreeAt (↑b) d)
+    (analytic : ∃ x v, ∃ (h : PenFlag.Adapted i x v), PenFlag.flagOf i x v h = P ∧ OneInput.BranchControl i x v h d) :
+    OneInput.PencilTheorem P d
+def Schubert.OneInput.branchValues : {α β ι : Type} →
+  [inst : Fintype α] →
+    [inst_1 : Fintype β] → {a : ι → ℕ} → {i : ι} → (P : PenFlag.Flag ℂ α β a i) → Set (OneInput.Base P) :=
+fun {α β ι} [Fintype α] [Fintype β] {a} {i} P => (OneInput.ordinaryBase P)ᶜ
+def Schubert.BGen.AnalyticPencil : {α β ι : Type} →
+  [Fintype α] → [inst : Fintype β] → {a : ι → ℕ} → {i : ι} → PenFlag.Flag ℂ α β a i → Prop :=
+fun {α β ι} [Fintype α] [Fintype β] {a} {i} P =>
+  ∃ A,
+    IsManifold (modelWithCornersSelf ℂ ℂ) ⊤ (OneInput.Total P) ∧
+      ∀ (z : OneInput.Total P),
+        ∃ g,
+          OneInput.AffineParam g ∧
+            ∀ᶠ (t : ℂ) in nhds 0, OneInput.projection P (↑(chartAt ℂ z).symm t) = g (t ^ BGen.index z)
+def Schubert.BHol.HasGenus : {α β ι : Type} →
+  [Fintype α] → [inst : Fintype β] → {a : ι → ℕ} → {i : ι} → PenFlag.Flag ℂ α β a i → ℕ → Prop :=
+fun {α β ι} [Fintype α] [Fintype β] {a} {i} P γ =>
+  Nonempty (BForm.Frames P) ∧
+    ∀ (A : BForm.Frames P), FiniteDimensional ℂ ↥(BForm.Hol A) ∧ Module.finrank ℂ ↥(BForm.Hol A) = γ
+@[reducible] def Schubert.BForm.Frames : {α β ι : Type} →
+  [Fintype α] → [inst : Fintype β] → {a : ι → ℕ} → {i : ι} → PenFlag.Flag ℂ α β a i → Type :=
+fun {α β ι} [Fintype α] [Fintype β] {a} {i} P => (z : OneInput.Total P) → BGen.Patch (BGen.E α) BGen.plane z
+def Schubert.BForm.Hol : {E V Y : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      [inst_2 : NormedAddCommGroup V] →
+        [inst_3 : NormedSpace ℂ V] →
+          [inst_4 : TopologicalSpace Y] →
+            {H : Y → Submodule ℂ V} → ((y : Y) → BGen.Patch E H y) → Submodule ℂ (Y → ℂ) :=
+fun {E V Y} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup V] [NormedSpace ℂ V] [TopologicalSpace Y] {H}
+    A =>
+  { carrier := {c | ∀ (y : Y), AnalyticAt ℂ (BForm.coeff (fun z => (A z).e) c y) 0}, add_mem' := ⋯, zero_mem' := ⋯,
+    smul_mem' := ⋯ }
+def Schubert.BForm.Compatible : {E V Y : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      [inst_2 : NormedAddCommGroup V] →
+        [inst_3 : NormedSpace ℂ V] →
+          [inst_4 : TopologicalSpace Y] → {H : Y → Submodule ℂ V} → ((y : Y) → BGen.Patch E H y) → (Y → ℂ → ℂ) → Prop :=
+fun {E V Y} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup V] [NormedSpace ℂ V] [TopologicalSpace Y] {H} A
+    f =>
+  (∀ (z : Y), AnalyticOnNhd ℂ (f z) (A z).e.target) ∧
+    ∀ (y z : Y),
+      ∀ t ∈ (A z).e.target,
+        ↑(A z).e.symm t ∈ (A y).e.source → f z t = f y (↑(A y).e (↑(A z).e.symm t)) * deriv (↑(A y).e ∘ ↑(A z).e.symm) t
+Schubert.BForm.compatible {E V Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V] [TopologicalSpace Y] {H : Y → Submodule ℂ V}
+  (A : (y : Y) → BGen.Patch E H y) (c : ↥(BForm.Hol A)) : BForm.Compatible A (BForm.coeff (fun z => (A z).e) ↑c)
+Schubert.BForm.Compatible.realize {E V Y : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup V]
+  [NormedSpace ℂ V] [TopologicalSpace Y] {H : Y → Submodule ℂ V} (A : (y : Y) → BGen.Patch E H y) {f : Y → ℂ → ℂ}
+  (hf : BForm.Compatible A f) : ∃! c, ∀ (z : Y), Set.EqOn (BForm.coeff (fun x => (A x).e) (↑c) z) (f z) (A z).e.target
+def Schubert.BHol.HasGrowth : {α β ι : Type} →
+  [Fintype α] → [inst : Fintype β] → {a : ι → ℕ} → {i : ι} → PenFlag.Flag ℂ α β a i → ℕ → ℕ → Prop :=
+fun {α β ι} [Fintype α] [Fintype β] {a} {i} P d γ =>
+  ∃ C A, BHol.Model P C ∧ (∀ (y : OneInput.Total P), ↑(A y).e.symm =ᶠ[nhds 0] C.s y) ∧ C.Hilbert γ
+def Schubert.BHol.Cover.Hilbert : {Y : Type} → [inst : TopologicalSpace Y] → {d : ℕ} → BHol.Cover Y d → ℕ → Prop :=
+fun {Y} [TopologicalSpace Y] {d} C γ =>
+  (∀ (n : ℕ), FiniteDimensional ℂ ↥(C.sec n)) ∧
+    (∀ n ≥ γ, Module.finrank ℂ ↥(C.sec n) + γ = d * n + 1) ∧
+      ∃ r,
+        ∑ j, r j + 1 = d + γ ∧
+          ∑ j, (r j - 1) = γ ∧
+            (∀ (j : Fin d), r j ≤ γ + 1) ∧ ∀ (n : ℕ), Module.finrank ℂ ↥(C.sec n) = ∑ j, (n + 1 - r j)
+def Schubert.BForm.HasCanonical : {α β ι : Type} →
+  [Fintype α] → [inst : Fintype β] → {a : ι → ℕ} → {i : ι} → PenFlag.Flag ℂ α β a i → ℤ → Prop :=
+fun {α β ι} [Fintype α] [Fintype β] {a} {i} P δ =>
+  Nonempty (BForm.Frames P) ∧
+    ∀ (A : BForm.Frames P),
+      (∃ c n, BForm.HasOrder (fun y => (A y).e) c n) ∧
+        ∀ (c : OneInput.Total P → ℂ) (n : OneInput.Total P → ℤ),
+          BForm.HasOrder (fun y => (A y).e) c n → Function.HasFiniteSupport n ∧ ∑ᶠ (y : OneInput.Total P), n y = δ
+def Schubert.BGen.HasEuler : (Y : Type) → [TopologicalSpace Y] → ℤ → Prop :=
+fun Y [TopologicalSpace Y] χ =>
+  ∃ _w,
+    Topology.RelCWComplex.Finite Set.univ ∧
+      (∀ (n : ℕ), 2 < n → IsEmpty (Topology.CWComplex.cell Set.univ n)) ∧
+        ∑ᶠ (n : ℕ), (-1) ^ n * ↑(Nat.card (Topology.CWComplex.cell Set.univ n)) = χ
+Schubert.BGen.pencil_hurwitz {d : ℕ} {α β ι : Type} [Fintype α] [Fintype β] [Fintype ι] {a : ι → ℕ} {i : ι}
+  {P : PenFlag.Flag ℂ α β a i} (H : OneInput.PencilTheorem P d) :
+  ∃! g, BGen.HasEuler (OneInput.Total P) (2 - 2 * ↑g) ∧ (OneInput.branchValues P).ncard + 2 = 2 * (d + g)
+Schubert.BHol.Cover.trace_hurwitz {Y : Type} [TopologicalSpace Y] [T2Space Y] [CompactSpace Y] [ConnectedSpace Y]
+  {d : ℕ} (C : BHol.Cover Y d) (ha : C.Ample) :
+  FiniteDimensional ℂ ↥C.omega ∧ C.D.ncard + 2 = 2 * (d + Module.finrank ℂ ↥C.omega)
+Schubert.BHol.analytic_hurwitz {α β ι : Type} [Fintype α] [Fintype β] [Fintype ι] {a : ι → ℕ} {i : ι}
+  {P : PenFlag.Flag ℂ α β a i} {d : ℕ} (H : OneInput.PencilTheorem P d) (pos : ∀ (j : ι), 0 < a j)
+  (cap : ∀ (j : ι), a j ≤ Fintype.card β) (total : ∑ j, a j = Fintype.card α * Fintype.card β) (hm : 0 < Fintype.card β)
+  (cuts : BCut.Cuts P) (sm : BGen.Smooth P) :
+  ∃ γ, BHol.HasGenus P γ ∧ BHol.HasGrowth P d γ ∧ (OneInput.branchValues P).ncard + 2 = 2 * (d + γ)
+Schubert.BGen.branch_count {α β ι : Type} [Fintype α] [Fintype β] [Fintype ι] {a : ι → ℕ} {i : ι} {d : ℕ}
+  (P : PenFlag.Flag ℂ α β a i) (H : OneInput.PencilTheorem P d) (pos : ∀ (j : ι), 0 < a j)
+  (cap : ∀ (j : ι), a j ≤ Fintype.card β) (total : ∑ j, a j = Fintype.card α * Fintype.card β) (hm : 0 < Fintype.card β)
+  (C : BCut.Cuts P) (sm : BGen.Smooth P) :
+  ↑(OneInput.branchValues P).ncard =
+    BGen.canonical (Fintype.card α) (Fintype.card β) (BCut.reduced a i) +
+      2 * ↑(Presentation.number (Fintype.card α) (Fintype.card β) a)
+Schubert.BForm.canonical_formula {α β ι : Type} [Fintype α] [Fintype β] [Fintype ι] {a : ι → ℕ} {i : ι}
+  {P : PenFlag.Flag ℂ α β a i} {d : ℕ} (H : OneInput.PencilTheorem P d) (pos : ∀ (j : ι), 0 < a j)
+  (cap : ∀ (j : ι), a j ≤ Fintype.card β) (total : ∑ j, a j = Fintype.card α * Fintype.card β) (hm : 0 < Fintype.card β)
+  (C : BCut.Cuts P) (sm : BGen.Smooth P) :
+  BForm.HasCanonical P (BGen.canonical (Fintype.card α) (Fintype.card β) (BCut.reduced a i))
+def Schubert.BCut.reduced : {ι : Type} → (ι → ℕ) → ι → ι → ℕ :=
+fun {ι} a i j => if j = i then a j - 1 else a j
+def Schubert.BGen.h : {ι : Type} → [Fintype ι] → ℕ → ℕ → (ι → ℕ) → ℕ :=
+fun {ι} [Fintype ι] k m b => Presentation.number k m (BCut.add b)
+def Schubert.BGen.q : {ι : Type} → [Fintype ι] → ℕ → ℕ → (ι → ℕ) → ι → ℕ :=
+fun {ι} [Fintype ι] k m b j => if b j < m then Presentation.number k m (BCut.raiseAt b j) else 0
+def Schubert.BGen.g : {ι : Type} → [Fintype ι] → ℕ → ℕ → (ι → ℕ) → ℤ :=
+fun {ι} [Fintype ι] k m b => 1 + (↑(Fintype.card ι) - ↑k) * ↑(BGen.h k m b) - ∑ j, ↑(BGen.q k m b j)
+def Schubert.BGen.half : {ι : Type} → [Fintype ι] → ℕ → ℕ → (ι → ℕ) → ι → ℤ :=
+fun {ι} [Fintype ι] k m a i =>
+  (↑(Fintype.card ι) - ↑k) * ↑(BGen.h k m (BCut.reduced a i)) -
+    ∑ j ∈ Finset.univ.erase i, ↑(BGen.q k m (BCut.reduced a i) j)
+Schubert.BGen.g_dual {ι : Type} [Fintype ι] (k m : ℕ) [NeZero k] (b : ι → ℕ) :
+  BGen.g k m b = 1 - ↑m * ↑(BGen.h k m b) + ∑ j, ↑(b j) * ↑(BGen.q k m b j)
+Schubert.BGen.g_nonneg {ι : Type} [Fintype ι] {k m : ℕ} (hk : 0 < k) (hm : 0 < m) (b : ι → ℕ) (cap : ∀ (j : ι), b j ≤ m)
+  (tot : ∑ j, b j + 1 = k * m) : 0 ≤ BGen.g k m b
+def Schubert.KP.rowWeight : {k s : ℕ} → {b : Fin s → ℕ} → {u v : Fin k → ℕ} → Fin s → Alternant.Trail u v b → ℤ :=
+fun {k s} {b} {u v} j T => ↑{l | T.width j.castSucc l < T.width j.succ l}.card - 1
+def Schubert.KP.weightedPaths : {s : ℕ} → ℕ → ℕ → (Fin s → ℕ) → ℤ :=
+fun {s} k m b => ∑ j, ∑ T, KP.rowWeight j T
+Schubert.Special.one_input_paths (k m s : ℕ) (a : Fin s → ℕ) (hk : 0 < k) (hm : 0 < m) (pos : ∀ (i : Fin s), 0 < a i)
+  (cap : ∀ (i : Fin s), a i ≤ m) (total : ∑ i, a i = k * m) (i : Fin s) :
+  have b := BCut.reduced a i;
+  have d := Presentation.number k m a;
+  ∃ γ B,
+    ↑γ = 1 - ↑(BGen.h k m b) + KP.weightedPaths k m b ∧
+      ↑B = 2 * (↑d - ↑(BGen.h k m b) + KP.weightedPaths k m b) ∧
+        BGen.InOrder i d γ B ∧ ∃ U, OneInput.General U ∧ ∀ P ∈ U, BGen.Result P d γ B
+def Schubert.KP.shifted : {s : ℕ} → (Fin s → ℕ) → Fin s → Fin s → Fin s → ℕ :=
+fun {s} a i j l => if l = i then a l + 1 else if l = j then a l - 1 else a l
+Schubert.Special.one_input_order (k m s : ℕ) (a : Fin s → ℕ) (hk : 0 < k) (hm : 0 < m) (pos : ∀ (i : Fin s), 0 < a i)
+  (cap : ∀ (i : Fin s), a i ≤ m) (total : ∑ i, a i = k * m) :
+  have d := Presentation.number k m a;
+  ∃ γ B,
+    (∀ (i : Fin s),
+        ↑(γ i) = BGen.g k m (BCut.reduced a i) ∧ ↑(B i) = 2 * BGen.half k m a i ∧ BGen.InOrder i d (γ i) (B i)) ∧
+      ∀ (i j : Fin s),
+        a j ≤ a i →
+          γ j ≤ γ i ∧
+            B j ≤ B i ∧
+              B i = B j + 2 * (γ i - γ j) ∧
+                (γ j < γ i ↔ B j < B i) ∧ (a j < a i → (B j < B i ↔ Presentation.number k m (KP.shifted a i j) + 1 < d))
+Schubert.Special.one_input_gap (k m s : ℕ) (a : Fin s → ℕ) (hk : 0 < k) (hm : 0 < m) (pos : ∀ (i : Fin s), 0 < a i)
+  (cap : ∀ (i : Fin s), a i ≤ m) (total : ∑ i, a i = k * m) :
+  have d := Presentation.number k m a;
+  ∃ γ B,
+    (∀ (i : Fin s),
+        ↑(γ i) = BGen.g k m (BCut.reduced a i) ∧ ↑(B i) = 2 * BGen.half k m a i ∧ BGen.InOrder i d (γ i) (B i)) ∧
+      ∀ (i j : Fin s),
+        a j < a i →
+          have δ := ↑d - ↑(Presentation.number k m (KP.shifted a i j));
+          γ j ≤ γ i ∧
+            B j ≤ B i ∧
+              ↑(B i) - ↑(B j) = 2 * (↑(γ i) - ↑(γ j)) ∧
+                δ ≤ 1 + ↑(γ i) - ↑(γ j) ∧ 2 * (δ - 1) ≤ ↑(B i) - ↑(B j) ∧ (B j < B i ↔ 2 ≤ δ)
+Schubert.KP.Gap.bound {k m s : ℕ} (x : Presentation.Shape k m) (c : Fin s → ℕ) (hc : Monotone c)
+  (ar : ∑ i, ↑x i + ∑ j, c j + 1 = k * m)
+  (pr : ∀ (t : ℕ), 0 < t → KP.load (KP.Room.gap x) (k - t) ≤ KP.load c (s - t)) :
+  (KP.H 1 * KP.product c) x (KP.rect k m) - KP.excess c x (KP.rect k m) ≤ 1
+Schubert.KP.Gap.corner_induction {s : ℕ} (k m : ℕ) (c : Fin s → ℕ) (hc : Monotone c) : KP.Gap.CornerBound k m c
+def Schubert.KP.highGenus : {s : ℕ} → ℕ → ℕ → (Fin s → ℕ) → Prop :=
+fun {s} k m b =>
+  have r := k - {i | b i = m}.card;
+  have n := {i | 0 < b i ∧ b i < m}.card;
+  3 ≤ r ∧ r + 2 ≤ n ∨ r = 2 ∧ 5 ≤ n ∧ ∀ (i : Fin s), 0 < b i → b i ≠ m - 1
+Schubert.Special.one_input_minimum (k m s : ℕ) (a : Fin s → ℕ) (hk : 0 < k) (hm : 0 < m) (pos : ∀ (i : Fin s), 0 < a i)
+  (cap : ∀ (i : Fin s), a i ≤ m) (total : ∑ i, a i = k * m) (i : Fin s) :
+  have d := Presentation.number k m a;
+  have b := BCut.reduced a i;
+  ∃ γ B,
+    ↑γ = BGen.g k m b ∧
+      ↑B = 2 * BGen.half k m a i ∧
+        (0 < γ ↔ KP.highGenus k m b) ∧
+          (B + 2 = 2 * d ↔ ¬KP.highGenus k m b) ∧
+            2 * d ≤ B + 2 ∧ BGen.InOrder i d γ B ∧ ∃ U, OneInput.General U ∧ ∀ P ∈ U, BGen.Result P d γ B
+Schubert.Special.one_input_divisors (k m s : ℕ) (a : Fin s → ℕ) (hk : 0 < k) (hm : 0 < m) (u : ∀ (i : Fin s), a i = 1)
+  (total : ∑ i, a i = k * m) (i : Fin s) :
+  have d := Presentation.number k m a;
+  ∃ γ B, 2 * ↑γ - 2 = (↑k * ↑m - ↑k - ↑m - 1) * ↑d ∧ ↑B = (↑k - 1) * (↑m - 1) * ↑d ∧ BGen.InOrder i d γ B
+Schubert.Special.one_input_evaluate (k m s : ℕ) (a : Fin s → ℕ) (hk : 0 < k) (hm : 0 < m) (pos : ∀ (i : Fin s), 0 < a i)
+  (cap : ∀ (i : Fin s), a i ≤ m) (total : ∑ i, a i = k * m) (i : Fin s) :
+  ∃ d γ B,
+    BEval.evaluate k m a i = (d, ↑γ, ↑B) ∧
+      (Presentation.integrate k m) (∏ j, Presentation.sigma k m (a j)) = ↑d ∧
+        0 < d ∧
+          B + 2 = 2 * (d + γ) ∧
+            (B = 0 ↔ d = 1) ∧
+              (d = 1 → γ = 0) ∧
+                (B = 0 ↔ s ≤ k + 1 ∨ k ≤ {j | a j = m}.card + 1) ∧
+                  BGen.InOrder i d γ B ∧ ∃ U, OneInput.General U ∧ ∀ P ∈ U, BGen.Result P d γ B
+Schubert.BEval.evaluate_eq {n : ℕ} (k m : ℕ) (a : Fin n → ℕ) (i : Fin n) :
+  BEval.evaluate k m a i = (Presentation.number k m a, BGen.g k m (BCut.reduced a i), 2 * BGen.half k m a i)
+(2, 1, 4)
+(2, 0, 2)
+(4, 1, 8)
+(4, 1, 8)
+(5, 1, 10)
+(7, 7, 26)

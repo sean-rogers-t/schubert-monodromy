@@ -1,0 +1,113 @@
+Genus and branching of special Schubert pencils
+Verification, 22 December 2026 UTC
+
+Source release
+  Schubert.lean and 906 Schubert submodules
+  Gap.lean and 6 Gap submodules
+  The initial 734 Schubert submodules are byte-identical to those in the
+  preceding pencil archive. The umbrella now exports the additional work.
+  Import Gap for the whole project, including the quantitative comparison.
+  See GENUS.md for the theorem, geometric scope, and map of sources.
+
+Integrated build and consumers, finished 2026-12-22 05:22:03 UTC
+  Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+  Mathlib v4.37.1 as pinned by lake-manifest.json
+  ./VerifyGenus.ps1 -Quick -Large
+  Lake passed all 9,983 jobs and the consumer reproduced all six triples.
+  All 56 requested declarations reported only standard dependencies.
+  Checked dependencies of 7270 theorem declarations in 906 project modules.
+  No project axiom or transitive dependency beyond propext, Classical.choice
+  and Quot.sound was reported. The count of modules containing theorem
+  declarations can differ from the count of all imported modules.
+  An independent source scan checked all 914 project modules for proof
+  placeholders, extra axioms, unsafe definitions and native_decide.
+  The Quick flag omits replay within this wrapper. The independent source
+  build and kernel replay below were run separately.
+
+Isolated source compilation and replay
+  Base replay finished 2026-12-22 05:38:48 UTC
+  Project modules 907, external imports 224
+  Passed 907 modules with 9259 constant entries
+  Final replay finished 2026-12-22 05:42:53 UTC
+  Project modules 914, external imports 224
+  Passed 914 modules with 9402 constant entries
+  Each count is for a complete pass. Do not add these counts.
+
+  Windows ran short of virtual memory in the three-worker run after 642
+  completed modules. The source SHA-256 manifest, toolchain search path,
+  completed module names and dependency closure were checked. After a
+  preliminary restart, the single-worker continuation recompiled the
+  entire first import layer, reused 576 completed modules and built the
+  remainder. No objects from the ordinary Lake build were on that path.
+  The final seven modules compiled in another empty directory using those
+  verified base objects. The final replay read all 914 project modules
+  and rechecked their constants in dependency order from an environment
+  containing external imports only. The project module sets from source
+  files and replay logs agree exactly. The external Lean toolchain and
+  Mathlib dependencies are shared, as in ordinary Lean verification.
+
+  For a clean reproduction after obtaining the Mathlib cache, from the
+  project directory use the following commands.
+    lake build
+    lake env lean GenusGuide.lean
+    lake env lean GenusAudit.lean
+    lake env lean checks/AllDependencies.lean
+    lake env python -B checks/fresh_genus.py --workers 1
+  The last command creates a new empty directory, rebuilds the 914
+  project modules and calls lean --run checks/ReplayProject.lean Gap.
+  Alternatively run ./VerifyGenus.ps1 -Fresh -Workers 1 -Large.
+  Independent focused per-file check
+    lake env lean checks/ReplayHeads.lean
+  LeanChecker.replayFromImports succeeded on 13 files, including every
+  Gap module and the central numerical, analytic, CW and comparison
+  modules. A separate stock LeanChecker per-file run completed for all
+  179 newly added modules. The 13 above are a subset of these 179.
+    lake env lean checks/ReplayGenus.lean
+  See verification-genus/individual.txt for the exact list of modules rechecked.
+
+Independent tests
+  python -B checks/branch_euler.py
+    1,009 multisets, 3,016 distinct moving choices. Weighted strips,
+    interpolation, ordinary degrees and boundary identities.
+  python -B checks/branch_deletion.py
+    3,763 multisets, 12,325 moving sizes, 95,283 unequal positional pairs.
+  python -B checks/branch_order.py --large
+    19,830 multisets, 139,953 unequal-size pairs. 138,333 strict,
+    415 ties at degree loss zero, 1,205 ties at degree loss one.
+  python -B checks/pencil.py
+  python -B checks/branch_geometry.py
+    Direct discriminants, a false double-fiber control, and a degree-five
+    elliptic example with ten simple branch values and a spurious factor
+    in a naive eliminant.
+  The three commands below were executed separately from the wrapper.
+  python -B checks/branch_pair.py
+    Two pencils at the same tuple with four and two distinct branch values.
+  python -B checks/branch_gap.py
+    112,649 shape and content pairs, 283,897 corner inequalities, 12,565
+    two-slot comparisons. The three-row negative control shows the need
+    for a hypothesis on the initial shape.
+  lake env python -B checks/branch_cross.py
+    The executable Lean evaluator and an inverse-strip implementation using
+    canonical degree agree on all 273 positions of 67 multisets in the stated
+    small rectangles. Separately, 283 plane-directrix lists were checked
+    against Cid-Muñoz and Pedreira's formulas and the branching deduction.
+  These overlapping enumerations are separate controls. The Lean proofs
+  quantify over arbitrary ranks and list lengths.
+
+Scope
+  The mathematical statement concerns ordinary complex Grassmannians and
+  single-row conditions, with stationary inputs general first. The formal
+  genus is the dimension of global holomorphic differential coefficients,
+  with independent Euler and section-growth results. No comparison with
+  algebraic sheaf cohomology, arbitrary partitions or all specializations is
+  claimed. The written geometric proofs use additional published inputs.
+  Team review was internal. There is no claim of publication priority.
+
+Raw records under verification-genus/
+  theorems.txt       Statements, definitions and six example results
+  dependencies.txt   Axiom reports for the 56 named declarations
+  controls.txt       Build, consumers and exact polynomial and integer checks
+  stages.txt         Isolated compilation and replay stages
+  replay.txt         Kernel replay entry for every project module
+  sources.sha256.txt SHA-256 of every compiled source module
+  individual.txt     Additional stock per-file LeanChecker replay log

@@ -1,0 +1,6 @@
+Gr(3,5), i=1, d=2, N=5, R={}, b=4, g=1
+Gr(3,7), i=6, d=6, N=6, R={1: 2, 2: 2, 3: 2}, b=12, g=1
+Moving point Gram determinant: 4*t**4 + 12*t**3 + 5*t**2 - 4*t + 8
+Quartic discriminant: 4211712
+Binary discriminant divided by Gram determinant: 1/(t**2*(t + 1)**2)
+All exact checks passed. SymPy version 1.12

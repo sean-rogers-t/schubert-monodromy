@@ -1,0 +1,22 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Starting 907 modules, 3 processes, one thread per Lean process.
+Initial parallel build, memory pressure after 642 recorded modules.
+Resumed in the isolated directory after source and path validation.
+Validated source manifest and dependency-closed isolated build of 576 modules
+907/907 Schubert 1657s
+All project sources compiled. Replaying against external imports only.
+Passed 907 modules with 9259 constant entries
+Fresh build and kernel replay verified 907 modules in 1886.5s.
+Validated all 907 SHA-256 digests and the prior isolated replay.
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Starting 914 modules, 1 processes, one thread per Lean process.
+854/914 Gap.Sum 23s
+901/914 Gap.Prefix 28s
+902/914 Gap.Rec 33s
+904/914 Gap.Corner 37s
+906/914 Gap.Apply 43s
+909/914 Gap.Bound 48s
+914/914 Gap 53s
+Recompiled seven additional modules. Replaying the entire project against external imports only.
+Passed 914 modules with 9402 constant entries
+Combined isolated build and kernel replay verified 914 modules in 239.0s.

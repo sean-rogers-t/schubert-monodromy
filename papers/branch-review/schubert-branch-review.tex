@@ -1,0 +1,397 @@
+% Compile with Tectonic or pdfLaTeX. Headers and footers of the distributed
+% edition are applied by build_review.py with ReportLab and pypdf.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1.07in,left=1.02in,right=1.02in]{geometry}
+\usepackage{amsmath,amssymb,lmodern,xcolor}
+\definecolor{ink}{RGB}{25,44,64}
+\definecolor{sea}{RGB}{4,95,100}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Ramification and moving points in special Schubert problems. A proof audit}]{hyperref}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\CC}{\mathbf C}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\lead}[1]{\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\head}[1]{\par{\LARGE\bfseries #1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\vspace{4pt}{\large\bfseries #1\par}}
+\newcommand{\folio}[1]{\clearpage\head{#1}}
+\newcommand{\source}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\ifdefined\AddFolio\pagestyle{empty}\else\pagestyle{plain}\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.065}
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\head{Ramification and moving points\\in special Schubert problems}
+{\large\emph{A proof audit of Theorems A and B}}\par
+\medskip
+\lead{Verdict.}I found no gap in the two statements over \(\CC\) as formulated in
+the 19 December 2026 draft. Two stronger readings fail. The Jacobian
+on the entire marked space can acquire extra components with multiplicity.
+An arbitrarily chosen pencil can even consist entirely of instances with
+infinitely many solutions. Neither phenomenon contradicts the theorems.
+
+\subt{Which divisor and which pencil?}
+Let \(n=k+m\), \(\dim V=n\), \(1\leq a_i\leq m\), \(\sum a_i=km\) and
+\(h_i=m+1-a_i\). Put \(B=\prod_i\Gr(h_i,V)\). The proper incidence map
+\[
+ f:Z\longrightarrow B,\qquad
+ (H,(\ell_i),(K_i))\longmapsto(K_i),
+ \qquad \dim H=k,\quad \ell_i\subset H\cap K_i,\quad\dim\ell_i=1
+\]
+has generic degree \(d\). Let \(B^f\) be its finite locus, \(Z^f=f^{-1}B^f\).
+The three objects that must be kept separate are
+\[
+ J=\operatorname{div}(\det df)\text{ on }Z,\qquad
+ R=\overline{(J|_{Z^f})_{\rm red}},\qquad
+ \Delta=\overline{f(R\cap Z^f)}_{\rm red}\subset B .
+\]
+For \(d>1\), the paper asserts that \(\Delta\) is irreducible and rational,
+and has one simple ramified lift generically. Pages 2--3 check this
+by factoring off the exceptional part of \(J\) and recovering \(H\)
+from the conormal. The calculation of the exceptional multiplicities
+is an additional deduction of this audit.
+
+If \(a_i=m\), the input \(K_i\) is a point of \(\PP(V)\). Theorem B
+moves it on a \emph{general} projective line, keeping the other inputs
+general and fixed. Page 4 checks the two arguments in the draft.
+Page 5 gives a further proof of the group assertion by lifting a
+lower-dimensional pencil. Page 6 tests both distinctions in degree three.
+
+\subt{Edits before circulation}
+\lead{Lines 274--275.}Say that \(D\) is locally Cartier on the smooth base,
+so its pullback under the dominant map is an effective Cartier divisor
+on \(Z^f\). Finiteness preserves the dimension of each component.
+
+\lead{Line 692.}Replace the heading \emph{A connected curve for every pencil}
+by \emph{A connected curve for a general pencil in each factor}.
+Theorem B itself already has the necessary quantifiers. For example,
+on \(\Gr(3,5)\) with weights \((2,1,1,1,1)\), move the point on
+\(\PP(K_2)\). The second condition is automatic. In the quotient the
+last three hyperplanes leave at least a curve on \(\Gr(2,4)\) over
+every parameter.
+
+\vfill
+{\small\color{sea}Internal mathematical review of the LaTeX source. The geometry has not
+been formally verified. No external referee assessment or claim of priority is implied.}
+
+\folio{1. The full Jacobian has exceptional factors}
+Write \(Y=\{(H,(\ell_i)):\ell_i\subset H\}\). Both \(Y\) and \(Z\to Y\)
+are built from Grassmannian bundles. For \(k\geq2\) and \(|I|=k\),
+let \(E_I\subset Z\) denote the divisor where the indicated \(k\) marks
+are dependent. It is irreducible by choosing their common hyperplane
+in \(H\) first. Generically it is cut simply by the corresponding determinant.
+
+\lead{Additional identity.}For \(d>1\), as divisors on the smooth space \(Z\),
+\[
+ \boxed{\displaystyle
+ J=R+\sum_{|I|=k}\max\left(0,m-\sum_{j\notin I}a_j\right)E_I .}
+ \tag{1}
+\]
+The proof here accounts for all divisors over proper subsets of \(Y\).
+Page 3 treats the part dominating \(Y\). The degree assumption excludes
+\(k=1\) and \(s=k\), both of which have one solution.
+
+\subt{A coefficient calculation}
+The complement of \(Z^1=\{H\cap K_i=\ell_i\ \forall i\}\) has codimension
+at least two. Indeed, requiring the \((m-a_i)\)-plane \(K_i/\ell_i\)
+to meet \(H/\ell_i\) nontrivially in \(V/\ell_i\) costs \(a_i+1\)
+conditions whenever the locus is nonempty. Thus it suffices to work on
+\(Z^1\). Put \(Q=V/H\), \(U_i=(H+K_i)^\perp\subset Q^*\). Over the marks
+one chooses \(U_i\in\Gr(a_i,Q^*)\) freely, followed by a graph
+\(U_i^\perp\to H/\ell_i\).
+
+Take generators \(v_i\) of the marks and an ordered basis
+\(b_{i1},\ldots,b_{ia_i}\) of each \(U_i\). In these frames the Jacobian,
+up to a unit, is
+\[
+                    F=\det[\,v_i\otimes b_{ij}\,]_{i,j}.
+ \tag{2}
+\]
+Indeed the tangent equations are \(L(X)=\Theta(Y')\) for velocities
+\(X:H\to Q\) and input velocities \(Y'\), where both maps restrict to
+\(\ell_i\) modulo \(H+K_i\). The surjection \(\Theta\) splits locally.
+The resulting differential is an identity block and \(L\), whose dual
+has the columns in (2). The frame spaces are smooth locally trivial
+covers, so vanishing orders can be checked there.
+
+Expand in the independent coordinates of the frame vectors. A monomial
+assigns each column one of \(m\) labels. Its coefficient is zero unless
+each label occurs \(k\) times at distinct marks. Otherwise it is, up to
+sign, the product of the \(m\) determinants of those \(k\)-tuples.
+No other assignment produces the same monomial. Hence any divisor
+coming from the marks divides such a product and must be some \(E_I\).
+
+Put \(c=\sum_{j\notin I}a_j\). At least \(\max(0,m-c)\) labels use
+only marks in \(I\). Equality is attained by placing the blocks for
+\(I\) first, then coloring all \(km\) slots cyclically from \(1\) to \(m\).
+No block repeats a label and the final \(c\) slots use \(\min(c,m)\)
+labels. The minimum order of the coefficients is the order at general
+frames, proving the multiplicity in (1).
+
+\subt{Why the finite-locus restriction matters}
+For \(k=3,m=4\) and weights \((3,3,3,1,1,1)\), the first three
+marks have an exceptional divisor of multiplicity \(4-3=1\).
+On page 6 the order is two for a different problem. At degree one even
+a factor over general marks can be contracted. For example, for
+\(k=m=2\) and weights \((2,1,1)\), take \(v_1=e_1\) and \(U_1=Q^*\).
+Modulo the first two columns the determinant is the product of the
+second coordinates of \(v_2,v_3\) and the determinant of their two
+covectors, up to a frame unit. The last factor can vanish for general
+marks, while the degree-one finite map is an isomorphism.
+
+\folio{2. One simple ramified solution}
+\lead{Excluding the extra factors.}
+If \(E_I\) occurs in (1), its general marks span a \((k-1)\)-plane \(P\).
+The \(H'\) containing \(P\) form \(\PP(V/P)=\PP^m\) and meet every
+\(K_i\) with \(i\in I\). Each remaining condition is automatic or cuts a
+linear subspace of codimension \(a_j\). Since \(c<m\), at least a
+\(\PP^{m-c}\) of solutions remains. Thus \(E_I\) misses \(Z^f\) by
+closedness of the nonfinite locus. Moreover \(B\setminus B^f\) has
+codimension at least two. Otherwise the inverse image of a divisor there
+would have dimension at least \(\dim Z=\dim B\), contradicting dominance
+and irreducibility. Dominance follows from a nonzero coefficient on page 2.
+
+\lead{The component over general marks.}
+Every other component of \(J\) dominates \(Y\), since \(Z\to Y\) has
+locally trivial irreducible fibers and page 2 accounts for every vertical
+divisor. At general marks any \(k\) of them span \(H\). A nonzero relation
+\(\sum v_i\otimes u_i=0\), \(u_i\in U_i\), has support \(S\) of size
+\(p>k\). Before imposing \(u_i\in U_i\), the projective space of relations
+on \(S\) has dimension \(m(p-k)-1\), since the map to \(H\otimes Q^*\)
+is onto. Each prescribed nonzero component imposes \(m-a_i\) conditions on
+\(U_i\). The incidence of a chosen relation therefore has dimension at most
+\[
+        \dim Z + m(p-k)-1-\sum_{i\in S}(m-a_i)
+              =\dim Z-1-\sum_{j\notin S}a_j .
+\]
+Only full support can cover a divisor. For full support the incidence
+is rational and irreducible. Over general marks it consists of an open
+in a projective kernel bundle, Grassmannians of spaces containing given
+lines, and graph parameters. All trivialize on dense opens. Its image
+closure can contain at most one divisor. This divisor is reduced, since
+(2) is of degree at most one in each frame entry and a repeated factor
+could only depend on the marks. Such factors were removed on page 2.
+
+\lead{Existence and recovery.}
+For \(d>1\), some divisor must survive on \(Z^f\). Otherwise the connected
+cover of \(B^f\) is finite \'etale, impossible because \(B\) is simply
+connected and a filling disk avoids complex codimension two. At a
+general smooth point of \(\Delta\), every reduced inverse component maps
+\'etale to it by generic separability. There are finitely many components.
+Delete all their bad images, singularities and intersections at once.
+Then every ramified lift has differential image \(T_b\Delta\), hence
+a unique projective relation. This gives a rational inverse to the
+relation parametrization. Pairing with the input velocities gives conormal components
+\(\lambda_i=v_i\otimes u_i:V/K_i\to K_i\). Its images span \(H\), so
+all ramified lifts give the same \(H\) and the same marks. This rational
+recovery makes \(\Delta\) birational to \(R\).
+
+At the lift, use coordinates along \(\Delta\) and a transverse parameter
+\(t\). The map is \((w,t)\mapsto(w,t^e u)\) with \(u\) a unit, so
+the Jacobian has order \(e-1\). Reducedness gives \(e=2\). This verifies
+the single transposition independently of the basis variation in the draft.
+
+\subt{A second way to exclude a missing input}
+Even before proving full support, spanning recovers \(H\) from the
+nonzero components. If \(\lambda_i=0\) generically, the tangent of
+\(\Delta\) contains the tangent of the whole \(i\)-th factor \(B_i\).
+Generic smoothness in characteristic zero shows the projection of
+\(\Delta\) away from \(B_i\) has codimension one. Hence \(\Delta\)
+equals the product of its projected image with \(B_i\), by dimension.
+The conormal and recovered \(H\) would then stay fixed as \(K_i\)
+varies generally. But \(h_i\leq m\) implies such a \(K_i\) misses \(H\).
+
+\folio{3. Does a moving point see the branch?}
+For \(a_i=m\) the plane \(K_i\) is a vector line. It is tempting to
+try to recover a solution by projection to its \(i\)-th mark. That mark
+is \(K_i\) for \emph{every} solution, so a degree-\(d\) fiber loses
+all separation when \(d>1\). Section 5 of the paper handles this correctly.
+
+\subt{First route. Restricting monodromy}
+Write \(T\) for the data of a pencil and one point on it, \(P\) for the
+pencil parameters, and \(e:T\to B\), \(\rho:T\to P\) for evaluation
+and projection. With a moving point, \(e\) has fiber \(\PP(V/K_i)\);
+\(\rho\) is a projective line bundle. The other inputs are part of \(P\).
+
+\lead{Meeting the branch.}The term \(\lambda_i\ne0\) on page 3 pairs
+nontrivially with a general tangent \(K_i\to V/K_i\). Every such nonzero
+direction is tangent to a pencil. Hence \(\rho:e^{-1}\Delta\to P\)
+has invertible differential at a general point. Its source is irreducible
+of dimension \(\dim P\), so it is dominant, proper and generically
+finite. It is finite \'etale of positive degree after shrinking \(P\).
+Any bad set of codimension at least two in \(B\) pulls back with the same
+codimension, hence cannot dominate \(P\). This proves the branch points
+on a general pencil are distinct, transverse and simple.
+
+\lead{Normality.}On the unbranched open the pulled-back group is still
+\(S_d\), by the lifting of loops through the connected fibers of \(e\).
+Here the unrestricted group follows from page 3 by the disk argument
+of Theorem A. Shrinking a smooth complex parameter space to a dense
+open preserves the image of its fundamental group. Over the good part
+of \(P\), the complement of the branch sections is locally a bundle of
+punctured spheres, by moving the punctures in disjoint disks. The image
+of the fiber group is normal by the homotopy sequence. Thus the restricted
+monodromy is normal in \(S_d\) and contains a transposition. It equals
+\(S_d\). Connectedness of the restricted \emph{solution} cover has not
+been assumed. Compare \source{math/0312375v2\#page=8}{Pirola--Schlesinger,
+Lemma 3.2 and Proposition 3.3}. Their lemma has an irreducibility
+hypothesis, which is why the bundle argument matters here.
+
+\lead{Potential confusion.}In the draft's derivative calculation a maximal
+index has \(U_i=Q^*\) and \(Xv_i=0\) for \(X\in\ker L\).
+The index used to move a frame vector must therefore be nonmaximal.
+The pencil test above moves \(K_i\) in the base and uses the \emph{left}
+relation. No variation of \(U_i\) is needed for that test.
+
+\subt{Second route. Checking the connected curve}
+Quotient by the span of the other prescribed points first. This span
+misses a general moving two-plane since the quotient still has dimension
+at least two. In the reduced data only \(i\) can be maximal. The marks
+have projection dimension \(r(T')=\min(|T'|(n-1),km+|T'|(k-1))\).
+For the partial cuts \(b_j=k-1+a_j-\delta_{ij}\), the difference is
+\[
+  r(T')-\sum_{j\in T'}b_j
+  =\min\left(\sum_{j\in T'}(m-a_j),\sum_{j\notin T'}a_j\right)
+      +{\bf1}_{i\in T'}>0
+\]
+for every nonempty \(T'\). This is exactly the strict hypothesis of
+\source{alg-geom/9503020v2\#page=4}{Debarre, Theorem 1.3(2a)} for the
+mark morphism. The partial curve is irreducible and the center is empty.
+Transitivity and the simple local monodromies suffice. For \(d=1\)
+the group is trivial and there is no branch on a general pencil.
+
+\folio{4. A separate proof by lifting a pencil}
+\lead{Claim.}The maximal-condition \emph{group} assertion follows from the
+nonmaximal curve proof alone, without any conormal calculation. The
+statement about simple branching still uses the local analysis.
+
+\subt{Constructing the specialization}
+Assume \(d>1\) and let \(a_i=m\). Quotienting by that one point gives
+a problem of degree \(d\) on \(\Gr(k-1,V')\) with \(\dim V'=n-1\).
+Indeed, for general inputs the other \(K_j\) project isomorphically,
+and any general tuple downstairs lifts by choosing graphs. Some remaining
+index \(r\) has \(a_r<m\), since all maximal conditions give degree one.
+
+Choose general fixed inputs \(K'_j\) downstairs for \(j\ne i,r\) and
+a general pencil \(A'\subset K'_r\subset M'\). Its group is \(S_d\)
+by the curve proof of Section 4 of the paper. This uses
+\source{alg-geom/9503020v2\#page=4}{Debarre's irreducibility theorem},
+the projection count of \source{2602.19563v2\#page=12}{Pratt, Sodomaco
+and Sturmfels, proof of Theorem 3.1}, and
+\source{math/0312375v2\#page=5}{classical uniform position for curves}.
+Choose \(K'_0\) in the pencil, \(z\in M'\setminus K'_0\) and a linear
+functional \(\phi:K'_0\to\CC\) with kernel \(A'\). Except at one parameter,
+the pencil is
+\[
+                 K'_r(t)=\{x+t\phi(x)z:x\in K'_0\}.
+\]
+In \(V=V'\oplus\CC v\) keep all inputs fixed except \(i\), setting
+\[
+ K_i(t)=\CC(v+tz),\qquad
+ K_r=\{x-\phi(x)v:x\in K'_0\},\qquad K_j=K'_j\ (j\ne i,r).
+\]
+The quotient map \(x+cv\mapsto x-ctz\) has kernel \(K_i(t)\). It
+identifies all the other inputs with exactly the desired ones, including
+\(K'_r(t)\). For each finite \(t\), every one of these restrictions
+is injective since \(z\notin K'_0\). The isomorphism on the locus of
+\(H\)'s containing \(K_i(t)\) carries the remaining determinantal ideals
+to the lower ones. Thus the transverse covers agree over the affine
+good parameters. Omitting infinity preserves the group.
+
+\subt{Why this special pencil proves a general statement}
+One special pencil is insufficient without a deformation argument.
+Choose finitely many based loops in its good affine parameters whose
+permutations generate \(S_d\). In a local trivialization of the pencil
+bundle, compactness keeps those loops inside the transverse open under
+small perturbations. The finite covering transports their permutations
+up to a common change of labels. Thus an analytic neighborhood has
+group \(S_d\).
+
+There is also a dense Zariski open of pencil parameters on which the
+group is constant up to conjugacy. Take the reduced complement of the
+transverse open in the universal family of parameter lines. A general
+line contains a good point by dominance of evaluation, so its bad set
+is finite. Discard nondominating components and shrink until the remaining
+reduced bad family is finite \'etale by properness and separability.
+The resulting punctured spheres form a locally trivial bundle over
+a connected open. Transport gives the assertion. This open meets the
+analytic neighborhood, proving the claim.
+
+\lead{Logical limit.}A branch loop in the special pencil could enclose
+several branch values after deformation. The permutation it realizes
+persists, but this alone gives no count of the ramification points over
+each individual value. That count comes from the simple Jacobian and
+conormal recovery on page 3.
+
+\folio{5. Exact tests in degree three}
+Take \(\Gr(3,8)\) with weights \((5,4,3,1,1,1)\). This problem tests
+both a moving prescribed point and a repeated factor in the full Jacobian.
+The two calculations below use \emph{different} paths.
+
+\subt{A moving prescribed point}
+Write \(V=\CC^2\oplus\CC^2\oplus\CC^3\oplus\CC\). The first input is
+the point \(p=(1,t)\) in block one. The second and third inputs are
+blocks two and three. Thus \(H\) is a direct sum of the line \(p\), a
+line \(w=(1,x)\) in block two, and a line \(u\) in block three. All
+coordinates are projective. Take the last three inputs as the kernels
+of the matrices \([B_j\mid I_3\mid 0]\), with
+\[
+\setlength{\arraycolsep}{3.2pt}
+ B_4=\begin{pmatrix}-1&-1&1&1\\0&0&0&1\\0&1&1&-1\end{pmatrix},
+\quad B_5=\begin{pmatrix}1&0&-1&1\\1&1&-1&-1\\0&-1&-1&-1\end{pmatrix},
+\quad B_6=\begin{pmatrix}1&0&-1&1\\1&0&-1&0\\0&1&-1&1\end{pmatrix}.
+\]
+If \(B_j=[a\ b\ c\ e]\), its condition is the row
+\(((a+tb)\times(c+xe))^t u=0\). The three rows give a matrix with
+determinant
+\begin{align*}
+ F={}&(t^3-2t^2+4t+3)x^3+(t^3-2t^2-5t-4)x^2\\
+     &+(-4t^3-5t^2+2t+1)x+2t^3-t^2-t .
+\end{align*}
+The accompanying exact check proves the homogenized \((3,3)\) curve is
+smooth in all four charts. It is irreducible, since any nontrivial
+splitting of this bidegree into effective components forces a positive
+intersection between some pair. The matrix has rank two everywhere
+on the curve, since rank at most one would kill every first derivative
+of its determinant. Solving for \(u\) therefore identifies the incidence
+scheme with the curve.
+
+The binary \(x\)-discriminant \(D(t)\) has degree 12, leading coefficient
+12, and \(\gcd(D,D')=1\) over \(\mathbf Q\). Independently,
+\(\operatorname{Res}(D,D')\equiv1\pmod 7\).
+Thus infinity is unbranched and there are twelve simple branch values.
+A connected cubic with a transposition has group \(S_3\). The Pieri
+rule gives \((d,N_1,R_{12},R_{13})=(3,12,3,6)\) in Proposition 7.1,
+also yielding \(5(3)-2(12)+3(3)+2(6)=12\).
+
+\subt{A transverse path through the exceptional divisor}
+In \(H=\CC^3\) take the six marks \(e_1,e_2,(1,1,h),(1,2,1),(1,3,4),
+(1,5,6)\). Only the first triple becomes dependent at zero. For the
+fifteen frame columns of (2), use \((1,r,r^2,r^3,r^4)^t\) for
+\(r=0,\ldots,14\), in successive blocks of the indicated weights. The
+rank at zero is 13 and the determinant is
+\[
+                 -2006581248\,h^2(155h-36).
+\]
+The order two agrees with \(5-(1+1+1)=2\) in (1). Its image under \(f\) has
+codimension at least two in the base.
+
+\subt{Reproduction}
+Run \texttt{python verify\_branch.py} with SymPy and assertions enabled.
+The check reconstructs the three rows from \(8\times8\) incidence
+determinants up to constant factors. It verifies that
+\((F,F_x,F_t)\) is the unit ideal in the local coordinates of each chart.
+The binary cubic discriminant is computed by two formulas, including
+a check at infinity. The last determinant is also checked at five
+integers by direct elimination, enough for a polynomial of degree at
+most three. The exact transcript is in \texttt{exact\_checks.txt}.
+\end{document}
