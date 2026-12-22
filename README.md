@@ -1,5 +1,7 @@
 # Schubert monodromy
 
+[![Verify Lean](https://github.com/sean-rogers-t/schubert-monodromy/actions/workflows/lean.yml/badge.svg?branch=main&event=push)](https://github.com/sean-rogers-t/schubert-monodromy/actions/workflows/lean.yml)
+
 **How much of a Schubert problem has to move to permute all its solutions?**
 For special Schubert problems on complex Grassmannians, one input suffices.
 Choose any input, fix the others generally, and move the chosen one along a
@@ -175,12 +177,27 @@ import Gap
 
 ## Build and verify
 
+### Automated checks
+
+[Verify Lean](https://github.com/sean-rogers-t/schubert-monodromy/actions/workflows/lean.yml)
+runs on pushes to `main` and pull requests targeting `main`. Use **Run workflow**
+on that page for a manual check. The [workflow](.github/workflows/lean.yml)
+builds both libraries from source with the pinned toolchain, checks the
+declared theorem dependencies, and replays the proof terms for every library
+module. It also checks the public guides and the pencil example, then compares
+the Lean evaluator with an independent inverse Pieri calculation.
+
+The live checks use the sources in the commit under test. The archived
+verification record below describes the original snapshot.
+
+### Local verification
+
 Use Git and Elan. On Windows, choose a short checkout path and run the checks
 sequentially to limit memory use. The [toolchain](lean-toolchain) and [Mathlib dependency](lake-manifest.json)
 are pinned to version 4.37.1. Run these commands from the repository root.
 
 ```sh
-lake exe cache get
+lake exe cache get Gap.lean
 lake build
 lake env lean Guide.lean
 lake env lean GenusGuide.lean

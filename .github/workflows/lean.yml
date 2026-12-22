@@ -1,0 +1,74 @@
+name: Verify Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-lean-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, audit and replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Elan and the pinned Lean toolchain
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --show-error --silent --location --retry 4 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            -o elan.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum --check
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd "$GITHUB_WORKSPACE"
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Fetch Mathlib imports of the full library
+        run: |
+          lake exe cache get Gap.lean
+          git diff --exit-code -- lean-toolchain lake-manifest.json lakefile.toml
+          df -h .
+
+      - name: Build Schubert and Gap from source
+        env:
+          LEAN_NUM_THREADS: "3"
+        run: lake build
+
+      # The verifier checks that the build is current, audits theorem dependencies,
+      # checks six example values, and compares the replay with the module list.
+      - name: Audit dependencies and replay every library module
+        shell: pwsh
+        run: ./VerifyGenus.ps1
+
+      - name: Check the public statements and pencil example
+        shell: bash
+        run: |
+          for source in Guide.lean Audit.lean PencilExample.lean; do
+            echo "Checking $source"
+            lake env lean "$source" > "$RUNNER_TEMP/$source.log" || {
+              cat "$RUNNER_TEMP/$source.log"
+              exit 1
+            }
+          done
+          cat "$RUNNER_TEMP/PencilExample.lean.log"
+
+      - name: Compare Lean with independent inverse Pieri calculations
+        run: lake env python3 -B checks/branch_cross.py
