@@ -43,7 +43,7 @@ jobs:
 
       - name: Fetch Mathlib imports of the full library
         run: |
-          lake exe cache get Gap.lean
+          lake exe cache get Gap.lean ThreeGlobal.lean
           git diff --exit-code -- lean-toolchain lake-manifest.json lakefile.toml
           df -h .
 
@@ -69,6 +69,9 @@ jobs:
             }
           done
           cat "$RUNNER_TEMP/PencilExample.lean.log"
+
+      - name: Rebuild the flag incidence proofs, audit dependencies and replay
+        run: lake env python3 -B checks/verify_three_global.py
 
       - name: Compare Lean with independent inverse Pieri calculations
         run: lake env python3 -B checks/branch_cross.py

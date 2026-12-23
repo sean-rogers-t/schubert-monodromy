@@ -18,6 +18,8 @@ of the problem $(2,1,1,1,1)$ on $\operatorname{Gr}(3,5)$.
 
 [Lean proofs of both rows](PencilExample.lean) · [Explicit discriminants](docs/BranchPair.md) · [Compute the numbers](#reproduce-the-example)
 
+A second development treats [arbitrary partitions on Grassmannians of planes of dimension at most three](#arbitrary-partitions-in-dimension-at-most-three). It follows the Galois action on the universal incidence scheme over the open flag charts.
+
 ## The problem
 
 Let $k,m\ge 1$, let $V=\mathbb C^{k+m}$ and choose an ordered list
@@ -116,7 +118,7 @@ parts of the list.
 The main theorems take the numerical hypotheses above. The proofs establish
 the geometric generality conditions, including the order in which the fixed
 inputs and moving flag are chosen. The monodromy action is on the actual
-solution subspaces. Import `Gap` to access the entire library.
+solution subspaces. Import `Gap` for the special Schubert and pencil results.
 
 | Statement | Lean declaration in `Schubert.Special` |
 | --- | --- |
@@ -138,6 +140,29 @@ The papers contain additional arguments, including an alternative curve proof
 and the reduction of general projective-line problems to special conditions.
 The table identifies the formal endpoints. It does not claim a formal
 translation of every argument in the papers.
+
+### Arbitrary partitions in dimension at most three
+
+For a positive-degree problem on $\operatorname{Gr}(k,n)$ with $k\leq 3$ in
+characteristic zero, use independent full flags and allow any partitions
+in the rectangle of total size $k(n-k)$. The [incidence proof](ThreeBridge.md)
+uses the unmarked determinantal scheme on the product of the flag big cells.
+
+* [The two actions agree](ThreeBridge/SchemeAction.lean). Galois acts transitively
+  on the [geometric generic solution planes](ThreeGlobal/Free.lean).
+* [At a height-one point](ThreeGlobal/Reduced.lean), the count of distinct planes
+  drops by exactly one if the geometric fiber is nonreduced. Otherwise it stays
+  constant. [Every divisorial inertia element](ThreeGlobal/Every.lean) acts as
+  the identity or one transposition.
+* [Full symmetry](ThreeGlobal.lean) is conditional in Lean on a fixed-field
+  statement about the rational function field of the flag chart. The
+  [mathematical argument](ThreeInertiaReview.md) for algebraically closed
+  constants remains outside Lean. [In prime degree](ThreeGlobal/Symmetry.lean)
+  a single nonreduced divisorial fiber suffices.
+
+These statements concern the universal flag family. The pencil theorems
+above concern single-row conditions. See the [independent review](ThreeFinalReview.md)
+and [checked signatures](three-global-evidence/statements.txt).
 
 ## Papers and proof guides
 
@@ -184,7 +209,7 @@ runs on pushes to `main` and pull requests targeting `main`. Use **Run workflow*
 on that page for a manual check. The [workflow](.github/workflows/lean.yml)
 builds both libraries from source with the pinned toolchain, checks the
 declared theorem dependencies, and replays the proof terms for every library
-module. It also checks the public guides and the pencil example, then compares
+module. It also runs the [full flag-cell verifier](checks/verify_three_global.py), checks the public guides and the pencil example, then compares
 the Lean evaluator with an independent inverse Pieri calculation.
 
 The live checks use the sources in the commit under test. The archived
@@ -197,14 +222,20 @@ sequentially to limit memory use. The [toolchain](lean-toolchain) and [Mathlib d
 are pinned to version 4.37.1. Run these commands from the repository root.
 
 ```sh
-lake exe cache get Gap.lean
+lake exe cache get Gap.lean ThreeGlobal.lean
 lake build
 lake env lean Guide.lean
 lake env lean GenusGuide.lean
 lake env lean PencilExample.lean
 lake env lean checks/AllDependencies.lean
 lake env lean --run checks/ReplayProject.lean Gap
+lake env python -B checks/verify_three_global.py
 ```
+
+The [flag-cell verification](three-global-evidence/verification.txt) covers
+259 modules, including dependencies shared with the earlier library. It
+checked 2,793 theorem declarations and replayed 3,669 constant entries.
+The two module counts overlap.
 
 The [verification record](verification-genus.txt) covers **914 library modules**.
 The [kernel replay](verification-genus/replay.txt) checked **9,402 constant entries**.

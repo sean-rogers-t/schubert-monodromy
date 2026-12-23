@@ -1,0 +1,7 @@
+Python 3.11.7 SymPy 1.12
+Gr(3,5) with roots [2, 3] has 2 eigenlines, 8 tested minors, gcd (t - 3)*(t - 2).
+Gr(3,5) with roots [2, 2] has 1 eigenlines, 8 tested minors, gcd (t - 2)**2.
+Gr(3,7) with roots [2, 3, 4] has 3 eigenlines, 36 tested minors, gcd (t - 4)*(t - 3)*(t - 2).
+Gr(3,7) with roots [2, 2, 3] has 2 eigenlines, 36 tested minors, gcd (t - 3)*(t - 2)**2.
+Gr(3,9) with roots [2, 3, 4, 5] has 4 eigenlines, 96 tested minors, gcd (t - 5)*(t - 4)*(t - 3)*(t - 2).
+Gr(3,9) with roots [2, 2, 3, 4] has 3 eigenlines, 96 tested minors, gcd (t - 4)*(t - 3)*(t - 2)**2.

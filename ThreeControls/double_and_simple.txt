@@ -1,0 +1,11 @@
+Python 3.11.7 SymPy 1.12
+Rows of the plane matrix are ordered L, A1,A2,A3, B1,B2,B3.
+Invert 4-s by u. Use all 36 maximal minors for the five inputs.
+pivot 1 special ideal matches, basis size 12
+pivot 1 family ideal matches, basis size 13
+ramified chart eliminates to y^2=s, with y=g21=g52
+pivot 3 special ideal matches, basis size 12
+pivot 3 family ideal matches, basis size 13
+ordinary chart eliminates to a single copy of the base
+All solutions have x or z nonzero. The two graph charts are disjoint on the localized base.
+Full fiber at s=0 gives lengths 2 and 1. One transposition fixes a third solution.
