@@ -20,6 +20,13 @@ of the problem $(2,1,1,1,1)$ on $\operatorname{Gr}(3,5)$.
 
 A second development treats [arbitrary partitions on Grassmannians of planes of dimension at most three](#arbitrary-partitions-in-dimension-at-most-three). It follows the Galois action on the universal incidence scheme over the open flag charts.
 
+**How we work.** Sean Rogers sets the questions and directs the research.
+OpenAI Codex agents propose proofs, try to break them, and formalize statements
+in Lean. Two reusable skills guide that work. `$research-team` separates the
+proof, referee and verification roles. `$research-loop` tracks which implication
+to tackle next. [See how a counterexample sharpens the pencil statement](RESEARCH_METHOD.md)
+or go straight to [what Lean verifies](#what-lean-verifies).
+
 ## The problem
 
 Let $k,m\ge 1$, let $V=\mathbb C^{k+m}$ and choose an ordered list
@@ -77,7 +84,7 @@ established an alternating-group lower bound for problems of lines, and
 transitivity for special Schubert problems. The [monodromy manuscript](papers/monodromy/schubert-monodromy-pencils.pdf)
 explains how the geometry of the branch divisor supplies transpositions.
 
-## A formula for every pencil
+## A formula for a general pencil in each input
 
 Let $Y_i$ be the curve of pairs consisting of a pencil member and a solution
 $H$. Write $g_i$ for its genus and $B_i$ for the number of distinct branch
@@ -133,8 +140,8 @@ solution subspaces. Import `Gap` for the special Schubert and pencil results.
 and [identifies it with the solution count](Schubert/SpecialDegree.lean).
 The genus is the complex dimension of holomorphic one-forms, with a separate
 Euler characteristic calculation. A general comparison with geometric Chow
-rings or algebraic sheaf cohomology lies outside these proofs. So do arbitrary
-partitions, nongeneral pencils, and positive characteristic.
+rings or algebraic sheaf cohomology lies outside these proofs. The pencil
+theorems cover single-row conditions and general pencils over $\mathbb C$.
 
 The papers contain additional arguments, including an alternative curve proof
 and the reduction of general projective-line problems to special conditions.
@@ -173,10 +180,10 @@ and [checked signatures](three-global-evidence/statements.txt).
 | Internal review of the branch and pencil arguments | [PDF](papers/branch-review/schubert-branch-review.pdf) · [LaTeX](papers/branch-review/schubert-branch-review.tex) | [Exact checks](papers/branch-review/README.md) |
 
 These are research drafts and internal checks. The December 19 manuscript
-describes the earlier permutation lemmas. The formalization has since grown
-to include the geometric theorems above. OpenAI Codex contributed to the
-research, writing and Lean development. External peer review and priority
-are separate questions.
+and its branch review describe the formalization at that date. The current
+library also proves the geometric theorems listed above. OpenAI Codex
+contributed to the research, writing and Lean development. External peer
+review and priority are separate questions.
 
 ## Reproduce the example
 
