@@ -1,0 +1,178 @@
+ThreePlane.Bridge.scheme_monodromy {K L ι : Type} [Field K] [Field L] [Algebra K L] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  {x : ↑(Frame.strictIndices ι n) → L} [CharZero K] [Fintype ι] (shape : Frame.Shape a n m)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P) (ht : (MvPolynomial.aeval x).ker.height = 1)
+  (hk : k ≤ 3) [IsAlgClosed L]
+  (hb :
+    Branch (schubertMap K n m a) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x).toRingHom))) :
+  Cover.HasSwap (incidenceAction K n m a) ∧
+    (Cover.Twice (incidenceAction K n m a) → Function.Surjective ⇑(incidenceAction K n m a))
+ThreePlane.Bridge.incidence_equivariant {ι : Type} {k n m : ℕ} (K : Type) [Field K] (a : ι → Fin k → ℕ) (hn : n = k + m)
+  (σ : Gal(AlgebraicClosure (Frame.CellField K ι n)/Frame.CellField K ι n))
+  (y : GeoPoints (schubertMap K n m a) (AlgebraicClosure (Frame.CellField K ι n))) :
+  (fieldLifts ⋯ hn) (((incidenceAction K n m a) σ) y) = ((Frame.geometricAction K n m a) σ) ((fieldLifts ⋯ hn) y)
+ThreePlane.Bridge.incidence_transitive {K L ι : Type} [Field K] [Field L] [Algebra K L] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  {x : ↑(Frame.strictIndices ι n) → L} [CharZero K] [Fintype ι] (shape : Frame.Shape a n m)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P) (ht : (MvPolynomial.aeval x).ker.height = 1)
+  (hk : k ≤ 3) (u v : GeoPoints (schubertMap K n m a) (AlgebraicClosure (Frame.CellField K ι n))) :
+  ∃ σ, ((incidenceAction K n m a) σ) u = v
+ThreePlane.Bridge.incidence_monodromy {K L ι : Type} [Field K] [Field L] [Algebra K L] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  {x : ↑(Frame.strictIndices ι n) → L} [CharZero K] [Fintype ι] (shape : Frame.Shape a n m)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P) (ht : (MvPolynomial.aeval x).ker.height = 1)
+  [IsAlgClosed L] (hk : k ≤ 3)
+  (hb :
+    Branch (schubertMap K n m a) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x).toRingHom))) :
+  Cover.HasSwap (Frame.geometricAction K n m a) ∧
+    (Cover.Twice (Frame.geometricAction K n m a) → Function.Surjective ⇑(Frame.geometricAction K n m a))
+ThreePlane.Bridge.monodromy_of_drop {K L ι : Type} [Field K] [Field L] [Algebra K L] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  {x : ↑(Frame.strictIndices ι n) → L} [CharZero K] [Fintype ι] (shape : Frame.Shape a n m)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P) (ht : (MvPolynomial.aeval x).ker.height = 1)
+  [IsAlgClosed L] (hk : k ≤ 3)
+  (hd :
+    Nat.card ↑(Frame.solutions (Frame.cellFrame (Frame.cellOver L x)) a m) <
+      Nat.card ↑(Frame.solutions (Frame.geometricCell K ι n) a m)) :
+  Cover.HasSwap (Frame.geometricAction K n m a) ∧
+    (Cover.Twice (Frame.geometricAction K n m a) → Function.Surjective ⇑(Frame.geometricAction K n m a))
+ThreePlane.Bridge.incidence_count {K L ι : Type} [Field K] [Field L] [Algebra K L] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  {x : ↑(Frame.strictIndices ι n) → L} [CharZero K] [Fintype ι] (shape : Frame.Shape a n m)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P) (ht : (MvPolynomial.aeval x).ker.height = 1)
+  [IsAlgClosed L] (hk : k ≤ 3) :
+  Nat.card ↑(Frame.solutions (Frame.geometricCell K ι n) a m) =
+    Nat.card ↑(Frame.solutions (Frame.cellFrame (Frame.cellOver L x)) a m) +
+      if
+          Branch (schubertMap K n m a)
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x).toRingHom)) then
+        1
+      else 0
+ThreePlane.Bridge.incidence_branch_iff {K L ι : Type} [Field K] [Field L] [Algebra K L] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  {x : ↑(Frame.strictIndices ι n) → L} [CharZero K] [Fintype ι] (shape : Frame.Shape a n m)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P) (ht : (MvPolynomial.aeval x).ker.height = 1)
+  [IsAlgClosed L] (hk : k ≤ 3) :
+  Branch (schubertMap K n m a) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x).toRingHom)) ↔
+    Nat.card ↑(Frame.solutions (Frame.cellFrame (Frame.cellOver L x)) a m) <
+      Nat.card ↑(Frame.solutions (Frame.geometricCell K ι n) a m)
+ThreePlane.Bridge.geometric_cell_finite {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] (K : Type) [Field K]
+  [CharZero K] (shape : Frame.Shape a n m) :
+  Finite ↑(Frame.solutions (Frame.geometricCell K ι n) a m) ∧
+    ¬Branch (schubertMap K n m a)
+        (AlgebraicGeometry.Spec.map
+          (CommRingCat.ofHom (algebraMap (CellRing K ι n) (AlgebraicClosure (Frame.CellField K ι n)))))
+ThreePlane.Bridge.incidence_finite_flat {K ι : Type} [Field K] [CharZero K] [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ}
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (b : ↥(AlgebraicGeometry.Spec ↧(CellRing K ι n))) (ht : b.asIdeal.height = 1) :
+  AlgebraicGeometry.IsIntegral
+      (CategoryTheory.Limits.pullback (schubertMap K n m a)
+        ((AlgebraicGeometry.Spec ↧(CellRing K ι n)).fromSpecStalk b)) ∧
+    AlgebraicGeometry.IsFinite
+        (CategoryTheory.Limits.pullback.snd (schubertMap K n m a)
+          ((AlgebraicGeometry.Spec ↧(CellRing K ι n)).fromSpecStalk b)) ∧
+      AlgebraicGeometry.Flat
+        (CategoryTheory.Limits.pullback.snd (schubertMap K n m a)
+          ((AlgebraicGeometry.Spec ↧(CellRing K ι n)).fromSpecStalk b))
+ThreePlane.Bridge.incidence_normal_trait {K ι : Type} [Field K] [CharZero K] [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ}
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (b : ↥(AlgebraicGeometry.Spec ↧(CellRing K ι n))) (ht : b.asIdeal.height = 1) :
+  ∃ S x x_1,
+    Module.Finite (Trait.Ring b) S ∧
+      Module.Free (Trait.Ring b) S ∧
+        IsDomain S ∧ IsIntegrallyClosed S ∧ Nonempty (Trait.Chart (schubertMap K n m a) b S)
+ThreePlane.Bridge.incidence_normal_over {K ι : Type} [Field K] [CharZero K] [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ}
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (b : ↥(AlgebraicGeometry.Spec ↧(CellRing K ι n))) (ht : b.asIdeal.height = 1) (z : ↥(SchubertIncidence K n m a))
+  (hz : (schubertMap K n m a) z = b) : IsIntegrallyClosed ↑((SchubertIncidence K n m a).presheaf.stalk z)
+ThreePlane.Bridge.incidence_domain_over {K ι : Type} [Field K] [CharZero K] [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ}
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (b : ↥(AlgebraicGeometry.Spec ↧(CellRing K ι n))) (ht : b.asIdeal.height = 1) (z : ↥(SchubertIncidence K n m a))
+  (hz : (schubertMap K n m a) z = b) : IsDomain ↑((SchubertIncidence K n m a).presheaf.stalk z)
+ThreePlane.Bridge.schubert_parametrized {K ι : Type} [Field K] {k n m : ℕ} {a : ι → Fin k → ℕ} [CharZero K] [Fintype ι]
+  (shape : Frame.Shape a n m) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (b : ↥(AlgebraicGeometry.Spec ↧(CellRing K ι n))) (ht : b.asIdeal.height = 1) : Parametrized (schubertMap K n m a) b
+ThreePlane.Bridge.packed_frame_height_one.{u_1, u_3, u_4} {A : Type u_1} {K : Type u_3} {ι : Type u_4} [CommRing A]
+  [Field K] {n k m : ℕ} {P : Schubert.Descent.Plane A (Fin n) (Fin 0) m} {v : CellRing K ι n →+* A} {a : ι → Fin k → ℕ}
+  [IsLocalRing A] [CharZero K] [Fintype ι] (shape : Frame.Shape a n m) (hk : k ≤ n)
+  (ht : ((IsLocalRing.residue A).comp v).ker.height = 1)
+  (h : RowCuts (baseRows (universalRows K n a m) v) (Grass.raw P)) :
+  ∃ T B S,
+    IsUnit T ∧
+      (frontCols hk T).mulVecLin.range = Grass.raw P ∧
+        (∀ (i : ι), IsUnit (B i)) ∧
+          (∀ (i : ι), IsUnit (S i)) ∧
+            (∀ (i : ι), SparseAt (prescribedPivots m (a i)) (frontCols hk (S i))) ∧
+              ∀ (i : ι), cellMatrix (⇑v ∘ cellParameters K ι n) i = T * padBlock hk (B i) * (S i)⁻¹
+ThreePlane.Bridge.exists_lower {D : Type} [CommRing D] {n : ℕ} (Z : Matrix (Fin n) (Fin n) D) (_hZ : IsUnit Z)
+  (h :
+    ∀ (d : D),
+      (∀ (A : Type) [inst : CommRing A] (f : D →+* A),
+          (f.mapMatrix Z).IsLowerTriangular → (∀ (i : Fin n), f.mapMatrix Z i i = 1) → IsUnit (f d)) →
+        IsUnit d) :
+  ∃ L,
+    L.IsLowerTriangular ∧
+      (∀ (i : Fin n), L i i = 1) ∧
+        (L.adjugate * Z).IsUpperTriangular ∧
+          ∀ (A : Type) [inst : CommRing A] (f : D →+* A),
+            (f.mapMatrix Z).IsLowerTriangular → (∀ (i : Fin n), f.mapMatrix Z i i = 1) → f.mapMatrix L = f.mapMatrix Z
+ThreePlane.Bridge.detector {K σ : Type} [Field K]
+  (T : (A : Type) → [inst : CommRing A] → (MvPolynomial σ K →+* A) → Prop)
+  (hne : ∃ A x, ∃ (_ : Nontrivial A), ∃ v, T A v) :
+  ∃ D x,
+    ∃ (_ : IsDomain D) (_ : IsIntegrallyClosed D),
+      ∃ j,
+        (∀ (A : Type) [inst : CommRing A] (v : MvPolynomial σ K →+* A), T A v → ∃ f, f.comp j = v) ∧
+          ∀ (d : D), (∀ (A : Type) [inst : CommRing A] (f : D →+* A), T A (f.comp j) → IsUnit (f d)) → IsUnit d
+ThreePlane.Bridge.equations_map.{u_2, u_3, u_4} {A : Type u_2} {B : Type u_3} {ι : Type u_4} [CommRing A] [CommRing B]
+  {k n : ℕ} (M : ArrayRows ι k n A) (g : A →+* B) (W : Submodule A (Fin n → A)) :
+  Ideal.map g (equations M W) = equations (baseRows M g) (Submodule.span B ((fun v => ⇑g ∘ v) '' ↑W))
+ThreePlane.Bridge.allLifts {R L ι : Type} [CommRing R] [Field L] {n k m : ℕ} {M : ArrayRows ι k n R}
+  {g : ι → Frame L (Fin n)} {a : ι → Fin k → ℕ} {y : AlgebraicGeometry.Spec ↧L ⟶ AlgebraicGeometry.Spec ↧R}
+  [IsAlgClosed L] (hy : AtFlags M y g a m) (hn : n = k + m) (A : Type) [CommRing A] [Algebra L A]
+  [Algebra.FiniteType L A] : Trait.FiberLift (projection M m) y A ≃ Ambient g a m A
+ThreePlane.Bridge.allLifts_natural {R A B L ι : Type} [CommRing R] [CommRing A] [CommRing B] [Field L] {n k m : ℕ}
+  {M : ArrayRows ι k n R} {g : ι → Frame L (Fin n)} {a : ι → Fin k → ℕ}
+  {y : AlgebraicGeometry.Spec ↧L ⟶ AlgebraicGeometry.Spec ↧R} (hy : AtFlags M y g a m) [IsAlgClosed L] (hn : n = k + m)
+  [Algebra L A] [Algebra.FiniteType L A] [Algebra L B] [Algebra.FiniteType L B]
+  (x : Trait.FiberLift (projection M m) y A) (t : A →ₐ[L] B) :
+  ↑((allLifts hy hn B) (Trait.FiberLift.map t x)) = Submodule.span B ((fun v => ⇑t ∘ v) '' ↑↑((allLifts hy hn A) x))
+ThreePlane.Bridge.exists_graph_for_fiber {R L ι : Type} [CommRing R] [Field L] [IsAlgClosed L] {k n m : ℕ}
+  {M : ArrayRows ι k n R} {a : ι → Fin k → ℕ} {g : ι → Frame L (Fin n)}
+  {y : AlgebraicGeometry.Spec ↧L ⟶ AlgebraicGeometry.Spec ↧R} {H : Submodule L (Fin n → L)} (hy : AtFlags M y g a m)
+  (hn : n = k + m) (h : Frame.Solution g a m H) (fin : (Frame.solutions g a m).Finite) :
+  ∃ p e,
+    ∀ {A B : Type} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : Algebra L A] [inst_3 : Algebra L B]
+      [inst_4 : Algebra.FiniteType L A] [inst_5 : Algebra.FiniteType L B] (x : Frame.Solution.ringAt p g a m →ₐ[L] A)
+      (t : A →ₐ[L] B), (e B) (t.comp x) = Trait.FiberLift.map t ((e A) x)
+ThreePlane.Bridge.fullAlgebra {R L ι : Type} [CommRing R] [Field L] [IsAlgClosed L] {k n m : ℕ} {M : ArrayRows ι k n R}
+  {a : ι → Fin k → ℕ} {g : ι → Frame L (Fin n)} {y : AlgebraicGeometry.Spec ↧L ⟶ AlgebraicGeometry.Spec ↧R}
+  {H : Submodule L (Fin n → L)} {B : Type} [CommRing B] [Algebra L B] [Algebra.FiniteType L B] (hy : AtFlags M y g a m)
+  (hn : n = k + m) (h : Frame.Solution g a m H) (p : Affine.Retraction H)
+  (hl : ∀ P ∈ Frame.solutions g a m, Disjoint P (LinearMap.ker p.p)) (T : FiberAlgebra M m y B) :
+  Frame.Solution.ringAt p g a m ≃ₐ[L] B
+ThreePlane.Bridge.branch_iff.{u_1} {R L ι : Type} [CommRing R] [Field L] [IsAlgClosed L] {k n m : ℕ}
+  {M : ArrayRows ι k n R} {a : ι → Fin k → ℕ} {g : ι → Frame L (Fin n)}
+  {y : AlgebraicGeometry.Spec ↧L ⟶ AlgebraicGeometry.Spec ↧R} {K : Type u_1} [Field K] [CharZero K] [Algebra K L]
+  [Fintype ι] (hy : AtFlags M y g a m) (shape : Frame.Shape a n m) (d : Frame.Divisorial K g)
+  (fin : (Frame.solutions g a m).Finite) :
+  Branch (projection M m) y ↔ ∃ P, Frame.Solution g a m P ∧ Critical P (Frame.steps g a m)
+ThreePlane.Trait.isFinite_stalk_of_finite_lifts.{u} {X Y : AlgebraicGeometry.Scheme} {L : Type u} [Field L]
+  [IsAlgClosed L] (f : X ⟶ Y) [AlgebraicGeometry.IsProper f] (b : ↥Y) [Algebra (↑(Y.presheaf.stalk b)) L]
+  [IsLocalHom (algebraMap (↑(Y.presheaf.stalk b)) L)]
+  (h :
+    Finite
+      { x //
+        CategoryTheory.CategoryStruct.comp x f =
+          CategoryTheory.CategoryStruct.comp
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (↑(Y.presheaf.stalk b)) L)))
+            (Y.fromSpecStalk b) }) :
+  AlgebraicGeometry.IsFinite (CategoryTheory.Limits.pullback.snd f (Y.fromSpecStalk b))
+ThreePlane.Bridge.genericPlanes_natural {R ι : Type} [CommRing R] {k n m : ℕ} {M : ArrayRows ι k n R}
+  {a : ι → Fin k → ℕ} {S : Type} [CommRing S] {b : ↥(AlgebraicGeometry.Spec ↧R)} [Algebra (Trait.Ring b) S] {E F : Type}
+  [Field F] [Field E] [Algebra (Trait.Ring b) F] [Algebra (Trait.Ring b) E] [Algebra F E]
+  [IsScalarTower (Trait.Ring b) F E] [IsAlgClosed E] {g₀ : ι → Frame E (Fin n)} (C : Trait.Chart (projection M m) b S)
+  (hg : AtFlags M (Trait.point b E) g₀ a m) (hn : n = k + m) : Frame.NaturalPlanes F (genericPlanes C hg hn)
+'ThreePlane.Bridge.scheme_monodromy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Bridge.incidence_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Bridge.incidence_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Bridge.incidence_monodromy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Bridge.incidence_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Bridge.incidence_branch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Bridge.schubert_parametrized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Bridge.incidence_finite_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Bridge.incidence_normal_trait' depends on axioms: [propext, Classical.choice, Quot.sound]
