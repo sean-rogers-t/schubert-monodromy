@@ -1,8 +1,8 @@
 # From Schubert incidence to Galois monodromy
 
-**Lean 4.37.1 · 22 December 2026 · Session report**
+**Lean 4.37.1 · Updated 25 December 2026**
 
-The comparison between incidence points and planes is now a theorem about the closed Schubert scheme. The formal argument also proves transitivity, controls every divisorial inertia permutation for $k\leq 3$, and reduces full symmetry to a single statement about a rational function field. That last field statement has a written mathematical proof and remains a hypothesis in Lean.
+The comparison between incidence points and planes is a theorem about the closed Schubert scheme. The formal argument proves transitivity, controls every divisorial inertia permutation for $k\leq 3$, and reduces full symmetry to [a test at infinity](ThreeInfinity.md). The affine derivative theorem and the descent implication are checked. Constructing the scaling data remains outside Lean.
 
 Start with the [final Lean statement](ThreeGlobal.lean), the [printed signatures and dependency checks](three-global-evidence/statements.txt) and the [kernel replay](three-global-evidence/verification.txt). The [independent incidence review](ThreeFinalReview.md) and [independent inertia review](ThreeInertiaReview.md) check the interpretation of the formal statements. These are internal reviews.
 
@@ -58,7 +58,7 @@ $$
 
 Let $\mathcal I$ be the union of the absolute inertia groups at the height-one primes of $R$, using every prolongation. [Definition](ThreeGlobal/Definition.lean) requires equality after reduction on **all** integral elements. Merely preserving the prime would allow the larger decomposition group.
 
-The [last theorem](ThreeGlobal.lean), `ThreePlane.Place.symmetric_of_fixed_field`, needs the following field assertion.
+The [fixed-field reduction](ThreeGlobal.lean), `ThreePlane.Place.symmetric_of_fixed_field`, needs the following field assertion.
 $$
 \forall z\in E,\quad
   (\forall \sigma\in\mathcal I,\ \sigma z=z)\ \Longrightarrow\ z\in F.
@@ -69,11 +69,13 @@ $$
 
 The [inertia review](ThreeInertiaReview.md) gives an alternative algebraic argument by induction on variables and explains the lifting of finite inertia. The fixed-field assertion fails in general over nonclosed constants. Inertia fixes algebraic constants, for example $\sqrt 2$ over $\mathbb Q$. The formal theorem correctly keeps the assertion explicit.
 
-**Next Lean target.** Prove the one-variable lemma in that review. For any characteristic-zero field $k$, a finite Galois extension of $k(t)$ unramified at every finite prime of $k[t]$ is $k'(t)$ for a finite constant extension. The unrestricted constant field in this lemma is essential for induction. This would advance one proof for all flag problems above. The current verification does not cover an arbitrary $k\ge4$, a one-input pencil, a topological comparison theorem, or global flag-scheme gluing.
+**December 25 advance.** [Absolute](ThreeGlobal/Absolute.lean) proves the lifting statement using a fixed reduction. [Trace](ThreeGlobal/Trace.lean) eliminates the other embeddings by squared differences. [Reassemble](ThreeGlobal/Reassemble.lean) and [AffineDerivative](ThreeGlobal/AffineDerivative.lean) give integrality and inertia-fixity of all iterated coordinate derivatives. [Descent](ThreeGlobal/Descent.lean) shows that a uniform length bound for the nonvanishing words on each element forces descent over algebraically closed constants. Together these give `symmetric_of_infinity` with [one explicit hypothesis](ThreeGlobal/Infinity.lean).
+
+**Next Lean target.** Prove that a derivation preserving a characteristic-zero discrete valuation ring and killing a uniformizer preserves its integral closure in a finite extension with residue characteristic zero. Then complete the [scaling construction](ThreeInfinity.md) that treats all variables together. The three-plane argument concerns the universal family. It does not cover arbitrary partitions in higher rank, pencils for arbitrary partitions, or a comparison with topological monodromy.
 
 ## Checks and reproduction
 
-The first run rebuilt the [248-module comparison](three-bridge-evidence/verification.txt) in an empty project object directory. The [extended verification](three-global-evidence/verification.txt) checked those source hashes, reused that clean output, compiled 11 further modules and replayed all **259 modules** in a kernel environment containing only external imports. Lean inspected 2,793 theorem declarations and replayed 3,669 constant entries. These totals include dependencies and auxiliaries. The only permitted axiom dependencies were `propext`, `Classical.choice` and `Quot.sound`. The [source hashes](three-global-evidence/sources.json) identify the exact input bytes. Lean and Mathlib are trusted dependencies.
+The first run rebuilt the [248-module comparison](three-bridge-evidence/verification.txt) in an empty project object directory. The [extended verification](three-global-evidence/verification.txt) checked those source hashes, reused that clean output, compiled 25 further modules and replayed all **273 modules** in a kernel environment containing only external imports. Lean inspected 2,845 theorem declarations and replayed 3,729 constant entries. These totals include dependencies and auxiliaries. The only permitted axiom dependencies were `propext`, `Classical.choice` and `Quot.sound`. The [source hashes](three-global-evidence/sources.json) identify the exact input bytes. Lean and Mathlib are trusted dependencies.
 
 With elan, Git, Lake and Python 3.11, run from the repository root. The first command obtains the pinned dependency cache if needed. The second rebuilds the **complete** closure from source and reruns the signature, axiom and replay checks without requiring a previous project build.
 

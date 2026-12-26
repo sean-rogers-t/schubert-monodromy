@@ -142,3 +142,76 @@ ThreePlane.Place.symmetric_of_fixed_field {K ι : Type} [Field K] [CharZero K] [
   Function.Surjective ⇑(Frame.geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
 'ThreePlane.Place.fixed_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Place.symmetric_of_fixed_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.absolute_orbit {R F E Ω : Type} [CommRing R] [Field F] [Field E] [Field Ω] [Algebra R F] [Algebra R E]
+  [Algebra F E] [IsScalarTower R F E] [CharZero Ω] [IsGalois F E] (H : Subgroup Gal(E/F)) (hH : IsClosed ↑H)
+  (f g : ↥(integralClosure R E) →+* Ω) (eq : ∀ (x : ↥(integralClosure R E)), (∀ h ∈ H, h ↑x = ↑x) → f x = g x) :
+  ∃ h ∈ H, ∀ (x : ↥(integralClosure R E)), f x = g ((onIntegral h) x)
+ThreePlane.Place.restrict_inertial_iff {R F E Ω : Type} [CommRing R] [Field F] [Field E] [Field Ω] [Algebra R F]
+  [Algebra R E] [Algebra F E] [IsScalarTower R F E] [CharZero Ω] [IsGalois F E] [Algebra R Ω]
+  (M : IntermediateField F E) [_root_.Normal F ↥M] (ψ : ↥(integralClosure R E) →ₐ[R] Ω) (u : Gal(↥M/F)) :
+  (∀ (x y : ↥(integralClosure R E)) (hx : ↑x ∈ M), ↑y = ↑(u ⟨↑x, hx⟩) → ψ y = ψ x) ↔
+    ∃ σ, Inertial ψ σ ∧ (AlgEquiv.restrictNormalHom ↥M) σ = u
+ThreePlane.Place.fixed_iff_separation {R F E Ω : Type} [CommRing R] [Field F] [Field E] [Field Ω] [Algebra R F]
+  [Algebra R E] [Algebra F E] [IsScalarTower R F E] [CharZero Ω] [IsGalois F E] [Algebra R Ω]
+  (ψ : ↥(integralClosure R E) →ₐ[R] Ω) (z : E) :
+  (∀ (σ : Gal(E/F)), Inertial ψ σ → σ z = z) ↔ ∀ (τ : Gal(E/F)), τ z ≠ z → ∃ x, ↑x ∈ F⟮z⟯ ∧ ψ ((onIntegral τ) x) ≠ ψ x
+ThreePlane.Place.local_integral_derivative {K R F E : Type} [Field K] [CommRing R] [Field F] [Field E] [Algebra K E]
+  [Algebra R F] [Algebra R E] [Algebra F E] [IsScalarTower R F E] [IsIntegrallyClosed R] [IsFractionRing R F]
+  [IsGalois F E] [IsLocalRing R] [CharZero K] (v : K →+* R) (D : Derivation K E E)
+  (preserves : ∀ (r : R), IsIntegral R (D ((algebraMap R E) r))) (z : E) (hz : IsIntegral R z)
+  (fixed :
+    ∀ (L : Type) [inst : Field L] [IsAlgClosed L] [CharZero L] [inst_3 : Algebra R L] [IsLocalHom (algebraMap R L)]
+      (ψ : ↥(integralClosure R E) →ₐ[R] L) (σ : Gal(E/F)), Inertial ψ σ → σ z = z) :
+  IsIntegral R (D z)
+ThreePlane.Place.affine_integral_derivative {K A F E : Type} [Field K] [CommRing A] [Field E] [Field F] [Algebra K E]
+  [Algebra A E] [Algebra A F] [Algebra F E] [IsScalarTower A F E] [IsDomain A] [UniqueFactorizationMonoid A]
+  [IsNoetherianRing A] [IsFractionRing A F] [IsGalois F E] [CharZero K] (v : K →+* A) (D : Derivation K E E)
+  (base : ∀ (a : A), IsIntegral A (D ((algebraMap A E) a))) (z : E) (hz : IsIntegral A z)
+  (fixed : ∀ σ ∈ divisorialInertia A F E, σ z = z) : IsIntegral A (D z)
+ThreePlane.Place.polynomial_affine_stability (K ι F E : Type) [Field K] [Field F] [Field E] [Algebra K E]
+  [Algebra (MvPolynomial ι K) E] [CharZero K] [CharZero E] [Algebra K F] [Algebra F E] [IsScalarTower K F E]
+  [Algebra (MvPolynomial ι K) F] [IsFractionRing (MvPolynomial ι K) F] [IsScalarTower (MvPolynomial ι K) F E]
+  [IsScalarTower K (MvPolynomial ι K) F] [IsScalarTower K (MvPolynomial ι K) E] [IsGalois F E] [Fintype ι] :
+  ∃ D,
+    (∀ (i : ι) (a : MvPolynomial ι K),
+        (D i) ((algebraMap (MvPolynomial ι K) E) a) = (algebraMap (MvPolynomial ι K) E) ((MvPolynomial.pderiv i) a)) ∧
+      ∀ (i : ι), ∀ y ∈ affineFixedRing (MvPolynomial ι K) F E, (D i) y ∈ affineFixedRing (MvPolynomial ι K) F E
+ThreePlane.Place.mixed_descent.{u_1, u_2, u_3, u_4} {K : Type u_1} {E : Type u_2} {ι : Type u_3} [Field K] [Field E]
+  [Algebra K E] (D : ι → Derivation K E E) [CharZero E] [Fintype ι] [DecidableEq ι] (x : ι → E)
+  (alg : Algebra.IsAlgebraic (↥(IntermediateField.adjoin K (Set.range x))) E)
+  (coord : ∀ (i j : ι), (D i) (x j) = if i = j then 1 else 0) [IsAlgClosed K] (F : Type u_4) [Field F] [Algebra K F]
+  [Algebra F E] [IsScalarTower K F E] [IsGalois F E] (hx : ∀ (i : ι), x i ∈ Set.range ⇑(algebraMap F E)) {n : ℕ} {z : E}
+  (h : MixedVanish D n z) : ∃ c, (algebraMap F E) c = z
+ThreePlane.Place.scaled_vanishing.{u_1, u_2, u_3, u_4} {K : Type u_1} {E : Type u_2} {ι : Type u_3} [Field K] [Field E]
+  [Algebra K E] (D : ι → Derivation K E E) {Ω : Type u_4} [Field Ω] [Algebra K Ω] (S : Subring E) (O : Subring Ω)
+  (γ : E →+* Ω) (t : Ω) (δ : ι → Derivation K Ω Ω) (stable : ∀ (i : ι), ∀ y ∈ S, (D i) y ∈ S)
+  (regular : ∀ (i : ι), ∀ a ∈ O, (δ i) a ∈ O) (nonzero : t ≠ 0) (constant : ∀ (i : ι), (δ i) t = 0)
+  (scale : ∀ (i : ι) (y : E), (δ i) (γ y) = t⁻¹ * γ ((D i) y)) (separate : ∀ y ∈ S, (∃ a ∈ O, γ y = t * a) → y = 0)
+  {m : ℕ} {z : E} (hz : z ∈ S) (bound : t ^ m * γ z ∈ O) : MixedVanish D (m + 1) z
+def ThreePlane.Place.InfinityTest : (K ι E : Type) →
+  [inst : Field K] → [inst_1 : Field E] → [Algebra K E] → [Algebra (MvPolynomial ι K) E] → Prop :=
+fun K ι E [Field K] [Field E] [Algebra K E] [Algebra (MvPolynomial ι K) E] =>
+  ∀ (D : ι → Derivation K E E),
+    (∀ (i : ι) (a : MvPolynomial ι K),
+        (D i) ((algebraMap (MvPolynomial ι K) E) a) = (algebraMap (MvPolynomial ι K) E) ((MvPolynomial.pderiv i) a)) →
+      ∃ Ω x x_1 O γ t δ,
+        t ≠ 0 ∧
+          (∀ (i : ι), (δ i) t = 0) ∧
+            (∀ (i : ι), ∀ a ∈ O, (δ i) a ∈ O) ∧
+              (∀ (i : ι) (y : E), (δ i) (γ y) = t⁻¹ * γ ((D i) y)) ∧
+                (∀ (y : E), IsIntegral (MvPolynomial ι K) y → (∃ a ∈ O, γ y = t * a) → y = 0) ∧
+                  ∀ (y : E), IsIntegral (MvPolynomial ι K) y → ∃ m, t ^ m * γ y ∈ O
+ThreePlane.Place.fixed_of_infinity (K ι F E : Type) [Field K] [Field F] [Field E] [Algebra K E]
+  [Algebra (MvPolynomial ι K) E] [CharZero K] [CharZero E] [Algebra K F] [Algebra F E] [IsScalarTower K F E]
+  [Algebra (MvPolynomial ι K) F] [IsFractionRing (MvPolynomial ι K) F] [IsScalarTower (MvPolynomial ι K) F E]
+  [IsScalarTower K (MvPolynomial ι K) F] [IsScalarTower K (MvPolynomial ι K) E] [IsGalois F E] [Fintype ι]
+  [IsAlgClosed K] (test : InfinityTest K ι E) (z : E)
+  (fixed : ∀ σ ∈ divisorialInertia (MvPolynomial ι K) F E, σ z = z) : ∃ c, (algebraMap F E) c = z
+ThreePlane.Place.symmetric_of_infinity {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (shape : Frame.Shape a n m) (hk : k ≤ 3)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (test : InfinityTest K (↑(Frame.strictIndices ι n)) (Generic K ι n)) :
+  Function.Surjective ⇑(Frame.geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+'ThreePlane.Place.restrict_inertial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.polynomial_affine_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.symmetric_of_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]

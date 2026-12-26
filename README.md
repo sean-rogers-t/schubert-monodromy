@@ -161,11 +161,14 @@ uses the unmarked determinantal scheme on the product of the flag big cells.
   drops by exactly one if the geometric fiber is nonreduced. Otherwise it stays
   constant. [Every divisorial inertia element](ThreeGlobal/Every.lean) acts as
   the identity or one transposition.
-* [Full symmetry](ThreeGlobal.lean) is conditional in Lean on a fixed-field
-  statement about the rational function field of the flag chart. The
-  [mathematical argument](ThreeInertiaReview.md) for algebraically closed
-  constants remains outside Lean. [In prime degree](ThreeGlobal/Symmetry.lean)
-  a single nonreduced divisorial fiber suffices.
+* [Coordinate differentiation](ThreeGlobal/Infinity.lean) preserves the ring of
+  integral elements fixed by every divisorial inertia group. This affine
+  theorem works for any finite number of variables in characteristic zero.
+* [Full symmetry](ThreeGlobal.lean) for algebraically closed constants is
+  conditional in Lean on `InfinityTest`. The [proof note](ThreeInfinity.md)
+  gives the scaling argument still to formalize and explains why testing
+  just one place at infinity fails. [In prime degree](ThreeGlobal/Symmetry.lean)
+  a single nonreduced divisorial fiber suffices independently.
 
 These statements concern the universal flag family. The pencil theorems
 above concern single-row conditions. See the [independent review](ThreeFinalReview.md)
@@ -240,8 +243,8 @@ lake env python -B checks/verify_three_global.py
 ```
 
 The [flag-cell verification](three-global-evidence/verification.txt) covers
-259 modules, including dependencies shared with the earlier library. It
-checked 2,793 theorem declarations and replayed 3,669 constant entries.
+273 modules, including dependencies shared with the earlier library. It
+checked 2,845 theorem declarations and replayed 3,729 constant entries.
 The two module counts overlap.
 
 The [verification record](verification-genus.txt) covers **914 library modules**.

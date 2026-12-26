@@ -36,3 +36,20 @@ open ThreePlane ThreePlane.Bridge ThreePlane.Place
 #check ThreePlane.Place.symmetric_of_fixed_field
 #print axioms ThreePlane.Place.fixed_dense
 #print axioms ThreePlane.Place.symmetric_of_fixed_field
+
+-- The affine calculation is unconditional. The final implication takes the
+-- explicit scaling estimate below as an input.
+#check absolute_orbit
+#check restrict_inertial_iff
+#check fixed_iff_separation
+#check local_integral_derivative
+#check affine_integral_derivative
+#check polynomial_affine_stability
+#check mixed_descent
+#check scaled_vanishing
+#print InfinityTest
+#check fixed_of_infinity
+#check symmetric_of_infinity
+#print axioms ThreePlane.Place.restrict_inertial_iff
+#print axioms ThreePlane.Place.polynomial_affine_stability
+#print axioms ThreePlane.Place.symmetric_of_infinity

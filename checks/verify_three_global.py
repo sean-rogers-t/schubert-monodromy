@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "ThreePlane"
 OUT = ROOT / "three-global-evidence"
 CHECK = ("ThreeGlobalGuide", "ThreeGlobalDependencies", "ReplayThreeGlobal")
-IMPORT = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+([\w.]+)", re.M)
+IMPORT = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([\w.]+)", re.M)
 
 
 def key(path):

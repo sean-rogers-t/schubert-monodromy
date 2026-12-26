@@ -1,6 +1,6 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Using 248 modules from the clean bridge build after source hash checks
-Compiling 11 modules. Replaying all 259 modules.
+Compiling 25 modules. Replaying all 273 modules.
 check ThreeGlobal.Free
 check ThreeGlobal.Definition
 check ThreeGlobal.Place
@@ -11,10 +11,24 @@ check ThreeGlobal.Reduced
 check ThreeGlobal.Symmetry
 check ThreeGlobal.Conclusion
 check ThreeGlobal.Fixed
+check ThreeGlobal.Absolute
+check ThreeGlobal.LocalTest
+check ThreeGlobal.Trace
+check ThreeGlobal.Reassemble
+check Schubert.Extend
+check Schubert.TargetHeight
+check Schubert.TargetEquation
+check Schubert.BranchPrime
+check Schubert.DetectTranscendence
+check Schubert.Rigidity
+check ThreeGlobal.Descent
+check ThreeGlobal.AffineDerivative
+check ThreeGlobal.Coordinates
+check ThreeGlobal.Infinity
 check ThreeGlobal
 See statements.txt
-Checked dependencies of 2793 theorem declarations in 253 project modules.
-Project modules 259, external imports 103
+Checked dependencies of 2845 theorem declarations in 267 project modules.
+Project modules 273, external imports 118
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -273,6 +287,20 @@ replayed ThreeGlobal.Reduced 5
 replayed ThreeGlobal.Symmetry 5
 replayed ThreeGlobal.Conclusion 2
 replayed ThreeGlobal.Fixed 1
-replayed ThreeGlobal 1
-Passed 259 modules with 3669 constant entries
-Verified 259 modules and 266 fingerprints.
+replayed ThreeGlobal.Absolute 8
+replayed ThreeGlobal.LocalTest 1
+replayed ThreeGlobal.Trace 4
+replayed ThreeGlobal.Reassemble 3
+replayed Schubert.Extend 1
+replayed Schubert.TargetHeight 3
+replayed Schubert.TargetEquation 4
+replayed Schubert.BranchPrime 2
+replayed Schubert.DetectTranscendence 2
+replayed Schubert.Rigidity 1
+replayed ThreeGlobal.Descent 12
+replayed ThreeGlobal.AffineDerivative 12
+replayed ThreeGlobal.Coordinates 2
+replayed ThreeGlobal.Infinity 4
+replayed ThreeGlobal 2
+Passed 273 modules with 3729 constant entries
+Verified 273 modules and 280 fingerprints.
