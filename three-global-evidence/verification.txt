@@ -1,6 +1,6 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Using 248 modules from the clean bridge build after source hash checks
-Compiling 25 modules. Replaying all 273 modules.
+Compiling 36 modules. Replaying all 284 modules.
 check ThreeGlobal.Free
 check ThreeGlobal.Definition
 check ThreeGlobal.Place
@@ -25,10 +25,21 @@ check ThreeGlobal.Descent
 check ThreeGlobal.AffineDerivative
 check ThreeGlobal.Coordinates
 check ThreeGlobal.Infinity
+check ThreeGlobal.DvrStability
+check ThreeGlobal.ScaleBase
+check ThreeGlobal.ScaleDeriv
+check ThreeGlobal.ScaleChart
+check ThreeGlobal.ScaleOrbit
+check ThreeGlobal.ScaleAction
+check ThreeGlobal.ScaleInject
+check ThreeGlobal.ScalePoles
+check ThreeGlobal.ScaleSeparation
+check ThreeGlobal.ScaleMinpoly
+check ThreeGlobal.ScaledInfinity
 check ThreeGlobal
 See statements.txt
-Checked dependencies of 2845 theorem declarations in 267 project modules.
-Project modules 273, external imports 118
+Checked dependencies of 2912 theorem declarations in 278 project modules.
+Project modules 284, external imports 131
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -282,7 +293,7 @@ replayed ThreeGlobal.Definition 7
 replayed ThreeGlobal.Place 3
 replayed ThreeGlobal.Stage 1
 replayed ThreeGlobal.Group 5
-replayed ThreeGlobal.Every 8
+replayed ThreeGlobal.Every 9
 replayed ThreeGlobal.Reduced 5
 replayed ThreeGlobal.Symmetry 5
 replayed ThreeGlobal.Conclusion 2
@@ -301,6 +312,17 @@ replayed ThreeGlobal.Descent 12
 replayed ThreeGlobal.AffineDerivative 12
 replayed ThreeGlobal.Coordinates 2
 replayed ThreeGlobal.Infinity 4
-replayed ThreeGlobal 2
-Passed 273 modules with 3729 constant entries
-Verified 273 modules and 280 fingerprints.
+replayed ThreeGlobal.DvrStability 17
+replayed ThreeGlobal.ScaleBase 7
+replayed ThreeGlobal.ScaleDeriv 4
+replayed ThreeGlobal.ScaleChart 24
+replayed ThreeGlobal.ScaleOrbit 1
+replayed ThreeGlobal.ScaleAction 2
+replayed ThreeGlobal.ScaleInject 16
+replayed ThreeGlobal.ScalePoles 3
+replayed ThreeGlobal.ScaleSeparation 1
+replayed ThreeGlobal.ScaleMinpoly 5
+replayed ThreeGlobal.ScaledInfinity 4
+replayed ThreeGlobal 5
+Passed 284 modules with 3817 constant entries
+Verified 284 modules and 291 fingerprints.

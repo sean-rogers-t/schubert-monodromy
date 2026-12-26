@@ -18,7 +18,10 @@ of the problem $(2,1,1,1,1)$ on $\operatorname{Gr}(3,5)$.
 
 [Lean proofs of both rows](PencilExample.lean) · [Explicit discriminants](docs/BranchPair.md) · [Compute the numbers](#reproduce-the-example)
 
-A second development treats [arbitrary partitions on Grassmannians of planes of dimension at most three](#arbitrary-partitions-in-dimension-at-most-three). It follows the Galois action on the universal incidence scheme over the open flag charts.
+For [arbitrary partitions with $k\leq 3$](#arbitrary-partitions-in-dimension-at-most-three),
+Lean proves full symmetric Galois monodromy when the flags vary independently.
+The proof identifies the action on the incidence scheme with the action
+on solution planes.
 
 **How we work.** Sean Rogers sets the questions and directs the research.
 OpenAI Codex agents propose proofs, try to break them, and formalize statements
@@ -150,29 +153,34 @@ translation of every argument in the papers.
 
 ### Arbitrary partitions in dimension at most three
 
-For a positive-degree problem on $\operatorname{Gr}(k,n)$ with $k\leq 3$ in
-characteristic zero, use independent full flags and allow any partitions
-in the rectangle of total size $k(n-k)$. The [incidence proof](ThreeBridge.md)
-uses the unmarked determinantal scheme on the product of the flag big cells.
+**Theorem checked in Lean.** Take a positive-degree problem on
+$\operatorname{Gr}(k,n)$ with $k\leq 3$ over algebraically closed constants
+of characteristic zero. Allow arbitrary partitions in the rectangle whose
+total area is $k(n-k)$. Let $d$ be the number of distinct solutions over
+the geometric generic point of the product of full flag cells. Then
+[the Galois action is $S_d$](ThreeGlobal.lean). The theorem
+`ThreePlane.Place.schubert_symmetric` covers the solution planes and the
+points of the unmarked incidence scheme. [One automorphism realizes the
+same permutation](checks/ThreeGlobalGuide.lean) under the natural bijection.
 
-* [The two actions agree](ThreeBridge/SchemeAction.lean). Galois acts transitively
-  on the [geometric generic solution planes](ThreeGlobal/Free.lean).
-* [At a height-one point](ThreeGlobal/Reduced.lean), the count of distinct planes
-  drops by exactly one if the geometric fiber is nonreduced. Otherwise it stays
-  constant. [Every divisorial inertia element](ThreeGlobal/Every.lean) acts as
-  the identity or one transposition.
-* [Coordinate differentiation](ThreeGlobal/Infinity.lean) preserves the ring of
-  integral elements fixed by every divisorial inertia group. This affine
-  theorem works for any finite number of variables in characteristic zero.
-* [Full symmetry](ThreeGlobal.lean) for algebraically closed constants is
-  conditional in Lean on `InfinityTest`. The [proof note](ThreeInfinity.md)
-  gives the scaling argument still to formalize and explains why testing
-  just one place at infinity fails. [In prime degree](ThreeGlobal/Symmetry.lean)
-  a single nonreduced divisorial fiber suffices independently.
+* [The geometry](ThreeBridge.md) gives transitivity and shows that every
+  divisorial inertia element acts trivially or by a single transposition.
+  A collection of transpositions can still have several orbits.
+* [The field argument](ThreeInfinity.md) proves that products of these
+  inertia elements can match any Galois automorphism on a finite set of
+  coordinates. This makes their action transitive. The proof bounds the
+  order of mixed derivatives by rescaling at infinity. Lean checks two
+  proofs of the separation step, by [Galois conjugates](ThreeGlobal/ScaleSeparation.lean)
+  and by [minimal polynomials](ThreeGlobal/ScaleMinpoly.lean).
+* [A nonreduced geometric fiber over a divisor exists exactly when $d>1$](ThreeGlobal.lean).
+  At every such divisor the [number of distinct solutions](ThreeGlobal/Reduced.lean)
+  drops by exactly one. No branch divisor needs to be supplied as input.
 
-These statements concern the universal flag family. The pencil theorems
-above concern single-row conditions. See the [independent review](ThreeFinalReview.md)
-and [checked signatures](three-global-evidence/statements.txt).
+This result concerns the universal flag family. It does not establish the
+same statement for arbitrary partitions on a one-input pencil or compare
+the Galois action with analytic path lifting. See the
+[checked signatures](three-global-evidence/statements.txt) and
+[internal incidence review](ThreeFinalReview.md).
 
 ## Papers and proof guides
 
@@ -243,8 +251,8 @@ lake env python -B checks/verify_three_global.py
 ```
 
 The [flag-cell verification](three-global-evidence/verification.txt) covers
-273 modules, including dependencies shared with the earlier library. It
-checked 2,845 theorem declarations and replayed 3,729 constant entries.
+284 modules, including dependencies shared with the earlier library. It
+checked 2,912 theorem declarations and replayed 3,817 constant entries.
 The two module counts overlap.
 
 The [verification record](verification-genus.txt) covers **914 library modules**.

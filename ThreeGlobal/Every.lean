@@ -54,8 +54,15 @@ variable [CharZero K] (shape : Shape a n m) (hk : k ≤ 3)
 
 include shape hk positive
 
-theorem every_inertia (σ : Generic K ι n ≃ₐ[CellField K ι n] Generic K ι n)
-    (hi : σ ∈ Inertia K ι n) : Small (geometricAction K n m a σ) := by
+/-- A single reduction realizes the given absolute inertia element
+over a height-one tuple. Keep the specialization map to detect a
+collision when this permutation is nontrivial. -/
+theorem inertia_specialization (σ : Generic K ι n ≃ₐ[CellField K ι n] Generic K ι n)
+    (hi : σ ∈ Inertia K ι n) :
+    ∃ (L : Type) (_ : Field L) (_ : IsAlgClosed L) (_ : Algebra K L)
+      (x : ↥(strictIndices ι n) → L), (aeval (R := K) x).ker.height = 1 ∧
+      ∃ p : ↥(solutions (geometricCell K ι n) a m) → ↥(solutions (cellFrame (cellOver L x)) a m),
+        Function.Surjective p ∧ ∀ P, p (geometricAction K n m a σ P) = p P := by
   obtain ⟨b,ht,_,_,_,_,hE,L,_,_,_,_,_,ψ,hσ⟩ := hi
   obtain ⟨_,x,hx,hL⟩ := residue_coordinates b ht L
   obtain ⟨S,_,_,fin,free,dom,normal,⟨c⟩⟩ := incidence_normal_trait shape hk positive b ht
@@ -74,8 +81,13 @@ theorem every_inertia (σ : Generic K ι n ≃ₐ[CellField K ι n] Generic K ι
   have he := equivariant_of_natural (fixedEntries_geometricCell K ι n) e
     (genericPlanes_natural c hg shape.size)
   obtain ⟨p,hp,hr⟩ := specializes ψ (geometricAction K n m a) e d he
+  exact ⟨L, inferInstance, inferInstance, inferInstance, x, hx, p, hp, hr σ hσ⟩
+
+theorem every_inertia (σ : Generic K ι n ≃ₐ[CellField K ι n] Generic K ι n)
+    (hi : σ ∈ Inertia K ι n) : Small (geometricAction K n m a σ) := by
+  obtain ⟨_, _, _, _, _, hx, p, hp, hr⟩ := inertia_specialization shape hk positive σ hi
   have := (geometric_cell_finite K shape).1
-  apply small_of_loss p hp _ _ (hr σ hσ)
+  apply small_of_loss p hp _ _ hr
   rw [incidence_count shape positive hx hk]
   split <;> omega
 
