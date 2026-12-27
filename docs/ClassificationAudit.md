@@ -120,7 +120,7 @@ I searched the open web, arXiv full-text discovery, Frank Sottile’s [publicati
 
 **Further directions.**
 
-1. **Minimize the rank tests.** Determine precisely how many triple dimensions must supplement the labeled pair table.
+1. **Choose the rank tests constructively.** The [optimal number of triple comparisons](RankQueriesLean.md) is proved, even against adaptive strategies in the individual rank query model. Extract the witnesses algorithmically and measure the preprocessing cost.
 2. **Certify the usable algorithm.** Prove the two smaller incidence tests equivalent to the integer Jacobian test and build a checkable LR certificate. Then connect the recursive calculator to the formal group result.
 3. **Determine where the geometric result changes.** Seek a corrected classification for partial flags allowing independent product factors over a base and distinguishing common quotients from true independence. A separate extension is to determine which hypotheses on a restricted flag family preserve full monodromy. The unrestricted argument requires independent generic inputs.
 

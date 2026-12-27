@@ -1202,6 +1202,269 @@ theorem raw [CharZero K] [IsAlgClosed K]
 
 end ExplicitLabelAudit
 
+namespace ExplicitTestAudit
+
+open Module Equiv ThreePlane.Exchange ThreePlane.Exchange.Wreath
+
+variable {Ω G D : Type} [Group G] [Field D] {n : ℕ}
+
+def Pairs (V : Ω → Submodule D (Fin n → D)) (p : Perm Ω) : Prop :=
+  ∀ x y, finrank D ↥(V (p x) ⊓ V (p y)) = finrank D ↥(V x ⊓ V y)
+
+def EqualSides (V : Ω → Submodule D (Fin n → D)) (t : Ω × Ω × Ω) : Prop :=
+  finrank D ↥(V t.1 ⊓ V t.2.1) = finrank D ↥(V t.1 ⊓ V t.2.2) ∧
+    finrank D ↥(V t.1 ⊓ V t.2.1) = finrank D ↥(V t.2.1 ⊓ V t.2.2)
+
+def measure (V : Ω → Submodule D (Fin n → D)) (p : Perm Ω) (t : Ω × Ω × Ω) :=
+  finrank D ↥(V (p t.1) ⊓ V (p t.2.1) ⊓ V (p t.2.2))
+
+/-- Every set of U triple tests leaves an entire cube of pair-preserving
+candidates agreeing on all its comparisons with the identity. All vertices
+are distinct modulo genuine permutations. -/
+def Remaining (V : Ω → Submodule D (Fin n → D)) (real : Perm Ω → Prop) (m : ℕ) : Prop :=
+  ∀ U : Finset (Ω × Ω × Ω), ∃ h : ℕ, m ≤ U.card + h ∧
+    ∃ F : (Fin h → Bool) → Perm Ω,
+      (∀ x, Pairs V (F x) ∧ ∀ t ∈ U, measure V (F x) t = measure V 1 t) ∧
+      ∀ x y, real (F y * (F x)⁻¹) ↔ x = y
+
+theorem remaining {B : Type} [Finite B] (V : Ω → Submodule D (Fin n → D))
+    (real : Perm Ω → Prop) {f : pairRanks V → B → Bool}
+    (onto : Function.Surjective f) (one : OneBit f (replyAt V))
+    (mod : ∀ p q, f p = f q ↔ real (q.val * p.val⁻¹)) :
+    Remaining V real (Nat.card B) := by
+  classical
+  let := Fintype.ofFinite B
+  have tag (t) : ∃ R : Finset B, R.card ≤ 1 ∧
+      ∀ p q, (∀ b ∈ R, f p b = f q b) → replyAt V t p = replyAt V t q := by
+    rcases one t with x|⟨b,k⟩
+    · exact ⟨∅,by simp,fun p q _ => x p q⟩
+    exact ⟨{b},by simp,fun p q eq => k p q (eq b (Finset.mem_singleton_self _))⟩
+  choose tags few same using tag
+  intro U
+  let R := (U.biUnion tags)ᶜ
+  let e := Fintype.equivFin ↥R
+  let mask := fun (x : Fin (Fintype.card ↥R) → Bool) (b : B) =>
+    if h : b ∈ R then x (e ⟨b,h⟩) else f 1 b
+  have inj : Function.Injective mask := by
+    intro x y eq
+    funext i
+    obtain ⟨⟨b,hb⟩,rfl⟩ := e.surjective i
+    simpa only [mask,dite_eq_left hb] using congrFun eq b
+  choose F hF using fun x => onto (mask x)
+  refine ⟨Fintype.card ↥R,?_,fun x => (F x).val,fun x => ⟨(F x).prop,?_⟩,?_⟩
+  · have le := Finset.card_biUnion_le_card_mul U tags 1 (fun t _ => few t)
+    rw [Nat.card_eq_fintype_card,Fintype.card_coe,Finset.card_compl]
+    omega
+  · intro t ht
+    apply same t (F x) 1
+    intro b hb
+    have no : b ∉ R := fun k => Finset.mem_compl.mp k (Finset.mem_biUnion.mpr ⟨t,ht,hb⟩)
+    rw [hF]
+    exact dite_eq_right no
+  intro x y
+  rw [← mod,hF,hF,inj.eq_iff]
+
+theorem cube_lower (V : Ω → Submodule D (Fin n → D)) (real : Perm Ω → Prop)
+    {π : G →* Perm Ω} (act : ∀ p, (∃ g, π g = p) ↔ real p)
+    {m : ℕ} (h : Remaining V real m) (U : Finset (Ω × Ω × Ω))
+    (detect : ∀ p, Pairs V p → (∀ t ∈ U, measure V p t = measure V 1 t) → real p) :
+    m ≤ U.card := by
+  obtain ⟨r,le,F,hF,diff⟩ := h U
+  have same (x y : Fin r → Bool) : x = y := by
+    obtain ⟨g,hg⟩ := (act _).mpr (detect (F x) (hF x).1 (hF x).2)
+    obtain ⟨k,hk⟩ := (act _).mpr (detect (F y) (hF y).1 (hF y).2)
+    exact (diff x y).mp ((act _).mp ⟨k * g⁻¹,by rw [map_mul,map_inv,hg,hk]⟩)
+  by_contra ne
+  exact Bool.false_ne_true (congrFun (same (fun _ => false) (fun _ => true)) ⟨0,by omega⟩)
+
+def Sharp (V : Ω → Submodule D (Fin n → D)) (real : Perm Ω → Prop) (m : ℕ) : Prop :=
+  Remaining V real m ∧
+  (∃ S : Finset (Ω × Ω × Ω), S.card = m ∧ (∀ t ∈ S, EqualSides V t) ∧
+    (∀ p, real p ↔ Pairs V p ∧ ∀ t ∈ S, measure V p t = measure V 1 t) ∧
+    (∀ p q, Pairs V p → Pairs V q →
+      ((∀ t ∈ S, measure V p t = measure V q t) ↔ real (q * p⁻¹)))) ∧
+  (∀ U : Finset (Ω × Ω × Ω), (∀ p, Pairs V p →
+      (∀ t ∈ U, measure V p t = measure V 1 t) → real p) → m ≤ U.card) ∧
+  (∀ q : QueryTree (Ω × Ω × Ω) ℕ Bool,
+    (∀ p, Pairs V p → (q.run (measure V p) = true ↔ real p)) →
+    m ≤ (q.path (measure V 1)).length)
+
+theorem sharp {xs : List (ℕ × ℕ)} (V : Ω → Submodule D (Fin n → D))
+    {π : G →* Perm Ω} (tower : Tower π xs) (pairs : pairClosure π = pairRanks V)
+    (real : Perm Ω → Prop) (act : ∀ p, (∃ g, π g = p) ↔ real p)
+    (test : ∀ p, RankTest V p ↔ real p)
+    (full : ∀ p, real p → AllIntersections V p) :
+    Sharp V real (mirrorCount xs) := by
+  have inv (g : G) (t) : query V (π g) t = query V 1 t := by
+    obtain ⟨x,y,z⟩ := t
+    have same := full _ ((act _).mp ⟨g,rfl⟩) {x,y,z}
+    rw [iInf_insert (f := fun x => V (π g x)),iInf_insert (f := V),
+      iInf_pair (f := fun x => V (π g x)),iInf_pair (f := V),← inf_assoc,← inf_assoc] at same
+    exact same
+  obtain ⟨B,hB,b,f,u⟩ := tower.table V pairs (fun p => (act p).trans (test p).symm) inv
+  have mod (p q : pairRanks V) : f p = f q ↔ real (q.val * p.val⁻¹) := by
+    rw [u.fibers,← act]
+    exact exists_congr fun g => by
+      rw [eq_mul_inv_iff_mul_eq,Perm.ext_iff]
+      rfl
+  have ref (p : pairRanks V) : f p = f 1 ↔ real p := by
+    rw [eq_comm,mod]
+    simp
+  obtain ⟨S,card,good,eq⟩ := optimal_tests u.onto u.one u.detects
+  have rem : Remaining V real (mirrorCount xs) := b ▸ remaining V real u.onto u.one mod
+  refine ⟨rem,⟨S,card.trans b,good,?_,?_⟩,?_,?_⟩
+  · intro p
+    constructor
+    · intro z
+      have hp := ((test p).mpr z).1
+      exact ⟨hp,(eq ⟨p,hp⟩ 1).mpr ((ref ⟨p,hp⟩).mpr z)⟩
+    rintro ⟨hp,h⟩
+    exact (ref ⟨p,hp⟩).mp ((eq ⟨p,hp⟩ 1).mp h)
+  · intro p q hp hq
+    exact (eq ⟨p,hp⟩ ⟨q,hq⟩).trans (mod _ _)
+  · exact cube_lower V real act rem
+  intro q ok
+  have identity : real 1 := (act _).mp ⟨1,map_one _⟩
+  classical
+  apply le_trans _ (List.toFinset_card_le _)
+  apply cube_lower V real act rem
+  intro p hp answers
+  apply (ok p hp).mp
+  have agree := q.consistent (measure V p) (measure V 1)
+    (fun t ht => answers t (List.mem_toFinset.mpr ht))
+  exact agree.trans ((ok 1 (fun _ _ => rfl)).mpr identity)
+
+end ExplicitTestAudit
+
+namespace ExplicitTestAudit
+
+open Module Equiv ThreePlane.Exchange ThreePlane.Exchange.Wreath
+open ThreePlane.Frame ThreePlane.Profile ThreePlane.Bridge
+
+variable {K ι Ω Ω' D : Type} [Field K] [Field D] {n k m : ℕ} {a : ι → Fin k → ℕ}
+
+def ordered {Ω : Type} (k : ℕ) (d : Ω → Ω → ℤ) (x : Ω) : List ℕ :=
+  ((List.range k).map fun t : ℕ =>
+    Nat.card {y : Ω // d x y = (t : ℤ) + 1}).filter (fun c => 0 < c)
+
+
+theorem order_distribution {Ω : Type} [Finite Ω] (d : Ω → Ω → ℤ)
+    (zero : ∀ X Y, d X Y = 0 ↔ X = Y)
+    (bounded : ∀ X Y, X ≠ Y → 0 < d X Y ∧ d X Y ≤ k) (x : Ω) :
+    ordered k d x = distribution d x := by
+  let bin (r : ℤ) := Nat.card {y : Ω // d x y = r}
+  let radii := (List.range k).map fun t : ℕ => (t : ℤ) + 1
+  have eq : ordered k d x = (radii.map bin).filter (fun c => 0 < c) := by
+    rw [show radii = (List.range k).map (fun t : ℕ => (t : ℤ)+1) from rfl,List.map_map]
+    rfl
+  rw [eq,List.filter_map,distribution]
+  apply congrArg (List.map bin)
+  have sort : (radii.filter ((fun c : ℕ => decide (0 < c)) ∘ bin)).SortedLT := by
+    rw [List.sortedLT_iff_pairwise]
+    apply List.Pairwise.filter
+    rw [show radii = (List.range k).map (fun t : ℕ => (t : ℤ)+1) from rfl,List.pairwise_map]
+    exact List.pairwise_lt_range.imp fun lt => by omega
+  apply sort.eq_of_mem_iff (distances_strict _ _)
+  intro r
+  rw [List.mem_filter,distances_mem,(zero x x).mpr rfl]
+  have occ : ((fun c : ℕ => decide (0 < c)) ∘ bin) r = true ↔ ∃ y, d x y = r := by
+    rw [Function.comp_apply,decide_eq_true_eq]
+    unfold bin
+    rw [Nat.card_pos_iff]
+    exact ⟨fun ⟨⟨y⟩,_⟩ => ⟨y.val,y.prop⟩,fun ⟨y,h⟩ => ⟨⟨⟨y,h⟩⟩,inferInstance⟩⟩
+  rw [occ,show radii = (List.range k).map (fun t : ℕ => (t : ℤ)+1) from rfl,List.mem_map]
+  constructor
+  · rintro ⟨⟨i,_,rfl⟩,h⟩
+    exact ⟨by omega,h⟩
+  rintro ⟨ne,y,rfl⟩
+  obtain ⟨pos,cap⟩ := bounded x y (fun e => ne ((zero _ _).mpr e))
+  exact ⟨⟨(d x y).toNat-1,List.mem_range.mpr (by omega),by omega⟩,y,rfl⟩
+
+
+def row (k : ℕ) (V : Ω → Submodule D (Fin n → D)) (x : Ω) : List ℕ :=
+  ordered k (fun p q => (k : ℤ) - finrank D ↥(V p ⊓ V q)) x
+
+theorem row_relabel (V : Ω → Submodule D (Fin n → D)) (W : Ω' → Submodule D (Fin n → D))
+    (e : Ω ≃ Ω') (h : ∀ x, W (e x) = V x) (x : Ω) : row k V x = row k W (e x) := by
+  unfold row ordered
+  apply congrArg (List.filter (fun c : ℕ => decide (0 < c)))
+  apply List.map_congr_left
+  intro t _
+  apply Nat.card_congr
+  refine e.subtypeEquiv (fun y => ?_)
+  have same : finrank D ↥(W (e x) ⊓ W (e y)) = finrank D ↥(V x ⊓ V y) :=
+    congrArg (fun M : Submodule D (Fin n → D) => finrank D M) (congrArg₂ (· ⊓ ·) (h x) (h y))
+  dsimp only
+  exact iff_of_eq (congrArg (fun z => (k : ℤ) - (z : ℕ) = t + 1) same.symm)
+
+theorem row_plane [CharZero K] [Fintype ι] (s : Shape a n m)
+    (P : ↥(solutions (geometricCell K ι n) a m)) :
+    row k flagPlane P = flagCounts s P := by
+  have := (geometric_cell_finite K s).1
+  refine order_distribution (fun H Q : ↥(solutions (geometricCell K ι n) a m) =>
+    (k : ℤ) - (profile H Q).1) ?_ ?_ P
+  · intro X Y
+    rw [sub_eq_zero,eq_comm,Int.ofNat_inj,first_eq_iff]
+  intro X Y ne
+  have le : (profile X Y).1 ≤ k := (Submodule.finrank_mono inf_le_left).trans_eq X.prop.1
+  have lt := mt (first_eq_iff X Y).mp ne
+  omega
+end ExplicitTestAudit
+
+
+
+namespace ExplicitTestAudit
+open Module Equiv ThreePlane ThreePlane.Frame ThreePlane.Bridge ThreePlane.Place
+open ThreePlane.Profile ThreePlane.Pair ThreePlane.Exchange ThreePlane.Exchange.Wreath
+open ExplicitLabelAudit AlgebraicGeometry CategoryTheory
+
+variable {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+  {n k m : ℕ}
+
+theorem both (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone (a i))
+    (bound : ∀ i j, a i j ≤ m) (area : ∑ i, ∑ j, a i j = k*m)
+    (pos : 0 < Nat.card (Planes K m a (col K ι n))) :
+    let A := Planes K m a (col K ι n)
+    let V : A → Submodule (E K ι n) (Fin n → E K ι n) := Subtype.val
+    let W : Lifts K n m a → Submodule (E K ι n) (Fin n → E K ι n) := atLift
+    ∃ xs : List (ℕ × ℕ), (∀ P, decodeCounts (row k V P) = some xs) ∧
+      (∀ P, decodeCounts (row k W P) = some xs) ∧
+      Sharp V (fun p => ∃ σ : GroupOf K ι n, ∀ X v,
+        v ∈ V X ↔ (fun j => σ (v j)) ∈ V (p X)) (mirrorCount xs) ∧
+      Sharp W (fun p => ∃ σ : GroupOf K ι n, ∀ X,
+        Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ X.val = (p X).val) (mirrorCount xs) := by
+  have z := ExplicitLabelAudit.raw (K := K) a hn rows bound area
+  rw [col_eq] at pos z ⊢
+  obtain ⟨_,⟨e,cover⟩,flags,lifts⟩ := z
+  let s : Shape a n m := ⟨hn,rows,bound,area⟩
+  obtain ⟨xs,g,i,h⟩ := tower_of_shape K s pos
+  have decode (P : ↥(solutions (geometricCell K ι n) a m)) : decodeCounts (row k flagPlane P) =
+      some xs := by rw [row_plane s,h,g.decodeCounts]
+  refine ⟨xs,decode,fun P => ?_,?_,?_⟩
+  · exact (congrArg decodeCounts (row_relabel (k := k) atLift flagPlane e cover P)).trans
+      (decode (e P))
+  · apply sharp _ g (flag_pair_closure s K)
+    · intro p
+      exact exists_congr fun σ => ⟨fun hp X => (move_iff σ X _).mp (DFunLike.congr_fun hp X),
+        fun hp => Perm.ext fun X => (move_iff σ X _).mpr (hp X)⟩
+    · exact fun p => (flags p).1
+    exact fun p h => (flags p).2.mp ((flags p).1.mpr h)
+  apply sharp _ i (incidence_pair_closure s K)
+  · exact fun p => exists_congr fun σ => scheme_iff σ p
+  · exact fun p => (lifts p).1
+  exact fun p h => (lifts p).2.mp ((lifts p).1.mpr h)
+
+#check remaining
+#check cube_lower
+#check sharp
+#check both
+#print axioms remaining
+#print axioms cube_lower
+#print axioms both
+#print axioms sharp
+#print axioms Tower.table
+end ExplicitTestAudit
+
 /- A second check follows actual expression dependencies from the consumer and
 the public theorems. It bypasses the module axiom-summary cache. -/
 open Lean in
@@ -1217,6 +1480,10 @@ run_cmd do
     ``ExplicitLabelAudit.central,
     ``ExplicitLabelAudit.transport,
     ``ExplicitLabelAudit.raw,
+    ``ExplicitTestAudit.remaining,
+    ``ExplicitTestAudit.cube_lower,
+    ``ExplicitTestAudit.sharp,
+    ``ExplicitTestAudit.both,
     ``ExplicitFlagAudit.realization,
     ``ExplicitFlagAudit.unrestricted, ``ExplicitFlagAudit.exact_list,
     ``ExplicitFlagAudit.classification, ``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.primitive,
@@ -1506,6 +1773,53 @@ run_cmd do
     ``ThreePlane.Exchange.flag_rank_table,
     ``ThreePlane.Exchange.incidence_rank_table,
     ``ThreePlane.Place.schubert_rank_table,
+    ``ThreePlane.Exchange.Wreath.Tower.pair_index,
+    ``ThreePlane.Exchange.Wreath.Tower.pair_closed_iff,
+    ``ThreePlane.Exchange.Wreath.Tower.pairs_suffice,
+    ``ThreePlane.Exchange.Wreath.Tower.member,
+    ``ThreePlane.Exchange.Wreath.Tower.triple_closed,
+    ``ThreePlane.Exchange.Wreath.Full.triples_suffice,
+    ``ThreePlane.Exchange.Wreath.flag_pair_closure,
+    ``ThreePlane.Exchange.Wreath.incidence_pair_closure,
+    ``ThreePlane.Exchange.Wreath.decoded_pair_index,
+    ``ThreePlane.Exchange.Wreath.Numbering.coordinates,
+    ``ThreePlane.Exchange.Wreath.Exact.mixed_triple,
+    ``ThreePlane.Exchange.Wreath.Coordinates.subset_coordinates,
+    ``ThreePlane.Exchange.Wreath.Coordinates.layer,
+    ``ThreePlane.Exchange.Wreath.Coordinates.triple_layer,
+    ``ThreePlane.Exchange.Wreath.Tower.table,
+    ``ThreePlane.Exchange.Wreath.OneBit.complete_iff,
+    ``ThreePlane.Exchange.Wreath.optimal_tests,
+    ``ThreePlane.Exchange.Wreath.test_lower_bound,
+    ``ThreePlane.Exchange.Wreath.minimal_tests_iff,
+    ``ThreePlane.Exchange.Wreath.QueryTree.lower_bound,
+    ``ThreePlane.Exchange.Wreath.QueryTree.distinct_lower_bound,
+    ``ThreePlane.Exchange.Wreath.QueryTree.lower_everywhere,
+    ``ThreePlane.Exchange.Wreath.optimal_tree,
+    ``ThreePlane.Exchange.Wreath.BitTable.optimal,
+    ``ThreePlane.Exchange.Wreath.BitTable.adaptive,
+    ``ThreePlane.Exchange.Wreath.Tower.optimal,
+    ``ThreePlane.Exchange.Wreath.decoded_test_count,
+    ``ThreePlane.Exchange.Wreath.Tower.normalizer_index,
+    ``ThreePlane.Exchange.Wreath.Tower.conjugates,
+    ``ThreePlane.Exchange.Wreath.Tower.normal_in_pairClosure_iff,
+    ``ThreePlane.Exchange.Wreath.decoded_normalizer,
+    ``ThreePlane.Exchange.Wreath.Exact.fiber_same,
+    ``ThreePlane.Exchange.Wreath.Numbering.unique,
+    ``ThreePlane.Exchange.Wreath.Numbering.identify,
+    ``ThreePlane.Exchange.Wreath.Numbering.identical,
+    ``ThreePlane.Exchange.Wreath.OrderedNumbers.label,
+    ``ThreePlane.Exchange.Wreath.Tower.normalizer,
+    ``ThreePlane.Exchange.Wreath.Tower.symmetric_index,
+    ``ThreePlane.Exchange.Wreath.Numbering.conjugates,
+    ``ThreePlane.Exchange.Wreath.OrderedNumbers.compatible_count,
+    ``ThreePlane.Exchange.Wreath.OrderedNumbers.mem_compatible,
+    ``ThreePlane.Exchange.Wreath.OrderedNumbers.identify,
+    ``ThreePlane.Exchange.Wreath.ordered_flag_numbers,
+    ``ThreePlane.Exchange.Wreath.decoded_subgroups,
+    ``ThreePlane.Exchange.Letters.Johnson.intrinsic,
+    ``ThreePlane.Exchange.Letters.Johnson.normalizer_preserves,
+    ``ThreePlane.Place.schubert_rank_queries,
     ``ThreePlane.Profile.Gr510.no_cut]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}

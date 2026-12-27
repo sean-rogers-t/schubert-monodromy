@@ -3043,3 +3043,297 @@ ThreePlane.Place.schubert_rank_table {K ι : Type} [Field K] [CharZero K] [IsAlg
       ((∃ g, (incidenceAction K n m a) g = σ) ↔ Exchange.RankTest V σ) ∧
         ((∃ g, (incidenceAction K n m a) g = σ) ↔ Exchange.AllIntersections V σ)
 'ThreePlane.Place.schubert_rank_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.pair_index {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {xs : List (ℕ × ℕ)}
+  (a : Exchange.Wreath.Tower π xs) :
+  π.range.relIndex (Exchange.Wreath.pairClosure π) = 2 ^ Exchange.Wreath.mirrorCount xs
+'ThreePlane.Exchange.Wreath.Tower.pair_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.pair_closed_iff {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {xs : List (ℕ × ℕ)}
+  (a : Exchange.Wreath.Tower π xs) :
+  Exchange.Wreath.pairClosure π = π.range ↔ ∀ k ∈ xs, ¬Exchange.Wreath.mirrorLevel k.1 k.2
+'ThreePlane.Exchange.Wreath.Tower.pair_closed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.pairs_suffice {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {xs : List (ℕ × ℕ)}
+  (a : Exchange.Wreath.Tower π xs) :
+  (∀ (σ : Equiv.Perm Ω), (∀ (x y : Ω), ∃ g, (π g) x = σ x ∧ (π g) y = σ y) → ∃ g, π g = σ) ↔
+    ∀ k ∈ xs, ¬Exchange.Wreath.mirrorLevel k.1 k.2
+'ThreePlane.Exchange.Wreath.Tower.pairs_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.member {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {σ : Equiv.Perm Ω}
+  {xs : List (ℕ × ℕ)} (a : Exchange.Wreath.Tower π xs) (h : σ ∈ Exchange.Wreath.pairClosure π)
+  (u : Exchange.Wreath.Triangles π σ) : σ ∈ π.range
+'ThreePlane.Exchange.Wreath.Tower.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.triple_closed {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {xs : List (ℕ × ℕ)}
+  (a : Exchange.Wreath.Tower π xs) : Exchange.Wreath.tripleClosure π = π.range
+'ThreePlane.Exchange.Wreath.Tower.triple_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Full.triples_suffice {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω}
+  (h : Exchange.Wreath.Full π) (σ : Equiv.Perm Ω) :
+  (∀ (x y v : Ω), ∃ g, (π g) x = σ x ∧ (π g) y = σ y ∧ (π g) v = σ v) ↔ ∃ g, π g = σ
+'ThreePlane.Exchange.Wreath.Full.triples_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.flag_pair_closure {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+  (K : Type) [Field K] [CharZero K] :
+  Exchange.Wreath.pairClosure (geometricAction K n m a) = Exchange.Wreath.pairRanks Exchange.Wreath.flagPlane
+'ThreePlane.Exchange.Wreath.flag_pair_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.incidence_pair_closure {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (K : Type) [Field K] [CharZero K] :
+  Exchange.Wreath.pairClosure (incidenceAction K n m a) = Exchange.Wreath.pairRanks Exchange.Wreath.incidentPlane
+'ThreePlane.Exchange.Wreath.incidence_pair_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.decoded_pair_index {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) [IsAlgClosed K] (P : ↑(solutions (geometricCell K ι n) a m)) {xs : List (ℕ × ℕ)}
+  (h : Exchange.Wreath.decodeCounts (Exchange.Wreath.flagCounts s P) = some xs) :
+  (MonoidHom.range (geometricAction K n m a)).relIndex (Exchange.Wreath.pairRanks Exchange.Wreath.flagPlane) =
+      2 ^ Exchange.Wreath.mirrorCount xs ∧
+    (incidenceAction K n m a).range.relIndex (Exchange.Wreath.pairRanks Exchange.Wreath.incidentPlane) =
+        2 ^ Exchange.Wreath.mirrorCount xs ∧
+      (Exchange.Wreath.pairRanks Exchange.Wreath.flagPlane = MonoidHom.range (geometricAction K n m a) ↔
+          ∀ k ∈ xs, ¬Exchange.Wreath.mirrorLevel k.1 k.2) ∧
+        (Exchange.Wreath.pairRanks Exchange.Wreath.incidentPlane = (incidenceAction K n m a).range ↔
+          ∀ k ∈ xs, ¬Exchange.Wreath.mirrorLevel k.1 k.2)
+'ThreePlane.Exchange.Wreath.decoded_pair_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Numbering.coordinates {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {z : Ω → Ω → ℕ}
+  {xs : List (ℕ × ℕ)} (a : Exchange.Wreath.Numbering π xs z) :
+  ∃ B,
+    Finite B ∧
+      Nat.card B = Exchange.Wreath.mirrorCount xs ∧
+        ∃ b, Exchange.Wreath.Coordinates π z b ∧ Exchange.Wreath.OnePerTriple π z b
+'ThreePlane.Exchange.Wreath.Numbering.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Exact.mixed_triple {G Q Ω I Λ : Type} [Group G] [Group Q] [Fintype Λ] {π : G →* Equiv.Perm Ω}
+  {q : Q →* Equiv.Perm I} {w : I → I → ℕ} {j : ℕ} {e : Ω ≃ I × Exchange.Letters.Subsets Λ j}
+  (s : Exchange.Wreath.Exact π q (Exchange.Letters.subsetAction Λ j) e ⊥)
+  (u v : Exchange.Wreath.Isometries (Exchange.Wreath.stepNumber e w)) (p r : Exchange.Wreath.Isometries w)
+  (hu : ∀ (x : Ω), (e (↑u x)).1 = ↑p (e x).1) (hv : ∀ (x : Ω), (e (↑v x)).1 = ↑r (e x).1) (x y z : Ω)
+  (mixed : ¬((e x).1 = (e y).1 ∧ (e x).1 = (e z).1))
+  (base : ∃ δ, (q δ) (↑p (e x).1) = ↑r (e x).1 ∧ (q δ) (↑p (e y).1) = ↑r (e y).1 ∧ (q δ) (↑p (e z).1) = ↑r (e z).1) :
+  ∃ g, (π g) (↑u x) = ↑v x ∧ (π g) (↑u y) = ↑v y ∧ (π g) (↑u z) = ↑v z
+'ThreePlane.Exchange.Wreath.Exact.mixed_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Coordinates.subset_coordinates {Λ : Type} {j : ℕ} [Fintype Λ] [DecidableEq Λ] (lo : 1 ≤ j)
+  (hi : 2 * j ≤ Fintype.card Λ) :
+  ∃ B,
+    Finite B ∧
+      (Nat.card B = if Exchange.Wreath.mirrorLevel (Fintype.card Λ) j then 1 else 0) ∧
+        ∃ b, Exchange.Wreath.Coordinates (Exchange.Letters.subsetAction Λ j) Exchange.Letters.Johnson.dist b
+'ThreePlane.Exchange.Wreath.Coordinates.subset_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Coordinates.layer {G Q Ω I Λ : Type} [Group G] [Group Q] {π : G →* Equiv.Perm Ω}
+  {q : Q →* Equiv.Perm I} {w : I → I → ℕ} {xs : List (ℕ × ℕ)} {B C : Type} {j : ℕ}
+  {e : Ω ≃ I × Exchange.Letters.Subsets Λ j} [Fintype Λ] [Nonempty (Exchange.Letters.Subsets Λ j)]
+  {b : Exchange.Wreath.Isometries w → B → Bool} {c : Exchange.Wreath.Coordinates.Choices Λ j → C → Bool}
+  (a : Exchange.Wreath.Numbering q xs w) (s : Exchange.Wreath.Exact π q (Exchange.Letters.subsetAction Λ j) e ⊥)
+  (h : Exchange.Wreath.Coordinates q w b)
+  (k : Exchange.Wreath.Coordinates (Exchange.Letters.subsetAction Λ j) Exchange.Letters.Johnson.dist c) :
+  Exchange.Wreath.Coordinates π (Exchange.Wreath.stepNumber e w) (Exchange.Wreath.Coordinates.combine a e b c)
+'ThreePlane.Exchange.Wreath.Coordinates.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Coordinates.triple_layer {G Q Ω I Λ : Type} [Group G] [Group Q] {π : G →* Equiv.Perm Ω}
+  {q : Q →* Equiv.Perm I} {w : I → I → ℕ} {xs : List (ℕ × ℕ)} {B C : Type} {j : ℕ}
+  {e : Ω ≃ I × Exchange.Letters.Subsets Λ j} [Fintype Λ] [Nonempty (Exchange.Letters.Subsets Λ j)]
+  {b : Exchange.Wreath.Isometries w → B → Bool} {c : Exchange.Wreath.Coordinates.Choices Λ j → C → Bool}
+  (a : Exchange.Wreath.Numbering q xs w) (s : Exchange.Wreath.Exact π q (Exchange.Letters.subsetAction Λ j) e ⊥)
+  (k : Exchange.Wreath.Coordinates (Exchange.Letters.subsetAction Λ j) Exchange.Letters.Johnson.dist c)
+  (small : Subsingleton C) (h : Exchange.Wreath.OnePerTriple q w b) :
+  Exchange.Wreath.OnePerTriple π (Exchange.Wreath.stepNumber e w) (Exchange.Wreath.Coordinates.combine a e b c)
+'ThreePlane.Exchange.Wreath.Coordinates.triple_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.table {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {xs : List (ℕ × ℕ)} {E : Type}
+  [Field E] {n : ℕ} (V : Ω → Submodule E (Fin n → E)) (a : Exchange.Wreath.Tower π xs)
+  (pairs : Exchange.Wreath.pairClosure π = Exchange.Wreath.pairRanks V)
+  (test : ∀ (σ : Equiv.Perm Ω), (∃ g, π g = σ) ↔ Exchange.RankTest V σ)
+  (inv : ∀ (g : G) (t : Exchange.Wreath.Tests Ω), Exchange.Wreath.query V (π g) t = Exchange.Wreath.query V 1 t) :
+  ∃ B, Finite B ∧ Nat.card B = Exchange.Wreath.mirrorCount xs ∧ ∃ f, Exchange.Wreath.BitTable V π f
+'ThreePlane.Exchange.Wreath.Tower.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.OneBit.complete_iff {D B T A : Type} {code : D → B → Bool} {value : T → D → A}
+  (onto : Function.Surjective code) (single : Exchange.Wreath.OneBit code value) (d₀ : D) (good : T → Prop) :
+  (∀ (d : D), (∀ (t : T), good t → value t d = value t d₀) → code d = code d₀) ↔
+    ∀ (b : B), ∃ t, good t ∧ Exchange.Wreath.ReadsBit code value t b
+'ThreePlane.Exchange.Wreath.OneBit.complete_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.optimal_tests {D B T A : Type} {code : D → B → Bool} {value : T → D → A} {d₀ : D}
+  {good : T → Prop} [Finite B] (onto : Function.Surjective code) (single : Exchange.Wreath.OneBit code value)
+  (complete : ∀ (d : D), (∀ (t : T), good t → value t d = value t d₀) → code d = code d₀) :
+  ∃ S, S.card = Nat.card B ∧ (∀ t ∈ S, good t) ∧ ∀ (d e : D), (∀ t ∈ S, value t d = value t e) ↔ code d = code e
+'ThreePlane.Exchange.Wreath.optimal_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.test_lower_bound {D B T A : Type} {code : D → B → Bool} {value : T → D → A} {d₀ : D}
+  (onto : Function.Surjective code) (single : Exchange.Wreath.OneBit code value) (U : Finset T)
+  (detect : ∀ (d : D), (∀ t ∈ U, value t d = value t d₀) → code d = code d₀) : Nat.card B ≤ U.card
+'ThreePlane.Exchange.Wreath.test_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.minimal_tests_iff {D B T A : Type} {code : D → B → Bool} {value : T → D → A} [Finite B]
+  (onto : Function.Surjective code) (single : Exchange.Wreath.OneBit code value) (d₀ : D) (U : Finset T) :
+  (U.card = Nat.card B ∧ ∀ (d : D), (∀ t ∈ U, value t d = value t d₀) → code d = code d₀) ↔
+    ∃ g, ∀ (b : B), Exchange.Wreath.ReadsBit code value (↑(g b)) b
+'ThreePlane.Exchange.Wreath.minimal_tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.QueryTree.lower_bound {D B T A : Type} {code : D → B → Bool} {value : T → D → A} {d₀ : D}
+  {R : Type} (q : Exchange.Wreath.QueryTree T A R) (onto : Function.Surjective code)
+  (single : Exchange.Wreath.OneBit code value)
+  (recognize : ∀ (d : D), ((q.run fun t => value t d) = q.run fun t => value t d₀) → code d = code d₀) :
+  Nat.card B ≤ (q.path fun t => value t d₀).length
+'ThreePlane.Exchange.Wreath.QueryTree.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.QueryTree.distinct_lower_bound {D B T A : Type} {code : D → B → Bool} {value : T → D → A}
+  {d₀ : D} {R : Type} [DecidableEq T] (q : Exchange.Wreath.QueryTree T A R) (onto : Function.Surjective code)
+  (single : Exchange.Wreath.OneBit code value)
+  (recognize : ∀ (d : D), ((q.run fun t => value t d) = q.run fun t => value t d₀) → code d = code d₀) :
+  Nat.card B ≤ (q.path fun t => value t d₀).toFinset.card
+'ThreePlane.Exchange.Wreath.QueryTree.distinct_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.QueryTree.lower_everywhere {D B T A : Type} {code : D → B → Bool} {value : T → D → A}
+  {R : Type} (q : Exchange.Wreath.QueryTree T A R) (onto : Function.Surjective code)
+  (single : Exchange.Wreath.OneBit code value)
+  (decode : ∀ (d e : D), ((q.run fun t => value t d) = q.run fun t => value t e) → code d = code e) (d : D) :
+  Nat.card B ≤ (q.path fun t => value t d).length
+'ThreePlane.Exchange.Wreath.QueryTree.lower_everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.optimal_tree {D B T A : Type} {code : D → B → Bool} {value : T → D → A} {d₀ : D}
+  {good : T → Prop} [Finite B] (onto : Function.Surjective code) (single : Exchange.Wreath.OneBit code value)
+  (complete : ∀ (d : D), (∀ (t : T), good t → value t d = value t d₀) → code d = code d₀) :
+  ∃ q ts,
+    ts.length = Nat.card B ∧
+      ts.Nodup ∧
+        (∀ t ∈ ts, good t) ∧ (∀ (answer : T → A), q.path answer = ts) ∧ ∀ (d : D), (q.run fun t => value t d) = code d
+'ThreePlane.Exchange.Wreath.optimal_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.BitTable.optimal {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {B E : Type} [Field E]
+  {n : ℕ} {V : Ω → Submodule E (Fin n → E)} {f : ↥(Exchange.Wreath.pairRanks V) → B → Bool} [Finite B]
+  (h : Exchange.Wreath.BitTable V π f) (sub : π.range ≤ Exchange.Wreath.pairRanks V) :
+  Exchange.Wreath.SharpTests V π (Nat.card B)
+'ThreePlane.Exchange.Wreath.BitTable.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.BitTable.adaptive {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {B E : Type} [Field E]
+  {n : ℕ} {V : Ω → Submodule E (Fin n → E)} {f : ↥(Exchange.Wreath.pairRanks V) → B → Bool}
+  (h : Exchange.Wreath.BitTable V π f) {R : Type} (tree : Exchange.Wreath.QueryTree (Exchange.Wreath.Tests Ω) ℕ R)
+  (recognizes :
+    ∀ (u : ↥(Exchange.Wreath.pairRanks V)),
+      tree.run (Exchange.Wreath.query V ↑u) = tree.run (Exchange.Wreath.query V 1) → ∃ g, π g = ↑u) :
+  Nat.card B ≤ (tree.path (Exchange.Wreath.query V 1)).length
+'ThreePlane.Exchange.Wreath.BitTable.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.optimal {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {xs : List (ℕ × ℕ)} {E : Type}
+  [Field E] {n : ℕ} (V : Ω → Submodule E (Fin n → E)) (a : Exchange.Wreath.Tower π xs)
+  (pairs : Exchange.Wreath.pairClosure π = Exchange.Wreath.pairRanks V)
+  (test :
+    ∀ (σ : Equiv.Perm Ω), ((∃ g, π g = σ) ↔ Exchange.RankTest V σ) ∧ ((∃ g, π g = σ) ↔ Exchange.AllIntersections V σ)) :
+  Exchange.Wreath.SharpTests V π (Exchange.Wreath.mirrorCount xs) ∧
+    Exchange.Wreath.SharpTree V π (Exchange.Wreath.mirrorCount xs)
+'ThreePlane.Exchange.Wreath.Tower.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.decoded_test_count {xs : List (ℕ × ℕ)} {n : ℕ} {K ι : Type} [Field K] [CharZero K]
+  [IsAlgClosed K] [Fintype ι] {k m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+  (P : ↑(solutions (geometricCell K ι n) a m))
+  (h : Exchange.Wreath.decodeCounts (Exchange.Wreath.flagCounts s P) = some xs) :
+  (Exchange.Wreath.SharpTests Exchange.Wreath.flagPlane (geometricAction K n m a) (Exchange.Wreath.mirrorCount xs) ∧
+      Exchange.Wreath.SharpTree Exchange.Wreath.flagPlane (geometricAction K n m a) (Exchange.Wreath.mirrorCount xs)) ∧
+    Exchange.Wreath.SharpTests Exchange.Wreath.incidentPlane (incidenceAction K n m a)
+        (Exchange.Wreath.mirrorCount xs) ∧
+      Exchange.Wreath.SharpTree Exchange.Wreath.incidentPlane (incidenceAction K n m a) (Exchange.Wreath.mirrorCount xs)
+'ThreePlane.Exchange.Wreath.decoded_test_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.normalizer_index {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {xs : List (ℕ × ℕ)}
+  (a : Exchange.Wreath.Tower π xs) :
+  π.range.relIndex (Exchange.Wreath.pairNormalizer π) = 2 ^ Exchange.Wreath.mirrorLayers xs
+'ThreePlane.Exchange.Wreath.Tower.normalizer_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.conjugates {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {xs : List (ℕ × ℕ)}
+  (a : Exchange.Wreath.Tower π xs) :
+  (Exchange.Wreath.pairConjugates π).ncard = 2 ^ (Exchange.Wreath.mirrorCount xs - Exchange.Wreath.mirrorLayers xs)
+'ThreePlane.Exchange.Wreath.Tower.conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.normal_in_pairClosure_iff {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω}
+  {xs : List (ℕ × ℕ)} (a : Exchange.Wreath.Tower π xs) :
+  (π.range.subgroupOf (Exchange.Wreath.pairClosure π)).Normal ↔ ∀ k ∈ xs.dropLast, ¬Exchange.Wreath.mirrorLevel k.1 k.2
+'ThreePlane.Exchange.Wreath.Tower.normal_in_pairClosure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.decoded_normalizer {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+  {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m) (P : ↑(solutions (geometricCell K ι n) a m)) {xs : List (ℕ × ℕ)}
+  (h : Exchange.Wreath.decodeCounts (Exchange.Wreath.flagCounts s P) = some xs) :
+  have g := geometricAction K n m a;
+  have i := incidenceAction K n m a;
+  (MonoidHom.range g).relIndex (Exchange.Wreath.pairNormalizer g) = 2 ^ Exchange.Wreath.mirrorLayers xs ∧
+    i.range.relIndex (Exchange.Wreath.pairNormalizer i) = 2 ^ Exchange.Wreath.mirrorLayers xs ∧
+      (Exchange.Wreath.pairConjugates g).ncard =
+          2 ^ (Exchange.Wreath.mirrorCount xs - Exchange.Wreath.mirrorLayers xs) ∧
+        (Exchange.Wreath.pairConjugates i).ncard =
+            2 ^ (Exchange.Wreath.mirrorCount xs - Exchange.Wreath.mirrorLayers xs) ∧
+          (((MonoidHom.range g).subgroupOf (Exchange.Wreath.pairRanks Exchange.Wreath.flagPlane)).Normal ↔
+              ∀ k ∈ xs.dropLast, ¬Exchange.Wreath.mirrorLevel k.1 k.2) ∧
+            ((i.range.subgroupOf (Exchange.Wreath.pairRanks Exchange.Wreath.incidentPlane)).Normal ↔
+              ∀ k ∈ xs.dropLast, ¬Exchange.Wreath.mirrorLevel k.1 k.2)
+'ThreePlane.Exchange.Wreath.decoded_normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Exact.fiber_same {G Q H Ω I J Λ : Type} [Group G] [Group Q] [Group H] {π : G →* Equiv.Perm Ω}
+  {q : Q →* Equiv.Perm I} {Γ X Y : Type} {h : H →* Equiv.Perm J} {a : I ≃ J} {α : Equiv.Perm Λ →* Equiv.Perm Y}
+  {β : Equiv.Perm Γ →* Equiv.Perm X} {d : Ω ≃ J × X} {e : Ω ≃ I × Y} {i : I} {c : X ≃ Y}
+  (s : Exchange.Wreath.Exact π q α e ⊥) (t : Exchange.Wreath.Exact π h β d ⊥)
+  (hc : ∀ (x : X), e (d.symm (a i, x)) = (i, c x)) : Exchange.SameAction β α c
+'ThreePlane.Exchange.Wreath.Exact.fiber_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Numbering.unique {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {z : Ω → Ω → ℕ}
+  {xs ys : List (ℕ × ℕ)} {w : Ω → Ω → ℕ} (a : Exchange.Wreath.Numbering π xs z) (d : Exchange.Wreath.Numbering π ys w) :
+  z = w
+'ThreePlane.Exchange.Wreath.Numbering.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Numbering.identify {G H Ω Ψ : Type} [Group G] [Group H] {π : G →* Equiv.Perm Ω}
+  {ρ : H →* Equiv.Perm Ψ} {z : Ω → Ω → ℕ} {xs ys : List (ℕ × ℕ)} {w : Ψ → Ψ → ℕ} (a : Exchange.Wreath.Numbering π xs z)
+  (b : Exchange.Wreath.Numbering ρ ys w) {f : Ω ≃ Ψ} (h : Exchange.SameAction π ρ f) (x y : Ω) : w (f x) (f y) = z x y
+'ThreePlane.Exchange.Wreath.Numbering.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Numbering.identical {G H Ω : Type} [Group G] [Group H] {π : G →* Equiv.Perm Ω}
+  {z : Ω → Ω → ℕ} {xs ys : List (ℕ × ℕ)} {p : H →* Equiv.Perm Ω} (a : Exchange.Wreath.Numbering π xs z)
+  (b : Exchange.Wreath.Numbering p ys z) : xs = ys
+'ThreePlane.Exchange.Wreath.Numbering.identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.OrderedNumbers.label {G H Ω : Type} [Group G] [Group H] {π : G →* Equiv.Perm Ω}
+  {z : Ω → Ω → ℕ} {xs ys : List (ℕ × ℕ)} {p : H →* Equiv.Perm Ω} {k : Ω → Ω → ℕ} {d : Ω → Ω → ℤ}
+  (a : Exchange.Wreath.OrderedNumbers π xs d z) (b : Exchange.Wreath.OrderedNumbers p ys d k) : z = k
+'ThreePlane.Exchange.Wreath.OrderedNumbers.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.normalizer {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {xs : List (ℕ × ℕ)}
+  (t : Exchange.Wreath.Tower π xs) : Subgroup.normalizer ↑π.range = Exchange.Wreath.pairNormalizer π
+'ThreePlane.Exchange.Wreath.Tower.normalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Tower.symmetric_index {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {xs : List (ℕ × ℕ)}
+  (t : Exchange.Wreath.Tower π xs) :
+  π.range.relIndex (Subgroup.normalizer ↑π.range) = 2 ^ Exchange.Wreath.mirrorLayers xs
+'ThreePlane.Exchange.Wreath.Tower.symmetric_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Numbering.conjugates {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {z : Ω → Ω → ℕ}
+  {xs : List (ℕ × ℕ)} (a : Exchange.Wreath.Numbering π xs z) :
+  Exchange.Wreath.pairConjugates π = {U | ∃ ys, Exchange.Wreath.Numbering U.subtype ys z}
+'ThreePlane.Exchange.Wreath.Numbering.conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.OrderedNumbers.compatible_count {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω}
+  {z : Ω → Ω → ℕ} {xs : List (ℕ × ℕ)} {d : Ω → Ω → ℤ} (a : Exchange.Wreath.OrderedNumbers π xs d z) :
+  (Exchange.Wreath.compatible d).ncard = 2 ^ (Exchange.Wreath.mirrorCount xs - Exchange.Wreath.mirrorLayers xs)
+'ThreePlane.Exchange.Wreath.OrderedNumbers.compatible_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.OrderedNumbers.mem_compatible {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {z : Ω → Ω → ℕ}
+  {xs : List (ℕ × ℕ)} {d : Ω → Ω → ℤ} (a : Exchange.Wreath.OrderedNumbers π xs d z) (U : Subgroup (Equiv.Perm Ω)) :
+  U ∈ Exchange.Wreath.compatible d ↔ ∃ f, (∀ (x y : Ω), d (f x) (f y) = d x y) ∧ Exchange.SameAction π U.subtype f
+'ThreePlane.Exchange.Wreath.OrderedNumbers.mem_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.OrderedNumbers.identify {G H Ω Ψ : Type} [Group G] [Group H] {π : G →* Equiv.Perm Ω}
+  {ρ : H →* Equiv.Perm Ψ} {z : Ω → Ω → ℕ} {xs ys : List (ℕ × ℕ)} {d : Ω → Ω → ℤ} {d' : Ψ → Ψ → ℤ} {z' : Ψ → Ψ → ℕ}
+  (a : Exchange.Wreath.OrderedNumbers π xs d z) (b : Exchange.Wreath.OrderedNumbers ρ ys d' z') {f : Ω ≃ Ψ}
+  (h : Exchange.SameAction π ρ f) (x y u v : Ω) : d x y < d u v ↔ d' (f x) (f y) < d' (f u) (f v)
+'ThreePlane.Exchange.Wreath.OrderedNumbers.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.ordered_flag_numbers {xs : List (ℕ × ℕ)} {n : ℕ} {K ι : Type} [Field K] [CharZero K]
+  [IsAlgClosed K] [Fintype ι] {k m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+  (P : ↑(solutions (geometricCell K ι n) a m))
+  (key : Exchange.Wreath.decodeCounts (Exchange.Wreath.flagCounts s P) = some xs) :
+  (∃ z,
+      Exchange.Wreath.OrderedNumbers (geometricAction K n m a) xs
+        (Exchange.Wreath.rankDistance Exchange.Wreath.flagPlane k) z) ∧
+    ∃ w,
+      Exchange.Wreath.OrderedNumbers (incidenceAction K n m a) xs
+        (Exchange.Wreath.rankDistance Exchange.Wreath.incidentPlane k) w
+'ThreePlane.Exchange.Wreath.ordered_flag_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.decoded_subgroups {xs : List (ℕ × ℕ)} {n : ℕ} {K ι : Type} [Field K] [CharZero K]
+  [IsAlgClosed K] [Fintype ι] {k m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+  (P : ↑(solutions (geometricCell K ι n) a m))
+  (key : Exchange.Wreath.decodeCounts (Exchange.Wreath.flagCounts s P) = some xs) :
+  have g := geometricAction K n m a;
+  have i := incidenceAction K n m a;
+  (MonoidHom.range g).relIndex (Subgroup.normalizer ↑(MonoidHom.range g)) = 2 ^ Exchange.Wreath.mirrorLayers xs ∧
+    i.range.relIndex (Subgroup.normalizer ↑i.range) = 2 ^ Exchange.Wreath.mirrorLayers xs ∧
+      (Exchange.Wreath.compatible (Exchange.Wreath.rankDistance Exchange.Wreath.flagPlane k)).ncard =
+          2 ^ (Exchange.Wreath.mirrorCount xs - Exchange.Wreath.mirrorLayers xs) ∧
+        (Exchange.Wreath.compatible (Exchange.Wreath.rankDistance Exchange.Wreath.incidentPlane k)).ncard =
+          2 ^ (Exchange.Wreath.mirrorCount xs - Exchange.Wreath.mirrorLayers xs)
+'ThreePlane.Exchange.Wreath.decoded_subgroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Letters.Johnson.intrinsic {Λ : Type} [Fintype Λ] [DecidableEq Λ] {j : ℕ}
+  (F : Equiv.Perm (Exchange.Letters.Subsets Λ j)) (lo : 1 ≤ j) (hi : 2 * j ≤ Fintype.card Λ)
+  (h : Exchange.SameAction (Exchange.Letters.subsetAction Λ j) (Exchange.Letters.subsetAction Λ j) F) :
+  Exchange.Letters.Johnson.Preserves F
+'ThreePlane.Exchange.Letters.Johnson.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Letters.Johnson.normalizer_preserves {Λ : Type} [Fintype Λ] [DecidableEq Λ] {j : ℕ}
+  (F : Equiv.Perm (Exchange.Letters.Subsets Λ j)) (lo : 1 ≤ j) (hi : 2 * j ≤ Fintype.card Λ)
+  (h : F ∈ Subgroup.normalizer ↑(Exchange.Letters.subsetAction Λ j).range) : Exchange.Letters.Johnson.Preserves F
+'ThreePlane.Exchange.Letters.Johnson.normalizer_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.schubert_rank_queries {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (P : ↑(solutions (geometricCell K ι n) a m)) :
+  ∃ xs,
+    Exchange.Wreath.decodeCounts (Exchange.Wreath.flagCounts s P) = some xs ∧
+      Exchange.Wreath.Tower (geometricAction K n m a) xs ∧
+        Exchange.Wreath.Tower (incidenceAction K n m a) xs ∧
+          (MonoidHom.range (geometricAction K n m a)).relIndex (Exchange.Wreath.pairRanks Exchange.Wreath.flagPlane) =
+              2 ^ Exchange.Wreath.mirrorCount xs ∧
+            (incidenceAction K n m a).range.relIndex (Exchange.Wreath.pairRanks Exchange.Wreath.incidentPlane) =
+                2 ^ Exchange.Wreath.mirrorCount xs ∧
+              Exchange.Wreath.SharpTests Exchange.Wreath.flagPlane (geometricAction K n m a)
+                  (Exchange.Wreath.mirrorCount xs) ∧
+                Exchange.Wreath.SharpTree Exchange.Wreath.flagPlane (geometricAction K n m a)
+                    (Exchange.Wreath.mirrorCount xs) ∧
+                  Exchange.Wreath.SharpTests Exchange.Wreath.incidentPlane (incidenceAction K n m a)
+                      (Exchange.Wreath.mirrorCount xs) ∧
+                    Exchange.Wreath.SharpTree Exchange.Wreath.incidentPlane (incidenceAction K n m a)
+                      (Exchange.Wreath.mirrorCount xs)
+'ThreePlane.Place.schubert_rank_queries' depends on axioms: [propext, Classical.choice, Quot.sound]

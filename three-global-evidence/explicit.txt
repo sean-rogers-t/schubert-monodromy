@@ -191,6 +191,36 @@ ExplicitLabelAudit.raw {K ι : Type} [Field K] {n k m : ℕ} [Fintype ι] [CharZ
 'ExplicitLabelAudit.central' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExplicitLabelAudit.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExplicitLabelAudit.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExplicitTestAudit.remaining {Ω D : Type} [Field D] {n : ℕ} {B : Type} [Finite B] (V : Ω → Submodule D (Fin n → D))
+  (real : Perm Ω → Prop) {f : ↥(pairRanks V) → B → Bool} (onto : Function.Surjective f) (one : OneBit f (replyAt V))
+  (mod : ∀ (p q : ↥(pairRanks V)), f p = f q ↔ real (↑q * (↑p)⁻¹)) : Remaining V real (Nat.card B)
+ExplicitTestAudit.cube_lower {Ω G D : Type} [Group G] [Field D] {n : ℕ} (V : Ω → Submodule D (Fin n → D))
+  (real : Perm Ω → Prop) {π : G →* Perm Ω} (act : ∀ (p : Perm Ω), (∃ g, π g = p) ↔ real p) {m : ℕ}
+  (h : Remaining V real m) (U : Finset (Ω × Ω × Ω))
+  (detect : ∀ (p : Perm Ω), Pairs V p → (∀ t ∈ U, measure V p t = measure V 1 t) → real p) : m ≤ U.card
+ExplicitTestAudit.sharp {Ω G D : Type} [Group G] [Field D] {n : ℕ} {xs : List (ℕ × ℕ)} (V : Ω → Submodule D (Fin n → D))
+  {π : G →* Perm Ω} (tower : Tower π xs) (pairs : pairClosure π = pairRanks V) (real : Perm Ω → Prop)
+  (act : ∀ (p : Perm Ω), (∃ g, π g = p) ↔ real p) (test : ∀ (p : Perm Ω), RankTest V p ↔ real p)
+  (full : ∀ (p : Perm Ω), real p → AllIntersections V p) : Sharp V real (mirrorCount xs)
+ExplicitTestAudit.both {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {n k m : ℕ} (a : ι → Fin k → ℕ)
+  (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (bound : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) (pos : 0 < Nat.card (Planes K m a (ExplicitLabelAudit.col K ι n))) :
+  let A := Planes K m a (ExplicitLabelAudit.col K ι n);
+  have V := Subtype.val;
+  have W := atLift;
+  ∃ xs,
+    (∀ (P : A), decodeCounts (row k V P) = some xs) ∧
+      (∀ (P : Lifts K n m a), decodeCounts (row k W P) = some xs) ∧
+        Sharp V (fun p => ∃ σ, ∀ (X : A) (v : Fin n → E K ι n), v ∈ V X ↔ (fun j => σ (v j)) ∈ V (p X))
+            (mirrorCount xs) ∧
+          Sharp W
+            (fun p => ∃ σ, ∀ (X : Lifts K n m a), Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) ≫ ↑X = ↑(p X))
+            (mirrorCount xs)
+'ExplicitTestAudit.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitTestAudit.cube_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitTestAudit.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitTestAudit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Wreath.Tower.table' depends on axioms: [propext, Classical.choice, Quot.sound]
 Repeated entry ThreePlane.Frame.lower.eq_1 in ThreeFlags.Unmix
 Repeated entry ThreePlane.Frame.upper.eq_1 in ThreeFlags.Unmix
 Repeated entry ThreePlane.Frame.cellFrame.eq_1 in ThreeBridge.ActionCell
@@ -221,5 +251,11 @@ Excluded by Lean replay filter ThreeGlobal.ExchangeRecoverPacking ThreePlane.Exc
 Excluded by Lean replay filter ThreeGlobal.ExchangeRecoverOrder ThreePlane.Exchange.Wreath.towerOrder._unsafe_rec. Unsafe false, partial true
 Excluded by Lean replay filter ThreeGlobal.ExchangeRecoverLoss ThreePlane.Exchange.Wreath.orderLoss._unsafe_rec. Unsafe false, partial true
 Repeated entry ThreePlane.Exchange.rk.eq_1 in ThreeGlobal.ExchangeTripleBridge
-Imported project modules 1069, entries 12630, unique 12608, unsafe or partial 8
-Traversed 75974 constants, reaching 926 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Excluded by Lean replay filter ThreeGlobal.ExchangeClosureIndex ThreePlane.Exchange.Wreath.mirrorCount._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeNormalizerIndex ThreePlane.Exchange.Wreath.mirrorLayers._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeQueryAdaptive ThreePlane.Exchange.Wreath.QueryTree.ctorIdx._impl. Unsafe true, partial false
+Excluded by Lean replay filter ThreeGlobal.ExchangeQueryAdaptive ThreePlane.Exchange.Wreath.QueryTree.path._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeQueryAdaptive ThreePlane.Exchange.Wreath.QueryTree.run._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeQuery ThreePlane.Exchange.Wreath.QueryTree.collect._unsafe_rec. Unsafe false, partial true
+Imported project modules 1106, entries 12951, unique 12929, unsafe or partial 14
+Traversed 76459 constants, reaching 963 project modules. Axioms [Quot.sound, Classical.choice, propext]

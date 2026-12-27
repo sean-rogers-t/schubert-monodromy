@@ -1112,3 +1112,97 @@ end BlockAudit
 #print axioms ThreePlane.Exchange.incidence_rank_table
 #check ThreePlane.Place.schubert_rank_table
 #print axioms ThreePlane.Place.schubert_rank_table
+#check ThreePlane.Exchange.Wreath.Tower.pair_index
+#print axioms ThreePlane.Exchange.Wreath.Tower.pair_index
+#check ThreePlane.Exchange.Wreath.Tower.pair_closed_iff
+#print axioms ThreePlane.Exchange.Wreath.Tower.pair_closed_iff
+#check ThreePlane.Exchange.Wreath.Tower.pairs_suffice
+#print axioms ThreePlane.Exchange.Wreath.Tower.pairs_suffice
+#check ThreePlane.Exchange.Wreath.Tower.member
+#print axioms ThreePlane.Exchange.Wreath.Tower.member
+#check ThreePlane.Exchange.Wreath.Tower.triple_closed
+#print axioms ThreePlane.Exchange.Wreath.Tower.triple_closed
+#check ThreePlane.Exchange.Wreath.Full.triples_suffice
+#print axioms ThreePlane.Exchange.Wreath.Full.triples_suffice
+#check ThreePlane.Exchange.Wreath.flag_pair_closure
+#print axioms ThreePlane.Exchange.Wreath.flag_pair_closure
+#check ThreePlane.Exchange.Wreath.incidence_pair_closure
+#print axioms ThreePlane.Exchange.Wreath.incidence_pair_closure
+#check ThreePlane.Exchange.Wreath.decoded_pair_index
+#print axioms ThreePlane.Exchange.Wreath.decoded_pair_index
+#check ThreePlane.Exchange.Wreath.Numbering.coordinates
+#print axioms ThreePlane.Exchange.Wreath.Numbering.coordinates
+#check ThreePlane.Exchange.Wreath.Exact.mixed_triple
+#print axioms ThreePlane.Exchange.Wreath.Exact.mixed_triple
+#check ThreePlane.Exchange.Wreath.Coordinates.subset_coordinates
+#print axioms ThreePlane.Exchange.Wreath.Coordinates.subset_coordinates
+#check ThreePlane.Exchange.Wreath.Coordinates.layer
+#print axioms ThreePlane.Exchange.Wreath.Coordinates.layer
+#check ThreePlane.Exchange.Wreath.Coordinates.triple_layer
+#print axioms ThreePlane.Exchange.Wreath.Coordinates.triple_layer
+#check ThreePlane.Exchange.Wreath.Tower.table
+#print axioms ThreePlane.Exchange.Wreath.Tower.table
+#check ThreePlane.Exchange.Wreath.OneBit.complete_iff
+#print axioms ThreePlane.Exchange.Wreath.OneBit.complete_iff
+#check ThreePlane.Exchange.Wreath.optimal_tests
+#print axioms ThreePlane.Exchange.Wreath.optimal_tests
+#check ThreePlane.Exchange.Wreath.test_lower_bound
+#print axioms ThreePlane.Exchange.Wreath.test_lower_bound
+#check ThreePlane.Exchange.Wreath.minimal_tests_iff
+#print axioms ThreePlane.Exchange.Wreath.minimal_tests_iff
+#check ThreePlane.Exchange.Wreath.QueryTree.lower_bound
+#print axioms ThreePlane.Exchange.Wreath.QueryTree.lower_bound
+#check ThreePlane.Exchange.Wreath.QueryTree.distinct_lower_bound
+#print axioms ThreePlane.Exchange.Wreath.QueryTree.distinct_lower_bound
+#check ThreePlane.Exchange.Wreath.QueryTree.lower_everywhere
+#print axioms ThreePlane.Exchange.Wreath.QueryTree.lower_everywhere
+#check ThreePlane.Exchange.Wreath.optimal_tree
+#print axioms ThreePlane.Exchange.Wreath.optimal_tree
+#check ThreePlane.Exchange.Wreath.BitTable.optimal
+#print axioms ThreePlane.Exchange.Wreath.BitTable.optimal
+#check ThreePlane.Exchange.Wreath.BitTable.adaptive
+#print axioms ThreePlane.Exchange.Wreath.BitTable.adaptive
+#check ThreePlane.Exchange.Wreath.Tower.optimal
+#print axioms ThreePlane.Exchange.Wreath.Tower.optimal
+#check ThreePlane.Exchange.Wreath.decoded_test_count
+#print axioms ThreePlane.Exchange.Wreath.decoded_test_count
+#check ThreePlane.Exchange.Wreath.Tower.normalizer_index
+#print axioms ThreePlane.Exchange.Wreath.Tower.normalizer_index
+#check ThreePlane.Exchange.Wreath.Tower.conjugates
+#print axioms ThreePlane.Exchange.Wreath.Tower.conjugates
+#check ThreePlane.Exchange.Wreath.Tower.normal_in_pairClosure_iff
+#print axioms ThreePlane.Exchange.Wreath.Tower.normal_in_pairClosure_iff
+#check ThreePlane.Exchange.Wreath.decoded_normalizer
+#print axioms ThreePlane.Exchange.Wreath.decoded_normalizer
+#check ThreePlane.Exchange.Wreath.Exact.fiber_same
+#print axioms ThreePlane.Exchange.Wreath.Exact.fiber_same
+#check ThreePlane.Exchange.Wreath.Numbering.unique
+#print axioms ThreePlane.Exchange.Wreath.Numbering.unique
+#check ThreePlane.Exchange.Wreath.Numbering.identify
+#print axioms ThreePlane.Exchange.Wreath.Numbering.identify
+#check ThreePlane.Exchange.Wreath.Numbering.identical
+#print axioms ThreePlane.Exchange.Wreath.Numbering.identical
+#check ThreePlane.Exchange.Wreath.OrderedNumbers.label
+#print axioms ThreePlane.Exchange.Wreath.OrderedNumbers.label
+#check ThreePlane.Exchange.Wreath.Tower.normalizer
+#print axioms ThreePlane.Exchange.Wreath.Tower.normalizer
+#check ThreePlane.Exchange.Wreath.Tower.symmetric_index
+#print axioms ThreePlane.Exchange.Wreath.Tower.symmetric_index
+#check ThreePlane.Exchange.Wreath.Numbering.conjugates
+#print axioms ThreePlane.Exchange.Wreath.Numbering.conjugates
+#check ThreePlane.Exchange.Wreath.OrderedNumbers.compatible_count
+#print axioms ThreePlane.Exchange.Wreath.OrderedNumbers.compatible_count
+#check ThreePlane.Exchange.Wreath.OrderedNumbers.mem_compatible
+#print axioms ThreePlane.Exchange.Wreath.OrderedNumbers.mem_compatible
+#check ThreePlane.Exchange.Wreath.OrderedNumbers.identify
+#print axioms ThreePlane.Exchange.Wreath.OrderedNumbers.identify
+#check ThreePlane.Exchange.Wreath.ordered_flag_numbers
+#print axioms ThreePlane.Exchange.Wreath.ordered_flag_numbers
+#check ThreePlane.Exchange.Wreath.decoded_subgroups
+#print axioms ThreePlane.Exchange.Wreath.decoded_subgroups
+#check ThreePlane.Exchange.Letters.Johnson.intrinsic
+#print axioms ThreePlane.Exchange.Letters.Johnson.intrinsic
+#check ThreePlane.Exchange.Letters.Johnson.normalizer_preserves
+#print axioms ThreePlane.Exchange.Letters.Johnson.normalizer_preserves
+#check ThreePlane.Place.schubert_rank_queries
+#print axioms ThreePlane.Place.schubert_rank_queries

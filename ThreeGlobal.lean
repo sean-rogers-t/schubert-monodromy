@@ -43,6 +43,7 @@ public import ThreeGlobal.ExchangeNumberFlags
 public import ThreeGlobal.ExchangeRecover
 public import ThreeGlobal.ExchangeOrderMoveStrict
 public import ThreeGlobal.ExchangeGridFlags
+public import ThreeGlobal.ExchangeCanonicalFlags
 
 /-!
 # Full classification of Schubert monodromy
@@ -694,5 +695,34 @@ theorem schubert_rank_table (s : Shape a n m) :
   ⟨flag_rank_table s,incidence_rank_table s⟩
 
 end Labeled
+
+section TripleQueries
+
+open ThreePlane.Exchange ThreePlane.Exchange.Wreath
+
+variable {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ}
+
+/-- Sharp number of triple ranks after the pair comparisons. The
+adaptive bound concerns an oracle for ranks at the permuted triples.
+Every ambiguous parent contributes separately. -/
+theorem schubert_rank_queries (s : Shape a n m)
+    (P : ↥(solutions (geometricCell K ι n) a m)) :
+    ∃ xs, decodeCounts (flagCounts s P) = some xs ∧
+      Tower (geometricAction K n m a) xs ∧ Tower (incidenceAction K n m a) xs ∧
+      (geometricAction K n m a).range.relIndex (pairRanks flagPlane) = 2 ^ mirrorCount xs ∧
+      (incidenceAction K n m a).range.relIndex (pairRanks incidentPlane) = 2 ^ mirrorCount xs ∧
+      SharpTests flagPlane (geometricAction K n m a) (mirrorCount xs) ∧
+      SharpTree flagPlane (geometricAction K n m a) (mirrorCount xs) ∧
+      SharpTests incidentPlane (incidenceAction K n m a) (mirrorCount xs) ∧
+      SharpTree incidentPlane (incidenceAction K n m a) (mirrorCount xs) := by
+  obtain ⟨xs,t⟩ := (schubert_full s (Nat.card_pos_iff.mpr
+    ⟨⟨P⟩,(geometric_cell_finite K s).1⟩)).1.tower
+  have h := (decode_flags s P xs).mpr t
+  obtain ⟨gi,ii,_⟩ := decoded_pair_index s P h
+  obtain ⟨⟨gu,gt⟩,acc⟩ := decoded_test_count s P h
+  exact ⟨xs,h,t,(decode_incidence s P xs).mp h,gi,ii,gu,gt,acc⟩
+
+end TripleQueries
 
 end ThreePlane.Place

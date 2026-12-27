@@ -1,7 +1,7 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Reusing 902 unchanged modules from the clean 906-module build after source, dependency and binary digest checks.
 Previous clean sources.json SHA256 124ad686e3d7b10998e6def82a6febe3ee8d0aba9637284f64ef78ff3d380ca1
-Compiling 167 modules. Replaying all 1069 modules.
+Compiling 204 modules. Replaying all 1106 modules.
 check ThreeGlobal.ExchangeOrientation
 check ThreeGlobal.ExchangeOrientationField
 check ThreeGlobal.ExchangeOrientationChart
@@ -168,12 +168,49 @@ check ThreeGlobal.ExchangeThree
 check ThreeGlobal.ExchangeThreeMark
 check ThreeGlobal.ExchangeGridProof
 check ThreeGlobal.ExchangeGridFlags
+check ThreeGlobal.ExchangeClosureOrbits
+check ThreeGlobal.ExchangeClosureLayer
+check ThreeGlobal.ExchangeClosureMirror
+check ThreeGlobal.ExchangeClosureIndex
+check ThreeGlobal.ExchangeBitsLocal
+check ThreeGlobal.ExchangeNormalizerBase
+check ThreeGlobal.ExchangeNormalizerLayer
+check ThreeGlobal.ExchangeNormalizerUniform
+check ThreeGlobal.ExchangeNormalizerIndex
+check ThreeGlobal.ExchangeCanonicalFiber
+check ThreeGlobal.ExchangeIntrinsicMetric
+check ThreeGlobal.ExchangeIntrinsicMiddle
+check ThreeGlobal.ExchangeIntrinsicSupport
+check ThreeGlobal.ExchangeIntrinsic
+check ThreeGlobal.ExchangeCanonicalOrder
+check ThreeGlobal.ExchangeCanonicalLabel
+check ThreeGlobal.ExchangeNormalizerCriterion
+check ThreeGlobal.ExchangeClosureTriangles
+check ThreeGlobal.ExchangeClosureTriple
+check ThreeGlobal.ExchangeClosureFlags
+check ThreeGlobal.ExchangeNormalizer
+check ThreeGlobal.ExchangeCanonicalFull
+check ThreeGlobal.ExchangeCanonicalCompatible
+check ThreeGlobal.ExchangeBitsCombine
+check ThreeGlobal.ExchangeBitsOrbit
+check ThreeGlobal.ExchangeQueryMixed
+check ThreeGlobal.ExchangeBitsTriple
+check ThreeGlobal.ExchangeBitsCode
+check ThreeGlobal.ExchangeQueryBase
+check ThreeGlobal.ExchangeQuerySelection
+check ThreeGlobal.ExchangeQueryAdaptive
+check ThreeGlobal.ExchangeQuery
+check ThreeGlobal.ExchangeBitsData
+check ThreeGlobal.ExchangeBitsOptimal
+check ThreeGlobal.ExchangeBitsDetect
+check ThreeGlobal.ExchangeBitsFlags
+check ThreeGlobal.ExchangeCanonicalFlags
 check ThreeGlobal
 See statements.txt
 See explicit.txt
 See blocks.txt
-Checked dependencies of 9298 theorem declarations in 1059 project modules.
-Project modules 1069, external imports 192
+Checked dependencies of 9523 theorem declarations in 1096 project modules.
+Project modules 1106, external imports 196
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -1242,6 +1279,43 @@ replayed ThreeGlobal.ExchangeThree 7
 replayed ThreeGlobal.ExchangeThreeMark 4
 replayed ThreeGlobal.ExchangeGridProof 2
 replayed ThreeGlobal.ExchangeGridFlags 2
-replayed ThreeGlobal 44
-Passed 1069 modules with 12630 constant entries
-Verified 1069 modules and 1078 fingerprints.
+replayed ThreeGlobal.ExchangeClosureOrbits 16
+replayed ThreeGlobal.ExchangeClosureLayer 9
+replayed ThreeGlobal.ExchangeClosureMirror 12
+replayed ThreeGlobal.ExchangeClosureIndex 19
+replayed ThreeGlobal.ExchangeBitsLocal 11
+replayed ThreeGlobal.ExchangeNormalizerBase 8
+replayed ThreeGlobal.ExchangeNormalizerLayer 2
+replayed ThreeGlobal.ExchangeNormalizerUniform 4
+replayed ThreeGlobal.ExchangeNormalizerIndex 21
+replayed ThreeGlobal.ExchangeCanonicalFiber 2
+replayed ThreeGlobal.ExchangeIntrinsicMetric 10
+replayed ThreeGlobal.ExchangeIntrinsicMiddle 5
+replayed ThreeGlobal.ExchangeIntrinsicSupport 7
+replayed ThreeGlobal.ExchangeIntrinsic 6
+replayed ThreeGlobal.ExchangeCanonicalOrder 4
+replayed ThreeGlobal.ExchangeCanonicalLabel 7
+replayed ThreeGlobal.ExchangeNormalizerCriterion 6
+replayed ThreeGlobal.ExchangeClosureTriangles 5
+replayed ThreeGlobal.ExchangeClosureTriple 5
+replayed ThreeGlobal.ExchangeClosureFlags 12
+replayed ThreeGlobal.ExchangeNormalizer 4
+replayed ThreeGlobal.ExchangeCanonicalFull 4
+replayed ThreeGlobal.ExchangeCanonicalCompatible 6
+replayed ThreeGlobal.ExchangeBitsCombine 10
+replayed ThreeGlobal.ExchangeBitsOrbit 4
+replayed ThreeGlobal.ExchangeQueryMixed 3
+replayed ThreeGlobal.ExchangeBitsTriple 2
+replayed ThreeGlobal.ExchangeBitsCode 1
+replayed ThreeGlobal.ExchangeQueryBase 7
+replayed ThreeGlobal.ExchangeQuerySelection 4
+replayed ThreeGlobal.ExchangeQueryAdaptive 54
+replayed ThreeGlobal.ExchangeQuery 17
+replayed ThreeGlobal.ExchangeBitsData 16
+replayed ThreeGlobal.ExchangeBitsOptimal 6
+replayed ThreeGlobal.ExchangeBitsDetect 5
+replayed ThreeGlobal.ExchangeBitsFlags 1
+replayed ThreeGlobal.ExchangeCanonicalFlags 5
+replayed ThreeGlobal 45
+Passed 1106 modules with 12951 constant entries
+Verified 1106 modules and 1115 fingerprints.

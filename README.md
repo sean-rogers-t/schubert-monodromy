@@ -82,6 +82,12 @@ test. Preserve every pair intersection dimension. For each triple with
 three equal pair dimensions, preserve its triple intersection dimension too.
 This is equivalent to preserving intersection ranks on all subsets.
 
+**How many triples are needed?** [The sharp bound](docs/RankQueriesLean.md)
+counts one test per parent at every level of the form $(2j,j)$ with
+$j\ge 2$. This is optimal even for adaptive access to individual triple ranks.
+The same formula gives the index of monodromy in the group preserving all
+pair dimensions. Each such parent doubles the index.
+
 **Further results in written proofs.** The [algorithm](docs/Algorithm.md)
 also computes the group directly from the input partitions. The [general
 pencil theorem](docs/BranchLevels.md) finds a single moving flag step
@@ -352,8 +358,8 @@ gives the declaration audit and kernel replay for the
 [fingerprinted sources](three-global-evidence/sources.json). The recorded run
 reused 902 unchanged modules from the [clean 906-module build](https://github.com/sean-rogers-t/schubert-monodromy/blob/8886e71abb93e12eb5cfa09757a7a03872f82d5a/three-global-evidence/verification.txt)
 after checking source and compiled file digests and the import closure.
-It compiled the 76 affected modules and repeated all consumer checks and
-the full 978-module kernel replay. The command above rebuilds the entire
+It compiled the 204 affected modules and repeated all consumer checks and
+the full 1,106-module kernel replay. The command above rebuilds the entire
 flag-cell project from source.
 Counts overlap with the earlier library.
 The [independent internal audit](docs/UniformAudit.md) expands the scheme
