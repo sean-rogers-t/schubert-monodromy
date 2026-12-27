@@ -387,7 +387,10 @@ run_cmd do
     ``ThreePlane.Profile.centers_iff, ``ThreePlane.Profile.bounded_iff,
     ``ThreePlane.Profile.orbit_count, ``ThreePlane.Profile.rank_bound,
     ``ThreePlane.Profile.invariant_matrices_commute, ``ThreePlane.Profile.centers_gap,
-    ``ThreePlane.Place.schubert_symmetric_min_arithmetic]
+    ``ThreePlane.Place.schubert_symmetric_min_arithmetic,
+    ``ThreePlane.Place.schubert_symmetric_three_flags, ``ThreePlane.Profile.centers_single,
+    ``ThreePlane.Blocks.rational_test, ``ThreePlane.Blocks.blockOrder,
+    ``ThreePlane.Blocks.primitive_iff, ``ThreePlane.Blocks.primitive_arithmetic]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}
   let mut project : NameSet := {}

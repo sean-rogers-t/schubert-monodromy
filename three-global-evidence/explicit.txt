@@ -56,5 +56,7 @@ Repeated entry Schubert.Dependence.activeSpan.eq_1 in Schubert.Local
 Repeated entry ThreePlane.Pair.mark.congr_simp in ThreeGlobal.ProfilePositionMarks
 Repeated entry ThreePlane.Profile.code.eq_1 in ThreeGlobal.ProfileSupportRealize
 Repeated entry ThreePlane.Pair.heights.congr_simp in ThreeGlobal.ProfileInteger
-Imported project modules 452, entries 5967, unique 5956, unsafe or partial 1
-Traversed 68479 constants, reaching 311 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Repeated entry ThreePlane.Frame.step.eq_1 in ThreeGlobal.BlockInputs
+Repeated entry ThreePlane.Frame.flag.eq_1 in ThreeGlobal.BlockInputs
+Imported project modules 461, entries 6109, unique 6096, unsafe or partial 1
+Traversed 68713 constants, reaching 320 project modules. Axioms [Quot.sound, Classical.choice, propext]

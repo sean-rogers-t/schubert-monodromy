@@ -548,3 +548,51 @@ fun {R} {α} {σ} [CommRing R] [Fintype α] [DecidableEq α] p c => (Matrix.of f
 'ProfileAudit.test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Profile.invariant_matrices_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Place.schubert_symmetric_min_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Profile.rank_bound_three {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+  (few : Fintype.card ι ≤ 3) : (centers s).ncard ≤ min k m / 3 + 1
+ThreePlane.Profile.centers_single {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+  (few : Fintype.card ι ≤ 2) : (centers s).Subsingleton
+ThreePlane.Place.schubert_symmetric_three_flags {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H) (few : Fintype.card ι ≤ 3)
+  (small : min k (n - k) ≤ 5) :
+  Function.Surjective ⇑(geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+ThreePlane.Blocks.rational_test {ι I : Type} {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] (K : Type) [Field K]
+  [CharZero K] [Finite I] (s : Shape a n m) (D : I → I → ℕ) : Occurs ℚ n m a D ↔ ∃ p, pattern p = D
+ThreePlane.Blocks.blockOrder {K ι : Type} [Field K] {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] [CharZero K]
+  (s : Shape a n m) (p : ∃ P, Solution (geometricCell K ι n) a m P) : { B // Invariant B } ≃o { T // Admissible s T }
+ThreePlane.Blocks.primitive_iff {K ι : Type} [Field K] {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] [CharZero K]
+  (s : Shape a n m) (p : ∃ P, Solution (geometricCell K ι n) a m P) :
+  Primitive K n m a ↔ ∀ (T : Set ℕ), Admissible s T → T = {k} ∨ T = centers s
+def ThreePlane.Blocks.inputs : {ι : Type} →
+  {k : ℕ} → (K : Type) → [inst : Field K] → (n : ℕ) → ℕ → (ι → Fin k → ℕ) → ι → Fin k → Mat n (CellField K ι n) :=
+fun {ι} {k} K [Field K] n m a i j =>
+  cut (cellMatrix (cellOver (CellField K ι n) (cellVariables K ι n)) i) (prescribedPivots m (a i) j)
+def ThreePlane.Blocks.relations : {ι I : Type} →
+  {k : ℕ} → (K : Type) → [inst : Field K] → (n : ℕ) → ℕ → (ι → Fin k → ℕ) → (I → I → ℕ) → Set (Poly I K ι k n) :=
+fun {ι I} {k} K [Field K] n m a D => system (unknowns I K ι k n) a m (fun i j => Matrix.map (inputs K n m a i j) ⇑C) D
+def ThreePlane.Blocks.system : {ι I : Type} →
+  {n k : ℕ} →
+    {R : Type} → [CommRing R] → Values I ι k n R → (ι → Fin k → ℕ) → ℕ → (ι → Fin k → Mat n R) → (I → I → ℕ) → Set R :=
+fun {ι I} {n k} {R} [CommRing R] W a m F D =>
+  ⋃ i,
+    (pointEqs (W (Sum.inl i)) k ∪
+        ⋃ j, sumEqs (W (Sum.inl i)) (W (Sum.inl j)) (fun u => W (Sum.inr (i, Sum.inl j, u))) (k + k) (D i j)) ∪
+      ⋃ l,
+        ⋃ j,
+          sumEqs (W (Sum.inl i)) (F l j) (fun u => W (Sum.inr (i, Sum.inr (l, j), u))) (k + prescribedPivots m (a l) j)
+            (↑j + 1)
+def ThreePlane.Blocks.sumEqs : {n : ℕ} →
+  {R : Type} → [CommRing R] → Mat n R → Mat n R → (Fin 3 → Mat n R) → ℕ → ℕ → Set R :=
+fun {n} {R} [CommRing R] P Q w b t =>
+  diff (w 0 * P) P ∪ diff (w 0 * Q) Q ∪ diff (w 0) (P * w 1 + Q * w 2) ∪ {Matrix.trace (w 0) + ↑t - ↑b}
+def ThreePlane.Blocks.Admissible : {ι : Type} →
+  {n k m : ℕ} → {a : ι → Fin k → ℕ} → [inst : Fintype ι] → Shape a n m → Set ℕ → Prop :=
+fun {ι} {n k m} {a} [Fintype ι] s T =>
+  T ⊆ centers s ∧
+    k ∈ T ∧
+      ∀ (D : Fin 3 → Fin 3 → Fin (k + 1)),
+        (Occurs ℚ n m a fun i j => ↑(D i j)) → ↑(D 0 1) ∈ T → ↑(D 1 2) ∈ T → ↑(D 0 2) ∈ T
+'BlockAudit.pattern_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockAudit.partition_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Blocks.blockOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.schubert_symmetric_three_flags' depends on axioms: [propext, Classical.choice, Quot.sound]

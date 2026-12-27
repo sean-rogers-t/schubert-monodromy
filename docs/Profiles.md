@@ -27,7 +27,7 @@ This holds for both the solution action and the action on embeddings of the unma
 
 **Other consequences.** Every ordered pair can be reversed. Every $G$-invariant matrix on $\Omega$ is therefore symmetric, and invariant matrices over a commutative ring commute, by transposing the product. Over $\mathbb C$ this means that the permutation representation is multiplicity-free by semisimplicity and Schur's lemma. Distinct intersection sizes determine the orbit partition, which in general gives less information than the entire permutation group.
 
-The integer criterion and theorems through commutativity are formalized in Lean. The Schur-theoretic interpretation, the ordinary geometric proof below and the Littlewood–Richardson implementation are separate.
+The [block test](Blocks.md) adds triples and recovers all invariant partitions. The integer criterion and theorems through commutativity are formalized in Lean. The Schur-theoretic interpretation, the ordinary geometric proof below and the Littlewood–Richardson implementation are separate.
 
 **Sharpness.** Four general $N$-planes in $2N$-space give the problem of finding $2r$-planes meeting each in dimension at least $r$. These are four copies of $(N-r)^r$. Using the first two planes as complementary coordinate spaces identifies the last two with graphs. After normalizing the first graph to the identity, the solutions correspond to invariant $r$-planes for a generic matrix. Thus they correspond to $r$-subsets of its $N$ eigenlines. For $N=2r$ the possible intersection dimensions of solutions are exactly $0,2,\ldots,2r$, attaining the bound. This is [Derksen's example and Vakil's family, §§3.13–3.14](https://annals.math.princeton.edu/wp-content/uploads/annals-v164-n2-p03.pdf#page=19).
 
@@ -91,6 +91,20 @@ $$
 where each sequence starts at zero and ends at the center. If $\ell=0$, nonpositivity forces $z=0$. If $|\ell|=1$, each arm contributes at least one and the right side is positive. This proves uniqueness and spacing. The interval $\max(0,k-m)\le\dim(H\cap P)\le k$ now gives the rank bound.
 
 The Lean proof derives these inequalities directly from the motion of generic arrow entries and ranks of linear constraints. In particular it does not assume transversality of an arbitrary pair incidence. To pass from rank at most two to full symmetry it uses the [ramification and ordered-pair argument](UniformAudit.md) after algebraic closure of the constants. The integer test describes the same orbits before and after that extension. The larger arithmetic action contains the geometric symmetric action, so is symmetric too.
+
+### A sharp improvement for three independent flags
+
+The sum of the squared integer steps on an arm ending at $\ell>0$ is at least $\ell$, since $z^2\ge z$ for every integer. Thus any positive difference $\ell$ of realized intersection dimensions must satisfy
+$$
+                2\ell^2\le s(\ell^2-\ell).
+$$
+For at most two flags no positive difference is possible. With three flags the gap is at least three, so the rank is at most $1+\lfloor\min(k,m)/3\rfloor$ and **full symmetry holds whenever $\min(k,m)\le5$**. See [the formal estimate](../ThreeGlobal/ProfileFew.lean) and `ThreePlane.Place.schubert_symmetric_three_flags`.
+
+Here is a written sharpness construction. In $3N$-space take three general flags $F_N\subset F_{2N}$, asking for $3r$-planes with intersection dimensions at least $r,2r$ respectively at each flag. Each partition has $r$ parts $2(N-r)$, $r$ parts $N-r$ and $r$ zeros, so the sum of the three areas is $3r\cdot 3(N-r)$. Two opposite flags have the form $A\subset A+B$ and $C\subset B+C$ for a direct sum $A\oplus B\oplus C$ of three $N$-spaces. The solution meets $B$ in dimension at least $2r+2r-3r=r$. Its intersections with $A,B,C$ therefore have dimension $r$ each and sum directly to the whole solution.
+
+Use the projections of the first space of the third flag to identify $A,B,C$ with a common $N$-space $V$. That first space becomes the diagonal. The $r$-dimensional meeting condition makes the three summands copies of a single $r$-space $U$. Modulo the diagonal the ambient space is $V\oplus V$ via $(a,b,c)\mapsto(b-a,c-a)$, and the solution maps to $U\oplus U$. The second space of this flag becomes the graph of a generic operator $M$ on $V$. Its required intersection of dimension at least $r$ with $U\oplus U$ is precisely $MU\subset U$. Thus the solutions have the symmetric subset action on eigenlines. Indeed ordering the eigenlines and eigenvalues for simple spectrum gives a connected cover of degree $N!$, parametrized by ordered independent lines and distinct scalars. All auxiliary flag and frame choices add only rational coordinates.
+
+For $N=2r$ the possible dimensions are $0,3,\ldots,3r$, giving equality. Taking $r=2$ yields degree six on $\mathrm{Gr}(6,12)$ with three copies of $(4,4,2,2)$ and group $S_4$ on pairs. The cutoff five cannot be raised to six.
 
 ## 3. A practical test using two smaller Grassmannians
 

@@ -446,3 +446,50 @@ theorem test (K : Type) [Field K] [CharZero K] (s : Shape a n m) :
 #print axioms ThreePlane.Place.schubert_symmetric_min_arithmetic
 
 end ProfileAudit
+
+namespace BlockAudit
+
+open ThreePlane.Blocks ThreePlane.Frame ThreePlane.Profile Module
+
+#check rank_bound_three
+#check centers_single
+#check schubert_symmetric_three_flags
+#check rational_test
+#check blockOrder
+#check primitive_iff
+#print ThreePlane.Blocks.inputs
+#print ThreePlane.Blocks.relations
+#print ThreePlane.Blocks.system
+#print ThreePlane.Blocks.sumEqs
+#print ThreePlane.Blocks.Admissible
+
+variable {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ}
+    {a : ι → Fin k → ℕ}
+
+/-- Compare the rational ideal with the actual common-plane dimensions
+for any finite number of labeled geometric solutions. -/
+theorem pattern_test (K : Type) [Field K] [CharZero K] (s : Shape a n m)
+    {I : Type} [Finite I] (D : I → I → ℕ) :
+    Ideal.span (relations ℚ n m a D) ≠ ⊤ ↔
+      ∃ p : I → ↥(solutions (geometricCell K ι n) a m),
+        ∀ i j, finrank (Generic K ι n) ↥((p i).val ⊓ (p j).val) = D i j := by
+  rw [← show Occurs ℚ n m a D = (Ideal.span (relations ℚ n m a D) ≠ ⊤) from rfl,
+    rational_test K s]
+  exact exists_congr fun _ => ⟨fun h i j => congrFun (congrFun h i) j,
+    fun h => funext fun i => funext fun j => h i j⟩
+
+theorem partition_test (s : Shape a n m)
+    (p : ∃ P, Solution (geometricCell K ι n) a m P) :
+    (∀ B : Setoid ↥(solutions (geometricCell K ι n) a m),
+      (∀ σ P Q, B.r P Q →
+        B.r (geometricAction K n m a σ P) (geometricAction K n m a σ Q)) →
+      (∀ P Q, B.r P Q → P = Q) ∨ (∀ P Q, B.r P Q)) ↔
+    ∀ T, Admissible s T → T = {k} ∨ T = centers s :=
+  primitive_iff s p
+
+#print axioms pattern_test
+#print axioms partition_test
+#print axioms ThreePlane.Blocks.blockOrder
+#print axioms ThreePlane.Place.schubert_symmetric_three_flags
+
+end BlockAudit

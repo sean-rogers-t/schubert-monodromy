@@ -28,6 +28,14 @@ integer determinant test are proved in Lean.
 
 [Proof and literature](docs/Profiles.md) · [Lean statement](ThreeGlobal.lean) · [Faster Python calculator](checks/schubert_profiles.py) · [Independent audit](docs/UniformAudit.md)
 
+**What happens when full symmetry fails?** The [block test](docs/Blocks.md)
+recovers the entire lattice of invariant partitions by testing triples.
+That correspondence is proved in Lean. For at most three flags the
+[stronger bound](ThreeGlobal/ProfileFew.lean) gives full symmetry up to
+$\min(k,n-k)=5$. A [separate written argument](docs/Primitive.md) identifies
+all primitive actions as symmetric groups on subsets. This last result is
+under mathematical review and has no Lean proof here.
+
 **How we work.** Sean Rogers sets the questions and directs the research.
 OpenAI Codex agents propose proofs, try to break them, and formalize statements
 in Lean. Two reusable skills guide that work. `$research-team` separates the
@@ -264,9 +272,9 @@ lake env python -B checks/verify_three_global.py
 ```
 
 The [clean flag-cell build](three-global-evidence/verification.txt) verified
-452 modules against 460 source fingerprints and checked the dependencies
-of 4,416 theorem declarations. The kernel replay covered modules containing
-5,967 constant entries. Counts overlap with the earlier library.
+461 modules against 469 source fingerprints and checked the dependencies
+of 4,523 theorem declarations. The kernel replay covered modules containing
+6,109 constant entries. Counts overlap with the earlier library.
 The [independent internal audit](docs/UniformAudit.md) expands the scheme
 and the two actions, and checks expression dependencies independently.
 

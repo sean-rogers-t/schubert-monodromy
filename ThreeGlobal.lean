@@ -5,7 +5,8 @@ public import ThreeGlobal.Fixed
 public import ThreeGlobal.ScaledInfinity
 public import ThreeGlobal.Parity
 public import ThreeGlobal.PairRigidity
-public import ThreeGlobal.ProfileRank
+public import ThreeGlobal.ProfileFew
+public import ThreeGlobal.BlockPrimitive
 
 /-!
 # Symmetric Schubert monodromy and the double transitivity criterion
@@ -274,6 +275,17 @@ theorem schubert_symmetric_min_arithmetic (small : min k (n-k) ≤ 3) :
     Function.Surjective (geometricAction K n m a) ∧
       Function.Surjective (incidenceAction K n m a) := by
   have hi := rank_bound s
+  have hn := s.size
+  have h : (centers s).ncard ≤ 2 := by omega
+  exact ⟨(classify_schubert s p).1.mpr h, (classify_schubert s p).2.mpr h⟩
+
+/-- For at most three flags the sharper spacing forces full symmetry
+through smaller side five. -/
+theorem schubert_symmetric_three_flags (few : Fintype.card ι ≤ 3)
+    (small : min k (n-k) ≤ 5) :
+    Function.Surjective (geometricAction K n m a) ∧
+      Function.Surjective (incidenceAction K n m a) := by
+  have hi := rank_bound_three s few
   have hn := s.size
   have h : (centers s).ncard ≤ 2 := by omega
   exact ⟨(classify_schubert s p).1.mpr h, (classify_schubert s p).2.mpr h⟩

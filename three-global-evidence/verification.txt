@@ -1,5 +1,5 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
-Compiling 452 modules. Replaying all 452 modules.
+Compiling 461 modules. Replaying all 461 modules.
 check ThreePlane.MinorSpan
 check ThreePlane.JetRing
 check ThreePlane.Jets
@@ -451,11 +451,20 @@ check ThreeGlobal.ProfileInteger
 check ThreeGlobal.ProfileCentral
 check ThreeGlobal.ProfileArithmetic
 check ThreeGlobal.ProfileRank
+check ThreeGlobal.ProfileFew
+check ThreeGlobal.BlockProjection
+check ThreeGlobal.BlockInputs
+check ThreeGlobal.BlockEquations
+check ThreeGlobal.BlockRealize
+check ThreeGlobal.BlockIdeal
+check ThreeGlobal.BlockRational
+check ThreeGlobal.BlockSystems
+check ThreeGlobal.BlockPrimitive
 check ThreeGlobal
 See statements.txt
 See explicit.txt
-Checked dependencies of 4416 theorem declarations in 444 project modules.
-Project modules 452, external imports 155
+Checked dependencies of 4523 theorem declarations in 453 project modules.
+Project modules 461, external imports 156
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -907,6 +916,15 @@ replayed ThreeGlobal.ProfileInteger 20
 replayed ThreeGlobal.ProfileCentral 16
 replayed ThreeGlobal.ProfileArithmetic 17
 replayed ThreeGlobal.ProfileRank 20
-replayed ThreeGlobal 18
-Passed 452 modules with 5967 constant entries
-Verified 452 modules and 460 fingerprints.
+replayed ThreeGlobal.ProfileFew 14
+replayed ThreeGlobal.BlockProjection 18
+replayed ThreeGlobal.BlockInputs 12
+replayed ThreeGlobal.BlockEquations 41
+replayed ThreeGlobal.BlockRealize 12
+replayed ThreeGlobal.BlockIdeal 11
+replayed ThreeGlobal.BlockRational 4
+replayed ThreeGlobal.BlockSystems 25
+replayed ThreeGlobal.BlockPrimitive 3
+replayed ThreeGlobal 20
+Passed 461 modules with 6109 constant entries
+Verified 461 modules and 469 fingerprints.
