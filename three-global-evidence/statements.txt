@@ -676,3 +676,35 @@ ThreePlane.Profile.Gr510.no_cut (K : Type) [Field K] [CharZero K] :
 'ThreePlane.Profile.disjoint_iff_staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Profile.Tile.nonempty_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Profile.Gr510.no_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Profile.mixed_trim {K L ι : Type} [Field K] [Field L] [Algebra K L] {n k : ℕ} {h : ι → Fin (n + 1) → ℕ}
+  [Fintype ι] [CharZero K] (D : Finset ι) (z w : Pair.ChainPair h k L)
+  (hi : AlgebraicIndependent K (Profile.entries z.ar)) (har : z.ar = w.ar)
+  (hl : ∀ (v : Pair.ArmVertex ι n), z.leftAt v = w.leftAt v) :
+  0 ≤
+    Profile.euler (Profile.trimVector D (Profile.asInt (Profile.code z)))
+      (Profile.exterior h k (Profile.asInt (Profile.code w)))
+ThreePlane.Profile.staircase_cost {K ι : Type} [Field K] {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] (s : Shape a n m)
+  (P Q : ↑(solutions (geometricCell K ι n) a m)) (i : ι)
+  (small : Profile.staircase (k - (Profile.profile P Q).1) (a i)) :
+  have x := Profile.asInt (Profile.expandMarks s (Profile.profile P Q));
+  0 ≤ Profile.cost x (Profile.exterior (Pair.heights s) k x) i
+ThreePlane.Profile.ignored_estimate {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+  (D : Finset ι) (u : ℕ) (h : ∀ i ∉ D, Profile.staircase u (a i)) {r t : ℕ} (hr : r ∈ Profile.centers s)
+  (ht : t ∈ Profile.centers s) (hu : u ≤ k - r) (hv : u ≤ k - t) :
+  2 * (↑t - ↑r) ^ 2 ≤ ↑D.card * ((↑t - ↑r) ^ 2 - (↑t - ↑r))
+ThreePlane.Profile.far_unique {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m) (D : Finset ι)
+  (u : ℕ) (h : ∀ i ∉ D, Profile.staircase u (a i)) (few : D.card ≤ 2) {r t : ℕ} (hr : r ∈ Profile.centers s)
+  (ht : t ∈ Profile.centers s) (hu : u ≤ k - r) (hv : u ≤ k - t) : r = t
+ThreePlane.Profile.far_gap_three {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m) (D : Finset ι)
+  (u : ℕ) (h : ∀ i ∉ D, Profile.staircase u (a i)) (few : D.card ≤ 3) {r t : ℕ} (hr : r ∈ Profile.centers s)
+  (ht : t ∈ Profile.centers s) (hv : u ≤ k - t) (hlt : r < t) : r + 3 ≤ t
+ThreePlane.Profile.twice_staircase {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (K : Type) [Field K]
+  [CharZero K] (s : Shape a n m) (D : Finset ι) (h : ∀ i ∉ D, Profile.staircase 2 (a i))
+  (few : D.card ≤ 2 ∨ D.card ≤ 3 ∧ min k m ≤ 4) : Cover.Twice (geometricAction K n m a)
+ThreePlane.Place.schubert_symmetric_staircase {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H) (D : Finset ι)
+  (small : ∀ i ∉ D, Profile.staircase 2 (a i)) (few : D.card ≤ 2 ∨ D.card ≤ 3 ∧ min k m ≤ 4) :
+  Function.Surjective ⇑(geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+'ThreePlane.Profile.ignored_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Profile.far_gap_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.schubert_symmetric_staircase' depends on axioms: [propext, Classical.choice, Quot.sound]

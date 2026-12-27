@@ -523,3 +523,14 @@ end BlockAudit
 #print axioms ThreePlane.Profile.disjoint_iff_staircase
 #print axioms ThreePlane.Profile.Tile.nonempty_of_packing
 #print axioms ThreePlane.Profile.Gr510.no_cut
+
+#check ThreePlane.Profile.mixed_trim
+#check ThreePlane.Profile.staircase_cost
+#check ThreePlane.Profile.ignored_estimate
+#check ThreePlane.Profile.far_unique
+#check ThreePlane.Profile.far_gap_three
+#check ThreePlane.Profile.twice_staircase
+#check ThreePlane.Place.schubert_symmetric_staircase
+#print axioms ThreePlane.Profile.ignored_estimate
+#print axioms ThreePlane.Profile.far_gap_three
+#print axioms ThreePlane.Place.schubert_symmetric_staircase

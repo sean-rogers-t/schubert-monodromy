@@ -6,6 +6,7 @@ public import ThreeGlobal.ScaledInfinity
 public import ThreeGlobal.Parity
 public import ThreeGlobal.PairRigidity
 public import ThreeGlobal.ProfileFew
+public import ThreeGlobal.ProfileIgnore
 public import ThreeGlobal.BlockChain
 public import ThreeGlobal.TableAction
 public import ThreeGlobal.TileExample
@@ -291,6 +292,16 @@ theorem schubert_symmetric_three_flags (few : Fintype.card ι ≤ 3)
   have hn := s.size
   have h : (centers s).ncard ≤ 2 := by omega
   exact ⟨(classify_schubert s p).1.mpr h, (classify_schubert s p).2.mpr h⟩
+
+
+/-- Two arbitrary flags and any number of conditions contained in (2,1).
+When the smaller side is at most four we can keep three arbitrary flags. -/
+theorem schubert_symmetric_staircase (D : Finset ι)
+    (small : ∀ i ∉ D, staircase 2 (a i))
+    (few : D.card ≤ 2 ∨ D.card ≤ 3 ∧ min k m ≤ 4) :
+    Function.Surjective (geometricAction K n m a) ∧
+      Function.Surjective (incidenceAction K n m a) :=
+  symmetric_of_twice_any_constants s p (twice_staircase K s D small few)
 
 end Classification
 

@@ -389,6 +389,7 @@ run_cmd do
     ``ThreePlane.Profile.invariant_matrices_commute, ``ThreePlane.Profile.centers_gap,
     ``ThreePlane.Place.schubert_symmetric_min_arithmetic,
     ``ThreePlane.Place.schubert_symmetric_three_flags, ``ThreePlane.Profile.centers_single,
+    ``ThreePlane.Place.schubert_symmetric_staircase, ``ThreePlane.Profile.far_gap_three,
     ``ThreePlane.Blocks.rational_test, ``ThreePlane.Blocks.blockOrder,
     ``ThreePlane.Blocks.primitive_iff, ``ThreePlane.Blocks.primitive_arithmetic,
     ``ThreePlane.Blocks.invariant_chain, ``ThreePlane.Blocks.small_chain,

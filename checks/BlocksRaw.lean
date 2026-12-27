@@ -293,4 +293,27 @@ theorem obstruction (K : Type) [Field K] [CharZero K] :
 #check obstruction
 #print axioms obstruction
 
+/-- Arbitrarily many independent inputs inside the partition (2,1).
+The conclusion prescribes the field automorphism on all planes at once. -/
+theorem two_large (K : Type) [Field K] [CharZero K] (a : ι → Fin k → ℕ)
+    (hn : n = k + m) (rows : ∀ i, Antitone (a i)) (fit : ∀ i j, a i j ≤ m)
+    (area : ∑ i, ∑ j, a i j = k * m) (positive : Nonempty (Raw m a (cols K ι n)))
+    (D : Finset ι) (few : D.card ≤ 2) (small : ∀ i ∉ D, ∀ j, a i j ≤ 2 - j.val) :
+    ∀ π : Equiv.Perm (Raw m a (cols K ι n)), ∃ σ : E K ι n ≃ₐ[F K ι n] E K ι n,
+      ∀ P, moves σ P (π P) := by
+  rw [cols_eq] at positive ⊢
+  obtain ⟨P⟩ := positive
+  have h : ∀ i ∉ D, staircase 2 (a i) := by
+    intro i hi j hj
+    have := small i hi j
+    omega
+  have s : Shape a n m := ⟨hn,rows,fit,area⟩
+  intro π
+  obtain ⟨σ,hσ⟩ :=
+    (schubert_symmetric_staircase (K := K) s ⟨P.val,P.property⟩ D h (.inl few)).1 π
+  exact ⟨σ,fun Q => (moves_eq σ Q (π Q)).mpr (DFunLike.congr_fun hσ Q)⟩
+
+#check two_large
+#print axioms two_large
+
 end Referee

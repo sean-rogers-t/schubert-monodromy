@@ -46,3 +46,9 @@ Referee.obstruction (K : Type) [Field K] [CharZero K] :
         finrank (E K (Fin 9) 10) ↥V = 5 ∧
           ∀ (P : Raw 5 sizes (cols K (Fin 9) 10)), 3 ≤ finrank (E K (Fin 9) 10) ↥(V ⊓ ↑P)
 'Referee.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.two_large {ι : Type} {n m k : ℕ} [Fintype ι] (K : Type) [Field K] [CharZero K] (a : ι → Fin k → ℕ)
+  (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (fit : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) (positive : Nonempty (Raw m a (cols K ι n))) (D : Finset ι) (few : D.card ≤ 2)
+  (small : ∀ i ∉ D, ∀ (j : Fin k), a i j ≤ 2 - ↑j) (π : Equiv.Perm (Raw m a (cols K ι n))) :
+  ∃ σ, ∀ (P : Raw m a (cols K ι n)), moves σ P (π P)
+'Referee.two_large' depends on axioms: [propext, Classical.choice, Quot.sound]
