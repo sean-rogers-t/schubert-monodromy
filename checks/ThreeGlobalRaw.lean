@@ -1,5 +1,6 @@
 import ThreeGlobal
 import Lean.Util.FoldConsts
+import Mathlib.Data.Fintype.Perm
 
 /- Independent consumer for the geometric assertions of ThreeGlobal.
 The parameter index set is unfolded by the first theorem below. -/
@@ -1679,6 +1680,1094 @@ theorem classification {G Ω : Type} [Group G] (π : G →* Equiv.Perm Ω) :
 end
 end ExplicitArithmeticAudit
 
+namespace IndependentPrimary
+open CategoryTheory ExplicitFlagAudit ThreePlane.Exchange ThreePlane.Exchange.Letters
+open ThreePlane.Exchange.Realize Equiv
+
+abbrev Parent := {s : Finset (Fin 2) // s.card = 1}
+abbrev Child := {s : Finset (Fin 4) // s.card = 2}
+abbrev Points := Parent × Child
+
+theorem sizes : Fintype.card Parent = 2 ∧ Fintype.card Child = 6 ∧ Fintype.card Points = 12 := by
+  simp only [Points,Fintype.card_prod,Parent,Child,Fintype.card_finset_len,Fintype.card_fin]
+  decide
+
+def Allowed (p : Perm Points) : Prop :=
+  ∃ δ : Perm (Fin 2), ∃ σ : Parent → Perm (Fin 4), ∀ i a,
+    p (i,a) = (subsetAction _ 1 δ i, subsetAction _ 2 (σ i) a)
+
+theorem all_choices : Tower false Allowed := by
+  have h := unpack (full_wreath (Realize.full_subset (Λ := Fin 2) (j := 1)
+    (by decide) (by decide)) (Realize.full_subset (Λ := Fin 4) (j := 2)
+      (by decide) (by decide)))
+  apply Eq.mp _ h
+  congr 1
+  ext p
+  exact ⟨fun ⟨g,hg⟩ => hg ▸ g.prop,fun hp => ⟨⟨p,hp⟩,rfl⟩⟩
+
+theorem allowed_card : Nat.card {p // Allowed p} = 1152 := by
+  let q := subsetAction (Fin 2) 1
+  let α := subsetAction (Fin 4) 2
+  let Y := Perm (Fin 2) × (Parent → Perm (Fin 4))
+  let f : Y → {p // Allowed p} :=
+    fun w => ⟨coordinatePerm q α w.1 w.2, w.1, w.2, fun i a => rfl⟩
+  have bij : Function.Bijective f := by
+    constructor
+    · intro x y eq
+      have left := subsetAction_injective (Λ := Fin 2) (r := 1) (by decide) (by decide)
+      have right := subsetAction_injective (Λ := Fin 4) (r := 2) (by decide) (by decide)
+      have point (i : Parent) (a : Child) :
+          (q x.1 i, α (x.2 i) a) = (q y.1 i, α (y.2 i) a) :=
+        congrArg (fun z => z.val (i,a)) eq
+      exact Prod.ext (left (Equiv.ext fun i =>
+        congrArg Prod.fst (point i ⟨{0,1}, by decide⟩))) (funext fun i =>
+          right (Equiv.ext fun a => congrArg Prod.snd (point i a)))
+    rintro ⟨p,δ,σ,h⟩
+    exact ⟨(δ,σ),Subtype.ext (Equiv.ext fun x => (h x.1 x.2).symm)⟩
+  rw [← Nat.card_congr (Equiv.ofBijective f bij)]
+  dsimp only [Y]
+  rw [Nat.card_prod,Nat.card_fun,Nat.card_eq_fintype_card (α := Parent),
+    Nat.card_eq_fintype_card (α := Perm (Fin 2)),Nat.card_eq_fintype_card (α := Perm (Fin 4)),
+    Fintype.card_perm,Fintype.card_perm,Fintype.card_fin,Fintype.card_fin,sizes.1]
+  decide
+
+theorem realized :
+    ∃ ι : Type, ∃ (_ : Fintype ι) (n m k : ℕ) (a : ι → Fin k → ℕ),
+      0 < Fintype.card ι ∧ n = k+m ∧ 0 < k ∧ 0 < m ∧ (∀ i, ∃ r, 0 < a i r) ∧
+      (∀ i, Antitone (a i)) ∧ (∀ i j, a i j ≤ m) ∧ (∑ i, ∑ j, a i j = k * m) ∧
+      ∀ (K : Type) [Field K] [CharZero K] [IsAlgClosed K],
+        Nat.card (PL m a (columns K ι n)) = 12 ∧
+        ∃ e : PL m a (columns K ι n) ≃ Points,
+          ∀ p, Allowed p ↔ ∃ σ : Gal K ι n, ∀ X, actsP σ X (e.symm (p (e X))) := by
+  obtain ⟨ι,t,n,m,k,a,hn,hk,hm,ht,hr,hb,ha,all⟩ := (exact_list _).mp all_choices
+  refine ⟨ι,t,n,m,k,a,?_,hn,hk,hm,ht,hr,hb,ha,fun K _ _ _ => ?_⟩
+  · by_contra! no
+    have : IsEmpty ι := Fintype.card_eq_zero_iff.mp (by omega)
+    simp at ha
+    omega
+  obtain ⟨_,e,h⟩ := all K
+  exact ⟨(Nat.card_congr e).trans (Nat.card_eq_fintype_card.trans sizes.2.2),e,h⟩
+
+theorem excludes_empty {A : Perm Empty → Prop} : ¬ Tower false A := by
+  intro h
+  obtain ⟨_,p,_⟩ := pack h
+  obtain ⟨x⟩ := p.nonempty
+  exact x.elim
+
+theorem all_incidence {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    {n m k : ℕ} {a : ι → Fin k → ℕ}
+    (hn : n = k+m) (hr : ∀ i, Antitone (a i)) (hb : ∀ i j, a i j ≤ m)
+    (ha : ∑ i, ∑ j, a i j = k*m)
+    {Ω : Type} (A : Perm Ω → Prop) (e : PL m a (columns K ι n) ≃ Ω)
+    (occ : ∀ p, A p ↔ ∃ σ, ∀ X, actsP σ X (e.symm (p (e X))))
+    {Z : AlgebraicGeometry.Scheme.{0}}
+    (i : Z ⟶ BaseProduct K ι n m) (hi : IsIncidence a i) :
+    ∃ f : Lift i ≃ Ω, ∀ p, A p ↔ ∃ σ, ∀ X, actsL σ X (f.symm (p (f X))) := by
+  obtain ⟨_,_,⟨d,_,match_acts⟩,_⟩ := all_presentations K a hn hr hb ha i hi
+  refine ⟨d.trans e,fun p => ?_⟩
+  rw [occ]
+  apply exists_congr
+  intro σ
+  constructor
+  · exact fun h X => (match_acts σ X _).mpr (by simpa using h (d X))
+  intro h X
+  obtain ⟨x,rfl⟩ := d.surjective X
+  simpa using (match_acts σ x _).mp (h x)
+
+open ThreePlane.Frame ThreePlane.Bridge
+theorem empty_flags (K : Type) [Field K] [CharZero K] [IsAlgClosed K] :
+    let a : Empty → Fin 0 → ℕ := fun _ _ => 0
+    Shape a 0 0 ∧ 0 < ThreePlane.Duality.genericDegree K 0 0 a ∧
+      Wreath.Full (geometricAction K 0 0 a) ∧ Wreath.Full (incidenceAction K 0 0 a) := by
+  intro a
+  have s : Shape a 0 0 := ⟨rfl,fun i => i.elim,fun i => i.elim,by simp⟩
+  have p : 0 < ThreePlane.Duality.genericDegree K 0 0 a := by
+    apply Nat.card_pos_iff.mpr
+    exact ⟨⟨⟨⊥, by simp, fun i => i.elim⟩⟩,(geometric_cell_finite K s).1⟩
+  exact ⟨s,p,ThreePlane.Place.schubert_full s p⟩
+
+abbrev eight : Fin 4 ⊕ Fin 4 → Fin 6 → ℕ :=
+  Realize.parts (Four.parts 4 2) 4 2 1
+
+theorem specific (K : Type) [Field K] [CharZero K] [IsAlgClosed K] :
+    Shape eight 12 6 ∧ (∀ i, ∃ r, 0 < eight i r) ∧
+    Nat.card (PL 6 eight (columns K (Fin 4 ⊕ Fin 4) 12)) = 12 ∧
+    ∃ e : PL 6 eight (columns K (Fin 4 ⊕ Fin 4) 12) ≃ Points,
+      ∀ p, Allowed p ↔ ∃ σ, ∀ X, actsP σ X (e.symm (p (e X))) := by
+  obtain ⟨s,_,h⟩ := Four.realize K (by decide : 2 ≤ 4)
+  have f := (Realize.full_subset (Λ := Fin 4) (j := 2) (by decide) (by decide)).transfer h.symm
+  obtain ⟨_,w⟩ := four_extension K s f (by decide : 1 ≤ 1) (by decide : 2*1 ≤ 2)
+  have m := w.same.trans (wreath_right _ h)
+  rw [columns_eq]
+  let W := wreath (subsetAction (Fin 2) 1) (subsetAction (Fin 4) 2)
+  have model : ∃ e, SameAction (geometricAction K 12 6 eight) W e := ⟨_,m⟩
+  obtain ⟨e,z⟩ := model
+  refine ⟨Realize.shape s (by decide : 1 ≤ 2),by decide,
+    (Nat.card_congr e).trans (Nat.card_eq_fintype_card.trans sizes.2.2),e,fun p => ?_⟩
+  constructor
+  · intro hp
+    obtain ⟨σ,match_acts⟩ := z.backward ⟨p,hp⟩
+    exact ⟨σ,fun X => (vector_move K 12 6 eight σ X _).mpr (e.eq_symm_apply.mpr (match_acts X))⟩
+  rintro ⟨σ,hσ⟩
+  obtain ⟨g,hg⟩ := z.forward σ
+  have rp : p = g.val := by
+    apply Equiv.ext
+    intro x
+    obtain ⟨X,rfl⟩ := e.surjective x
+    exact (e.eq_symm_apply.mp ((vector_move K 12 6 eight σ X _).mp (hσ X))).symm.trans (hg X)
+  exact rp.symm ▸ g.prop
+
+theorem specific_both (K : Type) [Field K] [CharZero K] [IsAlgClosed K] :
+    let I := Fin 4 ⊕ Fin 4
+    let P := PL 6 eight (columns K I 12)
+    Tower false (fun p : Perm P => ∃ σ, ∀ X, actsP σ X (p X)) ∧
+      ∃ (Z : AlgebraicGeometry.Scheme.{0}) (i : Z ⟶ BaseProduct K I 12 6), IsIncidence eight i ∧
+        Tower false (fun p : Perm (Lift i) => ∃ σ, ∀ X, actsL σ X (p X)) ∧
+        ∃ e : Lift i ≃ Points, ∀ p, Allowed p ↔ ∃ σ, ∀ X, actsL σ X (e.symm (p (e X))) := by
+  obtain ⟨s,_,d,e,h⟩ := specific K
+  obtain ⟨a,Z,i,hi,b,_⟩ := unrestricted K eight s.size s.rows s.bound s.area (by rw [d]; decide)
+  exact ⟨a,Z,i,hi,b,all_incidence s.size s.rows s.bound s.area Allowed e h i hi⟩
+
+#print axioms specific_both
+#print axioms specific
+#print axioms all_incidence
+#print axioms empty_flags
+#print axioms allowed_card
+#print axioms realized
+#print axioms excludes_empty
+
+end IndependentPrimary
+
+namespace ExplicitUnorderedAudit
+
+open Module ThreePlane ThreePlane.Frame ThreePlane.Bridge ThreePlane.Place
+open ThreePlane.Profile ThreePlane.Exchange ThreePlane.Exchange.Wreath
+open ThreePlane.Exchange.Letters ExplicitDistanceAudit
+
+/-- A raw permutation predicate matching a given list, inner level first.
+Each permutation of the base can be paired with *every* tuple of letters,
+one independent permutation for each source fiber. -/
+inductive Independent : {Ω : Type} → (Equiv.Perm Ω → Prop) → List (ℕ × ℕ) → Prop
+  | point {Ω : Type} {A : Equiv.Perm Ω → Prop}
+      (one : ∃ x : Ω, ∀ y, y = x) (all : ∀ p, A p) : Independent A []
+  | step {Ω I Λ : Type} [Fintype I] [Fintype Λ] {j : ℕ}
+      {A : Equiv.Perm Ω → Prop} {Q : Equiv.Perm I → Prop} {xs : List (ℕ × ℕ)}
+      (e : Ω ≃ I × {s : Finset Λ // s.card = j})
+      (lo : 1 ≤ j) (hi : 2*j ≤ Fintype.card Λ) (old : Independent Q xs)
+      (exactly : ∀ p, A p ↔ ∃ δ, Q δ ∧ ∃ σ : I → Equiv.Perm Λ, ∀ x,
+        (e (p x)).1 = δ (e x).1 ∧
+        ∀ u, u ∈ (e x).2.val ↔ σ (e x).1 u ∈ (e (p x)).2.val) :
+      Independent A ((Fintype.card Λ,j) :: xs)
+
+variable {Ω G : Type} [Group G] {π : G →* Equiv.Perm Ω} {xs : List (ℕ × ℕ)}
+
+theorem unroll (t : Tower π xs) :
+    Independent (fun p => ∃ g, π g = p) xs := by
+  induction t with
+  | @point G Ω _ π one =>
+    refine .point one (fun p => ⟨1,?_⟩)
+    obtain ⟨x,hx⟩ := one
+    exact Equiv.ext fun y => (hx _).trans (hx _).symm
+  | @layer G Ω Q I Λ _ _ _ _ π q j e xs old lo hi stage ih =>
+    refine .step e lo hi ih (fun p => ?_)
+    constructor
+    · rintro ⟨g,rfl⟩
+      obtain ⟨δ,σ,_,h⟩ := stage.forward g
+      refine ⟨q δ,⟨δ,rfl⟩,σ,fun x => ?_⟩
+      obtain ⟨⟨i,y⟩,rfl⟩ := e.symm.surjective x
+      erw [e.apply_symm_apply,h i y]
+      exact ⟨rfl,fun u => by simp only [subsetAction_apply,mem_subsetPerm,
+        Equiv.symm_apply_apply]⟩
+    rintro ⟨_,⟨δ,rfl⟩,σ,h⟩
+    obtain ⟨g,hg⟩ := stage.backward δ σ (constant_bot _)
+    refine ⟨g,Equiv.ext fun x => e.injective ?_⟩
+    obtain ⟨⟨i,y⟩,rfl⟩ := e.symm.surjective x
+    specialize h (e.symm (i,y))
+    rw [e.apply_symm_apply] at h
+    erw [hg i y]
+    refine Prod.ext h.1.symm (Subtype.ext (Finset.ext fun u => ?_))
+    have w := h.2 ((σ i).symm u)
+    simp only [Equiv.apply_symm_apply] at w
+    erw [subsetAction_apply,mem_subsetPerm]
+    exact w
+
+open ThreePlane.Exchange.Realize in
+theorem rebuild {A : Equiv.Perm Ω → Prop} (t : Independent A xs) :
+    ∃ P : Subgroup (Equiv.Perm Ω), Tower P.subtype xs ∧ ∀ p, p ∈ P ↔ A p := by
+  induction t with
+  | point one all => exact ⟨⊤,.point one,fun p => iff_of_true (Subgroup.mem_top _) (all p)⟩
+  | @step Ω I Λ _ _ j A Q xs e lo hi _ image ih =>
+    obtain ⟨G,prev,old⟩ := ih
+    let W := wreathGroup G.subtype (subsetAction Λ j)
+    let P := W.comap e.permCongrHom.toMonoidHom
+    have actual : Wrap P.subtype G.subtype (subsetAction Λ j) e := by
+      refine ⟨fun g => g.property,?_⟩
+      intro a σ
+      obtain ⟨w,hw⟩ := (wreath_wrap G.subtype (subsetAction Λ j)).backward a σ
+      have eq := e.permCongrHom.apply_symm_apply w.val
+      have p : e.permCongrHom.symm w.val ∈ P := by
+        change e.permCongrHom (e.permCongrHom.symm w.val) ∈ W
+        rw [eq]
+        exact w.property
+      refine ⟨⟨_,p⟩,fun i x => ?_⟩
+      exact (Equiv.congr_fun eq (i,x)).trans (hw i x)
+    refine ⟨P,prev.layer lo hi (wrap_iff.mp actual),fun p => ?_⟩
+    rw [image]
+    constructor
+    · intro hp
+      obtain ⟨δ,σ,h⟩ := actual.forward ⟨p,hp⟩
+      refine ⟨δ.val,(old _).mp δ.property,σ,fun x => ?_⟩
+      obtain ⟨⟨i,y⟩,rfl⟩ := e.symm.surjective x
+      have a : e (p (e.symm (i,y))) = (δ.val i,subsetAction Λ j (σ i) y) := h i y
+      rw [a,e.apply_symm_apply]
+      exact ⟨rfl,fun u => by simp only [subsetAction_apply,mem_subsetPerm,Equiv.symm_apply_apply]⟩
+    rintro ⟨δ,hδ,σ,h⟩
+    refine ⟨⟨δ,(old _).mpr hδ⟩,σ,fun i y => ?_⟩
+    specialize h (e.symm (i,y))
+    rw [e.apply_symm_apply] at h
+    change e (p (e.symm (i,y))) = (δ i,subsetAction Λ j (σ i) y)
+    refine Prod.ext h.1 (Subtype.ext (Finset.ext fun u => ?_))
+    have w := h.2 ((σ i).symm u)
+    simp only [Equiv.apply_symm_apply] at w
+    erw [subsetAction_apply,mem_subsetPerm]
+    exact w.symm
+
+theorem independent_iff :
+    Independent (fun p => ∃ g, π g = p) xs ↔ Tower π xs := by
+  refine ⟨fun h => ?_,unroll⟩
+  obtain ⟨P,t,eq⟩ := rebuild h
+  apply t.transfer (f := Equiv.refl Ω)
+  constructor
+  · intro p
+    obtain ⟨g,hg⟩ := (eq p.val).mp p.property
+    exact ⟨g,fun x => (Equiv.congr_fun hg x).symm⟩
+  exact fun g => ⟨⟨π g,(eq _).mpr ⟨g,rfl⟩⟩,fun _ => rfl⟩
+
+variable {K ι : Type} [Field K] {k n m : ℕ} {a : ι → Fin k → ℕ}
+
+/-- One field automorphism must act by the specified permutation on every plane. -/
+def actual (p : Equiv.Perm (Raw K n m a)) : Prop :=
+  ∃ σ : Gal K ι n, ∀ P x, x ∈ P.val ↔ (fun i => σ (x i)) ∈ (p P).val
+
+theorem actual_eq (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :
+    (actual : Equiv.Perm (Raw K n m a) → Prop) = (fun p => ∃ g, act K n m a g = p) := by
+  funext p
+  apply propext
+  constructor
+  · rintro ⟨σ,h⟩
+    exact ⟨σ,Equiv.Perm.ext fun P => (act_iff _ _ _).mpr (h P)⟩
+  rintro ⟨g,rfl⟩
+  exact ⟨g,fun P => (act_iff _ _ _).mp rfl⟩
+
+theorem actual_iff :
+    Independent (actual : Equiv.Perm (Raw K n m a) → Prop) xs ↔
+      Tower (act K n m a) xs := by
+  rw [actual_eq,independent_iff]
+
+theorem cardinal (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :
+    Nat.card {p : Equiv.Perm (Raw K n m a) // actual p} = imageOrder (act K n m a) := by
+  rw [actual_eq]
+  rfl
+
+theorem exact_twos {N v : ℕ} (h : 0 < N) :
+    (2^v ∣ N ∧ ¬ 2^(v+1) ∣ N) ↔ N.factorization 2 = v := by
+  rw [Nat.prime_two.pow_dvd_iff_le_factorization h.ne',
+    Nat.prime_two.pow_dvd_iff_le_factorization h.ne']
+  omega
+
+/-- Every entry retains its multiplicity. The scale at level i is the
+product of subset counts strictly before i. -/
+def prefixProducts (xs : List (ℕ × ℕ)) : List ℕ :=
+  (List.range xs.length).flatMap fun i =>
+    let u := xs[i]?.getD (0,0)
+    let D := ((xs.take i).map fun z => z.1.choose z.2).prod
+    (List.range u.2).map fun t => D * (u.2.choose (t+1) * (u.1-u.2).choose (t+1))
+
+/-- The exponent of each factorial is the product of subset counts
+strictly after that level. -/
+def suffixPowers (xs : List (ℕ × ℕ)) : ℕ :=
+  ((List.range xs.length).map fun i =>
+    (xs[i]?.getD (0,0)).1.factorial ^ (((xs.drop (i+1)).map fun z => z.1.choose z.2).prod)).prod
+
+theorem prefix_eq (xs : List (ℕ × ℕ)) : prefixProducts xs = towerCounts xs := by
+  induction xs with
+  | nil => rfl
+  | cons z xs ih =>
+    obtain ⟨N,a⟩ := z
+    rw [towerCounts,← ih]
+    simp only [prefixProducts,List.length_cons,List.range_succ_eq_map,List.flatMap_cons,
+      List.flatMap_map,List.getElem?_cons_zero,Option.getD_some,List.take_zero,List.map_nil,
+      List.prod_nil,one_mul,List.getElem?_cons_succ,List.take_succ_cons,List.map_cons,
+      List.prod_cons,List.map_flatMap,List.map_map,Function.comp_def,mul_assoc,levelCounts]
+
+theorem suffix_eq (xs : List (ℕ × ℕ)) : suffixPowers xs = towerOrder xs := by
+  induction xs with
+  | nil => rfl
+  | cons z xs ih =>
+    obtain ⟨N,a⟩ := z
+    rw [towerOrder,← ih]
+    simp only [suffixPowers,List.length_cons,List.range_succ_eq_map,List.map_cons,
+      List.getElem?_cons_zero,Option.getD_some,List.drop_succ_cons,List.drop_zero,
+      List.prod_cons,List.map_map,Function.comp_def,List.getElem?_cons_succ,towerDegree]
+
+theorem decode_formula (cs : List ℕ) (v : ℕ) (xs : List (ℕ × ℕ)) :
+    decodeUnordered cs v = some xs ↔
+      (∀ z ∈ xs, 1 ≤ z.2 ∧ 2*z.2 ≤ z.1) ∧
+      cs.Perm ((List.range xs.length).flatMap fun i =>
+        let u := xs[i]?.getD (0,0)
+        let D := ((xs.take i).map fun z => z.1.choose z.2).prod
+        (List.range u.2).map fun t => D * (u.2.choose (t+1) * (u.1-u.2).choose (t+1))) ∧
+      (let M := ((List.range xs.length).map fun i =>
+        (xs[i]?.getD (0,0)).1.factorial ^ (((xs.drop (i+1)).map fun z => z.1.choose z.2).prod)).prod
+       2^v ∣ M ∧ ¬ 2^(v+1) ∣ M) := by
+  change _ ↔ _ ∧ cs.Perm (prefixProducts xs) ∧ 2^v ∣ suffixPowers xs ∧ ¬ 2^(v+1) ∣ suffixPowers xs
+  rw [decodeUnordered_eq_some_iff,prefix_eq,suffix_eq,exact_twos (towerOrder_pos _)]
+
+theorem actual_pair (X Y U V : Raw K n m a) :
+    (∃ p, actual p ∧ p X = U ∧ p Y = V) ↔ PairOrbit (act K n m a) X Y U V := by
+  rw [actual_eq]
+  constructor
+  · rintro ⟨_,⟨g,rfl⟩,h,t⟩
+    exact ⟨g,h,t⟩
+  rintro ⟨g,h,t⟩
+  exact ⟨_,⟨g,rfl⟩,h,t⟩
+
+theorem same_twos {M N : ℕ} (hm : 0 < M) (hn : 0 < N) :
+    (∀ t : ℕ, 2^t ∣ M ↔ 2^t ∣ N) ↔ M.factorization 2 = N.factorization 2 := by
+  simp only [Nat.prime_two.pow_dvd_iff_le_factorization hm.ne',
+    Nat.prime_two.pow_dvd_iff_le_factorization hn.ne']
+  exact ⟨fun h => le_antisymm ((h _).mp le_rfl) ((h _).mpr le_rfl),fun e _ => by rw [e]⟩
+
+theorem valuation_count {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω}
+    {xs : List (ℕ × ℕ)} (h : Tower π xs) (cs : List ℕ) (input : cs.Perm (towerCounts xs)) :
+    Nat.card {v : ℕ // ∃ ys, decodeUnordered cs v = some ys} =
+      2 ^ ambiguityCount ((Unordered.decode cs).getD []) := by
+  let C := {ys // (∀ k ∈ ys, 1 ≤ k.2 ∧ 2*k.2 ≤ k.1) ∧
+    (↑(towerCounts ys) : Multiset ℕ) = ↑(towerCounts xs)}
+  let V := {v : ℕ // ∃ ys, decodeUnordered cs v = some ys}
+  have app (y : C) : decodeUnordered cs ((towerOrder y.val).factorization 2) = some y.val :=
+    decodeUnordered_eq_some_iff.mpr ⟨y.prop.1,
+      input.trans (Multiset.coe_eq_coe.mp y.prop.2.symm),rfl⟩
+  let f : C → V := fun y => ⟨_,y.val,app y⟩
+  have bij : Function.Bijective f := by
+    constructor
+    · intro y z hy
+      have eq : (towerOrder y.val).factorization 2 = (towerOrder z.val).factorization 2 :=
+        congrArg Subtype.val hy
+      exact Subtype.ext (Option.some.inj ((app y).symm.trans (by rw [eq,app])))
+    rintro ⟨v,ys,e⟩
+    obtain ⟨ok,perm,g⟩ := decodeUnordered_eq_some_iff.mp e
+    exact ⟨⟨ys,ok,Multiset.coe_eq_coe.mpr (perm.symm.trans input)⟩,Subtype.ext g⟩
+  rw [Unordered.decode_expanded h.parameters (Multiset.coe_eq_coe.mpr input)]
+  exact (Nat.card_congr (Equiv.ofBijective f bij)).symm.trans h.unordered_count
+
+variable [CharZero K] [Fintype ι]
+
+theorem row (s : Shape a n m) (P : Raw K n m a) :
+    counts P = flagCounts s (read K n m a P) := by
+  have := (geometric_cell_finite K s).1
+  let d := fun V W : ↥(solutions (geometricCell K ι n) a m) => (k : ℤ) - (profile V W).1
+  refine (bins d (read K n m a) (fun _ _ => rfl) P).trans
+    (order_distribution d ?_ ?_ (read K n m a P))
+  · intro X Y
+    obtain ⟨U,rfl⟩ := (read K n m a).surjective X
+    obtain ⟨V,rfl⟩ := (read K n m a).surjective Y
+    change (k : ℤ) - finrank (E K ι n) ↥(U.val ⊓ V.val) = 0 ↔ _
+    rw [(read K n m a).injective.eq_iff,← (intersection_bound U V).2]
+    omega
+  intro X Y h
+  obtain ⟨U,rfl⟩ := (read K n m a).surjective X
+  obtain ⟨V,rfl⟩ := (read K n m a).surjective Y
+  have cap := (intersection_bound U V).1
+  have ne := mt (intersection_bound U V).2.mp ((read K n m a).injective.ne_iff.mp h)
+  change 0 < (k : ℤ) - finrank (E K ι n) ↥(U.val ⊓ V.val) ∧
+    (k : ℤ) - finrank (E K ι n) ↥(U.val ⊓ V.val) ≤ k
+  omega
+
+theorem setup (s : Shape a n m) (P : Raw K n m a) :
+    ∃ xs, Tower (act K n m a) xs ∧ Tower (incidenceAction K n m a) xs ∧
+      ∀ Q : Raw K n m a, counts Q = towerCounts xs := by
+  obtain ⟨xs,t,i,all⟩ := arithmetic_of_shape s (Nat.card_pos_iff.mpr
+    ⟨⟨read K n m a P⟩,(geometric_cell_finite K s).1⟩)
+  have h : SameAction (act K n m a) (geometricAction K n m a) (read K n m a) :=
+    SameAction.of_equivariant (fun σ Q => act_read σ Q)
+  exact ⟨xs,t.transfer h.symm,i,fun Q => (row s Q).trans (all _)⟩
+
+/-- The number of different achievable valuations is exactly the
+number of independent choices of how to resolve the six-point ambiguity. -/
+theorem raw_valuations (s : Shape a n m) (P : Raw K n m a) (cs : List ℕ)
+    (input : cs.Perm (counts P)) :
+    Nat.card {v : ℕ // ∃ ys, decodeUnordered cs v = some ys} =
+      2 ^ ambiguityCount ((Unordered.decode cs).getD []) := by
+  obtain ⟨xs,t,_,all⟩ := setup s P
+  exact valuation_count t cs (by rwa [← all P])
+
+/-- Forgetting the labels of pair orbits and forgetting the order of
+the multiset give equivalent *existence* tests up to relabeling.
+A bijection in the first test need not work in the second. -/
+theorem raw_compare {L κ : Type} [Field L] [CharZero L] [Fintype κ]
+    {o l r : ℕ} {b : κ → Fin l → ℕ}
+    (s : Shape a n m) (t : Shape b o r) (P : Raw K n m a) (Q : Raw L o r b) :
+    ((counts P).Perm (counts Q) ↔
+      ∃ f : Raw K n m a ≃ Raw L o r b, ∀ X Y U V,
+        (∃ p, actual p ∧ p X = U ∧ p Y = V) ↔
+        ∃ q, actual q ∧ q (f X) = f U ∧ q (f Y) = f V) ∧
+    (((counts P).Perm (counts Q) ∧
+      ∀ i : ℕ, 2^i ∣ Nat.card {p : Equiv.Perm (Raw K n m a) // actual p} ↔
+        2^i ∣ Nat.card {q : Equiv.Perm (Raw L o r b) // actual q}) ↔
+      ∃ f : Raw K n m a ≃ Raw L o r b, ∀ p, actual p ↔ actual (f.permCongr p)) := by
+  obtain ⟨xs,x,_,hx⟩ := setup s P
+  obtain ⟨ys,y,_,hy⟩ := setup t Q
+  rw [hx,hy,cardinal,cardinal,same_twos (by rw [x.order]; exact towerOrder_pos _)
+    (by rw [y.order]; exact towerOrder_pos _)]
+  constructor
+  · simp only [actual_pair]
+    rw [← Multiset.coe_eq_coe]
+    exact x.unordered_iff y
+  rw [← x.unordered_twos y,actual_eq,actual_eq]
+  exact ⟨fun ⟨_,h⟩ => ⟨_,image_congr_iff h⟩,
+    fun ⟨_,h⟩ => ⟨_,SameAction.of_image_iff h⟩⟩
+
+/-- The row can arrive in arbitrary order. Its multiplicities and the
+valuation of the number of distinct permutations suffice, including for
+the actual incidence action. No positive-degree premise is needed once
+one solution has been supplied. -/
+theorem decode_raw (a : ι → Fin k → ℕ) (hn : n = k+m)
+    (rows : ∀ i, Antitone (a i)) (bound : ∀ i j, a i j ≤ m)
+    (area : ∑ i, ∑ j, a i j = k*m) (P : Raw K n m a) (cs : List ℕ) (v : ℕ)
+    (values : cs.Perm (counts P))
+    (order : let N := Nat.card {p : Equiv.Perm (Raw K n m a) // actual p}
+             2^v ∣ N ∧ ¬ 2^(v+1) ∣ N) :
+    (∃ xs, decodeUnordered cs v = some xs) ∧
+    ∀ xs, (decodeUnordered cs v = some xs ↔
+      Independent (fun p : Equiv.Perm (Raw K n m a) =>
+        ∃ σ : Gal K ι n, ∀ X x, x ∈ X.val ↔ (fun j => σ (x j)) ∈ (p X).val) xs) ∧
+      (decodeUnordered cs v = some xs ↔
+        Independent (fun p => ∃ σ, incidenceAction K n m a σ = p) xs) := by
+  obtain ⟨ys,t,i,all⟩ := setup ⟨hn,rows,bound,area⟩ P
+  rw [all P] at values
+  dsimp only at order
+  rw [cardinal,t.order,exact_twos (towerOrder_pos _)] at order
+  have eq := t.decode_unordered values
+  rw [t.order,order] at eq
+  refine ⟨⟨ys,eq⟩,fun xs => ?_⟩
+  change (_ ↔ Independent actual _) ∧ _
+  rw [eq,Option.some.injEq,actual_iff,independent_iff]
+  exact ⟨⟨fun h => h ▸ t,t.unique⟩,⟨fun h => h ▸ i,i.unique⟩⟩
+
+/-- Validity of arbitrary inputs. One set of partitions works uniformly
+over all characteristic-zero fields, with ordinary independent generic flags. -/
+theorem decode_iff_uniform (cs : List ℕ) (v : ℕ) (xs : List (ℕ × ℕ)) :
+    decodeUnordered cs v = some xs ↔
+    ∃ ι : Type, ∃ (_ : Fintype ι) (n m k : ℕ) (a : ι → Fin k → ℕ),
+      n = k + m ∧ 0 < k ∧ 0 < m ∧ (∀ i, ∃ r, 0 < a i r) ∧
+      (∀ i, Antitone (a i)) ∧ (∀ i j, a i j ≤ m) ∧ (∑ i, ∑ j, a i j = k*m) ∧
+      ∀ (K : Type) [Field K] [CharZero K],
+        Nonempty (Raw K n m a) ∧ (∀ P : Raw K n m a, cs.Perm (counts P)) ∧
+        (let N := Nat.card {p : Equiv.Perm (Raw K n m a) // actual p}
+         2^v ∣ N ∧ ¬ 2^(v+1) ∣ N) ∧
+        Independent (fun p : Equiv.Perm (Raw K n m a) =>
+          ∃ σ : Gal K ι n, ∀ X x, x ∈ X.val ↔ (fun j => σ (x j)) ∈ (p X).val) xs ∧
+        Independent (fun p => ∃ σ, incidenceAction K n m a σ = p) xs := by
+  constructor
+  · intro h
+    obtain ⟨ok,perm,val⟩ := decodeUnordered_eq_some_iff.mp h
+    obtain ⟨_,_,_,π,t⟩ := tower_exists xs ok
+    obtain ⟨ι,f,n,m,k,a,s,hk,hm,pos,w⟩ := (arithmetic_classification π).mp t.full
+    refine ⟨ι,f,n,m,k,a,s.size,hk,hm,pos,s.rows,s.bound,s.area,fun K _ _ => ?_⟩
+    obtain ⟨hd,⟨_,same⟩,_⟩ := w K
+    obtain ⟨ys,u,i,all⟩ := arithmetic_of_shape s hd
+    obtain rfl := u.unique_of_same t same
+    obtain ⟨⟨P⟩,_⟩ := Nat.card_pos_iff.mp hd
+    obtain ⟨Q,rfl⟩ := (read K n m a).surjective P
+    have r : SameAction (act K n m a) (geometricAction K n m a) (read K n m a) :=
+      SameAction.of_equivariant (fun σ W => act_read σ W)
+    have b := u.transfer r.symm
+    refine ⟨⟨Q⟩,fun T => by rw [row s,all]; exact perm,?_,actual_iff.mpr b,unroll i⟩
+    dsimp only
+    rw [cardinal,b.order,exact_twos (towerOrder_pos _)]
+    exact val
+  rintro ⟨ι,f,n,m,k,a,hn,_,_,_,rows,bound,area,w⟩
+  obtain ⟨⟨P⟩,e,order,act',_⟩ := w ℚ
+  exact (((decode_raw a hn rows bound area P cs v (e P) order).2 xs).1).mpr act'
+
+/-- A rejected input is impossible even if only one characteristic-zero
+field is considered and even if the shape is allowed to have empty rows. -/
+theorem decode_none_iff_no_shape (K : Type) [Field K] [CharZero K] (cs : List ℕ) (v : ℕ) :
+    decodeUnordered cs v = none ↔
+    ¬ ∃ ι : Type, ∃ (_ : Fintype ι) (n m k : ℕ) (a : ι → Fin k → ℕ),
+      n = k + m ∧ (∀ i, Antitone (a i)) ∧ (∀ i j, a i j ≤ m) ∧
+      (∑ i, ∑ j, a i j = k*m) ∧
+      (∃ P : Raw K n m a, cs.Perm (counts P)) ∧
+      let N := Nat.card {p : Equiv.Perm (Raw K n m a) // actual p}
+      2^v ∣ N ∧ ¬ 2^(v+1) ∣ N := by
+  constructor
+  · rintro h ⟨ι,f,n,m,k,a,hn,rows,bound,area,⟨P,e⟩,order⟩
+    obtain ⟨xs,g⟩ := (decode_raw a hn rows bound area P cs v e order).1
+    rw [h] at g
+    contradiction
+  intro no
+  cases h : decodeUnordered cs v with
+  | none => rfl
+  | some xs =>
+    obtain ⟨ι,f,n,m,k,a,hn,_,_,_,rows,bound,area,all⟩ := (decode_iff_uniform cs v xs).mp h
+    obtain ⟨⟨P⟩,e,order,_⟩ := all K
+    exact False.elim (no ⟨ι,f,n,m,k,a,hn,rows,bound,area,⟨P,e P⟩,order⟩)
+
+#print axioms raw_valuations
+#print axioms raw_compare
+#print axioms decode_formula
+#print axioms decode_raw
+#print axioms decode_iff_uniform
+#print axioms decode_none_iff_no_shape
+
+end ExplicitUnorderedAudit
+
+namespace ExplicitUnorderedRegression
+
+open ThreePlane.Exchange.Wreath
+
+theorem base :
+    decodeUnordered [] 0 = some [] ∧
+    decodeUnordered [] 1 = none ∧
+    decodeUnordered [0] 0 = none ∧
+    decodeUnordered [0,4,1] 3 = none ∧
+    decodeUnordered [1] 1 = some [(2,1)] ∧
+    decodeUnordered [4,1] 3 = some [(4,2)] ∧
+    decodeUnordered [1,4] 4 = some [(2,1),(3,1)] ∧
+    decodeUnordered [4,1] 2 = none ∧
+    decodeUnordered [4,1] 5 = none := by decide +kernel
+
+theorem ties :
+    decodeUnordered [10] 8 = some [(11,1)] ∧
+    decodeUnordered [10,10] 4 = some [(7,2)] ∧
+    decodeUnordered [20,1,20] 25 = some [(2,1),(7,2)] ∧
+    decodeUnordered [1,18,18] 25 = none ∧
+    decodeUnordered [1,9,9] 4 = some [(6,3)] ∧
+    decodeUnordered [1,16,16,36] 7 = some [(8,4)] ∧
+    decodeUnordered [210,10,210,10] 88 = some [(7,2),(7,2)] := by decide +kernel
+
+theorem two_sixes :
+    decodeUnordered [24,4,6,1] 28 = some [(2,1),(3,1),(2,1),(3,1)] ∧
+    decodeUnordered [1,4,6,24] 27 = some [(2,1),(3,1),(4,2)] ∧
+    decodeUnordered [1,4,24,6] 22 = some [(4,2),(2,1),(3,1)] ∧
+    decodeUnordered [6,1,24,4] 21 = some [(4,2),(4,2)] ∧
+    decodeUnordered [1,4,6,24] 23 = none := by decide +kernel
+
+theorem validation :
+    Unordered.Fits ↑[3,6,11] 2 3 ∧
+    Unordered.peel 3 [3,6,11] = [(5,2),(2,1)] ∧
+    decodeUnordered [3,6,11] 7 = none ∧
+    decodeUnordered [10,3,6] 7 = some [(5,2),(2,1)] ∧
+    decodeUnordered [21,35,175,210,350] 10 = some [(12,5)] := by decide +kernel
+
+#print axioms base
+#print axioms ties
+#print axioms two_sixes
+#print axioms validation
+end ExplicitUnorderedRegression
+
+namespace ExplicitFieldAudit
+
+open Module ThreePlane ThreePlane.Frame ThreePlane.Bridge ThreePlane.Place
+open ThreePlane.Profile ThreePlane.Pair ThreePlane.Exchange
+
+variable {K ι : Type} [Field K] {k n m : ℕ} {a : ι → Fin k → ℕ}
+
+
+abbrev Slot (ι : Type) (n : ℕ) :=
+  {t : ι × Fin n × Fin n // t.2.1 < t.2.2}
+abbrev R (K ι : Type) [Field K] (n : ℕ) := MvPolynomial (Slot ι n) K
+abbrev F (K ι : Type) [Field K] (n : ℕ) := FractionRing (R K ι n)
+abbrev E (K ι : Type) [Field K] (n : ℕ) := AlgebraicClosure (F K ι n)
+abbrev Gal (K ι : Type) [Field K] (n : ℕ) := E K ι n ≃ₐ[F K ι n] E K ι n
+
+def col (K ι : Type) [Field K] (n : ℕ) (i : ι) (j r : Fin n) : E K ι n :=
+  if h : j < r then
+    algebraMap (R K ι n) (E K ι n) (MvPolynomial.X ⟨(i,j,r),h⟩)
+  else if j = r then 1 else 0
+
+theorem col_eq (K ι : Type) [Field K] (n : ℕ) :
+    col K ι n = fun i => ⇑(geometricCell K ι n i) := by
+  funext i j r
+  rw [geometricCell,cellFrame,basisOfColumns_coe,lower,col]
+  by_cases h : j < r
+  · rw [dite_eq_left h,ite_eq_left h,cellOver_strict _ _ ⟨(i,j,r),h⟩,
+      IsScalarTower.algebraMap_apply (R K ι n) (F K ι n)]
+    rfl
+  rw [dite_eq_right h,ite_eq_right h]
+  rfl
+
+abbrev Raw (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :=
+  {P : Submodule (E K ι n) (Fin n → E K ι n) //
+      finrank (E K ι n) P = k ∧ ∀ i j, j.val + 1 ≤
+        finrank (E K ι n) ↥(P ⊓ Submodule.span (E K ι n)
+          (col K ι n i '' {l : Fin n | l.val < m + (j.val + 1) - a i j}))}
+
+def read (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :
+    Raw K n m a ≃ ↥(solutions (geometricCell K ι n) a m) :=
+  Equiv.subtypeEquivRight fun P => by rw [col_eq]; rfl
+
+theorem read_val (P : Raw K n m a) : (read K n m a P).val = P.val := rfl
+
+
+open ThreePlane.Exchange.Wreath ThreePlane.Exchange.Wreath.Intervals ThreePlane.Duality
+
+variable (P : Raw K n m a) (w : Finset (Fin n))
+
+/-- One entry in a chart with identity pivot rows indexed by w. -/
+def entry (j : w) (r : Fin n) : E K ι n := by
+  classical
+  exact if h : ∃! v : Fin n → E K ι n, v ∈ P.val ∧
+    ∀ l ∈ w, v l = if l = j.val then 1 else 0 then h.exists.choose r else 0
+
+def L : IntermediateField (F K ι n) (E K ι n) :=
+  IntermediateField.adjoin _ (Set.range fun z : ↥w × Fin n => entry P w z.1 z.2)
+
+/-- Minimal independent row set. -/
+def chart : Prop := Minimal
+  (fun t : Finset (Fin n) => ∀ v ∈ P.val, (∀ i ∈ t, v i = 0) → v = 0) w
+
+theorem entry_eq (j : w) (r : Fin n) : entry P w j r = pivotColumn P.val w j r := by
+  classical
+  unfold entry pivotColumn DeltaColumn
+  split <;> rfl
+
+theorem has_chart : ∃ t, chart P t := exists_minimal_determines P.val
+
+theorem entries (hw : chart P w) :
+    w.card = k ∧
+    (∀ i j : w, entry P w j i = if i.val = j.val then 1 else 0) ∧
+    Submodule.span (E K ι n) (Set.range (entry P w)) = P.val := by
+  have u : entry P w = (fun j : w => pivotColumn P.val w j) :=
+    funext fun j => funext fun r => entry_eq P w j r
+  have d := finrank_span_eq_card (pivotColumns_independent (AlgHom.id (F K ι n) (E K ι n)) hw)
+  change finrank (E K ι n)
+    (Submodule.span (E K ι n) (Set.range fun j : w => pivotColumn P.val w j)) = _ at d
+  rw [span_minimal_columns hw,P.prop.1,Fintype.card_coe] at d
+  rw [u]
+  exact ⟨d.symm,fun i j => (pivotColumn_spec
+    (existsUnique_deltaColumn hw j.property)).2 i i.property,span_minimal_columns hw⟩
+
+variable [CharZero K]
+
+theorem chart_eq (hw : chart P w) : L P w = solutionField (read K n m a P) := by
+  apply le_antisymm
+  · apply IntermediateField.adjoin_le_iff.mpr
+    rintro _ ⟨⟨j,r⟩,rfl⟩
+    change entry P w j r ∈ IntermediateField.adjoin (F K ι n)
+      (Set.range fun t : Finset (Fin n) × Fin n × Fin n => pivotColumn P.val t.1 t.2.1 t.2.2)
+    exact IntermediateField.subset_adjoin _ _ ⟨(w,j.val,r),(entry_eq P w j r).symm⟩
+  rw [solutionField_eq]
+  conv => rhs; rw [← InfiniteGalois.fixedField_fixingSubgroup (L P w)]
+  apply IntermediateField.fixedField_le
+  intro g hg
+  apply mem_point.mpr
+  apply Subtype.ext
+  let Q := geometricAction K n m a g (read K n m a P)
+  let σ : Gal K ι n := g
+  change conjugatePlane σ P.val = P.val
+  symm
+  refine Submodule.eq_of_le_of_finrank_eq ?_ ?_
+  case refine_2 => exact P.prop.1.trans Q.prop.1.symm
+  conv => lhs; rw [← (entries P w hw).2.2]
+  apply Submodule.span_le.mpr
+  rintro _ ⟨j,rfl⟩
+  have eq : entry P w j = pivotColumn (conjugatePlane σ P.val) w j := by
+    funext i
+    rw [pivotColumn_conjugate,← entry_eq P w j]
+    exact ((IntermediateField.mem_fixingSubgroup_iff _ _).mp hg _
+      (IntermediateField.subset_adjoin _ _ ⟨(j,i),rfl⟩)).symm
+  rw [eq]
+  exact pivotColumn_mem _ _ _
+
+variable [Fintype ι] (s : Shape a n m)
+def bins (s : Shape a n m) : List ℕ :=
+  letI := (read K n m a).finite_iff.mpr (geometric_cell_finite K s).1
+  distribution (fun X Y : Raw K n m a =>
+    (k : ℤ) - finrank (E K ι n) ↥(X.val ⊓ Y.val)) P
+
+theorem bins_eq : bins P s = flagCounts s (read K n m a P) := by
+  have := (geometric_cell_finite K s).1
+  have := (read K n m a).finite_iff.mpr (geometric_cell_finite K s).1
+  exact distribution_congr
+    (d := fun X Y : Raw K n m a => (k : ℤ) - finrank (E K ι n) ↥(X.val ⊓ Y.val))
+    (d' := fun X Y => (k : ℤ) - (profile X Y).1)
+    (read K n m a) (fun _ _ => rfl) P
+
+section Direct
+variable {A B : Type} [Field A] [Field B] [Algebra A B] {N : IntermediateField A B}
+
+theorem lift_index (pos : 0 < finrank A N) (M : IntermediateField A N) :
+    finrank M N = Intervals.degree (IntermediateField.lift_le M) := by
+  have h : finrank M N * finrank A (IntermediateField.lift M) = finrank A N := by
+    rw [← (IntermediateField.liftAlgEquiv M).toLinearEquiv.finrank_eq, mul_comm,
+      finrank_mul_finrank]
+  exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_mul_pos_left (h.symm ▸ pos))
+    (h.trans (Intervals.degree_mul _).symm)
+
+theorem realize_index (pos : 0 < finrank A N) (v : ℕ) :
+    (∃ M : IntermediateField A N, finrank M N = v) ↔
+      ∃ M : IntermediateField A B, ∃ h : M ≤ N, Intervals.degree h = v := by
+  constructor
+  · rintro ⟨M,rfl⟩
+    exact ⟨_,_,(lift_index pos M).symm⟩
+  rintro ⟨M,h,rfl⟩
+  refine ⟨IntermediateField.restrict h,?_⟩
+  have e := Intervals.degree_mul h
+  apply Nat.eq_of_mul_eq_mul_right (Nat.pos_of_mul_pos_left (e.symm ▸ pos))
+  rw [e,(IntermediateField.restrictAlgEquiv h).toLinearEquiv.finrank_eq, mul_comm,
+    finrank_mul_finrank]
+
+theorem normal_isGalois [CharZero A] (M : IntermediateField A B) :
+    Normal A M ↔ IsGalois A M := by
+  exact ⟨fun _ => IsGalois.mk,fun _ => IsGalois.to_normal⟩
+
+end Direct
+
+/-- Formulation intrinsic to a finite extension T of A. M is directly an intermediate
+field between A and T. All 'finrank M T' use Mathlib's native inclusion. -/
+def Report {A : Type} [Field A] (T : Type) [Field T] [Algebra A T]
+    (D : ℕ) (xs : List (ℕ × ℕ)) : Prop :=
+  0 < D ∧ finrank A T = D ∧
+  (∀ M : IntermediateField A T, finrank A M * finrank M T = D) ∧
+  (∀ u v : ℕ, (∃ M : IntermediateField A T, finrank A M = u ∧ finrank M T = v) ↔
+    v ∈ sizes xs ∧ u*v = D) ∧
+  (∀ M N : IntermediateField A T, M ≤ N ∨ N ≤ M) ∧
+  (∀ M N : IntermediateField A T, finrank A M = finrank A N → M = N) ∧
+  (∀ M : IntermediateField A T, Normal A M ↔ finrank A M ≤ 2) ∧
+  (∀ v, (∃ M : IntermediateField A T, finrank M T = v) ↔ v ∈ sizes xs) ∧
+  ((∃ M : IntermediateField A T, M ≠ ⊥ ∧ Normal A M) ↔ xs.getLast? = some (2,1))
+
+section Direct
+variable {A B : Type} [Field A] [Field B] [Algebra A B] {N : IntermediateField A B}
+
+theorem lift_mono {X Y : IntermediateField A N}
+    (h : IntermediateField.lift X ≤ IntermediateField.lift Y) : X ≤ Y := by
+  intro x hx
+  exact (IntermediateField.mem_lift x).mp (h ((IntermediateField.mem_lift x).mpr hx))
+
+theorem report_of_ambient [CharZero A] {D : ℕ} {xs : List (ℕ × ℕ)}
+    (pos : 0 < D) (d : finrank A N = D)
+    (spectrum : ∀ v, (∃ M : IntermediateField A B, ∃ h : M ≤ N, Intervals.degree h = v) ↔
+      v ∈ sizes xs)
+    (chain : ∀ {X Y : IntermediateField A B}, X ≤ N → Y ≤ N → X ≤ Y ∨ Y ≤ X)
+    (unique : ∀ {X Y : IntermediateField A B}, X ≤ N → Y ≤ N → finrank A X = finrank A Y → X = Y)
+    (normal : ∀ {X : IntermediateField A B}, X ≤ N → (IsGalois A X ↔ X = ⊥ ∨ finrank A X = 2))
+    (quad : (∃ X : IntermediateField A B, X ≤ N ∧ finrank A X = 2) ↔ xs.getLast? = some (2,1)) :
+    Report (A := A) N D xs := by
+  have product (M : IntermediateField A N) : finrank A M * finrank M N = D :=
+    (finrank_mul_finrank A M N).trans d
+  have normality (M : IntermediateField A N) : Normal A M ↔ finrank A M ≤ 2 := by
+    have p := Nat.pos_of_mul_pos_right (show 0 < finrank A M * finrank M N by rw [product]; exact pos)
+    rw [(IntermediateField.liftAlgEquiv M).transfer_normal,normal_isGalois,
+      normal (IntermediateField.lift_le M),← IntermediateField.finrank_eq_one_iff,
+      ← (IntermediateField.liftAlgEquiv M).toLinearEquiv.finrank_eq]
+    omega
+  refine ⟨pos,d,product,?_,?_,?_,normality,fun v =>
+    (realize_index (d.symm ▸ pos) v).trans (spectrum v),?_⟩
+  · intro u v
+    rw [← spectrum v,← realize_index (d.symm ▸ pos)]
+    constructor
+    · rintro ⟨M,rfl,rfl⟩
+      exact ⟨⟨M,rfl⟩,product M⟩
+    rintro ⟨⟨M,rfl⟩,g⟩
+    refine ⟨M,?_,rfl⟩
+    have p := Nat.pos_of_mul_pos_left (show 0 < u * finrank M N by rw [g]; exact pos)
+    exact Nat.eq_of_mul_eq_mul_right p ((product M).trans g.symm)
+  · intro X Y
+    exact (chain (IntermediateField.lift_le X) (IntermediateField.lift_le Y)).imp lift_mono lift_mono
+  · intro X Y eq
+    apply IntermediateField.lift_injective N
+    apply unique (IntermediateField.lift_le X) (IntermediateField.lift_le Y)
+    rwa [← (IntermediateField.liftAlgEquiv X).toLinearEquiv.finrank_eq,
+      ← (IntermediateField.liftAlgEquiv Y).toLinearEquiv.finrank_eq]
+  rw [← quad]
+  constructor
+  · rintro ⟨M,ne,g⟩
+    have p := Nat.pos_of_mul_pos_right (show 0 < finrank A M * finrank M N by rw [product]; exact pos)
+    have e := (normality M).mp g
+    rw [Ne,← IntermediateField.finrank_eq_one_iff] at ne
+    exact ⟨_,IntermediateField.lift_le M,
+      (IntermediateField.liftAlgEquiv M).toLinearEquiv.finrank_eq.symm.trans (by omega)⟩
+  rintro ⟨X,h,g⟩
+  have e := (IntermediateField.restrictAlgEquiv h).toLinearEquiv.finrank_eq.symm.trans g
+  refine ⟨IntermediateField.restrict h,?_,(normality _).mpr e.le⟩
+  rw [Ne,← IntermediateField.finrank_eq_one_iff,e]
+  decide
+
+end Direct
+
+theorem raw (hn : n = k+m) (rows : ∀ i, Antitone (a i)) (bound : ∀ i j, a i j ≤ m)
+    (area : ∑ i, ∑ j, a i j = k*m) :
+    Finite (Raw K n m a) ∧ (∃ t, chart P t) ∧
+    ∃ xs, decodeCounts (bins P ⟨hn,rows,bound,area⟩) = some xs ∧
+      (sizes xs).Pairwise (fun u v => u < v ∧ u ∣ v) ∧
+      ∀ t, chart P t → Report (A := F K ι n) (L P t) (Nat.card (Raw K n m a)) xs := by
+  let shape : Shape a n m := ⟨hn,rows,bound,area⟩
+  let X := read K n m a P
+  have finite := (geometric_cell_finite K shape).1
+  have pos : 0 < genericDegree K n m a := Nat.card_pos_iff.mpr ⟨⟨X⟩,finite⟩
+  obtain ⟨xs,g,_,counts⟩ := arithmetic_of_shape shape pos
+  have dec : decodeCounts (flagCounts shape X) = some xs := by rw [counts,g.decodeCounts]
+  refine ⟨(read K n m a).finite_iff.mpr finite,has_chart P,xs,
+    by rw [bins_eq]; exact dec,sizes_chain g.parameters,?_⟩
+  intro t ht
+  rw [chart_eq P t ht,Nat.card_congr (read K n m a)]
+  change Report (A := CellField K ι n) (solutionField X) (genericDegree K n m a) xs
+  refine report_of_ambient pos (solutionField_degree shape X) ?_ (solution_chain shape X)
+    (solution_unique shape X) (solution_galois_iff shape X) (solution_quadratic shape X dec)
+  intro v
+  constructor
+  · rintro ⟨M,h,rfl⟩
+    exact solution_degree_mem shape X dec h
+  exact fun m => ((solution_degrees shape X dec v).mp m).exists
+
+
+section Index
+variable {A T : Type} [Field A] [Field T] [Algebra A T] {D : ℕ} {xs : List (ℕ × ℕ)}
+
+theorem Report.antitone (r : Report (A := A) T D xs)
+    (X Y : IntermediateField A T) : X ≤ Y ↔ finrank Y T ≤ finrank X T := by
+  obtain ⟨pos,d,prod,_,chain,_⟩ := r
+  have fin : FiniteDimensional A T := Module.finite_of_finrank_pos (d.symm ▸ pos)
+  constructor
+  · exact IntermediateField.finrank_le_of_le_left
+  intro le
+  rcases chain X Y with a|b
+  · exact a
+  exact (IntermediateField.eq_of_le_of_finrank_le' b le).ge
+
+theorem Report.divides (r : Report (A := A) T D xs)
+    (X Y : IntermediateField A T) : X ≤ Y ↔ finrank Y T ∣ finrank X T := by
+  have pos := Nat.pos_of_mul_pos_left (show 0 < finrank A X * finrank X T by
+    rw [r.2.2.1]; exact r.1)
+  exact ⟨IntermediateField.finrank_dvd_of_le_left,fun h => (r.antitone X Y).mpr
+    (Nat.le_of_dvd pos h)⟩
+
+def Report.classify (r : Report (A := A) T D xs) :
+    IntermediateField A T ≃o OrderDual {v // v ∈ sizes xs} := by
+  have mem := r.2.2.2.2.2.2.2.1
+  let f : IntermediateField A T → OrderDual {v // v ∈ sizes xs} :=
+    fun M => OrderDual.toDual ⟨finrank M T,(mem _).mp ⟨M,rfl⟩⟩
+  have bij : Function.Bijective f := by
+    constructor
+    · intro M N e
+      have h : finrank M T = finrank N T :=
+        congrArg (fun z => (OrderDual.ofDual z).val) e
+      exact le_antisymm ((r.antitone M N).mpr h.ge) ((r.antitone N M).mpr h.le)
+    intro z
+    obtain ⟨M,e⟩ := (mem _).mpr (OrderDual.ofDual z).prop
+    exact ⟨M,congrArg OrderDual.toDual (Subtype.ext e)⟩
+  exact ⟨Equiv.ofBijective f bij,fun {M N} => (r.antitone M N).symm⟩
+
+theorem Report.count (r : Report (A := A) T D xs)
+    (valid : ∀ b ∈ xs, 1 ≤ b.2 ∧ 2*b.2 ≤ b.1) :
+    Nat.card (IntermediateField A T) = (sizes xs).length := by
+  have nd : (sizes xs).Nodup := by
+    exact (sizes_chain valid).imp fun h => h.1.ne
+  have e : {v // v ∈ sizes xs} ≃ ↥(sizes xs).toFinset :=
+    Equiv.subtypeEquivRight (fun _ => List.mem_toFinset.symm)
+  have a : Nat.card (IntermediateField A T) = Nat.card {v // v ∈ sizes xs} :=
+    Nat.card_congr r.classify.toEquiv
+  rw [a,Nat.card_congr e,Nat.card_eq_fintype_card,Fintype.card_coe,List.toFinset_card_of_nodup nd]
+
+end Index
+
+/-- Nonvacuity, including degrees one and two, over arbitrary constants. -/
+theorem realize (K : Type) [Field K] [CharZero K] (xs : List (ℕ × ℕ))
+    (valid : ∀ b ∈ xs, 1 ≤ b.2 ∧ 2*b.2 ≤ b.1) :
+    ∃ (ι : Type) (_ : Fintype ι) (n m k : ℕ) (a : ι → Fin k → ℕ)
+      (_ : Shape a n m) (P : Raw K n m a) (w : Finset (Fin n)),
+      chart P w ∧ Report (A := F K ι n) (L P w) (towerDegree xs) xs := by
+  obtain ⟨_,_,_,π,t⟩ := tower_exists xs valid
+  obtain ⟨ι,_,n,m,k,a,s,_,_,_,all⟩ := (arithmetic_classification π).mp t.full
+  obtain ⟨_,⟨_,act⟩,_⟩ := all K
+  have g := t.transfer act.symm
+  obtain ⟨X⟩ := g.full.nonempty
+  let P := (read K n m a).symm X
+  obtain ⟨_,⟨w,hw⟩,ys,dec,_,reports⟩ := raw P s.size s.rows s.bound s.area
+  refine ⟨ι,inferInstance,n,m,k,a,s,P,w,hw,?_⟩
+  rw [bins_eq] at dec
+  have eq : ys = xs := ((arithmetic_decode_flags s _ _).mp dec).unique g
+  rw [← g.degree,← Nat.card_congr (read K n m a),← eq]
+  exact reports w hw
+
+#print axioms Report.classify
+#print axioms Report.count
+#print axioms realize
+#print axioms raw
+#print axioms chart_eq
+#print axioms solutionInterval
+#print axioms solution_galois
+#print axioms Tower.normal_index
+end ExplicitFieldAudit
+
+/- A second proof computes the field automorphisms via the set of
+embeddings and tests singleton bins directly. -/
+namespace IndependentFieldAuto
+
+open Equiv ThreePlane.Exchange ThreePlane.Exchange.Wreath ThreePlane.Exchange.Wreath.Intervals Module
+
+variable {G F E Ω : Type} [Group G] [Field F] [Field E] [Algebra F E] [IsGalois F E]
+
+theorem card_via_embeddings [Finite Ω] {π : (E ≃ₐ[F] E) →* Perm Ω} (x : Ω)
+    (tr : ∀ a b, ∃ g, π g a = b) (op : IsOpen (point π x : Set (E ≃ₐ[F] E))) :
+    Nat.card (↥(fieldOf π x) ≃ₐ[F] ↥(fieldOf π x)) =
+      Nat.card {y : Ω // ∀ g, π g x = x → π g y = y} := by
+  let M := fieldOf π x
+  have : Nonempty Ω := ⟨x⟩
+  have deg : finrank F M = Nat.card Ω := field_degree tr op
+  have : FiniteDimensional F M := Module.finite_of_finrank_pos (deg.symm ▸ Nat.card_pos)
+  choose d hd using (tr x)
+  let f : Ω → (M →ₐ[F] E) := fun y => (d y).toAlgHom.comp M.val
+  have inj : Function.Injective f := by
+    intro y z h
+    have k : (d z)⁻¹ * d y ∈ M.fixingSubgroup := by
+      apply (IntermediateField.mem_fixingSubgroup_iff _ _).mpr
+      intro u hu
+      exact (d z).symm_apply_eq.mpr (DFunLike.congr_fun h ⟨u,hu⟩)
+    rw [show M.fixingSubgroup = point π x from fixing op,mem_point,map_mul,map_inv,
+      Perm.mul_apply,Perm.inv_def,Equiv.symm_apply_eq,hd,hd] at k
+    exact k
+  have bij := (Nat.bijective_iff_injective_and_card f).mpr ⟨inj,
+    (Nat.card_le_card_of_injective f inj).antisymm ((card_algHom_le_finrank F M E).trans_eq deg)⟩
+  have acts (g : E ≃ₐ[F] E) (y : Ω) (z : M) : f (π g y) z = g (f y z) := by
+    have rel : π ((d (π g y))⁻¹ * (g * d y)) x = x := by
+      rw [map_mul,map_inv,Perm.mul_apply,Perm.inv_def,Equiv.symm_apply_eq,map_mul,
+        Perm.mul_apply,hd,hd]
+    have k := (IntermediateField.mem_fixedField_iff _ _).mp z.prop _ (mem_point.mpr rel)
+    exact ((d (π g y)).symm_apply_eq.mp k).symm
+  have iff (y : Ω) : (∀ g, π g x = x → π g y = y) ↔ ∀ z, f y z ∈ M := by
+    constructor
+    · intro fix z
+      apply (IntermediateField.mem_fixedField_iff _ _).mpr
+      intro g hg
+      rw [← acts,fix g hg]
+    intro sub g hg
+    apply inj
+    apply AlgHom.ext
+    intro z
+    rw [acts]
+    exact (IntermediateField.mem_fixedField_iff _ _).mp (sub z) g hg
+  let T := {y : Ω // ∀ g, π g x = x → π g y = y}
+  let step (y : T) : M →ₐ[F] M :=
+    (f y.val).codRestrict M.toSubalgebra ((iff y.val).mp y.prop)
+  let aut (y : T) : M ≃ₐ[F] M :=
+    AlgEquiv.ofBijective (step y) ⟨(step y).injective,
+      (LinearMap.injective_iff_surjective (f := (step y).toLinearMap)).mp (step y).injective⟩
+  suffices Function.Bijective aut from (Nat.card_congr (Equiv.ofBijective aut this)).symm
+  constructor
+  · intro y z h
+    apply Subtype.ext
+    apply inj
+    apply AlgHom.ext
+    intro w
+    exact congrArg Subtype.val (DFunLike.congr_fun h w)
+  intro u
+  obtain ⟨y,hy⟩ := bij.2 (M.val.comp u.toAlgHom)
+  have fix := (iff y).mpr (fun z => by rw [hy]; exact (u z).prop)
+  exact ⟨⟨y,fix⟩,AlgEquiv.ext fun z => Subtype.ext (DFunLike.congr_fun hy z)⟩
+
+#print axioms card_via_embeddings
+
+variable {π : G →* Perm Ω} {xs : List (ℕ × ℕ)} {z : Ω → Ω → ℕ}
+
+theorem fixed_row (a : Numbering π xs z) (x y : Ω) :
+    (∀ g, π g x = x → π g y = y) ↔ multiplicity z x (z x y) = 1 := by
+  constructor
+  · intro h
+    refine Nat.card_eq_one_iff_exists.mpr ⟨⟨y,rfl⟩,fun v => ?_⟩
+    obtain ⟨g,hg,t⟩ := (a.orbit x y x v.val).mpr v.prop.symm
+    exact Subtype.ext (t.symm.trans (h g hg))
+  intro e g hg
+  have := (Nat.card_eq_one_iff_unique.mp e).1
+  have eq : z x (π g y) = z x y := (a.orbit x (π g y) x y).mp
+    ⟨g⁻¹,by rw [map_inv,Perm.inv_def,Equiv.symm_apply_eq,hg],by simp⟩
+  exact congrArg Subtype.val (Subsingleton.elim
+    (⟨π g y,eq⟩ : {u // z x u = z x y}) ⟨y,rfl⟩)
+
+variable {Q I Λ : Type} [Group Q] [Fintype Λ]
+    {q : Q →* Perm I} {j : ℕ} {w : I → I → ℕ} {e : Ω ≃ I × Letters.Subsets Λ j}
+
+theorem unit_label (a : Numbering q xs w) (e : Ω ≃ I × Letters.Subsets Λ j)
+    (lo : 1 ≤ j) (hi : 2*j ≤ Fintype.card Λ) (x : Ω) {u : ℕ} (hu : 0 < u) :
+    multiplicity (stepNumber e w) x u = 1 ↔ u = j ∧ Fintype.card Λ = 2*j := by
+  constructor
+  · intro eq
+    by_cases lb : u ≤ j
+    · rw [a.count_first e x u lb] at eq
+      have first := Nat.choose_eq_one_iff.mp
+        (Nat.dvd_one.mp (show j.choose u ∣ 1 from ⟨_,eq.symm⟩))
+      have second := Nat.choose_eq_one_iff.mp
+        (Nat.dvd_one.mp (show (Fintype.card Λ - j).choose u ∣ 1 from
+          ⟨_,eq.symm.trans (Nat.mul_comm _ _)⟩))
+      omega
+    rw [show u = j+(u-j-1+1) by omega,a.count_across] at eq
+    have n := Nat.choose_eq_one_iff.mp
+      (Nat.dvd_one.mp (show (Fintype.card Λ).choose j ∣ 1 from ⟨_,eq.symm⟩))
+    omega
+  rintro ⟨rfl,b⟩
+  rw [a.count_first e x u le_rfl,show Fintype.card Λ - u = u by omega,
+    Nat.choose_self,one_mul]
+
+theorem card_from_orbits (h : Tower π xs) (x : Ω) :
+    Nat.card {y : Ω // ∀ g, π g x = x → π g y = y} =
+      if (xs.head?.map (fun d => decide (d.1 = 2*d.2))).getD false then 2 else 1 := by
+  classical
+  obtain ⟨t,a⟩ := h.numbering
+  cases a with
+  | point one =>
+    obtain ⟨p,hp⟩ := one
+    exact Nat.card_eq_one_iff_exists.mpr ⟨⟨x,fun _ eq => eq⟩,fun y =>
+      Subtype.ext ((hp y.val).trans (hp x).symm)⟩
+  | @layer _ _ Q I Λ _ _ _ _ _ q k d ys u prev lo hi stage =>
+    let A := Numbering.layer prev lo hi stage
+    let X := {y : Ω // ∀ g, π g x = x → π g y = y}
+    let p : X := ⟨x,fun _ eq => eq⟩
+    have any (t : X) (ne : t ≠ p) :
+        stepNumber d u x t.val = k ∧ Fintype.card Λ = 2*k := by
+      have nz : 0 < stepNumber d u x t.val :=
+        Nat.pos_of_ne_zero (fun eq => ne (Subtype.ext ((A.zero _ _).mp eq).symm))
+      exact (unit_label prev d lo hi x nz).mp ((fixed_row A x t.val).mp t.prop)
+    simp only [List.head?_cons,Option.map_some,Option.getD_some,decide_eq_true_eq]
+    split
+    · rename_i bal
+      have card := (unit_label prev d lo hi x lo).mpr ⟨rfl,bal⟩
+      obtain ⟨y,only⟩ := Nat.card_eq_one_iff_exists.mp card
+      have fix : ∀ g, π g x = x → π g y.val = y.val :=
+        (fixed_row A _ _).mpr (by rw [y.prop]; exact card)
+      apply (Nat.card_eq_two_iff' p).mpr
+      refine ⟨⟨y.val,fix⟩,fun eq => ?_,fun v ne => ?_⟩
+      · have q : y.val = x := congrArg Subtype.val eq
+        have eq1 := (A.zero x y.val).mpr q.symm
+        exact (Nat.ne_of_gt lo) (y.prop.symm.trans eq1)
+      have same := congrArg Subtype.val (only ⟨v.val,(any v ne).1⟩)
+      exact Subtype.ext same
+    rename_i no
+    exact Nat.card_eq_one_iff_exists.mpr ⟨p,fun v => Classical.byContradiction fun ne =>
+      no (any v ne).2⟩
+
+#print axioms card_from_orbits
+
+open ThreePlane ThreePlane.Frame ThreePlane.Bridge ThreePlane.Place
+
+variable {K ι : Type} [Field K] [CharZero K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ}
+
+theorem independently (s : Shape a n m) (P : ↥(solutions (geometricCell K ι n) a m))
+    (dec : decodeCounts (flagCounts s P) = some xs) :
+    Nat.card (↥(solutionField P) ≃ₐ[CellField K ι n] ↥(solutionField P)) =
+      if (xs.head?.map (fun d => decide (d.1 = 2*d.2))).getD false then 2 else 1 := by
+  have t := (arithmetic_decode_flags s P xs).mp dec
+  have := t.full.finite
+  rw [solutionField_eq,card_via_embeddings P t.full.transitive (point_open P)]
+  exact card_from_orbits t P
+
+#print axioms independently
+
+end IndependentFieldAuto
+
 /- A second check follows actual expression dependencies from the consumer and
 the public theorems. It bypasses the module axiom-summary cache. -/
 open Lean in
@@ -1709,6 +2798,46 @@ run_cmd do
     ``ExplicitArithmeticAudit.comparison,
     ``ExplicitArithmeticAudit.forward,
     ``ExplicitArithmeticAudit.classification,
+    ``IndependentPrimary.sizes,
+    ``IndependentPrimary.all_choices,
+    ``IndependentPrimary.allowed_card,
+    ``IndependentPrimary.realized,
+    ``IndependentPrimary.excludes_empty,
+    ``IndependentPrimary.all_incidence,
+    ``IndependentPrimary.empty_flags,
+    ``IndependentPrimary.specific,
+    ``IndependentPrimary.specific_both,
+    ``ExplicitUnorderedAudit.decode_formula,
+    ``ExplicitUnorderedAudit.decode_raw,
+    ``ExplicitUnorderedAudit.decode_iff_uniform,
+    ``ExplicitUnorderedAudit.decode_none_iff_no_shape,
+    ``ExplicitUnorderedAudit.raw_compare,
+    ``ExplicitUnorderedAudit.raw_valuations,
+    ``ExplicitUnorderedRegression.base,
+    ``ExplicitUnorderedRegression.ties,
+    ``ExplicitUnorderedRegression.two_sixes,
+    ``ExplicitUnorderedRegression.validation,
+    ``ExplicitFieldAudit.col_eq,
+    ``ExplicitFieldAudit.read_val,
+    ``ExplicitFieldAudit.has_chart,
+    ``ExplicitFieldAudit.entry_eq,
+    ``ExplicitFieldAudit.entries,
+    ``ExplicitFieldAudit.chart_eq,
+    ``ExplicitFieldAudit.bins_eq,
+    ``ExplicitFieldAudit.lift_index,
+    ``ExplicitFieldAudit.realize_index,
+    ``ExplicitFieldAudit.report_of_ambient,
+    ``ExplicitFieldAudit.raw,
+    ``ExplicitFieldAudit.Report.classify,
+    ``ExplicitFieldAudit.Report.count,
+    ``ExplicitFieldAudit.Report.antitone,
+    ``ExplicitFieldAudit.Report.divides,
+    ``ExplicitFieldAudit.realize,
+    ``IndependentFieldAuto.card_via_embeddings,
+    ``IndependentFieldAuto.fixed_row,
+    ``IndependentFieldAuto.unit_label,
+    ``IndependentFieldAuto.card_from_orbits,
+    ``IndependentFieldAuto.independently,
     ``ExplicitFlagAudit.realization,
     ``ExplicitFlagAudit.unrestricted, ``ExplicitFlagAudit.exact_list,
     ``ExplicitFlagAudit.classification, ``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.primitive,
@@ -2075,6 +3204,83 @@ run_cmd do
     ``ThreePlane.Place.arithmetic_recovery,
     ``ThreePlane.Place.arithmetic_independent,
     ``ThreePlane.Place.arithmetic_intersection,
+    ``ThreePlane.Exchange.Wreath.Unordered.interval,
+    ``ThreePlane.Exchange.Wreath.Unordered.high_middle,
+    ``ThreePlane.Exchange.Wreath.Unordered.high_last,
+    ``ThreePlane.Exchange.Wreath.Unordered.no_second,
+    ``ThreePlane.Exchange.Wreath.Unordered.no_tail,
+    ``ThreePlane.Exchange.Wreath.Unordered.two_bounds,
+    ``ThreePlane.Exchange.Wreath.Unordered.repeated_only,
+    ``ThreePlane.Exchange.Wreath.Unordered.fits_bag,
+    ``ThreePlane.Exchange.Wreath.Unordered.head,
+    ``ThreePlane.Exchange.Wreath.Unordered.injective,
+    ``ThreePlane.Exchange.Wreath.Unordered.iff_expand,
+    ``ThreePlane.Exchange.Wreath.Unordered.pick_correct,
+    ``ThreePlane.Exchange.Wreath.Unordered.peel_correct,
+    ``ThreePlane.Exchange.Wreath.Unordered.decode_correct,
+    ``ThreePlane.Exchange.Wreath.Unordered.decode_expanded,
+    ``ThreePlane.Exchange.Wreath.Unordered.decode_none,
+    ``ThreePlane.Exchange.Wreath.Unordered.proposals_bound,
+    ``ThreePlane.Exchange.Wreath.Tower.unordered_iff,
+    ``ThreePlane.Exchange.Wreath.Tower.unordered_order,
+    ``ThreePlane.Exchange.Wreath.Tower.unordered_alternatives,
+    ``ThreePlane.Exchange.Wreath.Tower.unordered_count,
+    ``ThreePlane.Exchange.Wreath.towerStats_eq,
+    ``ThreePlane.Exchange.Wreath.towerTwos_eq,
+    ``ThreePlane.Exchange.Wreath.compress_eq_some_iff,
+    ``ThreePlane.Exchange.Wreath.compress_eq_none_iff,
+    ``ThreePlane.Exchange.Wreath.compress_eq_none_iff_no_tower,
+    ``ThreePlane.Exchange.Wreath.Tower.compress,
+    ``ThreePlane.Exchange.Wreath.twos_separate,
+    ``ThreePlane.Exchange.Wreath.Tower.pairs_twos_iff,
+    ``ThreePlane.Exchange.Wreath.Full.same_iff_pairs_twos,
+    ``ThreePlane.Exchange.Wreath.decodeUnordered_eq_some_iff,
+    ``ThreePlane.Exchange.Wreath.decodeUnordered_eq_none_iff,
+    ``ThreePlane.Exchange.Wreath.decodeUnordered_eq_none_iff_no_tower,
+    ``ThreePlane.Exchange.Wreath.Tower.decode_unordered,
+    ``ThreePlane.Exchange.Wreath.Tower.unordered_twos,
+    ``ThreePlane.Place.schubert_unordered_compare,
+    ``ThreePlane.Place.schubert_unordered,
+    ``ThreePlane.Place.schubert_decode_unordered,
+    ``ThreePlane.Place.schubert_unordered_iff,
+    ``ThreePlane.Place.schubert_unordered_none,
+    ``ThreePlane.Place.arithmetic_regular_realization,
+    ``ThreePlane.Place.arithmetic_splitting_degree,
+    ``ThreePlane.Exchange.Wreath.Intervals.class_mul,
+    ``ThreePlane.Exchange.Wreath.Intervals.block_le,
+    ``ThreePlane.Exchange.Wreath.Intervals.block_rel,
+    ``ThreePlane.Exchange.Wreath.Intervals.fieldIso,
+    ``ThreePlane.Exchange.Wreath.Intervals.atBlock_fixing,
+    ``ThreePlane.Exchange.Wreath.Intervals.block_degree,
+    ``ThreePlane.Exchange.Wreath.Intervals.degree_mul,
+    ``ThreePlane.Exchange.Wreath.Intervals.comparable,
+    ``ThreePlane.Exchange.Wreath.Intervals.all_degrees,
+    ``ThreePlane.Exchange.Wreath.Intervals.degrees,
+    ``ThreePlane.Exchange.Wreath.Intervals.half_iff,
+    ``ThreePlane.Exchange.Wreath.Intervals.automorphisms,
+    ``ThreePlane.Exchange.Wreath.Tower.sizes_iff,
+    ``ThreePlane.Exchange.Wreath.sizes_chain,
+    ``ThreePlane.Exchange.Wreath.Tower.sizes_sorted,
+    ``ThreePlane.Exchange.Wreath.Tower.normal_bound,
+    ``ThreePlane.Exchange.Wreath.Tower.normal_index,
+    ``ThreePlane.Exchange.Wreath.Tower.normal_iff,
+    ``ThreePlane.Exchange.Wreath.Tower.proper_normal_iff,
+    ``ThreePlane.Exchange.Wreath.Tower.normalClosure_index,
+    ``ThreePlane.Exchange.Wreath.Tower.fixed_count,
+    ``ThreePlane.Place.solutionField_eq,
+    ``ThreePlane.Place.solutionField_degree,
+    ``ThreePlane.Place.solutionInterval,
+    ``ThreePlane.Place.solution_chain,
+    ``ThreePlane.Place.solution_unique,
+    ``ThreePlane.Place.solution_degrees,
+    ``ThreePlane.Place.solution_degree_mem,
+    ``ThreePlane.Place.solution_quadratic,
+    ``ThreePlane.Place.solution_galois_iff,
+    ``ThreePlane.Place.solution_galois,
+    ``ThreePlane.Place.solution_automorphisms,
+    ``ThreePlane.Place.schubert_solution_field,
+    ``ThreePlane.Place.solution_automorphisms_row,
+    ``ThreePlane.Exchange.Wreath.Tower.fixed_count_valency,
     ``ThreePlane.Profile.Gr510.no_cut]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}
@@ -2116,3 +3322,73 @@ run_cmd do
   for key in ax do
     unless [`Classical.choice, `propext, `Quot.sound].contains key do
       throwError "Unexpected dependency {key}"
+
+/- Separate per-result provenance, and full dependency graphs starting
+at all safe project declarations, including those outside the theorem list. -/
+open Lean in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let ker := env.checked.get
+  let roots := [`ThreeGlobal,`ThreeBridge,`ThreeFlags,`ThreeTest,`ThreePlane,`ThreeCover,`Schubert]
+  let mut projects : NameSet := {}
+  let mut proto : NameMap ConstantInfo := {}
+  let mut dup : Nat := 0
+  let mut unsupported : NameSet := {}
+  let mut safe : NameSet := {}
+  let mut nt : Nat := 0
+  for src in env.header.moduleNames, data in env.header.moduleData do
+    unless roots.any (·.isPrefixOf src) do continue
+    projects := projects.insert src
+    for ci in data.constants do
+      if ci.isAxiom then throwError "Project axiom {ci.name}"
+      if let some prev := proto.find? ci.name then
+        dup := dup + 1
+        if prev.type != ci.type || !ci.isTheorem || !prev.isTheorem then
+          throwError "Inspect duplicate {ci.name} same type {prev.type == ci.type}, both theorem {ci.isTheorem && prev.isTheorem}"
+      else
+        proto := proto.insert ci.name ci
+        if ci.isUnsafe || ci.isPartial then
+          unsupported := unsupported.insert ci.name
+        else
+          safe := safe.insert ci.name
+          if ci.isTheorem then nt := nt + 1
+  logInfo m!"Modules {projects.size} unique safe {safe.size} of which theorem {nt} duplicates {dup} excluded {unsupported.size} ({unsupported.toList})"
+  let principal := [``ThreePlane.Exchange.rankConstruction,``ThreePlane.Exchange.Problem.full,``ThreePlane.Place.schubert_full,``ThreePlane.Place.schubert_classification,``ThreePlane.Exchange.Realize.realize_both,``ThreePlane.Place.arithmetic_classification,``ThreePlane.Place.schubert_unordered_iff,``ThreePlane.Place.schubert_solution_field]
+  let reveals := [``ThreePlane.Exchange.PacketChart.uniform_orientation,``ThreePlane.Exchange.PacketChart.test_inside,``ThreePlane.Exchange.PacketChart.test_outside,``ThreePlane.Exchange.PacketChart.specialize_inside,``ThreePlane.Exchange.PacketChart.specialize_outside,``ThreePlane.Exchange.Branch.RankDivisor.at_left,``ThreePlane.Exchange.Branch.RankDivisor.at_right,``ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent,``ThreePlane.Exchange.Obstruction.SideTest.mutual_impossible,``ThreePlane.Exchange.RankIncidence.toData,``ThreePlane.Exchange.Wreath.Signed.color_stage,``ThreePlane.Exchange.packet_bridge,``ThreePlane.Bridge.incidence_equivariant,``ThreePlane.Place.schubert_full_small,``ThreePlane.Place.schubert_chain] ++ principal
+  for root in principal do
+    let mut todo : Array Name := #[root]
+    let mut seen : NameSet := {}
+    let mut mods : NameSet := {}
+    while let some k := todo.back? do
+      todo := todo.pop
+      if seen.contains k || !(safe.contains k) then continue
+      let some ci := ker.find? k | throwError "Missing {k}"
+      let some idx := env.getModuleIdxFor? k | throwError "No module {k}"
+      let src := env.header.moduleNames[idx.toNat]!
+      seen := seen.insert k
+      mods := mods.insert src
+      for dep in ci.getUsedConstantsAsSet do
+        unless seen.contains dep do todo := todo.push dep
+    if root == ``ThreePlane.Place.schubert_full &&
+        !(seen.contains ``ThreePlane.Exchange.rankConstruction) then
+      throwError "The unconditional forward proof was not reached"
+    if root == ``ThreePlane.Exchange.Realize.realize_both &&
+        seen.contains ``ThreePlane.Exchange.rankConstruction then
+      throwError "Realization now depends on forward classification"
+    logInfo m!"{root} reached {seen.size} in {mods.size} incl {reveals.filter (fun n => seen.contains n)}"
+  let mut todo := safe.toList.toArray
+  let mut seen : NameSet := {}
+  let mut ax : NameSet := {}
+  while let some k := todo.back? do
+    todo := todo.pop
+    if seen.contains k then continue
+    if unsupported.contains k then throwError "Unsafe or partial project dependency {k}"
+    let some ci := ker.find? k | throwError "Missing {k}"
+    seen := seen.insert k
+    if ci.isAxiom then ax := ax.insert k
+    for dep in ci.getUsedConstantsAsSet do
+      unless seen.contains dep do todo := todo.push dep
+  for v in ax do
+    unless [`propext,`Classical.choice,`Quot.sound].contains v do throwError "Unexpected {v}"
+  logInfo m!"Safe plus external dependencies {seen.size} with axioms {ax.toList}"

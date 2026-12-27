@@ -81,6 +81,16 @@ intersection dimension and omit empty bins. The sequence determines the
 action up to relabeling. Lean also proves precisely what is lost if
 the pair orbits are supplied without their geometric order. In degree
 six, the groups of orders 24 and 48 give the same pair partition.
+The [unordered decoder](docs/UnorderedLean.md) takes the counts in
+any order, with repetitions, and the exponent of two in the permutation
+image order. It recovers the unique tower or proves that the input is
+impossible.
+
+**What does one solution generate?** Adjoin its normalized coordinates
+to the generic flag field. [All intermediate fields](docs/SolutionFieldLean.md)
+form a chain, and the tower determines every degree. Its outermost layer
+decides whether there is a quadratic subfield. Its innermost layer decides
+whether the solution field has a nonidentity automorphism.
 
 **Which permutations on the given solutions come from monodromy?**
 The [labeled rank theorem](docs/RankTableLean.md) gives an exact Lean-verified
@@ -360,13 +370,12 @@ for all local imports of each module before compiling it. The consumers,
 dependency checks and replay still run in order after compilation.
 
 The [flag-cell verification record](three-global-evidence/verification.txt)
-gives the declaration audit and kernel replay for the
-[fingerprinted sources](three-global-evidence/sources.json). The recorded run
-reused 902 unchanged modules from the [clean 906-module build](https://github.com/sean-rogers-t/schubert-monodromy/blob/8886e71abb93e12eb5cfa09757a7a03872f82d5a/three-global-evidence/verification.txt)
-after checking source and compiled file digests and the import closure.
-It compiled the 215 affected modules and repeated all consumer checks and
-the full 1,117-module kernel replay. The command above rebuilds the entire
-flag-cell project from source.
+covers a clean build of 1,164 project modules with warnings as errors.
+The [source manifest](three-global-evidence/sources.json) identifies all
+1,173 inputs. The replay log counts 13,717 declaration entries, including
+repeated names and generated helpers. The [dependency check](three-global-evidence/explicit.txt)
+started from all 13,674 distinct safe declarations. It reached only
+`propext`, `Classical.choice` and `Quot.sound` as axioms.
 Counts overlap with the earlier library.
 The [independent internal audit](docs/UniformAudit.md) expands the scheme
 and the two actions, and checks expression dependencies independently.

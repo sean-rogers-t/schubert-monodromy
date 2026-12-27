@@ -1,6 +1,6 @@
 # The two geometric rank tests
 
-The [marked prime](MarkedPrime.md) gives a polynomial in two families of arrows. Its coefficients, after evaluating one family, distinguish solutions. This note explains how to obtain a well-defined line where the coefficients are nonzero, why their derivatives give the required tests and how the common exterior block enters the argument. The results below are project deductions verified by Lean. The names are in `ThreePlane.Exchange`. No priority or outside review is asserted.
+The [marked prime](MarkedPrime.md) gives a polynomial in two families of arrows. For the chosen nearest equation and orientation, equality of coefficient lines at ordinary solutions forces rank descent. The obstruction to mutual descent first separates solutions inside each nearest clique. This note explains how to obtain a well-defined line where the coefficients are nonzero, why their derivatives give the required tests and how the common exterior block enters the argument. The results below are project deductions verified by Lean. The names are in `ThreePlane.Exchange`. No priority or outside review is asserted.
 
 ## 1. A single determinant character for every extension
 
@@ -33,20 +33,26 @@ The observation is **the entire polynomial** $P_N$. Acceptance means $P_N(y)=0$,
 
 Proportional coefficient vectors along pure extensions do not by themselves rule out a zero vector at the split family. [Covariant.weight_zero_of_extension](../ThreeGlobal/ExchangeWeight.lean) uses freeness of a pointed chart.
 
-Fix a projection onto the mark and project a **constant** family of arrows to a pure extension $W$. At $x=M+cW$, derivations of the entries together with the one direction $W$ span all variations. Indeed differentiating the window conditions shows that the derivative of $W$ preserves the mark. A derivation given by the free pointed chart cancels this correction while fixing the projection. The residual variation of $c$ lies in the one extra direction.
+Use a mixed prime and an algebraically independent tested family $M$ with free pointed chart coordinates $x$. Require vanishing of the coefficient minors for **every** pure extension change at the mark. Choose the projection $U_v=\mathrm{incl}_v(x)\,\mathrm{retract}_v$ supplied by [Chart.prescribe_kept](../ThreeGlobal/ExchangeWeightDeriv.lean). Project a **constant** family of arrows to a pure extension $W$. At $M+cW$, derivations of the entries together with the one direction $W$ span all variations. Indeed differentiating the window conditions shows that the derivative of $W$ preserves the mark. A derivation given by the free pointed chart cancels this correction while fixing the projection. The residual variation of $c$ lies in the one extra direction.
 
-The entry ideal of $x$ is consequently principal. If $P_x=0$, the generator would divide every coefficient of $J$ and hence $J$ itself. Primality and dependence on the opposite variables exclude this. See [the one-direction argument](../ThreeGlobal/ExchangeWeightLine.lean) and [the prime argument](../ThreeGlobal/ExchangeWeightPrime.lean). By the minors, a fixed nonzero coefficient at $M$ stays nonzero along that line. Over the algebraically closed test field it must be constant. Polynomial continuation from the constant arrow families permits the particular variation cancelling the whole extension. Thus a nonzero coefficient survives at the split family. Scaling that family gives weight zero.
+The entry ideal of the varied family is consequently principal. If $P_{M+cW}=0$, the generator would divide every coefficient of $J$ and hence $J$ itself. Primality and dependence on the opposite variables exclude this. See [the one-direction argument](../ThreeGlobal/ExchangeWeightLine.lean) and [the prime argument](../ThreeGlobal/ExchangeWeightPrime.lean). By the minors, a fixed nonzero coefficient at $M$ stays nonzero along that line. Over the algebraically closed test field it must be constant. Polynomial continuation from the constant arrow families permits the particular variation cancelling the whole extension. Thus a nonzero coefficient survives at the split family. Scaling that family gives weight zero.
+
+**Why the projection matters.** Even for one arrow a projection chosen using the off-diagonal block can fail. Let $A,B$ be two-by-two lower unitriangular matrices with independent lower entries and take
+$$
+M=B\begin{pmatrix}t&u\\0&v\end{pmatrix}A^{-1}
+$$
+with $t,u,v$ further independent parameters. Mark the first columns of $A,B$. This is a free chart. The entries of $M$ together with the lower entry of $A$ recover all five parameters. The projection $A\left(\begin{smallmatrix}1&u\\0&0\end{smallmatrix}\right)A^{-1}$ onto the source mark has upper-right entry $u=M_{12}$. Prescribing the mark-preserving variation $BE_{12}A^{-1}$ forces $D(M_{12})=1$. No such derivation can freeze this projection. The chart-selected projection avoids this obstruction.
 
 ## 4. The two orientations
 
-The universal predicate [Depends](../ThreeGlobal/ExchangeGaugeDepend.lean) concerns every preserved mark of a specified dimension over every extension. It asks for coefficient minors. For a fixed mark the [free chart argument](../ThreeGlobal/ExchangeObserveRigid.lean), [conjugate comparison](../ThreeGlobal/ExchangeObserveConjugate.lean) and [continuation](../ThreeGlobal/ExchangeObserveDepends.lean) promote the witness calculation to this predicate.
+The universal predicate [Depends](../ThreeGlobal/ExchangeGaugeDepend.lean) concerns every preserved mark of a specified dimension over every extension. It asks for coefficient minors. In the witness test, `Fixed` requires infinitesimal rigidity of the preserved mark $I$. In the kernel case $I$ must lie inside **every** preserved subspace of the kernel rank. In the image case it must contain **every** preserved subspace of the image rank. These bounds apply in particular to the witness at hand. The [free chart argument](../ThreeGlobal/ExchangeObserveRigid.lean), [conjugate comparison](../ThreeGlobal/ExchangeObserveConjugate.lean) and [continuation](../ThreeGlobal/ExchangeObserveDepends.lean) promote the witness calculation to this predicate.
 
 | Tested family | Key for a witness of rank $b$ | Perturbation retaining the witness at a fixed mark | Perturbation used for comparison |
 |---|---|---|---|
 | Restriction | $\dim H-b$ | Image inside the mark, which is in the kernel | Kills the mark |
 | Quotient | $b$ | Kills the mark, which contains the image | Image inside the mark |
 
-These are [kernel_test and image_test](../ThreeGlobal/ExchangeObserveRank.lean). Both use the original arrow directions. For arbitrary target marks in [Depends.of_mark](../ThreeGlobal/ExchangeGaugeDepend.lean) choose [one common graph chart](../ThreeGlobal/ExchangeGaugeCommon.lean) over the infinite base for the given mark and the target mark. The same argument works when the marks live over different fields.
+These are [kernel_test and image_test](../ThreeGlobal/ExchangeObserveRank.lean). Both use the original arrow directions. For arbitrary target marks in [Depends.of_mark](../ThreeGlobal/ExchangeGaugeDepend.lean) choose [one common graph chart](../ThreeGlobal/ExchangeGaugeCommon.lean) over the infinite base for the given mark and the target mark. The same argument works when the marks live over different fields. Promotion requires agreement for all allowed variations at a free mark, with the free-chart comparison available in each chart representing it. One perturbation at one representation is insufficient.
 
 ## 5. The exterior rectangle
 

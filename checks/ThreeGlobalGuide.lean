@@ -1266,3 +1266,157 @@ end BlockAudit
 #print axioms ThreePlane.Place.arithmetic_independent
 #check ThreePlane.Place.arithmetic_intersection
 #print axioms ThreePlane.Place.arithmetic_intersection
+#check ThreePlane.Exchange.Wreath.Unordered.interval
+#print axioms ThreePlane.Exchange.Wreath.Unordered.interval
+#check ThreePlane.Exchange.Wreath.Unordered.high_middle
+#print axioms ThreePlane.Exchange.Wreath.Unordered.high_middle
+#check ThreePlane.Exchange.Wreath.Unordered.high_last
+#print axioms ThreePlane.Exchange.Wreath.Unordered.high_last
+#check ThreePlane.Exchange.Wreath.Unordered.no_second
+#print axioms ThreePlane.Exchange.Wreath.Unordered.no_second
+#check ThreePlane.Exchange.Wreath.Unordered.no_tail
+#print axioms ThreePlane.Exchange.Wreath.Unordered.no_tail
+#check ThreePlane.Exchange.Wreath.Unordered.two_bounds
+#print axioms ThreePlane.Exchange.Wreath.Unordered.two_bounds
+#check ThreePlane.Exchange.Wreath.Unordered.repeated_only
+#print axioms ThreePlane.Exchange.Wreath.Unordered.repeated_only
+#check ThreePlane.Exchange.Wreath.Unordered.fits_bag
+#print axioms ThreePlane.Exchange.Wreath.Unordered.fits_bag
+#check ThreePlane.Exchange.Wreath.Unordered.head
+#print axioms ThreePlane.Exchange.Wreath.Unordered.head
+#check ThreePlane.Exchange.Wreath.Unordered.injective
+#print axioms ThreePlane.Exchange.Wreath.Unordered.injective
+#check ThreePlane.Exchange.Wreath.Unordered.iff_expand
+#print axioms ThreePlane.Exchange.Wreath.Unordered.iff_expand
+#check ThreePlane.Exchange.Wreath.Unordered.pick_correct
+#print axioms ThreePlane.Exchange.Wreath.Unordered.pick_correct
+#check ThreePlane.Exchange.Wreath.Unordered.peel_correct
+#print axioms ThreePlane.Exchange.Wreath.Unordered.peel_correct
+#check ThreePlane.Exchange.Wreath.Unordered.decode_correct
+#print axioms ThreePlane.Exchange.Wreath.Unordered.decode_correct
+#check ThreePlane.Exchange.Wreath.Unordered.decode_expanded
+#print axioms ThreePlane.Exchange.Wreath.Unordered.decode_expanded
+#check ThreePlane.Exchange.Wreath.Unordered.decode_none
+#print axioms ThreePlane.Exchange.Wreath.Unordered.decode_none
+#check ThreePlane.Exchange.Wreath.Unordered.proposals_bound
+#print axioms ThreePlane.Exchange.Wreath.Unordered.proposals_bound
+#check ThreePlane.Exchange.Wreath.Tower.unordered_iff
+#print axioms ThreePlane.Exchange.Wreath.Tower.unordered_iff
+#check ThreePlane.Exchange.Wreath.Tower.unordered_order
+#print axioms ThreePlane.Exchange.Wreath.Tower.unordered_order
+#check ThreePlane.Exchange.Wreath.Tower.unordered_alternatives
+#print axioms ThreePlane.Exchange.Wreath.Tower.unordered_alternatives
+#check ThreePlane.Exchange.Wreath.Tower.unordered_count
+#print axioms ThreePlane.Exchange.Wreath.Tower.unordered_count
+#check ThreePlane.Exchange.Wreath.towerStats_eq
+#print axioms ThreePlane.Exchange.Wreath.towerStats_eq
+#check ThreePlane.Exchange.Wreath.towerTwos_eq
+#print axioms ThreePlane.Exchange.Wreath.towerTwos_eq
+#check ThreePlane.Exchange.Wreath.compress_eq_some_iff
+#print axioms ThreePlane.Exchange.Wreath.compress_eq_some_iff
+#check ThreePlane.Exchange.Wreath.compress_eq_none_iff
+#print axioms ThreePlane.Exchange.Wreath.compress_eq_none_iff
+#check ThreePlane.Exchange.Wreath.compress_eq_none_iff_no_tower
+#print axioms ThreePlane.Exchange.Wreath.compress_eq_none_iff_no_tower
+#check ThreePlane.Exchange.Wreath.Tower.compress
+#print axioms ThreePlane.Exchange.Wreath.Tower.compress
+#check ThreePlane.Exchange.Wreath.twos_separate
+#print axioms ThreePlane.Exchange.Wreath.twos_separate
+#check ThreePlane.Exchange.Wreath.Tower.pairs_twos_iff
+#print axioms ThreePlane.Exchange.Wreath.Tower.pairs_twos_iff
+#check ThreePlane.Exchange.Wreath.Full.same_iff_pairs_twos
+#print axioms ThreePlane.Exchange.Wreath.Full.same_iff_pairs_twos
+#check ThreePlane.Exchange.Wreath.decodeUnordered_eq_some_iff
+#print axioms ThreePlane.Exchange.Wreath.decodeUnordered_eq_some_iff
+#check ThreePlane.Exchange.Wreath.decodeUnordered_eq_none_iff
+#print axioms ThreePlane.Exchange.Wreath.decodeUnordered_eq_none_iff
+#check ThreePlane.Exchange.Wreath.decodeUnordered_eq_none_iff_no_tower
+#print axioms ThreePlane.Exchange.Wreath.decodeUnordered_eq_none_iff_no_tower
+#check ThreePlane.Exchange.Wreath.Tower.decode_unordered
+#print axioms ThreePlane.Exchange.Wreath.Tower.decode_unordered
+#check ThreePlane.Exchange.Wreath.Tower.unordered_twos
+#print axioms ThreePlane.Exchange.Wreath.Tower.unordered_twos
+#check ThreePlane.Place.schubert_unordered_compare
+#print axioms ThreePlane.Place.schubert_unordered_compare
+#check ThreePlane.Place.schubert_unordered
+#print axioms ThreePlane.Place.schubert_unordered
+#check ThreePlane.Place.schubert_decode_unordered
+#print axioms ThreePlane.Place.schubert_decode_unordered
+#check ThreePlane.Place.schubert_unordered_iff
+#print axioms ThreePlane.Place.schubert_unordered_iff
+#check ThreePlane.Place.schubert_unordered_none
+#print axioms ThreePlane.Place.schubert_unordered_none
+#check ThreePlane.Place.arithmetic_regular_realization
+#print axioms ThreePlane.Place.arithmetic_regular_realization
+#check ThreePlane.Place.arithmetic_splitting_degree
+#print axioms ThreePlane.Place.arithmetic_splitting_degree
+#check ThreePlane.Exchange.Wreath.Intervals.class_mul
+#print axioms ThreePlane.Exchange.Wreath.Intervals.class_mul
+#check ThreePlane.Exchange.Wreath.Intervals.block_le
+#print axioms ThreePlane.Exchange.Wreath.Intervals.block_le
+#check ThreePlane.Exchange.Wreath.Intervals.block_rel
+#print axioms ThreePlane.Exchange.Wreath.Intervals.block_rel
+#check ThreePlane.Exchange.Wreath.Intervals.fieldIso
+#print axioms ThreePlane.Exchange.Wreath.Intervals.fieldIso
+#check ThreePlane.Exchange.Wreath.Intervals.atBlock_fixing
+#print axioms ThreePlane.Exchange.Wreath.Intervals.atBlock_fixing
+#check ThreePlane.Exchange.Wreath.Intervals.block_degree
+#print axioms ThreePlane.Exchange.Wreath.Intervals.block_degree
+#check ThreePlane.Exchange.Wreath.Intervals.degree_mul
+#print axioms ThreePlane.Exchange.Wreath.Intervals.degree_mul
+#check ThreePlane.Exchange.Wreath.Intervals.comparable
+#print axioms ThreePlane.Exchange.Wreath.Intervals.comparable
+#check ThreePlane.Exchange.Wreath.Intervals.all_degrees
+#print axioms ThreePlane.Exchange.Wreath.Intervals.all_degrees
+#check ThreePlane.Exchange.Wreath.Intervals.degrees
+#print axioms ThreePlane.Exchange.Wreath.Intervals.degrees
+#check ThreePlane.Exchange.Wreath.Intervals.half_iff
+#print axioms ThreePlane.Exchange.Wreath.Intervals.half_iff
+#check ThreePlane.Exchange.Wreath.Intervals.automorphisms
+#print axioms ThreePlane.Exchange.Wreath.Intervals.automorphisms
+#check ThreePlane.Exchange.Wreath.Tower.sizes_iff
+#print axioms ThreePlane.Exchange.Wreath.Tower.sizes_iff
+#check ThreePlane.Exchange.Wreath.sizes_chain
+#print axioms ThreePlane.Exchange.Wreath.sizes_chain
+#check ThreePlane.Exchange.Wreath.Tower.sizes_sorted
+#print axioms ThreePlane.Exchange.Wreath.Tower.sizes_sorted
+#check ThreePlane.Exchange.Wreath.Tower.normal_bound
+#print axioms ThreePlane.Exchange.Wreath.Tower.normal_bound
+#check ThreePlane.Exchange.Wreath.Tower.normal_index
+#print axioms ThreePlane.Exchange.Wreath.Tower.normal_index
+#check ThreePlane.Exchange.Wreath.Tower.normal_iff
+#print axioms ThreePlane.Exchange.Wreath.Tower.normal_iff
+#check ThreePlane.Exchange.Wreath.Tower.proper_normal_iff
+#print axioms ThreePlane.Exchange.Wreath.Tower.proper_normal_iff
+#check ThreePlane.Exchange.Wreath.Tower.normalClosure_index
+#print axioms ThreePlane.Exchange.Wreath.Tower.normalClosure_index
+#check ThreePlane.Exchange.Wreath.Tower.fixed_count
+#print axioms ThreePlane.Exchange.Wreath.Tower.fixed_count
+#check ThreePlane.Place.solutionField_eq
+#print axioms ThreePlane.Place.solutionField_eq
+#check ThreePlane.Place.solutionField_degree
+#print axioms ThreePlane.Place.solutionField_degree
+#check ThreePlane.Place.solutionInterval
+#print axioms ThreePlane.Place.solutionInterval
+#check ThreePlane.Place.solution_chain
+#print axioms ThreePlane.Place.solution_chain
+#check ThreePlane.Place.solution_unique
+#print axioms ThreePlane.Place.solution_unique
+#check ThreePlane.Place.solution_degrees
+#print axioms ThreePlane.Place.solution_degrees
+#check ThreePlane.Place.solution_degree_mem
+#print axioms ThreePlane.Place.solution_degree_mem
+#check ThreePlane.Place.solution_quadratic
+#print axioms ThreePlane.Place.solution_quadratic
+#check ThreePlane.Place.solution_galois_iff
+#print axioms ThreePlane.Place.solution_galois_iff
+#check ThreePlane.Place.solution_galois
+#print axioms ThreePlane.Place.solution_galois
+#check ThreePlane.Place.solution_automorphisms
+#print axioms ThreePlane.Place.solution_automorphisms
+#check ThreePlane.Place.schubert_solution_field
+#print axioms ThreePlane.Place.schubert_solution_field
+#check ThreePlane.Place.solution_automorphisms_row
+#print axioms ThreePlane.Place.solution_automorphisms_row
+#check ThreePlane.Exchange.Wreath.Tower.fixed_count_valency
+#print axioms ThreePlane.Exchange.Wreath.Tower.fixed_count_valency

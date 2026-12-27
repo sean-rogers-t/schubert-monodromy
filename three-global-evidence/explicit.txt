@@ -221,6 +221,34 @@ ExplicitTestAudit.both {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fin
 'ExplicitTestAudit.both' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ExplicitTestAudit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Exchange.Wreath.Tower.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPrimary.specific_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPrimary.specific' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPrimary.all_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPrimary.empty_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPrimary.allowed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPrimary.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentPrimary.excludes_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitUnorderedAudit.raw_valuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitUnorderedAudit.raw_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitUnorderedAudit.decode_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitUnorderedAudit.decode_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitUnorderedAudit.decode_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitUnorderedAudit.decode_none_iff_no_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitUnorderedRegression.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitUnorderedRegression.ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitUnorderedRegression.two_sixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitUnorderedRegression.validation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFieldAudit.Report.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFieldAudit.Report.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFieldAudit.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFieldAudit.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFieldAudit.chart_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.solutionInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.solution_galois' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Wreath.Tower.normal_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentFieldAuto.card_via_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentFieldAuto.card_from_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentFieldAuto.independently' depends on axioms: [propext, Classical.choice, Quot.sound]
 Repeated entry ThreePlane.Frame.lower.eq_1 in ThreeFlags.Unmix
 Repeated entry ThreePlane.Frame.upper.eq_1 in ThreeFlags.Unmix
 Repeated entry ThreePlane.Frame.cellFrame.eq_1 in ThreeBridge.ActionCell
@@ -257,5 +285,140 @@ Excluded by Lean replay filter ThreeGlobal.ExchangeQueryAdaptive ThreePlane.Exch
 Excluded by Lean replay filter ThreeGlobal.ExchangeQueryAdaptive ThreePlane.Exchange.Wreath.QueryTree.path._unsafe_rec. Unsafe false, partial true
 Excluded by Lean replay filter ThreeGlobal.ExchangeQueryAdaptive ThreePlane.Exchange.Wreath.QueryTree.run._unsafe_rec. Unsafe false, partial true
 Excluded by Lean replay filter ThreeGlobal.ExchangeQuery ThreePlane.Exchange.Wreath.QueryTree.collect._unsafe_rec. Unsafe false, partial true
-Imported project modules 1117, entries 13010, unique 12988, unsafe or partial 14
-Traversed 76697 constants, reaching 974 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Excluded by Lean replay filter ThreeGlobal.ExchangeCompressStats ThreePlane.Exchange.Wreath.Compression.statsAux._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeCompressStats ThreePlane.Exchange.Wreath.Compression.chooseLoop._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeCompressScan ThreePlane.Exchange.Wreath.Compression.scan._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeUnorderedRead ThreePlane.Exchange.Wreath.Unordered.peel._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeUnorderedBudget ThreePlane.Exchange.Wreath.Unordered.proposalsUsed._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeSizes ThreePlane.Exchange.Wreath.sizes._unsafe_rec. Unsafe false, partial true
+Repeated entry ThreePlane.Exchange.Wreath.towerDegree.eq_1 in ThreeGlobal.ExchangeIntervalHalf
+Imported project modules 1164, entries 13717, unique 13694, unsafe or partial 20
+Traversed 77894 constants, reaching 1021 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Modules 1164 unique safe 13674 of which theorem 10210 duplicates 23 excluded 20 ([ThreePlane.Exchange.Wreath.QueryTree.collect._unsafe_rec,
+ ThreePlane.Exchange.Wreath.Unordered.peel._unsafe_rec,
+ ThreePlane.Exchange.Wreath.QueryTree.path._unsafe_rec,
+ ThreePlane.Exchange.Wreath.scanCounts._unsafe_rec,
+ ThreePlane.Exchange.Way.ctorIdx._impl,
+ ThreePlane.Exchange.Wreath.QueryTree.ctorIdx._impl,
+ ThreePlane.Exchange.Wreath.ambiguityCount._unsafe_rec,
+ ThreePlane.Exchange.Wreath.mirrorLayers._unsafe_rec,
+ ThreePlane.Exchange.Wreath.mirrorCount._unsafe_rec,
+ ThreePlane.Exchange.Wreath.orderLoss._unsafe_rec,
+ ThreePlane.Exchange.Wreath.Unordered.proposalsUsed._unsafe_rec,
+ ThreePlane.Exchange.Wreath.sizes._unsafe_rec,
+ ThreePlane.Exchange.Wreath.Compression.chooseLoop._unsafe_rec,
+ ThreePlane.Exchange.Wreath.Compression.scan._unsafe_rec,
+ ThreePlane.Exchange.Wreath.towerOrder._unsafe_rec,
+ ThreePlane.Exchange.Wreath.expandSix._unsafe_rec,
+ ThreePlane.Place.MixedVanish._unsafe_rec,
+ ThreePlane.Exchange.Wreath.Compression.statsAux._unsafe_rec,
+ ThreePlane.Exchange.Wreath.towerCounts._unsafe_rec,
+ ThreePlane.Exchange.Wreath.QueryTree.run._unsafe_rec])
+ThreePlane.Exchange.rankConstruction reached 3014 in 377 incl [ThreePlane.Exchange.PacketChart.uniform_orientation,
+ ThreePlane.Exchange.PacketChart.test_inside,
+ ThreePlane.Exchange.PacketChart.test_outside,
+ ThreePlane.Exchange.PacketChart.specialize_inside,
+ ThreePlane.Exchange.PacketChart.specialize_outside,
+ ThreePlane.Exchange.Branch.RankDivisor.at_left,
+ ThreePlane.Exchange.Branch.RankDivisor.at_right,
+ ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent,
+ ThreePlane.Exchange.rankConstruction]
+ThreePlane.Exchange.Problem.full reached 4220 in 470 incl [ThreePlane.Exchange.PacketChart.uniform_orientation,
+ ThreePlane.Exchange.PacketChart.test_inside,
+ ThreePlane.Exchange.PacketChart.test_outside,
+ ThreePlane.Exchange.PacketChart.specialize_inside,
+ ThreePlane.Exchange.PacketChart.specialize_outside,
+ ThreePlane.Exchange.Branch.RankDivisor.at_left,
+ ThreePlane.Exchange.Branch.RankDivisor.at_right,
+ ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent,
+ ThreePlane.Exchange.Obstruction.SideTest.mutual_impossible,
+ ThreePlane.Exchange.RankIncidence.toData,
+ ThreePlane.Exchange.Wreath.Signed.color_stage,
+ ThreePlane.Exchange.rankConstruction,
+ ThreePlane.Exchange.Problem.full]
+ThreePlane.Place.schubert_full reached 5802 in 611 incl [ThreePlane.Exchange.PacketChart.uniform_orientation,
+ ThreePlane.Exchange.PacketChart.test_inside,
+ ThreePlane.Exchange.PacketChart.test_outside,
+ ThreePlane.Exchange.PacketChart.specialize_inside,
+ ThreePlane.Exchange.PacketChart.specialize_outside,
+ ThreePlane.Exchange.Branch.RankDivisor.at_left,
+ ThreePlane.Exchange.Branch.RankDivisor.at_right,
+ ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent,
+ ThreePlane.Exchange.Obstruction.SideTest.mutual_impossible,
+ ThreePlane.Exchange.RankIncidence.toData,
+ ThreePlane.Exchange.Wreath.Signed.color_stage,
+ ThreePlane.Exchange.packet_bridge,
+ ThreePlane.Bridge.incidence_equivariant,
+ ThreePlane.Exchange.rankConstruction,
+ ThreePlane.Place.schubert_full]
+ThreePlane.Place.schubert_classification reached 6632 in 692 incl [ThreePlane.Exchange.PacketChart.uniform_orientation,
+ ThreePlane.Exchange.PacketChart.test_inside,
+ ThreePlane.Exchange.PacketChart.test_outside,
+ ThreePlane.Exchange.PacketChart.specialize_inside,
+ ThreePlane.Exchange.PacketChart.specialize_outside,
+ ThreePlane.Exchange.Branch.RankDivisor.at_left,
+ ThreePlane.Exchange.Branch.RankDivisor.at_right,
+ ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent,
+ ThreePlane.Exchange.Obstruction.SideTest.mutual_impossible,
+ ThreePlane.Exchange.RankIncidence.toData,
+ ThreePlane.Exchange.Wreath.Signed.color_stage,
+ ThreePlane.Exchange.packet_bridge,
+ ThreePlane.Bridge.incidence_equivariant,
+ ThreePlane.Exchange.rankConstruction,
+ ThreePlane.Place.schubert_full,
+ ThreePlane.Place.schubert_classification,
+ ThreePlane.Exchange.Realize.realize_both]
+ThreePlane.Exchange.Realize.realize_both reached 2331 in 234 incl [ThreePlane.Bridge.incidence_equivariant,
+ ThreePlane.Exchange.Realize.realize_both]
+ThreePlane.Place.arithmetic_classification reached 7358 in 796 incl [ThreePlane.Exchange.PacketChart.uniform_orientation,
+ ThreePlane.Exchange.PacketChart.test_inside,
+ ThreePlane.Exchange.PacketChart.test_outside,
+ ThreePlane.Exchange.PacketChart.specialize_inside,
+ ThreePlane.Exchange.PacketChart.specialize_outside,
+ ThreePlane.Exchange.Branch.RankDivisor.at_left,
+ ThreePlane.Exchange.Branch.RankDivisor.at_right,
+ ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent,
+ ThreePlane.Exchange.Obstruction.SideTest.mutual_impossible,
+ ThreePlane.Exchange.RankIncidence.toData,
+ ThreePlane.Exchange.Wreath.Signed.color_stage,
+ ThreePlane.Exchange.packet_bridge,
+ ThreePlane.Bridge.incidence_equivariant,
+ ThreePlane.Exchange.rankConstruction,
+ ThreePlane.Exchange.Problem.full,
+ ThreePlane.Exchange.Realize.realize_both,
+ ThreePlane.Place.arithmetic_classification]
+ThreePlane.Place.schubert_unordered_iff reached 7822 in 828 incl [ThreePlane.Exchange.PacketChart.uniform_orientation,
+ ThreePlane.Exchange.PacketChart.test_inside,
+ ThreePlane.Exchange.PacketChart.test_outside,
+ ThreePlane.Exchange.PacketChart.specialize_inside,
+ ThreePlane.Exchange.PacketChart.specialize_outside,
+ ThreePlane.Exchange.Branch.RankDivisor.at_left,
+ ThreePlane.Exchange.Branch.RankDivisor.at_right,
+ ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent,
+ ThreePlane.Exchange.Obstruction.SideTest.mutual_impossible,
+ ThreePlane.Exchange.RankIncidence.toData,
+ ThreePlane.Exchange.Wreath.Signed.color_stage,
+ ThreePlane.Exchange.packet_bridge,
+ ThreePlane.Bridge.incidence_equivariant,
+ ThreePlane.Exchange.rankConstruction,
+ ThreePlane.Exchange.Problem.full,
+ ThreePlane.Exchange.Realize.realize_both,
+ ThreePlane.Place.arithmetic_classification,
+ ThreePlane.Place.schubert_unordered_iff]
+ThreePlane.Place.schubert_solution_field reached 6708 in 738 incl [ThreePlane.Exchange.PacketChart.uniform_orientation,
+ ThreePlane.Exchange.PacketChart.test_inside,
+ ThreePlane.Exchange.PacketChart.test_outside,
+ ThreePlane.Exchange.PacketChart.specialize_inside,
+ ThreePlane.Exchange.PacketChart.specialize_outside,
+ ThreePlane.Exchange.Branch.RankDivisor.at_left,
+ ThreePlane.Exchange.Branch.RankDivisor.at_right,
+ ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent,
+ ThreePlane.Exchange.Obstruction.SideTest.mutual_impossible,
+ ThreePlane.Exchange.RankIncidence.toData,
+ ThreePlane.Exchange.Wreath.Signed.color_stage,
+ ThreePlane.Exchange.packet_bridge,
+ ThreePlane.Bridge.incidence_equivariant,
+ ThreePlane.Exchange.rankConstruction,
+ ThreePlane.Exchange.Problem.full,
+ ThreePlane.Place.schubert_solution_field]
+Safe plus external dependencies 82564 with axioms [Quot.sound, Classical.choice, propext]
