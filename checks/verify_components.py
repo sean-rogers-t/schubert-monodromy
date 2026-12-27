@@ -4,6 +4,7 @@ Run python -B -m checks.verify_components from the repository root.
 """
 
 from collections import Counter
+from math import factorial, prod
 from itertools import combinations, combinations_with_replacement, groupby, product
 from checks import schubert_components as sc, verify_curve_euler as ve
 from checks.verify_census import integer_partitions
@@ -69,8 +70,25 @@ def run(k, m):
     print(k, m, stats, sample, flush=True)
 
 
+def mixed_family():
+    """Two disjoint smaller Grassmannians, compared to the hook formula."""
+    for k, m in product(range(3, 7), repeat=2):
+        parts = ((m - 1,),) * 2 + ((1,) * (k - 1),) * 2
+        report = sc.describe(k, m, parts)
+        p, q = k - 2, m - 2
+        size = factorial(p * q) * prod(factorial(i) for i in range(p))
+        size //= prod(factorial(q + i) for i in range(p))
+        assert report.dimension == p * q and report.degree_each == size
+        assert report.components == 2 and report.component_group_inner_first == (
+            (2, 1),
+        )
+        assert not sc.connected(k, m, parts)
+        assert report.branch_values == 2 * size * (p - 1) * (q - 1)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("run without -O")
+    mixed_family()
     for k, m in [(1, 5), (2, 5), (3, 4), (4, 4)]:
         run(k, m)

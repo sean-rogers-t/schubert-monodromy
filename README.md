@@ -28,13 +28,40 @@ integer determinant test are proved in Lean.
 
 [Proof and literature](docs/Profiles.md) · [Lean statement](ThreeGlobal.lean) · [Faster Python calculator](checks/schubert_profiles.py) · [Independent audit](docs/UniformAudit.md)
 
-**What happens when full symmetry fails?** The [block test](docs/Blocks.md)
-recovers the entire lattice of invariant partitions by testing triples.
-That correspondence is proved in Lean. For at most three flags the
-[stronger bound](ThreeGlobal/ProfileFew.lean) gives full symmetry up to
-$\min(k,n-k)=5$. A [separate written argument](docs/Primitive.md) identifies
-all primitive actions as symmetric groups on subsets. This last result is
-under mathematical review and has no Lean proof here.
+**What happens when full symmetry fails?** Lean also [recovers the lattice
+of invariant partitions](docs/Blocks.md). The [staircase theorem](docs/Staircase.md)
+gives full symmetry for two arbitrary conditions and any number contained
+in $(2,1)$. For three flags in total the [stronger spacing estimate](ThreeGlobal/ProfileFew.lean)
+gives full symmetry through $\min(k,n-k)=5$.
+
+**Further results in written proofs.** The [classification argument](docs/Full.md)
+gives iterated full wreath products of symmetric groups acting on subsets.
+The [algorithm](docs/Algorithm.md) reads the group from the partitions or
+from the ordered counts of how many solutions meet a single solution in
+each dimension. The [general pencil theorem](docs/BranchLevels.md) finds a
+single moving flag step that realizes that entire group. These stronger
+results have undergone internal adversarial review and are outside the
+current Lean proofs.
+
+[Results, literature and open work](docs/ClassificationAudit.md) · [Adversarial review](docs/AdversarialReview.md) · [One-box proof](docs/OneBox.md)
+
+For example four copies of $(2,2)$ on $\mathrm{Gr}(4,8)$ give six points.
+The group is $S_4$ acting on pairs. Each of the six branch values on a
+moving input pencil exchanges two pairs of solutions. Here are commands
+for the profiles, action and pencil data. The first two arguments are
+the row count and **width** of the partition rectangle.
+
+~~~sh
+python -B checks/schubert_profiles.py 4 4 2,2 2,2 2,2 2,2
+python -B checks/schubert_group.py 4 4 2,2 2,2 2,2 2,2 --order
+python -B checks/flag_pencil.py 4 4 2,2 2,2 2,2 2,2
+~~~
+
+**What if there are infinitely many solutions?** For a nonempty general
+intersection of positive dimension, [the connectedness criterion](docs/Connected.md)
+reduces the question to full symmetry and the ramification count after adding
+single boxes. Its [one-box proof](docs/OneBox.md) is independent of the full
+group classification. [Run the component calculator](checks/schubert_components.py).
 
 **How we work.** Sean Rogers sets the questions and directs the research.
 OpenAI Codex agents propose proofs, try to break them, and formalize statements
@@ -43,7 +70,7 @@ proof, referee and verification roles. `$research-loop` tracks which implication
 to tackle next. [See how a counterexample sharpens the pencil statement](RESEARCH_METHOD.md)
 or go straight to [what Lean verifies](#what-lean-verifies).
 
-## The problem
+## The special Schubert problem
 
 Let $k,m\ge 1$, let $V=\mathbb C^{k+m}$ and choose an ordered list
 $a=(a_1,\ldots,a_s)$ with $1\le a_j\le m$ and $\sum_j a_j=km$.
@@ -197,9 +224,9 @@ shows that double transitivity rules out two simultaneous double points.
 This gives the Grassmannian case of [Sottile and Yahl's dichotomy](https://arxiv.org/pdf/2108.07905#page=30).
 See the [ramification proof and limitations](ThreeDuality.md).
 
-This result concerns the universal flag family. It does not establish the
-same statement for arbitrary partitions on a one-input pencil or compare
-the Galois action with analytic path lifting. See the
+This Lean result concerns the universal flag family. The [written proof for
+moving a flag step](docs/BranchLevels.md) goes beyond it. The all-rank Lean
+theorem does not compare the Galois action with analytic path lifting. See the
 [checked signatures](three-global-evidence/statements.txt) and
 [internal incidence review](ThreeFinalReview.md).
 

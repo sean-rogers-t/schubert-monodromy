@@ -45,6 +45,8 @@ $$
 $$
 The lines must have the same images in each $V/B_j$. One equation identifies them, the other asks for an eigenline of an invertible two-by-two matrix. That matrix is general since each $B_j/W$ is a general graph independently after fixing $W$. There are two choices, and $T$ is arbitrary. Constant intersection ranks give the inverse in families. This family uses only rows and columns, with the two kinds mixed.
 
+Put $p=k-2$ and $q=m-2$. The hook-length formula gives the component degree $D=(pq)!\prod_{i=0}^{p-1}\frac{i!}{(q+i)!}$, where the product includes the factorial ratio for each $i$. On the sectional curve adjunction gives $K_C=(pq-1-p-q)H$ on each component, with $H$ the Plücker class. Thus $R=2D(p-1)(q-1)$. The checks compare these expressions to the calculator for all sixteen input sizes $3\le k,m\le6$.
+
 For $k=m=4$ one obtains two four-dimensional quadrics, each of degree two. The completed degree is four. Each component cuts down to a conic with two simple branch values on the last pencil, giving $R=4$. Varying the original flags exchanges the two quadrics, so the completed group is $S_2\wr S_2$. When $k=3$ or $m=3$ the two components are linear and the completed group is $S_2$.
 
 ## Examples and reproduction
