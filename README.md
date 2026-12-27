@@ -69,6 +69,12 @@ algebraically closed field of characteristic zero. The [independent consumer](ch
 starts with a predicate on permutations and proves a necessary and
 sufficient condition for its realization on the actual solutions.
 
+**What happens over the rationals?** For [independent generic flags](docs/ArithmeticLean.md),
+the arithmetic image equals the geometric image on the same solutions.
+The finite Galois splitting field has no extra algebraic constants.
+This holds over any characteristic-zero field. Numerical flags require
+a separate specialization argument.
+
 **How much information identifies the tower?** The [Lean recovery theorem](docs/RecoveryLean.md)
 uses a single solution. Count its neighbors in decreasing order of
 intersection dimension and omit empty bins. The sequence determines the
@@ -358,8 +364,8 @@ gives the declaration audit and kernel replay for the
 [fingerprinted sources](three-global-evidence/sources.json). The recorded run
 reused 902 unchanged modules from the [clean 906-module build](https://github.com/sean-rogers-t/schubert-monodromy/blob/8886e71abb93e12eb5cfa09757a7a03872f82d5a/three-global-evidence/verification.txt)
 after checking source and compiled file digests and the import closure.
-It compiled the 204 affected modules and repeated all consumer checks and
-the full 1,106-module kernel replay. The command above rebuilds the entire
+It compiled the 215 affected modules and repeated all consumer checks and
+the full 1,117-module kernel replay. The command above rebuilds the entire
 flag-cell project from source.
 Counts overlap with the earlier library.
 The [independent internal audit](docs/UniformAudit.md) expands the scheme

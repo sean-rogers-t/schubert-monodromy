@@ -44,6 +44,7 @@ public import ThreeGlobal.ExchangeRecover
 public import ThreeGlobal.ExchangeOrderMoveStrict
 public import ThreeGlobal.ExchangeGridFlags
 public import ThreeGlobal.ExchangeCanonicalFlags
+public import ThreeGlobal.ExchangeGenericArithmetic
 
 /-!
 # Full classification of Schubert monodromy

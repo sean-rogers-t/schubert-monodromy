@@ -3337,3 +3337,221 @@ ThreePlane.Place.schubert_rank_queries {K ι : Type} [Field K] [CharZero K] [IsA
                     Exchange.Wreath.SharpTree Exchange.Wreath.incidentPlane (incidenceAction K n m a)
                       (Exchange.Wreath.mirrorCount xs)
 'ThreePlane.Place.schubert_rank_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.SameAction.of_inclusions {G H Ω Ψ : Type} [Group G] [Group H] {π : G →* Equiv.Perm Ω}
+  {ρ : H →* Equiv.Perm Ψ} [Finite Ψ] (e : Ω ≃ Ψ) (d : Ψ ≃ Ω) (f : ∀ (g : G), ∃ u, ∀ (x : Ω), e ((π g) x) = (ρ u) (e x))
+  (b : ∀ (u : H), ∃ g, ∀ (y : Ψ), d ((ρ u) y) = (π g) (d y)) : Exchange.SameAction π ρ e
+'ThreePlane.Exchange.SameAction.of_inclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.SameAction.of_image_iff {G H Ω Ψ : Type} [Group G] [Group H] {π : G →* Equiv.Perm Ω}
+  {ρ : H →* Equiv.Perm Ψ} {e : Ω ≃ Ψ} (h : ∀ (p : Equiv.Perm Ω), (∃ g, π g = p) ↔ ∃ u, ρ u = e.permCongr p) :
+  Exchange.SameAction π ρ e
+'ThreePlane.Exchange.SameAction.of_image_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.SameRanks.of_fieldImage {K L Ω Ψ : Type} [Field K] [Field L] {n : ℕ}
+  {V : Ω → Submodule K (Fin n → K)} {W : Ψ → Submodule L (Fin n → L)} {e : Ω ≃ Ψ} [Finite Ω] {F : Type} [Field F]
+  [Algebra F K] [Algebra F L] (f : K →ₐ[F] L) (h : ∀ (x : Ω), W (e x) = fieldImage f (V x)) : Exchange.SameRanks V W e
+'ThreePlane.Exchange.SameRanks.of_fieldImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.SameRanks.flag_action {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} {K L : Type} [Field K]
+  [Field L] [CharZero K] [CharZero L] (s : Shape a n m)
+  {e : ↑(solutions (geometricCell K ι n) a m) ≃ ↑(solutions (geometricCell L ι n) a m)}
+  (h : Exchange.SameRanks Subtype.val Subtype.val e) :
+  Exchange.SameAction (geometricAction K n m a) (geometricAction L n m a) e
+'ThreePlane.Exchange.SameRanks.flag_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.extend_flag_ranks {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (K L : Type) [Field K]
+  [Field L] [CharZero K] [Algebra K L] (s : Shape a n m) :
+  ∃ e,
+    Exchange.SameRanks Subtype.val Subtype.val e ∧
+      ∀ (P Q : ↑(solutions (geometricCell K ι n) a m)), Profile.profile (e P) (e Q) = Profile.profile P Q
+'ThreePlane.Exchange.extend_flag_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.closed_flag_comparison {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (K L : Type) [Field K]
+  [Field L] [CharZero K] [CharZero L] [Algebra K L] [Algebra.IsAlgebraic K L] [IsAlgClosed L] (s : Shape a n m) :
+  ∃ e,
+    Exchange.SameAction (geometricAction K n m a) (geometricAction L n m a) e ∧
+      Exchange.SameRanks Subtype.val Subtype.val e
+'ThreePlane.Exchange.closed_flag_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.arithmetic_flag_rank_table {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} {K : Type}
+  [Field K] [CharZero K] (s : Shape a n m) (σ : Equiv.Perm ↑(solutions (geometricCell K ι n) a m)) :
+  ((∃ g, (geometricAction K n m a) g = σ) ↔ Exchange.RankTest Subtype.val σ) ∧
+    ((∃ g, (geometricAction K n m a) g = σ) ↔ Exchange.AllIntersections Subtype.val σ)
+'ThreePlane.Exchange.arithmetic_flag_rank_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.flag_extension {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (K L : Type) [Field K]
+  [Field L] [CharZero K] [CharZero L] [Algebra K L] (s : Shape a n m) :
+  ∃ e,
+    Exchange.SameAction (geometricAction K n m a) (geometricAction L n m a) e ∧
+      Exchange.SameRanks Subtype.val Subtype.val e ∧
+        ∀ (P Q : ↑(solutions (geometricCell K ι n) a m)), Profile.profile (e P) (e Q) = Profile.profile P Q
+'ThreePlane.Exchange.flag_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.flag_constants_profile {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (K L : Type) [Field K]
+  [Field L] [CharZero K] [CharZero L] (s : Shape a n m) :
+  ∃ e,
+    Exchange.SameAction (geometricAction K n m a) (geometricAction L n m a) e ∧
+      Exchange.SameRanks Subtype.val Subtype.val e ∧
+        ∀ (P Q : ↑(solutions (geometricCell K ι n) a m)), Profile.profile (e P) (e Q) = Profile.profile P Q
+'ThreePlane.Exchange.flag_constants_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.flag_constants {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (K L : Type) [Field K]
+  [Field L] [CharZero K] [CharZero L] (s : Shape a n m) :
+  ∃ e,
+    Exchange.SameAction (geometricAction K n m a) (geometricAction L n m a) e ∧
+      Exchange.SameRanks Subtype.val Subtype.val e
+'ThreePlane.Exchange.flag_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.incidence_flag_ranks {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (K : Type) [Field K]
+  [CharZero K] (s : Shape a n m) :
+  have e := fieldLifts ⋯ ⋯;
+  Exchange.SameAction (incidenceAction K n m a) (geometricAction K n m a) e ∧
+    Exchange.SameRanks Exchange.incidencePlane Subtype.val e
+'ThreePlane.Exchange.incidence_flag_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.arithmetic_incidence_rank_table {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} {K : Type}
+  [Field K] [CharZero K] (s : Shape a n m)
+  (σ : Equiv.Perm (GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n)))) :
+  ((∃ g, (incidenceAction K n m a) g = σ) ↔ Exchange.RankTest Exchange.incidencePlane σ) ∧
+    ((∃ g, (incidenceAction K n m a) g = σ) ↔ Exchange.AllIntersections Exchange.incidencePlane σ)
+'ThreePlane.Exchange.arithmetic_incidence_rank_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.incidence_constants_of_flags {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} {K L : Type}
+  [Field K] [Field L] [CharZero K] [CharZero L] (s : Shape a n m)
+  {e : ↑(solutions (geometricCell K ι n) a m) ≃ ↑(solutions (geometricCell L ι n) a m)}
+  (r : Exchange.SameRanks Subtype.val Subtype.val e) :
+  have d := (fieldLifts ⋯ ⋯).trans (e.trans (fieldLifts ⋯ ⋯).symm);
+  Exchange.SameAction (incidenceAction K n m a) (incidenceAction L n m a) d ∧
+    Exchange.SameRanks Exchange.incidencePlane Exchange.incidencePlane d
+'ThreePlane.Exchange.incidence_constants_of_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.incidence_constants {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (K L : Type) [Field K]
+  [Field L] [CharZero K] [CharZero L] (s : Shape a n m) :
+  ∃ e,
+    Exchange.SameAction (incidenceAction K n m a) (incidenceAction L n m a) e ∧
+      Exchange.SameRanks Exchange.incidencePlane Exchange.incidencePlane e
+'ThreePlane.Exchange.incidence_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_degree {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m) (K L : Type)
+  [Field K] [Field L] [CharZero K] [CharZero L] : Duality.genericDegree K n m a = Duality.genericDegree L n m a
+'ThreePlane.Place.arithmetic_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_of_shape {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (hd : 0 < Duality.genericDegree K n m a) :
+  ∃ xs,
+    Exchange.Wreath.Tower (geometricAction K n m a) xs ∧
+      Exchange.Wreath.Tower (incidenceAction K n m a) xs ∧
+        ∀ (P : ↑(solutions (geometricCell K ι n) a m)), Exchange.Wreath.flagCounts s P = Exchange.Wreath.towerCounts xs
+'ThreePlane.Place.arithmetic_of_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_full {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (hd : 0 < Duality.genericDegree K n m a) :
+  Exchange.Wreath.Full (geometricAction K n m a) ∧ Exchange.Wreath.Full (incidenceAction K n m a)
+'ThreePlane.Place.arithmetic_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_tower {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (hd : 0 < Duality.genericDegree K n m a) :
+  ∃! xs,
+    Exchange.Wreath.Tower (geometricAction K n m a) xs ∧
+      Exchange.Wreath.Tower (incidenceAction K n m a) xs ∧
+        Exchange.Wreath.Reads (geometricAction K n m a) xs ∧
+          Exchange.Wreath.Reads (incidenceAction K n m a) xs ∧
+            Duality.genericDegree K n m a = Exchange.Wreath.towerDegree xs ∧
+              Exchange.Wreath.imageOrder (geometricAction K n m a) = Exchange.Wreath.towerOrder xs ∧
+                (Profile.centers s).ncard = Exchange.Wreath.offDiagonal xs + 1 ∧
+                  2 * Exchange.Wreath.offDiagonal xs ≤ min k m ∧
+                    (Fintype.card ι ≤ 3 → 3 * Exchange.Wreath.offDiagonal xs ≤ min k m) ∧
+                      ∀ (P : ↑(solutions (geometricCell K ι n) a m)),
+                        Exchange.Wreath.flagCounts s P = Exchange.Wreath.towerCounts xs ∧
+                          Exchange.Wreath.decodeCounts (Exchange.Wreath.flagCounts s P) = some xs
+'ThreePlane.Place.arithmetic_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_decode_flags {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (P : ↑(solutions (geometricCell K ι n) a m)) (xs : List (ℕ × ℕ)) :
+  Exchange.Wreath.decodeCounts (Exchange.Wreath.flagCounts s P) = some xs ↔
+    Exchange.Wreath.Tower (geometricAction K n m a) xs
+'ThreePlane.Place.arithmetic_decode_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_decode_incidence {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (P : ↑(solutions (geometricCell K ι n) a m)) (xs : List (ℕ × ℕ)) :
+  Exchange.Wreath.decodeCounts (Exchange.Wreath.flagCounts s P) = some xs ↔
+    Exchange.Wreath.Tower (incidenceAction K n m a) xs
+'ThreePlane.Place.arithmetic_decode_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_fixed_constants {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (σ : Gal(Generic K ι n/CellField K ι n)) :
+  ∃ τ,
+    (∀ (x : Generic K ι n), IsAlgebraic K x → τ x = x) ∧
+      (geometricAction K n m a) τ = (geometricAction K n m a) σ ∧
+        (incidenceAction K n m a) τ = (incidenceAction K n m a) σ
+'ThreePlane.Place.arithmetic_fixed_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_kernel {K ι : Type} [Field K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) : MonoidHom.ker (geometricAction K n m a) = (incidenceAction K n m a).ker
+'ThreePlane.Place.arithmetic_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_regular {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (z : Generic K ι n) :
+  z ∈ IntermediateField.fixedField (MonoidHom.ker (geometricAction K n m a)) ∧ IsAlgebraic K z ↔
+    z ∈ Set.range ⇑(algebraMap K (Generic K ι n))
+'ThreePlane.Place.arithmetic_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_splitting {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) :
+  let F := CellField K ι n;
+  have π := geometricAction K n m a;
+  let A := ↥(IntermediateField.fixedField (MonoidHom.ker π));
+  FiniteDimensional F A ∧
+    IsGalois F A ∧
+      finrank F A = Exchange.Wreath.imageOrder π ∧
+        ∃ e, ∀ (σ : Gal(Generic K ι n/F)) (x : A), ↑((e.symm ((MonoidHom.rangeRestrict π) σ)) x) = σ ↑x
+'ThreePlane.Place.arithmetic_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_rank_queries {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (P : ↑(solutions (geometricCell K ι n) a m)) :
+  ∃ xs,
+    Exchange.Wreath.decodeCounts (Exchange.Wreath.flagCounts s P) = some xs ∧
+      Exchange.Wreath.Tower (geometricAction K n m a) xs ∧
+        Exchange.Wreath.Tower (incidenceAction K n m a) xs ∧
+          (MonoidHom.range (geometricAction K n m a)).relIndex (Exchange.Wreath.pairRanks Exchange.Wreath.flagPlane) =
+              2 ^ Exchange.Wreath.mirrorCount xs ∧
+            (incidenceAction K n m a).range.relIndex (Exchange.Wreath.pairRanks Exchange.Wreath.incidentPlane) =
+                2 ^ Exchange.Wreath.mirrorCount xs ∧
+              Exchange.Wreath.SharpTests Exchange.Wreath.flagPlane (geometricAction K n m a)
+                  (Exchange.Wreath.mirrorCount xs) ∧
+                Exchange.Wreath.SharpTree Exchange.Wreath.flagPlane (geometricAction K n m a)
+                    (Exchange.Wreath.mirrorCount xs) ∧
+                  Exchange.Wreath.SharpTests Exchange.Wreath.incidentPlane (incidenceAction K n m a)
+                      (Exchange.Wreath.mirrorCount xs) ∧
+                    Exchange.Wreath.SharpTree Exchange.Wreath.incidentPlane (incidenceAction K n m a)
+                      (Exchange.Wreath.mirrorCount xs)
+'ThreePlane.Place.arithmetic_rank_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_classification {G Ω : Type} [Group G] (π : G →* Equiv.Perm Ω) :
+  Exchange.Wreath.Full π ↔
+    ∃ ι x n m k a,
+      Shape a n m ∧
+        0 < k ∧
+          0 < m ∧
+            (∀ (i : ι), ∃ t, 0 < a i t) ∧
+              ∀ (K : Type) [inst : Field K] [CharZero K],
+                0 < Duality.genericDegree K n m a ∧
+                  (∃ e, Exchange.SameAction (geometricAction K n m a) π e) ∧
+                    ∃ e, Exchange.SameAction (incidenceAction K n m a) π e
+'ThreePlane.Place.arithmetic_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_occurs_iff {G Ω : Type} [Group G] (π : G →* Equiv.Perm Ω) (K : Type) [Field K]
+  [CharZero K] :
+  (∃ ι x n m k a,
+      Shape a n m ∧
+        0 < Duality.genericDegree K n m a ∧
+          ((∃ e, Exchange.SameAction (geometricAction K n m a) π e) ∨
+            ∃ e, Exchange.SameAction (incidenceAction K n m a) π e)) ↔
+    Exchange.Wreath.Full π
+'ThreePlane.Place.arithmetic_occurs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_recovery {K L ι : Type} [Field K] [Field L] [CharZero K] [CharZero L] [Fintype ι]
+  {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m) {κ : Type} [Fintype κ] {l o h : ℕ} {b : κ → Fin l → ℕ}
+  (t : Shape b o h) (P : ↑(solutions (geometricCell K ι n) a m)) (Q : ↑(solutions (geometricCell L κ o) b h)) :
+  have π := geometricAction K n m a;
+  have ρ := geometricAction L o h b;
+  ∃ xs ys,
+    Exchange.Wreath.Tower π xs ∧
+      Exchange.Wreath.Tower ρ ys ∧
+        ((∃ e, Exchange.SameAction π ρ e) ↔ Exchange.Wreath.flagCounts s P = Exchange.Wreath.flagCounts t Q) ∧
+          ((∃ e, Exchange.SameAction π ρ e) ↔ ∃ f, Exchange.Wreath.PartitionData π ρ f) ∧
+            ((∃ e, Exchange.SameAction π ρ e) ↔
+                (∃ f, Exchange.Wreath.PairData π ρ f) ∧ Exchange.Wreath.imageOrder π = Exchange.Wreath.imageOrder ρ) ∧
+              ((∃ e, Exchange.Wreath.PairData π ρ e) ↔ Exchange.Wreath.expandSix xs = Exchange.Wreath.expandSix ys) ∧
+                Nat.card { zs // Exchange.Wreath.Alternative π zs } =
+                  2 ^ Exchange.Wreath.ambiguityCount (Exchange.Wreath.expandSix xs)
+'ThreePlane.Place.arithmetic_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_independent {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (σ τ : Gal(Generic K ι n/CellField K ι n)) :
+  let F := CellField K ι n;
+  let E := Generic K ι n;
+  ∃ ρ,
+    (∀ z ∈ IntermediateField.fixedField (MonoidHom.ker (geometricAction K n m a)), ρ z = σ z) ∧
+      ∀ z ∈ IntermediateField.adjoin F {z | IsAlgebraic K z}, ρ z = τ z
+'ThreePlane.Place.arithmetic_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.arithmetic_intersection {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) :
+  let F := CellField K ι n;
+  let E := Generic K ι n;
+  IntermediateField.fixedField (MonoidHom.ker (geometricAction K n m a)) ⊓
+      IntermediateField.adjoin F {z | IsAlgebraic K z} =
+    ⊥
+'ThreePlane.Place.arithmetic_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]

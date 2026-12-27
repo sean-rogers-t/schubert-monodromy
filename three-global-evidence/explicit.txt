@@ -257,5 +257,5 @@ Excluded by Lean replay filter ThreeGlobal.ExchangeQueryAdaptive ThreePlane.Exch
 Excluded by Lean replay filter ThreeGlobal.ExchangeQueryAdaptive ThreePlane.Exchange.Wreath.QueryTree.path._unsafe_rec. Unsafe false, partial true
 Excluded by Lean replay filter ThreeGlobal.ExchangeQueryAdaptive ThreePlane.Exchange.Wreath.QueryTree.run._unsafe_rec. Unsafe false, partial true
 Excluded by Lean replay filter ThreeGlobal.ExchangeQuery ThreePlane.Exchange.Wreath.QueryTree.collect._unsafe_rec. Unsafe false, partial true
-Imported project modules 1106, entries 12951, unique 12929, unsafe or partial 14
-Traversed 76459 constants, reaching 963 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Imported project modules 1117, entries 13010, unique 12988, unsafe or partial 14
+Traversed 76697 constants, reaching 974 project modules. Axioms [Quot.sound, Classical.choice, propext]

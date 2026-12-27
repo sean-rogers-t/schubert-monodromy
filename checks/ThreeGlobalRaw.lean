@@ -1465,6 +1465,220 @@ theorem both (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone
 #print axioms Tower.table
 end ExplicitTestAudit
 
+/- Independent arithmetic audit. The two actions are tested on the same
+labels by a single automorphism fixing all algebraic constants. -/
+namespace ExplicitArithmeticAudit
+
+noncomputable section
+
+open Module AlgebraicGeometry CategoryTheory
+open ThreePlane ThreePlane.Frame ThreePlane.Bridge ThreePlane.Place
+open ThreePlane.Exchange ThreePlane.Exchange.Wreath
+
+variable {K L ι Ω : Type} [Field K] [Field L] {k n m : ℕ} {a : ι → Fin k → ℕ}
+
+abbrev E (K ι : Type) [Field K] (n : ℕ) := AlgebraicClosure (CellField K ι n)
+abbrev Gal (K ι : Type) [Field K] (n : ℕ) :=
+  E K ι n ≃ₐ[CellField K ι n] E K ι n
+
+theorem field (K ι : Type) [Field K] (n : ℕ) :
+    CellField K ι n =
+      FractionRing (MvPolynomial {t : ι × Fin n × Fin n // t.2.1 < t.2.2} K) := rfl
+
+def column (K ι : Type) [Field K] (n : ℕ) (i : ι) (j r : Fin n) : E K ι n :=
+  if h : j < r then algebraMap (CellRing K ι n) (E K ι n) (MvPolynomial.X ⟨(i,j,r),h⟩)
+  else if j = r then 1 else 0
+
+abbrev Planes (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :=
+  {P : Submodule (E K ι n) (Fin n → E K ι n) //
+    finrank (E K ι n) P = k ∧ ∀ i j, j.val + 1 ≤ finrank (E K ι n)
+      ↥(P ⊓ Submodule.span (E K ι n)
+        (column K ι n i '' {l : Fin n | l.val < m + (j.val+1) - a i j}))}
+
+abbrev Lifts (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :=
+  GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n))
+
+def read (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :
+    Planes K n m a ≃ ↥(solutions (geometricCell K ι n) a m) := by
+  have eq : column K ι n = fun i => ⇑(geometricCell K ι n i) := by
+    funext i j r
+    rw [geometricCell,cellFrame,basisOfColumns_coe,lower,column]
+    by_cases h : j < r
+    · rw [dite_eq_left h,ite_eq_left h,cellOver_strict _ _ ⟨(i,j,r),h⟩,
+        IsScalarTower.algebraMap_apply (CellRing K ι n) (CellField K ι n)]
+      rfl
+    rw [dite_eq_right h,ite_eq_right h]
+  exact Equiv.subtypeEquivRight fun P => by rw [eq]; rfl
+
+def lift (K : Type) [Field K] (a : ι → Fin k → ℕ) (hn : n = k + m) :
+    Lifts K n m a ≃ Planes K n m a :=
+  (fieldLifts (generic_rows K n m a) hn).trans (read K n m a).symm
+
+theorem read_val (x : Planes K n m a) : (read K n m a x).val = x.val := rfl
+
+theorem actual (hn : n = k + m) (z : Lifts K n m a) :
+    (lift K a hn z).val = underlying (universalRows K n a m) m z.val := by
+  rw [← read_val,lift,Equiv.trans_apply,Equiv.apply_symm_apply]
+  exact fieldLifts_apply (generic_rows K n m a) hn z
+
+theorem moves (σ : Gal K ι n) (P Q : Planes K n m a) :
+    (∀ v, v ∈ P.val ↔ (fun i => σ (v i)) ∈ Q.val) ↔
+      geometricAction K n m a σ (read K n m a P) = read K n m a Q := by
+  rw [Subtype.ext_iff]
+  change _ ↔ conjugatePlane σ P.val = Q.val
+  constructor
+  · intro h
+    ext v
+    rw [mem_conjugatePlane,h]
+    simp
+  intro h v
+  rw [← h,mem_conjugatePlane]
+  simp
+
+/-- A single automorphism acts on every plane and every lift. -/
+def paired (hn : n = k + m) (e : Planes K n m a ≃ Ω) (p : Equiv.Perm Ω) : Prop :=
+  ∃ τ : Gal K ι n,
+    (∀ x : E K ι n, IsAlgebraic K x → τ x = x) ∧
+    (∀ (P : Planes K n m a) v, v ∈ P.val ↔ (fun i => τ (v i)) ∈ (e.symm (p (e P))).val) ∧
+    ∀ z : Lifts K n m a, Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ z.val =
+      ((lift K a hn).symm (e.symm (p (e (lift K a hn z))))).val
+
+variable [Fintype ι] [CharZero K] [CharZero L]
+
+theorem paired_iff (s : Shape a n m) (e : Planes K n m a ≃ Ω) (p : Equiv.Perm Ω) :
+    paired s.size e p ↔ ∃ σ, geometricAction K n m a σ =
+      (e.symm.trans (read K n m a)).permCongr p := by
+  constructor
+  · rintro ⟨τ,_,h,_⟩
+    refine ⟨τ,Equiv.Perm.ext fun P => ?_⟩
+    obtain ⟨Q,rfl⟩ := (read K n m a).surjective P
+    simpa using (moves τ Q _).mp (h Q)
+  rintro ⟨σ,hσ⟩
+  obtain ⟨τ,fix,h,_⟩ := arithmetic_fixed_constants s σ
+  have eq := h.trans hσ
+  refine ⟨τ,fix,fun P => (moves τ _ _).mpr ?_,fun z => ?_⟩
+  · simp [eq]
+  change (incidenceAction K n m a τ z).val = _
+  apply congrArg Subtype.val
+  apply (fieldLifts (generic_rows K n m a) s.size).injective
+  rw [incidence_equivariant,eq]
+  simp [lift]
+
+/-- The same test using the lifts alone, with any arithmetic automorphism. -/
+theorem paired_lifts (s : Shape a n m) (e : Planes K n m a ≃ Ω) (p : Equiv.Perm Ω) :
+    paired s.size e p ↔ ∃ σ : Gal K ι n,
+      ∀ z : Lifts K n m a, Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ z.val =
+        ((lift K a s.size).symm (e.symm (p (e (lift K a s.size z))))).val := by
+  constructor
+  · rintro ⟨τ,_,_,h⟩
+    exact ⟨τ,h⟩
+  rintro ⟨σ,h⟩
+  apply (paired_iff s e p).mpr
+  refine ⟨σ,Equiv.Perm.ext fun P => ?_⟩
+  obtain ⟨z,rfl⟩ := (fieldLifts (generic_rows K n m a) s.size).surjective P
+  have hz : incidenceAction K n m a σ z =
+      (lift K a s.size).symm (e.symm (p (e (lift K a s.size z)))) := Subtype.ext (h z)
+  rw [← incidence_equivariant,hz]
+  simp [lift]
+
+/-- Keeping the very same labels and the same ambient field, any arithmetic
+action can also be attained over the algebraic constants. -/
+theorem fixed (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone (a i))
+    (bound : ∀ i j, a i j ≤ m) (area : ∑ i, ∑ j, a i j = k*m) (σ : Gal K ι n) :
+    ∃ τ : Gal K ι n, (∀ x : E K ι n, IsAlgebraic K x → τ x = x) ∧
+      (∀ P Q : Planes K n m a, (∀ v, v ∈ P.val ↔ (fun i => σ (v i)) ∈ Q.val) ↔
+        ∀ v, v ∈ P.val ↔ (fun i => τ (v i)) ∈ Q.val) ∧
+      ∀ z : Lifts K n m a, Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ z.val =
+        Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ z.val := by
+  obtain ⟨τ,fix,g,u⟩ := arithmetic_fixed_constants (a := a) ⟨hn,rows,bound,area⟩ σ
+  exact ⟨τ,fix,fun P Q => by rw [moves σ P Q,moves τ P Q,g],
+    fun z => congrArg Subtype.val (DFunLike.congr_fun u.symm z)⟩
+
+/-- Test a specified permutation on these very labels. Only dimensions
+of pair intersections and of equilateral triple intersections are used. -/
+theorem ranks (s : Shape a n m) (e : Planes K n m a ≃ Ω) (p : Equiv.Perm Ω) :
+    let d := fun x y => finrank (E K ι n) ↥((e.symm x).val ⊓ (e.symm y).val)
+    let t := fun x y z => finrank (E K ι n) ↥((e.symm x).val ⊓ (e.symm y).val ⊓ (e.symm z).val)
+    paired s.size e p ↔ (∀ x y, d (p x) (p y) = d x y) ∧
+      (∀ x y z, d x y = d x z → d x y = d y z → t (p x) (p y) (p z) = t x y z) := by
+  intro d t
+  rw [paired_iff s,(arithmetic_flag_rank_table s _).1]
+  have eq : SameRanks (fun x => (e.symm x).val) Subtype.val
+      (e.symm.trans (read K n m a)) := SameRanks.of_eq fun _ => rfl
+  exact eq.test p
+
+/-- One comparison, for all ranks and all permutations, between the
+same shapes over possibly unrelated characteristic-zero fields. -/
+theorem comparison (K L : Type) [Field K] [Field L] [CharZero K] [CharZero L]
+    (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone (a i))
+    (bound : ∀ i j, a i j ≤ m) (area : ∑ i, ∑ j, a i j = k*m) :
+    ∃ (d : Planes K n m a ≃ Planes L n m a) (f : Lifts K n m a ≃ Lifts L n m a),
+      (∀ z, d (lift K a hn z) = lift L a hn (f z)) ∧
+      (∀ S : Set (Planes K n m a), finrank (E L ι n) ↥(⨅ x ∈ S, (d x).val) =
+        finrank (E K ι n) ↥(⨅ x ∈ S, x.val)) ∧
+      ∀ p, paired hn (Equiv.refl (Planes K n m a)) p ↔
+        paired hn (Equiv.refl (Planes L n m a)) (d.permCongr p) := by
+  have s : Shape a n m := ⟨hn,rows,bound,area⟩
+  obtain ⟨e,_,h⟩ := flag_constants K L s
+  let d := (read K n m a).trans (e.trans (read L n m a).symm)
+  have left : SameRanks Subtype.val Subtype.val (read K n m a) := SameRanks.of_eq fun _ => rfl
+  have right : SameRanks Subtype.val Subtype.val (read L n m a) := SameRanks.of_eq fun _ => rfl
+  have r : SameRanks Subtype.val Subtype.val d := left.trans (h.trans right.symm)
+  refine ⟨d,(lift K a hn).trans (d.trans (lift L a hn).symm),fun z => by simp,r,fun p => ?_⟩
+  have k := ranks s (Equiv.refl (Planes K n m a)) p
+  have l := ranks s (Equiv.refl (Planes L n m a)) (d.permCongr p)
+  exact k.trans ((r.test p).symm.trans l.symm)
+
+/-- The forward statement on the displayed planes and actual lifts.
+The image checks include arbitrary tuples of independent local moves
+through Full. A single choice of automorphism suffices for both actions. -/
+theorem forward (K : Type) [Field K] [CharZero K]
+    (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone (a i))
+    (bound : ∀ i j, a i j ≤ m) (area : ∑ i, ∑ j, a i j = k*m)
+    (hd : 0 < Nat.card (Planes K n m a)) :
+    let π := (read K n m a).symm.permCongrHom.toMonoidHom.comp (geometricAction K n m a)
+    Full π ∧ Full (incidenceAction K n m a) ∧
+      ∀ p, (∃ g, π g = p) ↔ paired hn (Equiv.refl (Planes K n m a)) p := by
+  intro π
+  have s : Shape a n m := ⟨hn,rows,bound,area⟩
+  have ok := arithmetic_full s (hd.trans_eq (Nat.card_congr (read K n m a)))
+  have same : SameAction π (geometricAction K n m a) (read K n m a) :=
+    SameAction.of_equivariant (fun _ _ => (read K n m a).apply_symm_apply _)
+  exact ⟨ok.1.transfer same.symm,ok.2,fun p =>
+    (image_congr_iff same p).trans (paired_iff s (Equiv.refl (Planes K n m a)) p).symm⟩
+
+/-- One proper shape of positive degree realizes the entire image
+uniformly over all fields of characteristic zero. -/
+theorem classification {G Ω : Type} [Group G] (π : G →* Equiv.Perm Ω) :
+    Full π ↔
+      ∃ ι : Type, ∃ (_ : Fintype ι) (n m k : ℕ) (a : ι → Fin k → ℕ) (hn : n = k + m),
+        0 < k ∧ 0 < m ∧ (∀ i, ∃ j, 0 < a i j) ∧
+        (∀ i, Antitone (a i)) ∧ (∀ i j, a i j ≤ m) ∧ (∑ i, ∑ j, a i j = k*m) ∧
+        ∀ (K : Type) [Field K] [CharZero K],
+          0 < Nat.card (Planes K n m a) ∧
+          ∃ e : Planes K n m a ≃ Ω, ∀ p, (∃ g, π g = p) ↔ paired hn e p := by
+  constructor
+  · intro h
+    obtain ⟨ι,t,n,m,k,a,s,hk,hm,pos,all⟩ := (arithmetic_classification π).mp h
+    obtain ⟨hn,rows,bound,area⟩ := s
+    refine ⟨ι,t,n,m,k,a,hn,hk,hm,pos,rows,bound,area,fun K _ _ => ?_⟩
+    obtain ⟨hd,⟨d,im⟩,_⟩ := all K
+    let r := read K n m a
+    refine ⟨hd.trans_eq (Nat.card_congr r).symm,r.trans d,fun p => ?_⟩
+    have eq : (r.trans d).symm.trans r = d.symm := by ext; simp
+    rw [paired_iff (a := a) ⟨hn,rows,bound,area⟩,image_congr_iff im.symm]
+    exact iff_of_eq (congrArg (fun u => ∃ σ, geometricAction K n m a σ = Equiv.permCongr u p)
+      eq.symm)
+  rintro ⟨ι,t,n,m,k,a,hn,_,_,_,rows,bound,area,all⟩
+  obtain ⟨hd,e,he⟩ := all ℚ
+  have s : Shape a n m := ⟨hn,rows,bound,area⟩
+  have same : SameAction π (geometricAction ℚ n m a) (e.symm.trans (read ℚ n m a)) :=
+    SameAction.of_image_iff (fun p => (he p).trans (paired_iff s e p))
+  exact (arithmetic_full s (hd.trans_eq (Nat.card_congr (read ℚ n m a)))).1.transfer same.symm
+
+end
+end ExplicitArithmeticAudit
+
 /- A second check follows actual expression dependencies from the consumer and
 the public theorems. It bypasses the module axiom-summary cache. -/
 open Lean in
@@ -1484,6 +1698,17 @@ run_cmd do
     ``ExplicitTestAudit.cube_lower,
     ``ExplicitTestAudit.sharp,
     ``ExplicitTestAudit.both,
+    ``ExplicitArithmeticAudit.field,
+    ``ExplicitArithmeticAudit.read_val,
+    ``ExplicitArithmeticAudit.actual,
+    ``ExplicitArithmeticAudit.moves,
+    ``ExplicitArithmeticAudit.fixed,
+    ``ExplicitArithmeticAudit.paired_iff,
+    ``ExplicitArithmeticAudit.paired_lifts,
+    ``ExplicitArithmeticAudit.ranks,
+    ``ExplicitArithmeticAudit.comparison,
+    ``ExplicitArithmeticAudit.forward,
+    ``ExplicitArithmeticAudit.classification,
     ``ExplicitFlagAudit.realization,
     ``ExplicitFlagAudit.unrestricted, ``ExplicitFlagAudit.exact_list,
     ``ExplicitFlagAudit.classification, ``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.primitive,
@@ -1820,6 +2045,36 @@ run_cmd do
     ``ThreePlane.Exchange.Letters.Johnson.intrinsic,
     ``ThreePlane.Exchange.Letters.Johnson.normalizer_preserves,
     ``ThreePlane.Place.schubert_rank_queries,
+    ``ThreePlane.Exchange.SameAction.of_inclusions,
+    ``ThreePlane.Exchange.SameAction.of_image_iff,
+    ``ThreePlane.Exchange.SameRanks.of_fieldImage,
+    ``ThreePlane.Exchange.SameRanks.flag_action,
+    ``ThreePlane.Exchange.extend_flag_ranks,
+    ``ThreePlane.Exchange.closed_flag_comparison,
+    ``ThreePlane.Exchange.arithmetic_flag_rank_table,
+    ``ThreePlane.Exchange.flag_extension,
+    ``ThreePlane.Exchange.flag_constants_profile,
+    ``ThreePlane.Exchange.flag_constants,
+    ``ThreePlane.Exchange.incidence_flag_ranks,
+    ``ThreePlane.Exchange.arithmetic_incidence_rank_table,
+    ``ThreePlane.Exchange.incidence_constants_of_flags,
+    ``ThreePlane.Exchange.incidence_constants,
+    ``ThreePlane.Place.arithmetic_degree,
+    ``ThreePlane.Place.arithmetic_of_shape,
+    ``ThreePlane.Place.arithmetic_full,
+    ``ThreePlane.Place.arithmetic_tower,
+    ``ThreePlane.Place.arithmetic_decode_flags,
+    ``ThreePlane.Place.arithmetic_decode_incidence,
+    ``ThreePlane.Place.arithmetic_fixed_constants,
+    ``ThreePlane.Place.arithmetic_kernel,
+    ``ThreePlane.Place.arithmetic_regular,
+    ``ThreePlane.Place.arithmetic_splitting,
+    ``ThreePlane.Place.arithmetic_rank_queries,
+    ``ThreePlane.Place.arithmetic_classification,
+    ``ThreePlane.Place.arithmetic_occurs_iff,
+    ``ThreePlane.Place.arithmetic_recovery,
+    ``ThreePlane.Place.arithmetic_independent,
+    ``ThreePlane.Place.arithmetic_intersection,
     ``ThreePlane.Profile.Gr510.no_cut]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}

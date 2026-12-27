@@ -1206,3 +1206,63 @@ end BlockAudit
 #print axioms ThreePlane.Exchange.Letters.Johnson.normalizer_preserves
 #check ThreePlane.Place.schubert_rank_queries
 #print axioms ThreePlane.Place.schubert_rank_queries
+#check ThreePlane.Exchange.SameAction.of_inclusions
+#print axioms ThreePlane.Exchange.SameAction.of_inclusions
+#check ThreePlane.Exchange.SameAction.of_image_iff
+#print axioms ThreePlane.Exchange.SameAction.of_image_iff
+#check ThreePlane.Exchange.SameRanks.of_fieldImage
+#print axioms ThreePlane.Exchange.SameRanks.of_fieldImage
+#check ThreePlane.Exchange.SameRanks.flag_action
+#print axioms ThreePlane.Exchange.SameRanks.flag_action
+#check ThreePlane.Exchange.extend_flag_ranks
+#print axioms ThreePlane.Exchange.extend_flag_ranks
+#check ThreePlane.Exchange.closed_flag_comparison
+#print axioms ThreePlane.Exchange.closed_flag_comparison
+#check ThreePlane.Exchange.arithmetic_flag_rank_table
+#print axioms ThreePlane.Exchange.arithmetic_flag_rank_table
+#check ThreePlane.Exchange.flag_extension
+#print axioms ThreePlane.Exchange.flag_extension
+#check ThreePlane.Exchange.flag_constants_profile
+#print axioms ThreePlane.Exchange.flag_constants_profile
+#check ThreePlane.Exchange.flag_constants
+#print axioms ThreePlane.Exchange.flag_constants
+#check ThreePlane.Exchange.incidence_flag_ranks
+#print axioms ThreePlane.Exchange.incidence_flag_ranks
+#check ThreePlane.Exchange.arithmetic_incidence_rank_table
+#print axioms ThreePlane.Exchange.arithmetic_incidence_rank_table
+#check ThreePlane.Exchange.incidence_constants_of_flags
+#print axioms ThreePlane.Exchange.incidence_constants_of_flags
+#check ThreePlane.Exchange.incidence_constants
+#print axioms ThreePlane.Exchange.incidence_constants
+#check ThreePlane.Place.arithmetic_degree
+#print axioms ThreePlane.Place.arithmetic_degree
+#check ThreePlane.Place.arithmetic_of_shape
+#print axioms ThreePlane.Place.arithmetic_of_shape
+#check ThreePlane.Place.arithmetic_full
+#print axioms ThreePlane.Place.arithmetic_full
+#check ThreePlane.Place.arithmetic_tower
+#print axioms ThreePlane.Place.arithmetic_tower
+#check ThreePlane.Place.arithmetic_decode_flags
+#print axioms ThreePlane.Place.arithmetic_decode_flags
+#check ThreePlane.Place.arithmetic_decode_incidence
+#print axioms ThreePlane.Place.arithmetic_decode_incidence
+#check ThreePlane.Place.arithmetic_fixed_constants
+#print axioms ThreePlane.Place.arithmetic_fixed_constants
+#check ThreePlane.Place.arithmetic_kernel
+#print axioms ThreePlane.Place.arithmetic_kernel
+#check ThreePlane.Place.arithmetic_regular
+#print axioms ThreePlane.Place.arithmetic_regular
+#check ThreePlane.Place.arithmetic_splitting
+#print axioms ThreePlane.Place.arithmetic_splitting
+#check ThreePlane.Place.arithmetic_rank_queries
+#print axioms ThreePlane.Place.arithmetic_rank_queries
+#check ThreePlane.Place.arithmetic_classification
+#print axioms ThreePlane.Place.arithmetic_classification
+#check ThreePlane.Place.arithmetic_occurs_iff
+#print axioms ThreePlane.Place.arithmetic_occurs_iff
+#check ThreePlane.Place.arithmetic_recovery
+#print axioms ThreePlane.Place.arithmetic_recovery
+#check ThreePlane.Place.arithmetic_independent
+#print axioms ThreePlane.Place.arithmetic_independent
+#check ThreePlane.Place.arithmetic_intersection
+#print axioms ThreePlane.Place.arithmetic_intersection

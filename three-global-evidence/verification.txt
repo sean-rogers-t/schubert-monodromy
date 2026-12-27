@@ -1,7 +1,7 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Reusing 902 unchanged modules from the clean 906-module build after source, dependency and binary digest checks.
 Previous clean sources.json SHA256 124ad686e3d7b10998e6def82a6febe3ee8d0aba9637284f64ef78ff3d380ca1
-Compiling 204 modules. Replaying all 1106 modules.
+Compiling 215 modules. Replaying all 1117 modules.
 check ThreeGlobal.ExchangeOrientation
 check ThreeGlobal.ExchangeOrientationField
 check ThreeGlobal.ExchangeOrientationChart
@@ -205,12 +205,23 @@ check ThreeGlobal.ExchangeBitsOptimal
 check ThreeGlobal.ExchangeBitsDetect
 check ThreeGlobal.ExchangeBitsFlags
 check ThreeGlobal.ExchangeCanonicalFlags
+check ThreeGlobal.ExchangeConstantsBase
+check ThreeGlobal.ExchangeConstantsRanks
+check ThreeGlobal.ExchangeConstantsAlgebraic
+check ThreeGlobal.ExchangeConstantsFlags
+check ThreeGlobal.ExchangeConstants
+check ThreeGlobal.ExchangeGenericTower
+check ThreeGlobal.ExchangeGenericFixed
+check ThreeGlobal.ExchangeGenericRegular
+check ThreeGlobal.ExchangeGenericSplitting
+check ThreeGlobal.ExchangeGenericDisjoint
+check ThreeGlobal.ExchangeGenericArithmetic
 check ThreeGlobal
 See statements.txt
 See explicit.txt
 See blocks.txt
-Checked dependencies of 9523 theorem declarations in 1096 project modules.
-Project modules 1106, external imports 196
+Checked dependencies of 9579 theorem declarations in 1107 project modules.
+Project modules 1117, external imports 196
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -1316,6 +1327,17 @@ replayed ThreeGlobal.ExchangeBitsOptimal 6
 replayed ThreeGlobal.ExchangeBitsDetect 5
 replayed ThreeGlobal.ExchangeBitsFlags 1
 replayed ThreeGlobal.ExchangeCanonicalFlags 5
+replayed ThreeGlobal.ExchangeConstantsBase 5
+replayed ThreeGlobal.ExchangeConstantsRanks 9
+replayed ThreeGlobal.ExchangeConstantsAlgebraic 3
+replayed ThreeGlobal.ExchangeConstantsFlags 4
+replayed ThreeGlobal.ExchangeConstants 8
+replayed ThreeGlobal.ExchangeGenericTower 7
+replayed ThreeGlobal.ExchangeGenericFixed 5
+replayed ThreeGlobal.ExchangeGenericRegular 5
+replayed ThreeGlobal.ExchangeGenericSplitting 4
+replayed ThreeGlobal.ExchangeGenericDisjoint 2
+replayed ThreeGlobal.ExchangeGenericArithmetic 7
 replayed ThreeGlobal 45
-Passed 1106 modules with 12951 constant entries
-Verified 1106 modules and 1115 fingerprints.
+Passed 1117 modules with 13010 constant entries
+Verified 1117 modules and 1126 fingerprints.
