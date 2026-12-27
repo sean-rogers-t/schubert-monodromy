@@ -84,6 +84,8 @@ The two clean builds used the same 1,173 inputs for the project and its standard
 
 The separate verification paths test different failure modes. They share the Lean kernel. The bundled `lean4lean` program could not read the object header for this toolchain. We make no claim of acceptance by a second implementation of the type checker. As a negative control, both `leanchecker` and `leanchecker-paranoid` accepted an export of `Nat.add_assoc` and rejected a scratch copy with its proof body replaced by its proposition. This is a control for the replay command, independent of the mathematical examples.
 
+**Binding the independent statement to the proof file.** We exported `OrdinarySchubert.Forward`, `OrdinarySchubert.Classification` and `OrdinarySchubert.every_choice` separately from the Mathlib-only module. The [comparison](../checks/CompareClassificationExports.lean) parses both exports with Lean and checks equality of the stored declarations in the `OrdinarySchubert` namespace of the smaller export. All 16 agreed. It then checks that the two proof entries are theorems whose types are exactly the two standalone propositions. See the [signature record](../three-global-evidence/classification-signature.txt). Each export also passed its own replay. The compressed post-push proof file was decompressed and replayed in a directory containing only that export, with no project or Mathlib search path.
+
 ## Reproduction
 
 For a quick consistency check run `python -B checks/verify_classification_record.py` from the checkout root. It matches the source fingerprints, build and replay coverage, theorem counts, selected roots and recorded rank dependencies. It reads the saved results without running Lean. The two builds below check proofs.
@@ -99,6 +101,8 @@ lake env python -B checks/verify_classification_export.py --jobs 2
 The standard check and the selected-proof check each rebuild the project library using the external package cache. The second check requires a matching source manifest from the first. Parallel build logs can list independent modules in different orders. Compare per-module replay counts, source digests, theorem statements and axioms. The export digest identifies the particular encoded proof file checked in that run.
 
 For the supplementary body check, run `lean -j1 -DwarningAsError=true checks/ClassificationBodies.lean` in an environment where the compiled `ThreeGlobal` library and its dependencies are on `LEAN_PATH`. The check reads the full imported module data. Our run used the saved objects from the clean project build, with their digests checked before loading. Both ordinary verification scripts remove their temporary build directories when they exit.
+
+For the optional signature comparison, use the pinned `leanexport` with the compiled checks on `LEAN_PATH`. The statement export uses module `checks.ClassificationStatement` with the three names above after `--`. The proof export uses `checks.ClassificationConsumer` with all the names in `export.roots` from [classification.json](../three-global-evidence/classification.json). Save the streams as `statement.ndjson` and `proof.ndjson`. Run `lean -j1 -DwarningAsError=true --run checks/CompareClassificationExports.lean statement.ndjson proof.ndjson`. This comparison checks the connection between the two files. Kernel acceptance is a separate check.
 
 ## Resolution and limits
 

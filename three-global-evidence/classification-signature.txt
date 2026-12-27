@@ -1,0 +1,22 @@
+Lean 4.37.1. Standalone specification versus the post-push proof export for a6a01fb.
+The proof roots and library manifest are identified in classification.json.
+The statement roots are OrdinarySchubert.Forward, OrdinarySchubert.Classification and OrdinarySchubert.every_choice.
+Statement export SHA256 a6f2950f10e5b59469e6303bf36e35be2dc6402d3f337c4c235f926f2560dc1f
+Proof export SHA256 6ad7ad642c108683fd95c54366bd62da2cc9e5eba2b7380c14f692c21b5d56ee
+checks/ClassificationStatement.lean SHA256 ab4f192f4502f0186bdbc75a8fac5db9ad19051b2ec0fb29ad1f268946f15049
+checks/CompareClassificationExports.lean SHA256 1c24101f67bbfecac620244449fdcaa3a4211ece2cc09fdb57c25e9c1898b445
+
+Statement replay
+Lean default kernel accepts the solution
+
+Proof replay in isolation
+Proof-only temporary directory. No LEAN_PATH or cached packages supplied. SHA256 6ad7ad642c108683fd95c54366bd62da2cc9e5eba2b7380c14f692c21b5d56ee
+Lean default kernel accepts the solution
+Replayed compressed post-push export in isolation.
+
+Parsed declaration comparison
+Statement and dependencies 17215
+Full proof and dependencies 77831
+All 16 declarations of the independently exported specification namespace agree.
+OrdinarySchubert.forward proves exactly OrdinarySchubert.Forward
+OrdinarySchubert.classification proves exactly OrdinarySchubert.Classification
