@@ -59,6 +59,15 @@ $\min(k,n-k)\le 5$, through 8 with at most three flags, or whenever
 there are at most three orbits on ordered pairs. Independence gives the
 **full wreath product**. This allows groups smaller than $S_d$.
 
+**Does every such tower occur?** Yes for the full wreath towers.
+The [realization theorem](docs/RealizationLean.md) constructs a single
+list of nonempty partitions that works in every algebraically closed
+field of characteristic zero. The [independent statement](checks/ThreeGlobalRaw.lean)
+begins with an arbitrary set of permutations satisfying the tower rule
+and ends with an equivalence on actual solution planes. The
+[remaining forward implication](docs/MixedRanks.md) in general rank
+is conditional on the construction and specialization of rank invariants.
+
 **Further results in written proofs.** The [classification argument](docs/Full.md)
 gives iterated full wreath products of symmetric groups acting on subsets.
 The [algorithm](docs/Algorithm.md) reads the group from the partitions or
@@ -322,6 +331,11 @@ lake env lean checks/AllDependencies.lean
 lake env lean --run checks/ReplayProject.lean Gap
 lake env python -B checks/verify_three_global.py
 ```
+
+The flag-cell checker also accepts `--jobs 2` where enough memory is
+available for two simultaneous single-threaded Lean processes. It waits
+for all local imports of each module before compiling it. The consumers,
+dependency checks and replay still run in order after compilation.
 
 The [clean flag-cell build](three-global-evidence/verification.txt) lists
 the modules, declaration audit and kernel replay for the

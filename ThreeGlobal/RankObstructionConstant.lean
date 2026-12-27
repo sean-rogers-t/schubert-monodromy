@@ -73,7 +73,7 @@ end Piece
 theorem Position.nonconstant {p q : Support M} (d : Position p q A B I)
     (g : Piece M A B I P) (hp : p.ExcludesConstants K) : NonconstantImages K P := by
   intro c Q e live h
-  have u := g.image_cut e p.semi d.first.upper.1 d.largest.left.1
+  have u := g.image_cut e p.semi d.first.1 d.largest.left.1
   have v := g.image_cut e q.semi d.inSecond.1 d.largest.right.1
   have eq := d.essential u v MapMod.le_push (g.image_le e)
     (hp d.largest.left.1 (g.inc.precomp e.inc) (g.kernel_bottom e) u h)

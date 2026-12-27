@@ -1,6 +1,6 @@
 # Full wreath products from independent flags
 
-**Status.** Ordinary proofs, with a short argument for the inverse problem that is independent of the recursive classification, the rank-table theorem, and even the all-rank double-transitivity theorem. The [four-rectangle family](../ThreeGlobal/ExchangeExample.lean) has a Lean proof. The field independence criteria and the realization step given the required extension data also have Lean proofs. This does not yet construct those data from arbitrary flags. See [the verification guide](RecursionLean.md) for the scope of the formalization.
+**Status.** The inverse theorem in §1 has a [Lean proof](RealizationLean.md) using quadratic characters. Its partitions are uniform over all algebraically closed fields of characteristic zero. The branch-field proof below, the lemma for arbitrary finite Galois groups and the general composition results in §§2–3 remain written arguments. The inverse problem does not require the full forward classification.
 
 ## 1. The inverse problem on ordinary Grassmannians
 

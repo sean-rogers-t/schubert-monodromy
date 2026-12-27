@@ -73,8 +73,8 @@ theorem Position.solve (d : Position p q A B I) (hi : AlgebraicIndependent K (va
     unfold U
     rw [← mulVec_mulVec,g.kill _ _ (Submodule.mem_sup_left hx),mulVec_zero]
     exact Submodule.zero_mem _))
-  have sa := d.first.upper.1.keep
-  have sb := d.second.upper.1.keep
+  have sa := d.first.1.keep
+  have sb := d.second.1.keep
   have ss := d.sum_rigid (move _ (keeps_sup sa sb) xs (by
     intro e x _
     unfold U

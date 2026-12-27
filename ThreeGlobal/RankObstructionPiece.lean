@@ -81,8 +81,8 @@ theorem piece_exists :
   choose b i f land back kill rest using
     fun v => split_vertex (A v) ((I ⊔ B) v) (I v) (h.intersection v)
   let P : Family b L := fun e => f (armTarget e) * M e * i (armSource e)
-  have g := h.first.upper.1.keep
-  have r := h.second.upper.1.keep
+  have g := h.first.1.keep
+  have r := h.second.1.keep
   have hi := h.largest.left.1.keep
   have k (v z) (hz : z ∈ I v) : f v *ᵥ z = 0 :=
     kill _ _ (Submodule.mem_sup_left hz)

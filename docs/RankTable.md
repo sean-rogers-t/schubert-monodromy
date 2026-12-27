@@ -1,6 +1,6 @@
 # Recovering Schubert monodromy from intersections of at most three solutions
 
-**Status.** Written proof for review, using the [primitive reduction](Primitive.md) and the [recursive proof](Recursive.md). The converse in the theorem below has no Lean proof here. The geometry in those two notes, especially the description of inertia, is essential.
+**Status.** Written proof for review, using the [primitive reduction](Primitive.md) and the [recursive proof](Recursive.md). The converse in the theorem below has no Lean proof here. The [mixed-rank comparison](MixedRanks.md) needed in §3 has a Lean proof for the balanced problems on the complete flag star. The recovery argument requires further steps.
 
 ## 1. What the rank table knows
 

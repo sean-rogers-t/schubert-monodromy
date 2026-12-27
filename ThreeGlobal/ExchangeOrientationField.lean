@@ -1,0 +1,149 @@
+module
+
+public import ThreeGlobal.ExchangeOrientation
+import Mathlib.RingTheory.UniqueFactorizationDomain.Finite
+import Mathlib.RingTheory.Polynomial.UniqueFactorization
+import Mathlib.Algebra.MvPolynomial.Nilpotent
+
+@[expose] public section
+noncomputable section
+namespace ThreePlane.Exchange
+
+open Branch MvPolynomial
+
+variable {K L I J T : Type} [Field K] [Field L] [Algebra K L] {x : I → L}
+
+namespace CutField
+
+private theorem finite_divisors {p : MvPolynomial T L} (hp : p ≠ 0) (d : T →₀ ℕ) :
+    Set.Finite {q : MvPolynomial T L | q ∣ p ∧ q.coeff d = 1} := by
+  classical
+  let := Fintype.ofFinite (Associates (MvPolynomial T L))ˣ
+  let := UniqueFactorizationMonoid.fintypeSubtypeDvd (Associates.mk p) (Associates.mk_ne_zero.mpr hp)
+  apply Set.finite_coe_iff.mp
+  apply Finite.of_injective (fun q => (⟨Associates.mk q.val,Associates.mk_dvd_mk.mpr q.property.1⟩ :
+    {z // z ∣ Associates.mk p}))
+  intro q r eq
+  obtain ⟨u,hu⟩ := Associates.mk_eq_mk_iff_associated.mp
+    (show Associates.mk q.val = Associates.mk r.val from congrArg Subtype.val eq)
+  obtain ⟨a,_,e⟩ := isUnit_iff_eq_C_of_isReduced.mp u.isUnit
+  rw [e,mul_comm] at hu
+  have co := congrArg (fun w : MvPolynomial T L => w.coeff d) hu
+  rw [coeff_C_mul,q.property.2,r.property.2,mul_one] at co
+  apply Subtype.ext
+  simpa [co] using hu
+
+private theorem fixed_coeff {v : coordField K x} (σ : L ≃ₐ[K] L)
+    (h : ∀ i, σ (x i) = x i) : σ v.val = v.val := by
+  let F := coordField K x
+  have eq : σ.toAlgHom.comp F.val = F.val := by
+    apply IntermediateField.adjoin_algHom_ext K
+    rintro _ ⟨i,rfl⟩
+    exact h i
+  exact DFunLike.congr_fun eq v
+
+private theorem fixed_map (p : MvPolynomial T (coordField K x)) (σ : L ≃ₐ[K] L)
+    (h : ∀ i, σ (x i) = x i) :
+    map σ.toRingEquiv.toRingHom (map (coordField K x).val.toRingHom p) =
+      map (coordField K x).val.toRingHom p := by
+  ext i
+  rw [coeff_map,coeff_map]
+  exact fixed_coeff (v := p.coeff i) σ h
+
+private theorem algebraic_factor [IsAlgClosed L] {p : MvPolynomial T (coordField K x)}
+    (hp : p ≠ 0) {q : MvPolynomial T L}
+    (hq : q ∣ map (coordField K x).val.toRingHom p)
+    {d : T →₀ ℕ} (hd : q.coeff d = 1) (j : T →₀ ℕ) :
+    IsAlgebraic (coordField K x) (q.coeff j) := by
+  have np := (map_ne_zero_iff _ (map_injective (coordField K x).val.toRingHom
+    (coordField K x).val.injective)).mpr hp
+  apply ThreePlane.Moving.algebraic_of_finite_orbit' x
+  apply ((finite_divisors np d).image (fun v => v.coeff j)).subset
+  rintro _ ⟨σ,hσ,rfl⟩
+  refine ⟨map σ.toRingEquiv.toRingHom q,⟨?_,?_⟩,coeff_map _ q j⟩
+  · simpa only [fixed_map p σ hσ] using map_dvd (map σ.toRingEquiv.toRingHom) hq
+  rw [coeff_map,hd,map_one]
+
+private theorem unit_of_map {F E : Type} [Field F] [Field E] (i : F →+* E)
+    {p : MvPolynomial T F} (h : IsUnit (map i p)) : IsUnit p := by
+  obtain ⟨c,hc,he⟩ := isUnit_iff_eq_C_of_isReduced.mp h
+  have co : i (p.coeff 0) = c := by classical rw [← coeff_map,he,coeff_C,ite_eq_left rfl]
+  rw [← co,← map_C] at he
+  rw [map_injective i i.injective he]
+  exact (isUnit_iff_ne_zero.mpr (fun e => hc.ne_zero (by rw [← co,e,map_zero]))).map C
+
+variable {F : IntermediateField K L}
+
+private theorem normalized [CharZero K] [IsAlgClosed L]
+    (le : coordField K x ≤ F)
+    (desc : ∀ z ∈ F, IsAlgebraic (coordField K x) z → z ∈ coordField K x)
+    {p : MvPolynomial T (coordField K x)} (hp : Irreducible p) {u v : MvPolynomial T F}
+    (eq : map (IntermediateField.inclusion le).toRingHom p = u*v)
+    {d : T →₀ ℕ} (hd : u.coeff d = 1) : IsUnit u ∨ IsUnit v := by
+  let j := F.val.toRingHom
+  have e : map (coordField K x).val.toRingHom p = map j u * map j v := by
+    rw [← map_mul,← eq,map_map]
+    rfl
+  have hu : map j u ∈ Set.range (map (coordField K x).val.toRingHom) := by
+    apply mem_range_map_iff_coeffs_subset.mpr
+    intro z hz
+    obtain ⟨a,_,rfl⟩ := mem_coeffs_iff.mp hz
+    have ha := algebraic_factor hp.ne_zero (show map j u ∣ _ from ⟨_,e⟩)
+      (show (map j u).coeff d = 1 by rw [coeff_map,hd,map_one]) a
+    rw [coeff_map] at ha ⊢
+    exact ⟨⟨_,desc _ (u.coeff a).property ha⟩,rfl⟩
+  obtain ⟨w,hw⟩ := hu
+  have hv : map j v ∈ Set.range (map (coordField K x).val.toRingHom) := by
+    apply mem_range_map_iff_coeffs_subset.mpr
+    intro z hz
+    obtain ⟨a,_,rfl⟩ := mem_coeffs_iff.mp hz
+    suffices h : (map j v).coeff a ∈ coordField K x from ⟨⟨_,h⟩,rfl⟩
+    apply Residual.mem_coord_of_fixed
+    intro σ hσ
+    have ne : map j u ≠ 0 := by
+      intro h
+      have m := congrArg (fun q : MvPolynomial T L => q.coeff d) h
+      simp [coeff_map,hd] at m
+    have k := fixed_map p σ hσ
+    rw [e,map_mul,← hw,fixed_map w σ hσ] at k
+    have h := mul_left_cancel₀ (hw.symm ▸ ne) k
+    exact (coeff_map _ _ _).symm.trans (congrArg (fun q : MvPolynomial T L => q.coeff a) h)
+  obtain ⟨z,hz⟩ := hv
+  have ep : p = w*z := by
+    apply map_injective (coordField K x).val.toRingHom (coordField K x).val.injective
+    rw [map_mul,hw,hz,e]
+  rcases hp.isUnit_or_isUnit ep with h|h
+  · left
+    apply unit_of_map j
+    rw [← hw]
+    exact h.map _
+  right
+  apply unit_of_map j
+  rw [← hz]
+  exact h.map _
+
+/-- An irreducible polynomial stays irreducible after a field extension
+inside the overfield which introduces no new algebraic scalars. -/
+theorem irreducible [CharZero K] [IsAlgClosed L]
+    (le : coordField K x ≤ F)
+    (desc : ∀ z ∈ F, IsAlgebraic (coordField K x) z → z ∈ coordField K x)
+    {p : MvPolynomial T (coordField K x)} (hp : Irreducible p) :
+    Irreducible (map (IntermediateField.inclusion le).toRingHom p) := by
+  refine ⟨fun h => hp.not_isUnit (unit_of_map _ h),?_⟩
+  intro u v eq
+  have nu : u ≠ 0 := by
+    intro e
+    apply hp.ne_zero
+    apply map_injective (IntermediateField.inclusion le).toRingHom
+      (IntermediateField.inclusion le).injective
+    rw [eq,e,zero_mul,map_zero]
+  obtain ⟨d,hd⟩ := exists_coeff_ne_zero nu
+  have h := normalized le desc hp (u := C (u.coeff d)⁻¹ * u) (v := C (u.coeff d) * v)
+    (by rw [eq,mul_mul_mul_comm,← map_mul,inv_mul_cancel₀ hd,map_one,one_mul])
+    (d := d) (by rw [coeff_C_mul,inv_mul_cancel₀ hd])
+  exact h.imp isUnit_of_mul_isUnit_right isUnit_of_mul_isUnit_right
+
+end CutField
+
+
+end ThreePlane.Exchange

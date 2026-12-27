@@ -64,6 +64,6 @@ theorem disjoint_impossible [CharZero K] [IsAlgClosed L]
     (big : Cardinal.aleph0 ≤ Algebra.trdeg K L) (hi : AlgebraicIndependent K (values M))
     (hp : p.Moving K) (hq : q.Moving K)
     (u : p.Least A) (v : q.Least B) (l : p.Lower B) (r : q.Lower A) : False :=
-  incompatible big hi hp.excludes hq.excludes u v l r
+  incompatible big hi hp.excludes hq.excludes u.upper v.upper l r
 
 end ThreePlane.Exchange.Obstruction

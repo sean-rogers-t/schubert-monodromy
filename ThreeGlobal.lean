@@ -29,6 +29,11 @@ public import ThreeGlobal.BranchLabelRationalLinear
 public import ThreeGlobal.BranchExposed
 public import ThreeGlobal.RankObstructionNewMutual
 public import ThreeGlobal.RealizeIndependent
+public import ThreeGlobal.ExchangeRankInduction
+public import ThreeGlobal.UniformRealization
+public import ThreeGlobal.BranchIncidence
+public import ThreeGlobal.ExchangeOrientationChart
+public import ThreeGlobal.BranchGradient
 
 /-!
 # Recursive classification of Schubert monodromy
@@ -40,7 +45,9 @@ loss criterion and suffices to deduce symmetry from double transitivity.
 The canonical reduction and the exchange argument classify the primitive
 permutation actions by two numerical parameters. Vertical ramification
 proves the recursive description in all ranks and reduces independence
-to the chain test on the invariant partitions.
+to the chain test on the invariant partitions. Every independent tower
+is realized by one shape over all algebraically closed fields of
+characteristic zero. Universal independence remains conditional.
 -/
 
 @[expose] public section
@@ -527,6 +534,23 @@ theorem schubert_full_small (hd : 0 < genericDegree K n m a)
     omega
   have := rank_bound_three s h
   omega
+
+/-- Geometric rank descent is sufficient for full independence.
+This theorem is conditional. The recursive theorem above is unconditional. -/
+theorem schubert_full_of_rank (hd : 0 < genericDegree K n m a)
+    (seed : ∀ (L : Type) [Field L] [Algebra K L] [IsAlgClosed L]
+      (ar : ι → ThreePlane.Pair.Arrows n L), Nonempty (PacketBridge K s ar) →
+        RankConstruction K ar) :
+    Full (geometricAction K n m a) ∧ Full (incidenceAction K n m a) := by
+  obtain ⟨L,_,_,_,ar,hi,⟨u⟩⟩ := packet_bridge K s
+  have q : Problem K ar (ranks (heights s) k) := ⟨hi,euler_shape s⟩
+  have card : genericDegree K n m a = Nat.card (Fiber ar (ranks (heights s) k)) :=
+    Nat.card_congr u.equiv
+  have g := (q.full_of_rank (seed L ar ⟨u⟩) (card ▸ hd)).transfer u.same.symm
+  have p : SameAction (incidenceAction K n m a) (geometricAction K n m a)
+      (fieldLifts (generic_rows K n m a) s.size) :=
+    SameAction.of_equivariant (incidence_equivariant K a s.size)
+  exact ⟨g,g.transfer p.symm⟩
 
 end RecursiveClassification
 

@@ -729,3 +729,58 @@ end BlockAudit
 #print axioms ThreePlane.Exchange.Residual.LinearMotions.rational
 #print axioms ThreePlane.Exchange.Obstruction.RankTest.mutual_impossible
 #print axioms ThreePlane.Exchange.Realize.four_independent
+
+#check ThreePlane.Place.schubert_full_of_rank
+#check ThreePlane.Exchange.Problem.mixed_flat
+#check ThreePlane.Exchange.Problem.generatorData
+#check ThreePlane.Exchange.Problem.complete_generators
+#check ThreePlane.Exchange.PacketChart.orientation
+#check ThreePlane.Exchange.PacketChart.pair_regular
+#check ThreePlane.Exchange.CutRegular.descend
+#check ThreePlane.Exchange.Branch.Duo.tangent_rank
+#check ThreePlane.Exchange.Branch.Duo.rank_divisor
+#check ThreePlane.Exchange.Branch.Duo.rank_incidence
+#check ThreePlane.Exchange.Branch.RankDivisor.ideal_eq
+#check ThreePlane.Exchange.Obstruction.Position.choose
+#check ThreePlane.Exchange.Obstruction.incompatible
+#check ThreePlane.Exchange.Obstruction.ImageTest.mutual_impossible
+#check ThreePlane.Exchange.Obstruction.SideTest.mutual_impossible
+#check ThreePlane.Exchange.RankIncidence.toData
+#check ThreePlane.Exchange.Problem.present
+#check ThreePlane.Exchange.CliqueMap.full_of_rank
+#check ThreePlane.Exchange.Problem.full_of_rank
+#check ThreePlane.Exchange.Realize.four_extension
+#check ThreePlane.Exchange.Realize.realize
+#check ThreePlane.Exchange.Realize.realize_both
+#check ThreePlane.Exchange.CutRegular.chart_irreducible
+#check ThreePlane.Exchange.CutField.irreducible
+#check ThreePlane.Exchange.Branch.Duo.rank_gradient
+#check ThreePlane.Exchange.PacketChart.gradient_vanish
+#check ThreePlane.Exchange.PacketChart.gradient_test
+#print axioms ThreePlane.Place.schubert_full_of_rank
+#print axioms ThreePlane.Exchange.Problem.mixed_flat
+#print axioms ThreePlane.Exchange.Problem.generatorData
+#print axioms ThreePlane.Exchange.Problem.complete_generators
+#print axioms ThreePlane.Exchange.PacketChart.orientation
+#print axioms ThreePlane.Exchange.PacketChart.pair_regular
+#print axioms ThreePlane.Exchange.CutRegular.descend
+#print axioms ThreePlane.Exchange.Branch.Duo.tangent_rank
+#print axioms ThreePlane.Exchange.Branch.Duo.rank_divisor
+#print axioms ThreePlane.Exchange.Branch.Duo.rank_incidence
+#print axioms ThreePlane.Exchange.Branch.RankDivisor.ideal_eq
+#print axioms ThreePlane.Exchange.Obstruction.Position.choose
+#print axioms ThreePlane.Exchange.Obstruction.incompatible
+#print axioms ThreePlane.Exchange.Obstruction.ImageTest.mutual_impossible
+#print axioms ThreePlane.Exchange.Obstruction.SideTest.mutual_impossible
+#print axioms ThreePlane.Exchange.RankIncidence.toData
+#print axioms ThreePlane.Exchange.Problem.present
+#print axioms ThreePlane.Exchange.CliqueMap.full_of_rank
+#print axioms ThreePlane.Exchange.Problem.full_of_rank
+#print axioms ThreePlane.Exchange.Realize.four_extension
+#print axioms ThreePlane.Exchange.Realize.realize
+#print axioms ThreePlane.Exchange.Realize.realize_both
+#print axioms ThreePlane.Exchange.CutRegular.chart_irreducible
+#print axioms ThreePlane.Exchange.CutField.irreducible
+#print axioms ThreePlane.Exchange.Branch.Duo.rank_gradient
+#print axioms ThreePlane.Exchange.PacketChart.gradient_vanish
+#print axioms ThreePlane.Exchange.PacketChart.gradient_test

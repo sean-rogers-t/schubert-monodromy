@@ -491,6 +491,82 @@ theorem classification (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintyp
   exact ⟨unpack (Place.schubert_recursive s hd).1,
     fun h => unpack (Place.schubert_full_small s hd (.inr h)).1⟩
 
+
+open Exchange.Realize
+
+/-- Reverse the independent predicate definition without assuming the
+given predicate is closed under products or inverse. -/
+theorem pack {Ω : Type} {A : Equiv.Perm Ω → Prop} (t : Tower false A) :
+    ∃ P : Subgroup (Equiv.Perm Ω), Full P.subtype ∧ ∀ p, p ∈ P ↔ A p := by
+  induction t with
+  | point one all => exact ⟨⊤,.point one,fun p => iff_of_true (Subgroup.mem_top _) (all p)⟩
+  | @step Ω I Λ _ _ j A Q e B lo hi _ single _ image ih =>
+    obtain ⟨G,prev,old⟩ := ih
+    let W := wreathGroup G.subtype (subsetAction Λ j)
+    let P := W.comap e.permCongrHom.toMonoidHom
+    have actual : Wrap P.subtype G.subtype (subsetAction Λ j) e := by
+      refine ⟨fun g => g.property,?_⟩
+      intro a σ
+      obtain ⟨w,hw⟩ := (wreath_wrap G.subtype (subsetAction Λ j)).backward a σ
+      have eq := e.permCongrHom.apply_symm_apply w.val
+      have p : e.permCongrHom.symm w.val ∈ P := by
+        change e.permCongrHom (e.permCongrHom.symm w.val) ∈ W
+        rw [eq]; exact w.property
+      refine ⟨⟨_,p⟩,fun i x => ?_⟩
+      exact (Equiv.congr_fun eq (i,x)).trans (hw i x)
+    refine ⟨P,prev.layer lo hi (wrap_iff.mp actual),fun p => ?_⟩
+    rw [image]
+    constructor
+    · intro hp
+      obtain ⟨δ,σ,h⟩ := actual.forward ⟨p,hp⟩
+      refine ⟨δ.val,(old _).mp δ.property,σ,fun i k a => congrArg σ (single rfl i k a),?_⟩
+      intro x
+      obtain ⟨⟨i,y⟩,rfl⟩ := e.symm.surjective x
+      have a : e (p (e.symm (i,y))) = (δ.val i,subsetAction Λ j (σ i) y) := h i y
+      rw [a,e.apply_symm_apply]
+      exact ⟨rfl,fun u => by simp only [subsetAction_apply,mem_subsetPerm,Equiv.symm_apply_apply]⟩
+    rintro ⟨δ,hδ,σ,_,h⟩
+    refine ⟨⟨δ,(old _).mpr hδ⟩,σ,fun i y => ?_⟩
+    specialize h (e.symm (i,y))
+    rw [e.apply_symm_apply] at h
+    change e (p (e.symm (i,y))) = (δ i,subsetAction Λ j (σ i) y)
+    refine Prod.ext h.1 (Subtype.ext (Finset.ext fun u => ?_))
+    have w := h.2 ((σ i).symm u)
+    simp only [Equiv.apply_symm_apply] at w
+    erw [subsetAction_apply,mem_subsetPerm]
+    exact w.symm
+
+/-- Every independent tower occurs for the given predicate on its
+original set, with the same partitions over every allowed field. -/
+theorem realization {Ω : Type} {A : Equiv.Perm Ω → Prop} (t : Tower false A) :
+    ∃ ι : Type, ∃ (_ : Fintype ι) (n m k : ℕ) (a : ι → Fin k → ℕ),
+      n = k + m ∧ 0 < k ∧ 0 < m ∧ (∀ i, ∃ r, 0 < a i r) ∧
+      (∀ i, Antitone (a i)) ∧ (∀ i j, a i j ≤ m) ∧ (∑ i, ∑ j, a i j = k * m) ∧
+      ∀ (K : Type) [Field K] [CharZero K] [IsAlgClosed K],
+        ∃ e : PL m a (columns K ι n) ≃ Ω,
+          ∀ p, A p ↔ ∃ σ : Gal K ι n, ∀ X, actsP σ X (e.symm (p (e X))) := by
+  obtain ⟨G,full,eq⟩ := pack t
+  obtain ⟨ι,fi,n,m,k,a,⟨size,rows,bound,area⟩,hk,hm,pos,all⟩ := realize_both full
+  refine ⟨ι,fi,n,m,k,a,size,hk,hm,pos,rows,bound,area,fun K _ _ _ => ?_⟩
+  rw [columns_eq]
+  obtain ⟨e,h⟩ := (all K).1
+  refine ⟨e,fun p => ?_⟩
+  rw [← eq p]
+  constructor
+  · intro hp
+    obtain ⟨σ,l⟩ := h.backward ⟨p,hp⟩
+    exact ⟨σ,fun X => (vector_move K n m a σ X _).mpr (e.eq_symm_apply.mpr (l X))⟩
+  rintro ⟨σ,hσ⟩
+  obtain ⟨g,hg⟩ := h.forward σ
+  have diff : p = g.val := by
+    ext x
+    obtain ⟨X,rfl⟩ := e.surjective x
+    exact (e.eq_symm_apply.mp ((vector_move K n m a σ X _).mp (hσ X))).symm.trans (hg X)
+  exact diff.symm ▸ g.property
+
+#check realization
+#print axioms realization
+
 #check classification
 #print axioms classification
 
@@ -514,7 +590,8 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let ker := env.checked.get
-  let mut todo : Array Name := #[``ExplicitFlagAudit.classification, ``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.primitive,
+  let mut todo : Array Name := #[``ExplicitFlagAudit.realization,
+    ``ExplicitFlagAudit.classification, ``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.primitive,
     ``ThreePlane.Place.schubert_primitive, ``ThreePlane.Place.schubert_primitive_iff,
     ``ThreePlane.Place.primitive_parameters, ``ThreePlane.Exchange.Problem.reduce,
     ``ThreePlane.Exchange.Reduction.dichotomy, ``ThreePlane.Exchange.Problem.pair_center,
@@ -610,6 +687,33 @@ run_cmd do
     ``ThreePlane.Exchange.Residual.LinearMotions.rational,
     ``ThreePlane.Exchange.Obstruction.RankTest.mutual_impossible,
     ``ThreePlane.Exchange.Realize.four_independent,
+    ``ThreePlane.Place.schubert_full_of_rank,
+    ``ThreePlane.Exchange.Problem.mixed_flat,
+    ``ThreePlane.Exchange.Problem.generatorData,
+    ``ThreePlane.Exchange.Problem.complete_generators,
+    ``ThreePlane.Exchange.PacketChart.orientation,
+    ``ThreePlane.Exchange.PacketChart.pair_regular,
+    ``ThreePlane.Exchange.CutRegular.descend,
+    ``ThreePlane.Exchange.Branch.Duo.tangent_rank,
+    ``ThreePlane.Exchange.Branch.Duo.rank_divisor,
+    ``ThreePlane.Exchange.Branch.Duo.rank_incidence,
+    ``ThreePlane.Exchange.Branch.RankDivisor.ideal_eq,
+    ``ThreePlane.Exchange.Obstruction.Position.choose,
+    ``ThreePlane.Exchange.Obstruction.incompatible,
+    ``ThreePlane.Exchange.Obstruction.ImageTest.mutual_impossible,
+    ``ThreePlane.Exchange.Obstruction.SideTest.mutual_impossible,
+    ``ThreePlane.Exchange.RankIncidence.toData,
+    ``ThreePlane.Exchange.Problem.present,
+    ``ThreePlane.Exchange.CliqueMap.full_of_rank,
+    ``ThreePlane.Exchange.Problem.full_of_rank,
+    ``ThreePlane.Exchange.Realize.four_extension,
+    ``ThreePlane.Exchange.Realize.realize,
+    ``ThreePlane.Exchange.Realize.realize_both,
+    ``ThreePlane.Exchange.CutRegular.chart_irreducible,
+    ``ThreePlane.Exchange.CutField.irreducible,
+    ``ThreePlane.Exchange.Branch.Duo.rank_gradient,
+    ``ThreePlane.Exchange.PacketChart.gradient_vanish,
+    ``ThreePlane.Exchange.PacketChart.gradient_test,
     ``ThreePlane.Profile.Gr510.no_cut]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}

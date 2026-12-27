@@ -6,6 +6,10 @@ project. Dependencies must already have been built (or cached).
 """
 from __future__ import annotations
 
+import argparse
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+from functools import lru_cache
+from threading import Lock
 import hashlib
 import json
 import os
@@ -76,12 +80,48 @@ def order(src, roots):
     return ordered
 
 
+def parallel_build(src, names, done, build, jobs):
+    """Build only ready modules. 'order' has already checked the entire DAG."""
+    deps = {k: {d for d in IMPORT.findall(f.read_text(encoding="utf-8")) if d in src}
+            for k, f in src.items()}
+    children = {k: [] for k in names}
+    for k in names:
+        for d in deps[k]:
+            children[d].append(k)
+
+    @lru_cache(None)
+    def depth(k):
+        return 1 + max((depth(t) for t in children[k]), default=0)
+
+    finished = set(done)
+    pending = set(names) - finished
+    running = {}
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        while pending or running:
+            ready = sorted((k for k in pending if deps[k] <= finished),
+                           key=lambda k: (-depth(k), k))
+            for k in ready[:jobs - len(running)]:
+                pending.remove(k)
+                running[pool.submit(build, k)] = k
+            if not running:
+                raise RuntimeError("No module ready for compilation")
+            completed, _ = wait(running, return_when=FIRST_COMPLETED)
+            for f in completed:
+                f.result()
+                finished.add(running.pop(f))
+    if finished != set(names):
+        raise RuntimeError("Incomplete build")
+
+
 def main():
     os.chdir(ROOT)
     sys.stdout.reconfigure(encoding="utf-8")
-    reuse = len(sys.argv) == 3 and sys.argv[1] == "--compiled-bridge"
-    if len(sys.argv) > 1 and not reuse:
-        raise SystemExit("Expected no options or --compiled-bridge DIRECTORY")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compiled-bridge", type=Path)
+    parser.add_argument("--jobs", type=int, default=1, help="parallel single-threaded Lean processes")
+    opts = parser.parse_args()
+    if opts.jobs < 1:
+        parser.error("--jobs must be positive")
     src = sources()
     before = fingerprints(src)
     names = order(src, ("ThreeGlobal",))
@@ -92,9 +132,12 @@ def main():
     if not lean or "LEAN_PATH" not in env:
         raise SystemExit("Use lake env python -B checks/verify_three_global.py")
 
+    lock = Lock()
+
     def record(s):
-        print(s, flush=True)
-        print(s, file=log, flush=True)
+        with lock:
+            print(s, flush=True)
+            print(s, file=log, flush=True)
 
     def run(*args, capture=None):
         result = subprocess.run([lean, *args], env=env, stdout=subprocess.PIPE,
@@ -122,8 +165,8 @@ def main():
         if "version " + expected + "," not in version:
             raise SystemExit("Unexpected Lean version")
         done = set()
-        if reuse:
-            compiled = Path(sys.argv[2])
+        if opts.compiled_bridge is not None:
+            compiled = opts.compiled_bridge
             old = json.loads((ROOT / "three-bridge-evidence" / "sources.json").read_text())
             for filename,digest in old.items():
                 if hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() != digest:
@@ -145,9 +188,13 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             record("check " + name)
             run("-j1", "-DwarningAsError=true", "-o", str(dest), key(src[name]))
-        for name in names:
-            if name not in done:
-                build(name)
+        if opts.jobs == 1:
+            for name in names:
+                if name not in done:
+                    build(name)
+        else:
+            record(f"Up to {opts.jobs} parallel Lean processes")
+            parallel_build(src, names, done, build, opts.jobs)
         run("-j1", "-DwarningAsError=true", "checks/ThreeGlobalGuide.lean", capture="statements.txt")
         run("-j1", "-DwarningAsError=true", "checks/ThreeGlobalRaw.lean", capture="explicit.txt")
         run("-j1", "-DwarningAsError=true", "checks/BlocksRaw.lean", capture="blocks.txt")

@@ -6,7 +6,7 @@ public import ThreeGlobal.RankObstructionVelocityPair
 /-!
 # Incompatibility of mutually disjoint supports on a general star
 
-For each system of marked stable dimensions take its smallest
+For each system of marked stable dimensions take a
 support. If each support has none of the other system's marks,
 the two projected summands violate the star obstruction.
 -/
@@ -37,9 +37,8 @@ theorem Position.perp (d : Position p q A B I) (hi : AlgebraicIndependent K (val
 
 theorem incompatible (big : ℵ₀ ≤ Algebra.trdeg K L) (hi : AlgebraicIndependent K (values M))
     (hp : p.ExcludesConstants K) (hq : q.ExcludesConstants K)
-    (u : p.Least A) (v : q.Least B) (l : p.Lower B) (r : q.Lower A) : False := by
-  obtain ⟨I,t⟩ := Support.largest_exists p q
-  let d : Position p q A B I := ⟨u,v,l,r,t⟩
+    (u : p.Upper A) (v : q.Upper B) (l : p.Lower B) (r : q.Lower A) : False := by
+  obtain ⟨X,Y,I,d⟩ := Position.choose u v l r
   obtain ⟨a,P,ha,⟨g⟩⟩ := d.piece_exists
   obtain ⟨b,Q,hb,⟨h⟩⟩ := d.symm.piece_exists
   exact d.no_visible g h K (star_obstruction big ha hb (d.nonconstant g hp)

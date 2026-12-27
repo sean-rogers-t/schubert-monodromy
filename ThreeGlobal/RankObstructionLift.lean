@@ -70,18 +70,41 @@ theorem Position.separate {p q : Support M} (d : Position p q A B I)
     {X : VertexMaps b c L} (e : Intertwines P (twist σ Q) X) : X = 0 := by
   have s := d.largest.left.sup d.inFirst
   have u := (s.2.sub bot_le le_rfl : Quiet p.w p.mark M I (I ⊔ B))
-  have f := g.lift ((h.inc.twisted σ).precomp e)
-  have vanish := d.first.vanish (p.semi.twisted σ) (d.largest.left.1.shifted σ)
-    (u.shifted le_sup_left σ) f (by
-      intro v x _
-      rw [← mulVec_mulVec,← mulVec_mulVec]
-      exact h.shifted_lands σ _ _) (shift_mono σ le_sup_left)
+  let R := fun v => twistMap σ h.i v * X v * g.q v
+  have f : MapMod M (twist σ M) (A ⊔ B) (shift σ I) R := by
+    intro j x hx
+    unfold R
+    rw [← mulVec_mulVec,← mulVec_mulVec,g.proj j _ hx]
+    have t := ((h.inc.twisted σ).precomp e) j (g.q (armSource j) *ᵥ x) Submodule.mem_top
+    simpa only [← mulVec_mulVec] using t
+  have z : MapMod.push R (shift σ I) (A ⊔ B) ≤ shift σ (I ⊔ B) := by
+    refine MapMod.push_le (shift_mono σ le_sup_left) ?_
+    intro v x _
+    unfold R
+    rw [← mulVec_mulVec,← mulVec_mulVec]
+    exact h.shifted_lands σ _ _
+  have sink : B ≤ MapMod.pull R (A ⊔ B) (shift σ I) := by
+    refine MapMod.le_pull le_sup_right ?_
+    intro v x hx
+    unfold R
+    rw [← mulVec_mulVec,g.kill _ _ (Submodule.mem_sup_right hx),mulVec_zero]
+    exact Submodule.zero_mem _
+  have cp := d.largest.left.1.shifted σ
+  have cq := d.largest.right.1.shifted σ
+  have tp := p.semi.twisted σ
+  have tq := q.semi.twisted σ
+  have vanish := d.joint (MapMod.pull R (A ⊔ B) (shift σ I))
+    (d.left.shrink (f.weight p.semi tp d.left.1 cp).1 MapMod.pull_le
+      ((f.intervals p.semi tp d.left.1 cp).backward ((u.shifted le_sup_left σ).sub le_rfl z)))
+    (d.second.extend (f.weight q.semi tq d.right.1 cq).1 sink)
   funext v
   apply Matrix.mulVec_injective
   funext x
   rw [Pi.zero_apply,zero_mulVec]
   apply h.shifted_detect σ v
-  have t := vanish v _ (g.land v x)
+  have t := (vanish v (Submodule.mem_sup_left (g.land v x))).2
+  change R v *ᵥ (g.i v *ᵥ x) ∈ shift σ I v at t
+  unfold R at t
   rw [← mulVec_mulVec,g.back,← mulVec_mulVec] at t
   exact t
 

@@ -26,7 +26,7 @@ For the comparison that preserves ranks, an invertible minor permits specializat
 
 When a generator moves a vertex to a neighbor in a complete nearest component, all its displacements are nearest. Thus it fixes every component as a set. Its signs supply exactly the vertical element needed in [recursive descent](RecursionLean.md). The [obstruction theorem](../ThreeGlobal/BranchConsequences.lean) says that a failure would give a balanced problem in which **every** divisorial inertia element fixing a component fixes every vertex in it. The component quotient would already be classified and have degree at least two.
 
-The [marked-label proof](MixedLabels.md) now supplies such a generator. It proves that the obstruction above is impossible. The question of independent permutations in different components remains separate.
+The [marked-label proof](MixedLabels.md) now supplies such a generator. It proves that the obstruction above is impossible. [Mixed-rank comparison](MixedRanks.md) also transfers signs to the component problem. The question of independent permutations in different components remains separate.
 
 ## Verification
 
