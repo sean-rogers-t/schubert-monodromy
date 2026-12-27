@@ -272,9 +272,9 @@ lake env python -B checks/verify_three_global.py
 ```
 
 The [clean flag-cell build](three-global-evidence/verification.txt) verified
-461 modules against 469 source fingerprints and checked the dependencies
-of 4,523 theorem declarations. The kernel replay covered modules containing
-6,109 constant entries. Counts overlap with the earlier library.
+468 modules against 477 source fingerprints and checked the dependencies
+of 4,569 theorem declarations. The kernel replay covered modules containing
+6,170 constant entries. Counts overlap with the earlier library.
 The [independent internal audit](docs/UniformAudit.md) expands the scheme
 and the two actions, and checks expression dependencies independently.
 

@@ -20,7 +20,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "ThreePlane"
 OUT = ROOT / "three-global-evidence"
-CHECK = ("ThreeGlobalGuide", "ThreeGlobalRaw", "ThreeGlobalDependencies", "ReplayThreeGlobal")
+CHECK = ("ThreeGlobalGuide", "ThreeGlobalRaw", "BlocksRaw", "ThreeGlobalDependencies", "ReplayThreeGlobal")
 IMPORT = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([\w.]+)", re.M)
 
 
@@ -150,6 +150,7 @@ def main():
                 build(name)
         run("-j1", "-DwarningAsError=true", "checks/ThreeGlobalGuide.lean", capture="statements.txt")
         run("-j1", "-DwarningAsError=true", "checks/ThreeGlobalRaw.lean", capture="explicit.txt")
+        run("-j1", "-DwarningAsError=true", "checks/BlocksRaw.lean", capture="blocks.txt")
         run("-j1", "-DwarningAsError=true", "checks/ThreeGlobalDependencies.lean")
         replay = run("-j1", "--run", "checks/ReplayThreeGlobal.lean")
         if f"Passed {len(names)} modules with " not in replay:

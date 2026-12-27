@@ -1,0 +1,37 @@
+'Referee.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Referee.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.table {ι I : Type} {n m k : ℕ} [Fintype ι] (K : Type) [Field K] [CharZero K] [Finite I] (a : ι → Fin k → ℕ)
+  (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (fit : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) (D : I → I → ℕ) :
+  valid n m a D ↔ ∃ p, ∀ (i j : I), finrank (E K ι n) ↥(↑(p i) ⊓ ↑(p j)) = D i j
+Referee.lattice {ι : Type} {n m k : ℕ} [Fintype ι] (K : Type) [Field K] [CharZero K] (a : ι → Fin k → ℕ)
+  (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (fit : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) :
+  Nonempty (Raw m a (cols K ι n)) → Nonempty ({ B // stable B } ≃o { T // closedSet n m a T })
+Referee.primitive {ι : Type} {n m k : ℕ} [Fintype ι] (K : Type) [Field K] [CharZero K] (a : ι → Fin k → ℕ)
+  (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (fit : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) :
+  Nonempty (Raw m a (cols K ι n)) →
+    ((∀ (B : Setoid (Raw m a (cols K ι n))),
+        stable B → (∀ (P Q : Raw m a (cols K ι n)), B P Q → P = Q) ∨ ∀ (P Q : Raw m a (cols K ι n)), B P Q) ↔
+      ∀ (T : Set ℕ), closedSet n m a T → T = {k} ∨ T = pairs n m a)
+Referee.three {ι : Type} {n m k : ℕ} [Fintype ι] (K : Type) [Field K] [CharZero K] (a : ι → Fin k → ℕ) (hn : n = k + m)
+  (rows : ∀ (i : ι), Antitone (a i)) (fit : ∀ (i : ι) (j : Fin k), a i j ≤ m) (area : ∑ i, ∑ j, a i j = k * m)
+  (flags : Fintype.card ι ≤ 3) :
+  (pairs n m a).ncard ≤ min k m / 3 + 1 ∧
+    (∀ (r t : ℕ), r ∈ pairs n m a → t ∈ pairs n m a → r < t → r + 3 ≤ t) ∧
+      (Fintype.card ι ≤ 2 → (pairs n m a).Subsingleton) ∧
+        (min k m ≤ 5 →
+          Nonempty (Raw m a (cols K ι n)) →
+            ∀ (p : Raw m a (cols K ι n) ≃ Raw m a (cols K ι n)), ∃ σ, ∀ (x : Raw m a (cols K ι n)), moves σ x (p x))
+Referee.intersections {ι I : Type} {n m k : ℕ} [Fintype ι] {J : Type} (K : Type) [Field K] [CharZero K] [Finite I]
+  [Finite J] (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i))
+  (fit : ∀ (i : ι) (j : Fin k), a i j ≤ m) (area : ∑ i, ∑ j, a i j = k * m) (D : I → I → ℕ) (S : J → Finset I)
+  (r : J → ℕ) :
+  joint n m a D S r ↔
+    ∃ p,
+      (∀ (i j : I), finrank (E K ι n) ↥(↑(p i) ⊓ ↑(p j)) = D i j) ∧
+        ∀ (j : J), finrank (E K ι n) ↥((S j).inf fun i => ↑(p i)) = r j
+'Referee.intersections' depends on axioms: [propext, Classical.choice, Quot.sound]

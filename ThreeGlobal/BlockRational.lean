@@ -33,10 +33,12 @@ private theorem independent_comp (F : Type) [Field F] {E : Type} [Field E] [Alge
   let : IsScalarTower F K E := IsScalarTower.of_algebraMap_eq' rfl
   exact hi.restrictScalars (algebraMap F K).injective
 
-private theorem base_comparison (F K : Type) [Field F] [Field K] [CharZero F]
+theorem extend_solutions (F K : Type) [Field F] [Field K] [CharZero F]
     [Algebra F K] (s : Shape a n m) :
     ∃ e : Points F ι n m a → Points K ι n m a, Function.Surjective e ∧
-      ∀ P Q, profile (e P) (e Q) = profile P Q := by
+      (∀ P Q, profile (e P) (e Q) = profile P Q) ∧
+      ∃ _ : Algebra F (Generic K ι n), ∃ f : Generic F ι n →ₐ[F] Generic K ι n,
+        ∀ P, (e P).val = fieldImage f P.val := by
   obtain ⟨x,hx,he,_⟩ := generic_entries K ι n
   let u := (algebraMap K (Generic K ι n)).comp (algebraMap F K)
   let : Algebra F (Generic K ι n) := u.toAlgebra
@@ -47,7 +49,7 @@ private theorem base_comparison (F K : Type) [Field F] [Field K] [CharZero F]
     exact hg
   let e : Points F ι n m a → Points K ι n m a :=
     fun P => ⟨_, solution_fieldImage f hu P.property⟩
-  refine ⟨e,?_,fun P Q => ordinary_image f hu a m P.val Q.val⟩
+  refine ⟨e,?_,fun P Q => ordinary_image f hu a m P.val Q.val,u.toAlgebra,f,fun _ => rfl⟩
   have ht : AtFlags (universalRows F n a m)
       (Spec.map (CommRingCat.ofHom (f.toRingHom.comp (algebraMap (CellRing F ι n)
         (Generic F ι n))))) (geometricCell K ι n) a m := by
@@ -60,8 +62,9 @@ private theorem base_comparison (F K : Type) [Field F] [Field K] [CharZero F]
 
 theorem rational_comparison (K : Type) [Field K] [CharZero K] (s : Shape a n m) :
     ∃ e : Points ℚ ι n m a → Points K ι n m a, Function.Surjective e ∧
-      ∀ P Q, profile (e P) (e Q) = profile P Q :=
-  base_comparison ℚ K s
+      ∀ P Q, profile (e P) (e Q) = profile P Q := by
+  obtain ⟨e,hs,he,_⟩ := extend_solutions ℚ K s
+  exact ⟨e,hs,he⟩
 
 theorem rational_test (K : Type) [Field K] [CharZero K] [Finite I] (s : Shape a n m)
     (D : I → I → ℕ) :

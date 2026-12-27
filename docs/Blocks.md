@@ -62,6 +62,25 @@ For four $N$-planes in $2N$-space, look for four-planes meeting each in dimensio
 
 These are the [classical subset actions](https://annals.math.princeton.edu/wp-content/uploads/annals-v164-n2-p03.pdf#page=19). The support of triples distinguishes primitivity here. The mere list of pair dimensions does not.
 
+## What incomparable partitions would require
+
+**Theorem (Lean).** If two invariant partitions are incomparable, there are at least three different off-diagonal ranks. Indeed choose one rank from each set difference. The two pairs witnessing them may be moved so their first point agrees, by transitivity. The third edge then has neither equivalence, by transitivity of each relation. This gives a third off-diagonal rank. By the gap theorems all invariant partitions form a chain when $\min(k,n-k)\le5$, or when there are at most three flags and $\min(k,n-k)\le8$.
+
+See [BlockChain](../ThreeGlobal/BlockChain.lean). The further implication from the chain condition to a description by full wreath products uses a separate written argument.
+
+## Computing arbitrary intersection tables
+
+A simultaneous table requests the pair ranks on labels $I$ and the ranks of the intersections for **any** finite list of subsets $S_j\subseteq I$. The same unknown projectors $P_i$ must solve all the conditions together. For each subset $S$ add an idempotent $T$ of trace equal to the requested rank, with new matrices $X_i$ and relations
+$$
+  P_i T=T\quad(i\in S),\qquad
+  1-T=\sum_{i\in S} X_i (1-P_i).
+$$
+The first equations put the image in the intersection. The sum makes $T$ the identity on the intersection. Conversely, take any projection onto the intersection. The kernel of $x\mapsto ((1-P_i)x)_{i\in S}$ is contained in the kernel of $1-T$. Factor $1-T$ through the former map, extending linearly from its image to obtain the $X_i$. For the empty set this gives $T=1$.
+
+[TableProjection](../ThreeGlobal/TableProjection.lean) formalizes both directions. [TableRational](../ThreeGlobal/TableRational.lean) and [TableAction](../ThreeGlobal/TableAction.lean) prove the resulting rational ideal test, including whole-fiber enumeration when the number of labels is the Schubert number and rank $k$ occurs only on the diagonal. Every element of the Galois action preserves the table of all intersections. Every permutation preserving even the pair table preserves each invariant partition. [BlocksRaw](../checks/BlocksRaw.lean) checks the interpretation against the matrix equations.
+
+Recovering the *whole group* from selected pair and triple entries requires a separate argument. An ideal test for the ranks by itself supplies no such converse.
+
 ## An alternative determinant test and more information on triples
 
 This section is a written argument. The triple criterion used by Lean above does not rely on this normal form.

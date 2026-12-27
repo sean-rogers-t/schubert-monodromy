@@ -493,3 +493,17 @@ theorem partition_test (s : Shape a n m)
 #print axioms ThreePlane.Place.schubert_symmetric_three_flags
 
 end BlockAudit
+
+#check ThreePlane.Blocks.outside
+#check ThreePlane.Blocks.rank_of_incomparable
+#check ThreePlane.Blocks.invariant_chain
+#check ThreePlane.Blocks.small_chain
+#check ThreePlane.Tables.rational_test
+#check ThreePlane.Tables.enumeration_iff
+#check ThreePlane.Tables.necessary
+#check ThreePlane.Tables.preserves_blocks
+#print axioms ThreePlane.Blocks.small_chain
+#print axioms ThreePlane.Tables.rational_test
+#print axioms ThreePlane.Tables.enumeration_iff
+#print axioms ThreePlane.Tables.necessary
+#print axioms ThreePlane.Tables.preserves_blocks

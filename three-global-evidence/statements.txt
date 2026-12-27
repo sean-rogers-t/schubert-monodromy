@@ -596,3 +596,37 @@ fun {ι} {n k m} {a} [Fintype ι] s T =>
 'BlockAudit.partition_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Blocks.blockOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Place.schubert_symmetric_three_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Blocks.outside {ι : Type} {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] {T U : Set ℕ} (K : Type) [Field K]
+  [CharZero K] (s : Shape a n m) (ht : Blocks.Admissible s T) (hu : Blocks.Admissible s U) {t u : ℕ} (te : t ∈ T)
+  (tu : t ∉ U) (ue : u ∈ U) (ut : u ∉ T) :
+  ∃ H P R, (Profile.profile H P).1 = t ∧ (Profile.profile H R).1 = u ∧ (Profile.profile P R).1 ∉ T ∪ U
+ThreePlane.Blocks.rank_of_incomparable {ι : Type} {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] {T U : Set ℕ}
+  (s : Shape a n m) (ht : Blocks.Admissible s T) (hu : Blocks.Admissible s U) (h : ¬T ⊆ U) (g : ¬U ⊆ T) :
+  4 ≤ (Profile.centers s).ncard
+ThreePlane.Blocks.invariant_chain {K ι : Type} [Field K] {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] [CharZero K]
+  (s : Shape a n m) (p : ∃ P, Solution (geometricCell K ι n) a m P) (h : (Profile.centers s).ncard ≤ 3)
+  (B C : Setoid (Blocks.Points K ι n m a)) (b : Blocks.Invariant B) (c : Blocks.Invariant C) : B ≤ C ∨ C ≤ B
+ThreePlane.Blocks.small_chain {K ι : Type} [Field K] {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] [CharZero K]
+  (s : Shape a n m) (p : ∃ P, Solution (geometricCell K ι n) a m P)
+  (small : min k m ≤ 5 ∨ Fintype.card ι ≤ 3 ∧ min k m ≤ 8) (B C : Setoid (Blocks.Points K ι n m a))
+  (b : Blocks.Invariant B) (c : Blocks.Invariant C) : B ≤ C ∨ C ≤ B
+ThreePlane.Tables.rational_test {ι I J : Type} {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] (K : Type) [Field K]
+  [CharZero K] [Finite I] [Finite J] (s : Shape a n m) (D : I → I → ℕ) (S : J → Finset I) (r : J → ℕ) :
+  Tables.Occurs ℚ n m a D S r ↔ ∃ p, Blocks.pattern p = D ∧ ∀ (j : J), Tables.ranksOf p (S j) = r j
+ThreePlane.Tables.enumeration_iff {K ι I J : Type} [Field K] {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] [CharZero K]
+  [Finite I] [Finite J] (s : Shape a n m) (hd : Nat.card I = Nat.card (Blocks.Points K ι n m a)) (D : I → I → ℕ)
+  (S : J → Finset I) (r : J → ℕ) :
+  (Tables.Occurs ℚ n m a D S r ∧ ∀ (i j : I), D i j = k → i = j) ↔
+    ∃ p, Blocks.pattern ⇑p = D ∧ ∀ (j : J), Tables.ranksOf (⇑p) (S j) = r j
+ThreePlane.Tables.necessary {K ι I : Type} [Field K] {n k m : ℕ} {a : ι → Fin k → ℕ} (p : I → Blocks.Points K ι n m a)
+  (π : Equiv.Perm I) (σ : Blocks.Galois K ι n) (h : ∀ (i : I), ((geometricAction K n m a) σ) (p i) = p (π i)) :
+  Tables.preserves (Blocks.pattern p) (Tables.ranksOf p) π
+ThreePlane.Tables.preserves_blocks {K ι I : Type} [Field K] {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] [CharZero K]
+  (s : Shape a n m) (p : I → Blocks.Points K ι n m a) (π : Equiv.Perm I)
+  (h : ∀ (i j : I), Blocks.pattern p (π i) (π j) = Blocks.pattern p i j) (B : Setoid (Blocks.Points K ι n m a))
+  (hB : Blocks.Invariant B) (i j : I) : B (p (π i)) (p (π j)) ↔ B (p i) (p j)
+'ThreePlane.Blocks.small_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Tables.rational_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Tables.enumeration_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Tables.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Tables.preserves_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]

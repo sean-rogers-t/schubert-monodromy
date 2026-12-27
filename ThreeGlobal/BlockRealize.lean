@@ -56,8 +56,9 @@ def pattern (p : I → Points K ι n m a) : I → I → ℕ := fun i j => (profi
 variable [Fintype ι] [CharZero K] (s : Shape a n m)
 
 include s in
-theorem recover {W : Values I ι k n (Generic K ι n)} {D : I → I → ℕ}
-    (h : fits W a m (ground K ι n m a) D) : ∃ p : I → Points K ι n m a, pattern p = D := by
+theorem recover_named {W : Values I ι k n (Generic K ι n)} {D : I → I → ℕ}
+    (h : fits W a m (ground K ι n m a) D) : ∃ p : I → Points K ι n m a, pattern p = D ∧
+      ∀ i, space (W (.inl i)) = (p i).val := by
   let P := fun i : I => W (.inl i)
   have hP (i : I) : finrank (Generic K ι n) (space (P i)) = k := by
     apply Nat.cast_injective (R := Generic K ι n)
@@ -69,13 +70,20 @@ theorem recover {W : Values I ι k n (Generic K ι n)} {D : I → I → ℕ}
     unfold ground at hp
     rw [input_space] at hp
     exact hp.ge
-  refine ⟨fun i => ⟨_,hs i⟩,?_⟩
+  refine ⟨fun i => ⟨_,hs i⟩,?_,fun _ => rfl⟩
   funext i j
   exact ((h i).2.1 j).dim (congrArg₂ (· + ·) (hP i) (hP j))
 
 include s in
-theorem realize (p : I → Points K ι n m a) :
-    ∃ W, fits W a m (ground K ι n m a) (pattern p) := by
+theorem recover {W : Values I ι k n (Generic K ι n)} {D : I → I → ℕ}
+    (h : fits W a m (ground K ι n m a) D) : ∃ p : I → Points K ι n m a, pattern p = D := by
+  obtain ⟨p,hp,_⟩ := recover_named s h
+  exact ⟨p,hp⟩
+
+include s in
+theorem realize_named (p : I → Points K ι n m a) :
+    ∃ W, fits W a m (ground K ι n m a) (pattern p) ∧
+      ∀ i, space (W (.inl i)) = (p i).val := by
   let P := fun i => projection (p i).val
   have he (i : I) : space (P i) = (p i).val := projection_space _
   have hP (i : I) : finrank (Generic K ι n) (space (P i)) = k := by
@@ -96,8 +104,14 @@ theorem realize (p : I → Points K ι n m a) :
     | .inl i => P i
     | .inr (i,.inl j,t) => u i j t
     | .inr (i,.inr (l,j),t) => v i l j t
-  refine ⟨W,fun i => ⟨⟨projection_idem _,?_⟩,hu i,hv i⟩⟩
+  refine ⟨W,fun i => ⟨⟨projection_idem _,?_⟩,hu i,hv i⟩,he⟩
   change (P i).trace = _
   rw [trace_space (S := P i) (projection_idem _),hP]
+
+include s in
+theorem realize (p : I → Points K ι n m a) :
+    ∃ W, fits W a m (ground K ι n m a) (pattern p) := by
+  obtain ⟨W,hW,_⟩ := realize_named s p
+  exact ⟨W,hW⟩
 
 end ThreePlane.Blocks

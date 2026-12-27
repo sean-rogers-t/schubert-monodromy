@@ -6,7 +6,8 @@ public import ThreeGlobal.ScaledInfinity
 public import ThreeGlobal.Parity
 public import ThreeGlobal.PairRigidity
 public import ThreeGlobal.ProfileFew
-public import ThreeGlobal.BlockPrimitive
+public import ThreeGlobal.BlockChain
+public import ThreeGlobal.TableAction
 
 /-!
 # Symmetric Schubert monodromy and the double transitivity criterion

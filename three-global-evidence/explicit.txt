@@ -58,5 +58,5 @@ Repeated entry ThreePlane.Profile.code.eq_1 in ThreeGlobal.ProfileSupportRealize
 Repeated entry ThreePlane.Pair.heights.congr_simp in ThreeGlobal.ProfileInteger
 Repeated entry ThreePlane.Frame.step.eq_1 in ThreeGlobal.BlockInputs
 Repeated entry ThreePlane.Frame.flag.eq_1 in ThreeGlobal.BlockInputs
-Imported project modules 461, entries 6109, unique 6096, unsafe or partial 1
-Traversed 68713 constants, reaching 320 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Imported project modules 468, entries 6170, unique 6157, unsafe or partial 1
+Traversed 68774 constants, reaching 327 project modules. Axioms [Quot.sound, Classical.choice, propext]
