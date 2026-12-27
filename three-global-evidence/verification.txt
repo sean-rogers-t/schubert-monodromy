@@ -1,7 +1,7 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Reusing 902 unchanged modules from the clean 906-module build after source, dependency and binary digest checks.
 Previous clean sources.json SHA256 124ad686e3d7b10998e6def82a6febe3ee8d0aba9637284f64ef78ff3d380ca1
-Compiling 76 modules. Replaying all 978 modules.
+Compiling 133 modules. Replaying all 1035 modules.
 check ThreeGlobal.ExchangeOrientation
 check ThreeGlobal.ExchangeOrientationField
 check ThreeGlobal.ExchangeOrientationChart
@@ -77,12 +77,69 @@ check ThreeGlobal.ExchangeGaugeComparison
 check ThreeGlobal.ExchangeGaugeConsumers
 check ThreeGlobal.ExchangeGaugeRules
 check ThreeGlobal.ExchangeRankConstruction
+check ThreeGlobal.ExchangeRecoverSupport
+check ThreeGlobal.ExchangeRecoverBottom
+check ThreeGlobal.ExchangeRecoverPairs
+check ThreeGlobal.ExchangeRecoverCounts
+check ThreeGlobal.ExchangeRecoverTower
+check ThreeGlobal.ExchangeRecoverClassify
+check ThreeGlobal.ExchangeRecoverLabels
+check ThreeGlobal.ExchangeRecoverRank
+check ThreeGlobal.ExchangeValencySphere
+check ThreeGlobal.ExchangeValency
+check ThreeGlobal.ExchangeNumberBase
+check ThreeGlobal.ExchangeNumberOrbit
+check ThreeGlobal.ExchangeNumberCut
+check ThreeGlobal.ExchangeOrderMoveSlice
+check ThreeGlobal.ExchangeOrderMoveSwap
+check ThreeGlobal.ExchangeOrderMovePair
+check ThreeGlobal.ExchangeOrderMoveGenerator
+check ThreeGlobal.ExchangeOrderMoveStrict
+check ThreeGlobal.ExchangeNumberSteps
+check ThreeGlobal.ExchangeNumberAdvance
+check ThreeGlobal.ExchangeStairsBase
+check ThreeGlobal.ExchangeStairsComplete
+check ThreeGlobal.ExchangeStairsChart
+check ThreeGlobal.ExchangeStairsFaces
+check ThreeGlobal.ExchangeStairs
+check ThreeGlobal.ExchangeAlignBase
+check ThreeGlobal.ExchangeAlign
+check ThreeGlobal.ExchangeNumberGeometric
+check ThreeGlobal.ExchangeNumberOrder
+check ThreeGlobal.ExchangeDecodeBase
+check ThreeGlobal.ExchangeDecodeFirst
+check ThreeGlobal.ExchangeDecodeList
+check ThreeGlobal.ExchangeDecodeDegree
+check ThreeGlobal.ExchangeDecode
+check ThreeGlobal.ExchangeNumberCount
+check ThreeGlobal.ExchangeNumberDistribution
+check ThreeGlobal.ExchangeRecoverRead
+check ThreeGlobal.ExchangeRecoverPairData
+check ThreeGlobal.ExchangeRecoverSix
+check ThreeGlobal.ExchangeRecoverAmbiguity
+check ThreeGlobal.ExchangeRecoverSchubert
+check ThreeGlobal.ExchangeNumberFlags
+check ThreeGlobal.ExchangeRecoverCompose
+check ThreeGlobal.ExchangeRecoverTwins
+check ThreeGlobal.ExchangeRecoverException
+check ThreeGlobal.ExchangeRecoverPairBottom
+check ThreeGlobal.ExchangeRecoverPush
+check ThreeGlobal.ExchangeRecoverReduced
+check ThreeGlobal.ExchangeRecoverExpand
+check ThreeGlobal.ExchangeRecoverPacking
+check ThreeGlobal.ExchangeRecoverAlternatives
+check ThreeGlobal.ExchangeRecoverDecoration
+check ThreeGlobal.ExchangeRecoverCriterion
+check ThreeGlobal.ExchangeRecoverOrder
+check ThreeGlobal.ExchangeRecoverLoss
+check ThreeGlobal.ExchangeRecoverSeparate
+check ThreeGlobal.ExchangeRecover
 check ThreeGlobal
 See statements.txt
 See explicit.txt
 See blocks.txt
-Checked dependencies of 8666 theorem declarations in 968 project modules.
-Project modules 978, external imports 185
+Checked dependencies of 9098 theorem declarations in 1025 project modules.
+Project modules 1035, external imports 192
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -1060,6 +1117,63 @@ replayed ThreeGlobal.ExchangeGaugeComparison 15
 replayed ThreeGlobal.ExchangeGaugeConsumers 2
 replayed ThreeGlobal.ExchangeGaugeRules 4
 replayed ThreeGlobal.ExchangeRankConstruction 5
-replayed ThreeGlobal 41
-Passed 978 modules with 11790 constant entries
-Verified 978 modules and 987 fingerprints.
+replayed ThreeGlobal.ExchangeRecoverSupport 13
+replayed ThreeGlobal.ExchangeRecoverBottom 2
+replayed ThreeGlobal.ExchangeRecoverPairs 5
+replayed ThreeGlobal.ExchangeRecoverCounts 17
+replayed ThreeGlobal.ExchangeRecoverTower 21
+replayed ThreeGlobal.ExchangeRecoverClassify 8
+replayed ThreeGlobal.ExchangeRecoverLabels 11
+replayed ThreeGlobal.ExchangeRecoverRank 10
+replayed ThreeGlobal.ExchangeValencySphere 22
+replayed ThreeGlobal.ExchangeValency 5
+replayed ThreeGlobal.ExchangeNumberBase 24
+replayed ThreeGlobal.ExchangeNumberOrbit 5
+replayed ThreeGlobal.ExchangeNumberCut 12
+replayed ThreeGlobal.ExchangeOrderMoveSlice 7
+replayed ThreeGlobal.ExchangeOrderMoveSwap 7
+replayed ThreeGlobal.ExchangeOrderMovePair 6
+replayed ThreeGlobal.ExchangeOrderMoveGenerator 7
+replayed ThreeGlobal.ExchangeOrderMoveStrict 6
+replayed ThreeGlobal.ExchangeNumberSteps 4
+replayed ThreeGlobal.ExchangeNumberAdvance 13
+replayed ThreeGlobal.ExchangeStairsBase 2
+replayed ThreeGlobal.ExchangeStairsComplete 3
+replayed ThreeGlobal.ExchangeStairsChart 8
+replayed ThreeGlobal.ExchangeStairsFaces 4
+replayed ThreeGlobal.ExchangeStairs 3
+replayed ThreeGlobal.ExchangeAlignBase 3
+replayed ThreeGlobal.ExchangeAlign 4
+replayed ThreeGlobal.ExchangeNumberGeometric 1
+replayed ThreeGlobal.ExchangeNumberOrder 7
+replayed ThreeGlobal.ExchangeDecodeBase 22
+replayed ThreeGlobal.ExchangeDecodeFirst 27
+replayed ThreeGlobal.ExchangeDecodeList 21
+replayed ThreeGlobal.ExchangeDecodeDegree 4
+replayed ThreeGlobal.ExchangeDecode 4
+replayed ThreeGlobal.ExchangeNumberCount 6
+replayed ThreeGlobal.ExchangeNumberDistribution 18
+replayed ThreeGlobal.ExchangeRecoverRead 22
+replayed ThreeGlobal.ExchangeRecoverPairData 9
+replayed ThreeGlobal.ExchangeRecoverSix 22
+replayed ThreeGlobal.ExchangeRecoverAmbiguity 11
+replayed ThreeGlobal.ExchangeRecoverSchubert 7
+replayed ThreeGlobal.ExchangeNumberFlags 8
+replayed ThreeGlobal.ExchangeRecoverCompose 3
+replayed ThreeGlobal.ExchangeRecoverTwins 16
+replayed ThreeGlobal.ExchangeRecoverException 3
+replayed ThreeGlobal.ExchangeRecoverPairBottom 1
+replayed ThreeGlobal.ExchangeRecoverPush 2
+replayed ThreeGlobal.ExchangeRecoverReduced 2
+replayed ThreeGlobal.ExchangeRecoverExpand 19
+replayed ThreeGlobal.ExchangeRecoverPacking 37
+replayed ThreeGlobal.ExchangeRecoverAlternatives 6
+replayed ThreeGlobal.ExchangeRecoverDecoration 14
+replayed ThreeGlobal.ExchangeRecoverCriterion 6
+replayed ThreeGlobal.ExchangeRecoverOrder 20
+replayed ThreeGlobal.ExchangeRecoverLoss 21
+replayed ThreeGlobal.ExchangeRecoverSeparate 4
+replayed ThreeGlobal.ExchangeRecover 3
+replayed ThreeGlobal 43
+Passed 1035 modules with 12370 constant entries
+Verified 1035 modules and 1044 fingerprints.

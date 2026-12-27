@@ -936,3 +936,103 @@ end BlockAudit
 #print axioms ThreePlane.Place.schubert_occurs_iff
 #check ThreePlane.Place.schubert_classification
 #print axioms ThreePlane.Place.schubert_classification
+#check ThreePlane.Exchange.Wreath.Exact.bottom
+#print axioms ThreePlane.Exchange.Wreath.Exact.bottom
+#check ThreePlane.Exchange.Wreath.Exact.pairRank_fibers
+#print axioms ThreePlane.Exchange.Wreath.Exact.pairRank_fibers
+#check ThreePlane.Exchange.Wreath.Tower.unique
+#print axioms ThreePlane.Exchange.Wreath.Tower.unique
+#check ThreePlane.Exchange.Wreath.Tower.classifies
+#print axioms ThreePlane.Exchange.Wreath.Tower.classifies
+#check ThreePlane.Exchange.Wreath.Tower.rank
+#print axioms ThreePlane.Exchange.Wreath.Tower.rank
+#check ThreePlane.Exchange.Wreath.Tower.degree
+#print axioms ThreePlane.Exchange.Wreath.Tower.degree
+#check ThreePlane.Exchange.Wreath.Tower.profile_bound
+#print axioms ThreePlane.Exchange.Wreath.Tower.profile_bound
+#check ThreePlane.Exchange.Wreath.Full.tower
+#print axioms ThreePlane.Exchange.Wreath.Full.tower
+#check ThreePlane.Exchange.Wreath.Full.unique_reading
+#print axioms ThreePlane.Exchange.Wreath.Full.unique_reading
+#check ThreePlane.Exchange.Wreath.Full.tower_iff_reads
+#print axioms ThreePlane.Exchange.Wreath.Full.tower_iff_reads
+#check ThreePlane.Exchange.Wreath.Six.realizable
+#print axioms ThreePlane.Exchange.Wreath.Six.realizable
+#check ThreePlane.Exchange.Wreath.realize_list
+#print axioms ThreePlane.Exchange.Wreath.realize_list
+#check ThreePlane.Exchange.Wreath.Tower.pairData_iff
+#print axioms ThreePlane.Exchange.Wreath.Tower.pairData_iff
+#check ThreePlane.Exchange.Wreath.Tower.pairPartitions_iff
+#print axioms ThreePlane.Exchange.Wreath.Tower.pairPartitions_iff
+#check ThreePlane.Exchange.Wreath.Tower.alternative_count
+#print axioms ThreePlane.Exchange.Wreath.Tower.alternative_count
+#check ThreePlane.Exchange.Wreath.Alternative.realizable
+#print axioms ThreePlane.Exchange.Wreath.Alternative.realizable
+#check ThreePlane.Exchange.Wreath.Full.same_iff_partitionData
+#print axioms ThreePlane.Exchange.Wreath.Full.same_iff_partitionData
+#check ThreePlane.Exchange.Wreath.Full.same_iff_pairs_order
+#print axioms ThreePlane.Exchange.Wreath.Full.same_iff_pairs_order
+#check ThreePlane.Exchange.Wreath.Tower.order
+#print axioms ThreePlane.Exchange.Wreath.Tower.order
+#check ThreePlane.Exchange.Wreath.Tower.expansion_order
+#print axioms ThreePlane.Exchange.Wreath.Tower.expansion_order
+#check ThreePlane.Exchange.Wreath.Exact.image_coordinates
+#print axioms ThreePlane.Exchange.Wreath.Exact.image_coordinates
+#check ThreePlane.Exchange.Wreath.expandSix_order
+#print axioms ThreePlane.Exchange.Wreath.expandSix_order
+#check ThreePlane.Exchange.Wreath.order_separates
+#print axioms ThreePlane.Exchange.Wreath.order_separates
+#check ThreePlane.Exchange.Wreath.exchange_count
+#print axioms ThreePlane.Exchange.Wreath.exchange_count
+#check ThreePlane.Exchange.Wreath.base_count
+#print axioms ThreePlane.Exchange.Wreath.base_count
+#check ThreePlane.Exchange.Wreath.towerCounts_injective
+#print axioms ThreePlane.Exchange.Wreath.towerCounts_injective
+#check ThreePlane.Exchange.Wreath.decodeCounts_eq_some_iff
+#print axioms ThreePlane.Exchange.Wreath.decodeCounts_eq_some_iff
+#check ThreePlane.Exchange.Wreath.decodeCounts_eq_none_iff
+#print axioms ThreePlane.Exchange.Wreath.decodeCounts_eq_none_iff
+#check ThreePlane.Exchange.Wreath.Tower.counts_classify
+#print axioms ThreePlane.Exchange.Wreath.Tower.counts_classify
+#check ThreePlane.Exchange.Wreath.Tower.decodeCounts
+#print axioms ThreePlane.Exchange.Wreath.Tower.decodeCounts
+#check ThreePlane.Exchange.Wreath.decodeCounts_eq_none_iff_no_tower
+#print axioms ThreePlane.Exchange.Wreath.decodeCounts_eq_none_iff_no_tower
+#check ThreePlane.Exchange.Wreath.Exact.family_same
+#print axioms ThreePlane.Exchange.Wreath.Exact.family_same
+#check ThreePlane.Exchange.Wreath.Exact.order_step
+#print axioms ThreePlane.Exchange.Wreath.Exact.order_step
+#check ThreePlane.Exchange.Wreath.Exact.strict_exchanges
+#print axioms ThreePlane.Exchange.Wreath.Exact.strict_exchanges
+#check ThreePlane.Exchange.Wreath.Numbering.orbit
+#print axioms ThreePlane.Exchange.Wreath.Numbering.orbit
+#check ThreePlane.Exchange.Wreath.Numbering.remove_step
+#print axioms ThreePlane.Exchange.Wreath.Numbering.remove_step
+#check ThreePlane.Exchange.Wreath.CutNumber.lift
+#print axioms ThreePlane.Exchange.Wreath.CutNumber.lift
+#check ThreePlane.Exchange.Wreath.Numbering.ordered
+#print axioms ThreePlane.Exchange.Wreath.Numbering.ordered
+#check ThreePlane.Exchange.Wreath.Numbering.counts
+#print axioms ThreePlane.Exchange.Wreath.Numbering.counts
+#check ThreePlane.Exchange.Wreath.Numbering.distribution
+#print axioms ThreePlane.Exchange.Wreath.Numbering.distribution
+#check ThreePlane.Exchange.Wreath.tower_of_shape
+#print axioms ThreePlane.Exchange.Wreath.tower_of_shape
+#check ThreePlane.Exchange.Wreath.decode_flags
+#print axioms ThreePlane.Exchange.Wreath.decode_flags
+#check ThreePlane.Exchange.Wreath.decode_incidence
+#print axioms ThreePlane.Exchange.Wreath.decode_incidence
+#check ThreePlane.Exchange.Wreath.decode_reading
+#print axioms ThreePlane.Exchange.Wreath.decode_reading
+#check ThreePlane.Exchange.Wreath.flagCounts_classify
+#print axioms ThreePlane.Exchange.Wreath.flagCounts_classify
+#check ThreePlane.Exchange.Problem.stairs
+#print axioms ThreePlane.Exchange.Problem.stairs
+#check ThreePlane.Exchange.Problem.compare_marks_of_offset
+#print axioms ThreePlane.Exchange.Problem.compare_marks_of_offset
+#check ThreePlane.Exchange.Problem.numbering
+#print axioms ThreePlane.Exchange.Problem.numbering
+#check ThreePlane.Place.schubert_tower
+#print axioms ThreePlane.Place.schubert_tower
+#check ThreePlane.Place.schubert_recovery
+#print axioms ThreePlane.Place.schubert_recovery

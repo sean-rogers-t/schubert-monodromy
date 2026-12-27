@@ -114,6 +114,8 @@ In particular every step decreases the positive degree. There is also a sharper 
 
 ## 4. The distance distribution determines the action
 
+**Verified in Lean.** The [formal proof](RecoveryLean.md) uses a separate induction on consecutive comparisons and includes an executable decoder. The algorithm in sections 2 and 3 starting from the input partitions remains a written proof.
+
 **Theorem.** Fix any one geometric generic solution $H$. For each positive integer $b$, count the solutions $P$ at distance $\rho(H,P)=k-\dim(H\cap P)=b$. Keep only the nonzero counts in increasing order of $b$. This ordered list of integers determines the entire permutation action up to relabeling.
 
 We use the full wreath and inertia arguments. This deduction does not follow from the unordered set of possible intersection dimensions.

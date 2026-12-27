@@ -39,6 +39,9 @@ public import ThreeGlobal.ExchangeCovariance
 public import ThreeGlobal.ExchangeObserveRank
 public import ThreeGlobal.ExchangeExterior
 public import ThreeGlobal.ExchangeRankConstruction
+public import ThreeGlobal.ExchangeNumberFlags
+public import ThreeGlobal.ExchangeRecover
+public import ThreeGlobal.ExchangeOrderMoveStrict
 
 /-!
 # Full classification of Schubert monodromy
@@ -618,5 +621,53 @@ theorem schubert_classification :
   exact (schubert_full s hd).1.transfer hg
 
 end ExactClassification
+
+section Recovery
+
+open ThreePlane.Exchange ThreePlane.Exchange.Wreath ThreePlane.Profile
+
+variable {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+
+/-- The canonical list of layers, starting on the inside, is recovered
+both by support on the invariant partitions and by distance counts at
+any one solution. The same list works on the incidence lifts. -/
+theorem schubert_tower (hd : 0 < genericDegree K n m a) :
+    ∃! xs, Tower (geometricAction K n m a) xs ∧ Tower (incidenceAction K n m a) xs ∧
+      Reads (geometricAction K n m a) xs ∧ Reads (incidenceAction K n m a) xs ∧
+      genericDegree K n m a = towerDegree xs ∧
+      imageOrder (geometricAction K n m a) = towerOrder xs ∧
+      (centers s).ncard = offDiagonal xs + 1 ∧
+      2 * offDiagonal xs ≤ min k m ∧
+      (Fintype.card ι ≤ 3 → 3 * offDiagonal xs ≤ min k m) ∧
+      ∀ P : ↥(solutions (geometricCell K ι n) a m),
+        flagCounts s P = towerCounts xs ∧ decodeCounts (flagCounts s P) = some xs := by
+  obtain ⟨xs,t,i,all⟩ := tower_of_shape K s hd
+  obtain ⟨two,three⟩ := t.profile_bound s
+  refine ⟨xs,⟨t,i,t.reads,i.reads,t.degree,t.order,t.central_count s,two,three,
+    fun P => ⟨all P,(decode_flags s P xs).mpr t⟩⟩,fun ys h => h.1.unique t⟩
+
+/-- Three complete tests for equivalence of permutation images, and the
+exact ambiguity if only the unordered pair partition is used. -/
+theorem schubert_recovery {L κ : Type} [Field L] [CharZero L] [IsAlgClosed L] [Fintype κ]
+    {l o h : ℕ} {b : κ → Fin l → ℕ} (t : Shape b o h)
+    (P : ↥(solutions (geometricCell K ι n) a m))
+    (Q : ↥(solutions (geometricCell L κ o) b h)) :
+    let π := geometricAction K n m a
+    let ρ := geometricAction L o h b
+    ∃ xs ys, Tower π xs ∧ Tower ρ ys ∧
+      ((∃ e, SameAction π ρ e) ↔ flagCounts s P = flagCounts t Q) ∧
+      ((∃ e, SameAction π ρ e) ↔ ∃ f, PartitionData π ρ f) ∧
+      ((∃ e, SameAction π ρ e) ↔ (∃ f, PairData π ρ f) ∧ imageOrder π = imageOrder ρ) ∧
+      ((∃ e, PairData π ρ e) ↔ expandSix xs = expandSix ys) ∧
+      Nat.card {zs // Alternative π zs} = 2 ^ ambiguityCount (expandSix xs) := by
+  obtain ⟨xs,u,_,_⟩ := tower_of_shape K s (Nat.card_pos_iff.mpr
+    ⟨⟨P⟩,(geometric_cell_finite K s).1⟩)
+  obtain ⟨ys,v,_,_⟩ := tower_of_shape L t (Nat.card_pos_iff.mpr
+    ⟨⟨Q⟩,(geometric_cell_finite L t).1⟩)
+  exact ⟨xs,ys,u,v,(flagCounts_classify s P t Q).symm,u.full.same_iff_partitionData v.full,
+    u.full.same_iff_pairs_order v.full,u.pairData_iff v,u.alternative_count⟩
+
+end Recovery
 
 end ThreePlane.Place

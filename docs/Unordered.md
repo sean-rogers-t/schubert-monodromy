@@ -2,7 +2,7 @@
 
 **Result.** For the full wreath signatures in [the classification](Full.md), even the unordered multiset of valencies determines the action up to a single kind of ambiguity. The ambiguity can occur at several levels independently. One may replace the symmetric group on pairs of four letters by the group of all permutations preserving three unordered pairs of points, or vice versa. Their orders are 24 and 48.
 
-[Algorithm, §4](Algorithm.md) proves that the **ordered** counts always determine the action. The number-theoretic argument below is a separate written deduction. It only needs the list of possible full wreath actions. It applies to such permutation groups independently of their geometric realization.
+[Algorithm, §4](Algorithm.md) proves that the **ordered** counts always determine the action. The [Lean proof](RecoveryLean.md) also classifies coincidences of the full unordered pair partition and counts the alternatives. The implication from just the multiset of valencies in the number-theoretic argument below is a separate written deduction. It only needs the list of possible full wreath actions. It applies to such permutation groups independently of their geometric realization.
 
 ## Two equivalent observations
 

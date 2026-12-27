@@ -110,6 +110,59 @@ ExplicitFlagAudit.audit {ι : Type} {k n m : ℕ} (K : Type) [Field K] [CharZero
 'ThreePlane.Place.schubert_symmetric_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Place.symmetric_iff_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Place.incidence_symmetric_iff_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExplicitDistanceAudit.raw_order {ι : Type} {k n m : ℕ} [Fintype ι] (K : Type) [Field K] [CharZero K] (a : ι → Fin k → ℕ)
+  (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (bound : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) :
+  Finite (Raw K n m a) ∧
+    (∀ (σ : Gal K ι n) (P Q : Raw K n m a),
+        ((act K n m a) σ) P = Q ↔ ∀ (v : Fin n → E K ι n), v ∈ ↑P ↔ (fun i => σ (v i)) ∈ ↑Q) ∧
+      (∀ (z : GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n))),
+          ↑((lift K a hn) z) = underlying (universalRows K n a m) m ↑z) ∧
+        ∃ L x x_1,
+          ∃ (_ : IsAlgClosed L),
+            ∃ ar r e,
+              Problem K ar r ∧
+                SameAction (act K n m a) (Exchange.action K ar r) e ∧
+                  SameAction (incidenceAction K n m a) (Exchange.action K ar r) ((lift K a hn).trans e) ∧
+                    (∀ (P Q : Raw K n m a), rk (↑(e P) ⊓ ↑(e Q)) none = ↑(finrank (E K ι n) ↥(↑P ⊓ ↑Q))) ∧
+                      (∀ (P Q : Raw K n m a), dist₀ (e P) (e Q) = ↑k - ↑(finrank (E K ι n) ↥(↑P ⊓ ↑Q))) ∧
+                        (∀ (X Y : Fiber ar r), dist₀ X Y = 0 ↔ X = Y) ∧
+                          (∀ (X Y : Fiber ar r), X ≠ Y → 0 < dist₀ X Y ∧ dist₀ X Y ≤ ↑k) ∧
+                            ∀ (P : Raw K n m a), counts P = ordered k dist₀ (e P)
+'ExplicitDistanceAudit.raw_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExplicitDistanceAudit.raw_decode {K ι : Type} [Field K] {k n m : ℕ} {a : ι → Fin k → ℕ} [CharZero K] [Fintype ι]
+  [IsAlgClosed K] (s : Shape a n m) (P : Raw K n m a) :
+  ∃ xs,
+    decodeCounts (counts P) = some xs ∧
+      Tower (act K n m a) xs ∧
+        Tower (incidenceAction K n m a) xs ∧
+          (∀ (Q : Raw K n m a), counts Q = towerCounts xs) ∧ Nat.card (Raw K n m a) = (counts P).sum + 1
+'ExplicitDistanceAudit.raw_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExplicitRecoveryAudit.raw_pair_iff {K L ι κ : Type} [Field K] [CharZero K] [Field L] [CharZero L] [Fintype ι]
+  [Fintype κ] {k n m l d c : ℕ} {a : ι → Fin k → ℕ} {b : κ → Fin l → ℕ} (s : Shape a n m) (t : Shape b d c) :
+  RawMatch K L n m d c a b ↔ ∃ f, PairData (geometricAction K n m a) (geometricAction L d c b) f
+'ExplicitRecoveryAudit.raw_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExplicitRecoveryAudit.raw_alternatives {K L ι κ : Type} [Field K] [CharZero K] [IsAlgClosed K] [Field L] [CharZero L]
+  [IsAlgClosed L] [Fintype ι] [Fintype κ] {k n m l d c : ℕ} {a : ι → Fin k → ℕ} {b : κ → Fin l → ℕ} (s : Shape a n m)
+  (t : Shape b d c) (hd : 0 < genericDegree K n m a) (he : 0 < genericDegree L d c b) :
+  ∃ xs ys,
+    Tower (incidenceAction K n m a) xs ∧
+      Tower (incidenceAction L d c b) ys ∧
+        (RawMatch K L n m d c a b ↔ expandSix xs = expandSix ys) ∧
+          Nat.card { zs // Wreath.Alternative (geometricAction K n m a) zs } = 2 ^ ambiguityCount (expandSix xs)
+'ExplicitRecoveryAudit.raw_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExplicitRecoveryAudit.raw_with_order {K L ι κ : Type} [Field K] [CharZero K] [IsAlgClosed K] [Field L] [CharZero L]
+  [IsAlgClosed L] [Fintype ι] [Fintype κ] {k n m l d c : ℕ} {a : ι → Fin k → ℕ} {b : κ → Fin l → ℕ} (s : Shape a n m)
+  (t : Shape b d c) (hd : 0 < genericDegree K n m a) (he : 0 < genericDegree L d c b) :
+  (∃ e, SameAction (geometricAction K n m a) (geometricAction L d c b) e) ↔
+    RawMatch K L n m d c a b ∧ imageOrder (geometricAction K n m a) = imageOrder (geometricAction L d c b)
+'ExplicitRecoveryAudit.raw_with_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExplicitRecoveryAudit.support_resolution {K L ι κ : Type} [Field K] [CharZero K] [IsAlgClosed K] [Field L] [CharZero L]
+  [IsAlgClosed L] [Fintype ι] [Fintype κ] {k n m l d c : ℕ} {a : ι → Fin k → ℕ} {b : κ → Fin l → ℕ} (s : Shape a n m)
+  (t : Shape b d c) (hd : 0 < genericDegree K n m a) (he : 0 < genericDegree L d c b) :
+  (∃ e, SameAction (incidenceAction K n m a) (incidenceAction L d c b) e) ↔
+    ∃ f, PartitionData (incidenceAction K n m a) (incidenceAction L d c b) f
+'ExplicitRecoveryAudit.support_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
 Repeated entry ThreePlane.Frame.lower.eq_1 in ThreeFlags.Unmix
 Repeated entry ThreePlane.Frame.upper.eq_1 in ThreeFlags.Unmix
 Repeated entry ThreePlane.Frame.cellFrame.eq_1 in ThreeBridge.ActionCell
@@ -133,5 +186,11 @@ Repeated entry ThreePlane.Exchange.Block.Chart.outer.eq_1 in ThreeGlobal.BranchL
 Repeated entry ThreePlane.Frame.cellOver.eq_1 in ThreeGlobal.RealizeTransport
 Repeated entry ThreePlane.Exchange.Realize.Spread.first.eq_1 in ThreeGlobal.RealizeSpreadFree
 Repeated entry ThreePlane.Exchange.Realize.Spread.tail.eq_1 in ThreeGlobal.RealizeSpreadFree
-Imported project modules 978, entries 11790, unique 11769, unsafe or partial 2
-Traversed 74920 constants, reaching 835 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Excluded by Lean replay filter ThreeGlobal.ExchangeDecodeBase ThreePlane.Exchange.Wreath.towerCounts._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeDecodeList ThreePlane.Exchange.Wreath.scanCounts._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeRecoverExpand ThreePlane.Exchange.Wreath.expandSix._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeRecoverPacking ThreePlane.Exchange.Wreath.ambiguityCount._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeRecoverOrder ThreePlane.Exchange.Wreath.towerOrder._unsafe_rec. Unsafe false, partial true
+Excluded by Lean replay filter ThreeGlobal.ExchangeRecoverLoss ThreePlane.Exchange.Wreath.orderLoss._unsafe_rec. Unsafe false, partial true
+Imported project modules 1035, entries 12370, unique 12349, unsafe or partial 8
+Traversed 75690 constants, reaching 892 project modules. Axioms [Quot.sound, Classical.choice, propext]

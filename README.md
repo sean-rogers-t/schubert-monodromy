@@ -69,12 +69,17 @@ algebraically closed field of characteristic zero. The [independent consumer](ch
 starts with a predicate on permutations and proves a necessary and
 sufficient condition for its realization on the actual solutions.
 
-**Further results in written proofs.** The [algorithm](docs/Algorithm.md) reads the group from the partitions or
-from the ordered counts of how many solutions meet a single solution in
-each dimension. The [general pencil theorem](docs/BranchLevels.md) finds a
-single moving flag step that realizes that entire group. These stronger
-results have undergone internal adversarial review and are outside the
-current Lean proofs.
+**How much information identifies the tower?** The [Lean recovery theorem](docs/RecoveryLean.md)
+uses a single solution. Count its neighbors in decreasing order of
+intersection dimension and omit empty bins. The sequence determines the
+action up to relabeling. Lean also proves precisely what is lost if
+the pair orbits are supplied without their geometric order. In degree
+six, the groups of orders 24 and 48 give the same pair partition.
+
+**Further results in written proofs.** The [algorithm](docs/Algorithm.md)
+also computes the group directly from the input partitions. The [general
+pencil theorem](docs/BranchLevels.md) finds a single moving flag step
+realizing the entire group. These two arguments remain outside Lean.
 
 [Results, literature and open work](docs/ClassificationAudit.md) · [Adversarial review](docs/AdversarialReview.md) · [One-box proof](docs/OneBox.md)
 

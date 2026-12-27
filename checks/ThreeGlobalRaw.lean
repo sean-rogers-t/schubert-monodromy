@@ -671,13 +671,308 @@ theorem exact_list {Ω : Type} (A : Equiv.Perm Ω → Prop) :
 
 end ExplicitFlagAudit
 
+/- Independent geometric consumer for the ordered distance data.
+   The only field parameters are the strict lower matrix entries.
+   Counts at the chosen raw plane include each distinct solution
+   exactly once. Zero bins are discarded only after taking cardinalities. -/
+namespace ExplicitDistanceAudit
+
+open Module ThreePlane ThreePlane.Frame ThreePlane.Bridge ThreePlane.Place
+open ThreePlane.Profile ThreePlane.Pair ThreePlane.Exchange
+
+variable {K ι : Type} [Field K] {k n m : ℕ} {a : ι → Fin k → ℕ}
+
+
+abbrev Slot (ι : Type) (n : ℕ) :=
+  {t : ι × Fin n × Fin n // t.2.1 < t.2.2}
+abbrev R (K ι : Type) [Field K] (n : ℕ) := MvPolynomial (Slot ι n) K
+abbrev F (K ι : Type) [Field K] (n : ℕ) := FractionRing (R K ι n)
+abbrev E (K ι : Type) [Field K] (n : ℕ) := AlgebraicClosure (F K ι n)
+abbrev Gal (K ι : Type) [Field K] (n : ℕ) := E K ι n ≃ₐ[F K ι n] E K ι n
+
+def col (K ι : Type) [Field K] (n : ℕ) (i : ι) (j r : Fin n) : E K ι n :=
+  if h : j < r then
+    algebraMap (R K ι n) (E K ι n) (MvPolynomial.X ⟨(i,j,r),h⟩)
+  else if j = r then 1 else 0
+
+theorem col_eq (K ι : Type) [Field K] (n : ℕ) :
+    col K ι n = fun i => ⇑(geometricCell K ι n i) := by
+  funext i j r
+  rw [geometricCell,cellFrame,basisOfColumns_coe,lower,col]
+  by_cases h : j < r
+  · rw [dite_eq_left h,ite_eq_left h,cellOver_strict _ _ ⟨(i,j,r),h⟩,
+      IsScalarTower.algebraMap_apply (R K ι n) (F K ι n)]
+    rfl
+  rw [dite_eq_right h,ite_eq_right h]
+  rfl
+
+abbrev Raw (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :=
+  {P : Submodule (E K ι n) (Fin n → E K ι n) //
+      finrank (E K ι n) P = k ∧ ∀ i j, j.val + 1 ≤
+        finrank (E K ι n) ↥(P ⊓ Submodule.span (E K ι n)
+          (col K ι n i '' {l : Fin n | l.val < m + (j.val + 1) - a i j}))}
+
+def read (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :
+    Raw K n m a ≃ ↥(solutions (geometricCell K ι n) a m) :=
+  Equiv.subtypeEquivRight fun P => by rw [col_eq]; rfl
+
+theorem read_val (P : Raw K n m a) : (read K n m a P).val = P.val := rfl
+
+def act (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :
+    Gal K ι n →* Equiv.Perm (Raw K n m a) :=
+  (read K n m a).symm.permCongrHom.toMonoidHom.comp (geometricAction K n m a)
+
+theorem act_read (σ : Gal K ι n) (P : Raw K n m a) :
+    read K n m a (act K n m a σ P) = geometricAction K n m a σ (read K n m a P) :=
+  (read K n m a).apply_symm_apply _
+
+theorem act_iff (σ : Gal K ι n) (P Q : Raw K n m a) :
+    act K n m a σ P = Q ↔
+      ∀ v, v ∈ P.val ↔ (fun i => σ (v i)) ∈ Q.val := by
+  rw [← (read K n m a).injective.eq_iff,act_read,Subtype.ext_iff]
+  change conjugatePlane σ P.val = Q.val ↔ _
+  constructor
+  · intro eq v
+    rw [← eq,mem_conjugatePlane]
+    simp
+  intro h
+  ext v
+  rw [mem_conjugatePlane,h]
+  simp
+
+def counts (P : Raw K n m a) : List ℕ :=
+  ((List.range k).map fun t =>
+    Nat.card {Q : Raw K n m a // finrank (E K ι n) ↥(P.val ⊓ Q.val) = k-(t+1)}).filter
+      (fun c => 0 < c)
+
+def ordered {Ω : Type} (k : ℕ) (d : Ω → Ω → ℤ) (x : Ω) : List ℕ :=
+  ((List.range k).map fun t : ℕ =>
+    Nat.card {y : Ω // d x y = (t : ℤ) + 1}).filter (fun c => 0 < c)
+
+theorem bins {Ω : Type} (d : Ω → Ω → ℤ) (e : Raw K n m a ≃ Ω)
+    (isom : ∀ P Q, d (e P) (e Q) =
+      (k : ℤ) - finrank (E K ι n) ↥(P.val ⊓ Q.val)) (P : Raw K n m a) :
+    counts P = ordered k d (e P) := by
+  apply congrArg (List.filter (fun c : ℕ => decide (0 < c)))
+  apply List.map_congr_left
+  intro t ht
+  have bound := List.mem_range.mp ht
+  apply Nat.card_congr
+  refine e.subtypeEquiv (fun Q => ?_)
+  rw [isom]
+  omega
+
+theorem intersection_bound (P Q : Raw K n m a) :
+    finrank (E K ι n) ↥(P.val ⊓ Q.val) ≤ k ∧
+      (finrank (E K ι n) ↥(P.val ⊓ Q.val) = k ↔ P = Q) :=
+  ⟨(Submodule.finrank_mono inf_le_left).trans_eq P.prop.1,
+    (first_eq_iff (read K n m a P) (read K n m a Q)).trans (read K n m a).injective.eq_iff⟩
+
+def lift (K : Type) [Field K] (a : ι → Fin k → ℕ) (hn : n = k+m) :
+    GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n)) ≃ Raw K n m a :=
+  (fieldLifts (generic_rows K n m a) hn).trans (read K n m a).symm
+
+theorem lift_action (σ : Gal K ι n) (hn : n = k+m)
+    (z : GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n))) :
+    lift K a hn (incidenceAction K n m a σ z) = act K n m a σ (lift K a hn z) := by
+  apply (read K n m a).injective
+  rw [act_read,lift,Equiv.trans_apply,Equiv.trans_apply,Equiv.apply_symm_apply,
+    Equiv.apply_symm_apply]
+  exact incidence_equivariant K a hn σ z
+
+theorem lift_plane (hn : n = k+m) (z : GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n))) :
+    (lift K a hn z).val = underlying (universalRows K n a m) m z.val := by
+  rw [← read_val,lift,Equiv.trans_apply,Equiv.apply_symm_apply]
+  exact fieldLifts_apply _ _ z
+
+variable [CharZero K] [Fintype ι]
+
+theorem raw_order (K : Type) [Field K] [CharZero K] (a : ι → Fin k → ℕ)
+    (hn : n = k+m) (rows : ∀ i, Antitone (a i)) (bound : ∀ i j, a i j ≤ m)
+    (area : ∑ i, ∑ j, a i j = k*m) :
+    Finite (Raw K n m a) ∧
+    (∀ σ P Q, act K n m a σ P = Q ↔
+      ∀ v, v ∈ P.val ↔ (fun i => σ (v i)) ∈ Q.val) ∧
+    (∀ z, (lift K a hn z).val = underlying (universalRows K n a m) m z.val) ∧
+    ∃ (L : Type) (_ : Field L) (_ : Algebra K L) (_ : IsAlgClosed L)
+      (ar : ι → Arrows n L) (r : VectorZ ι n) (e : Raw K n m a ≃ Fiber ar r),
+      Problem K ar r ∧
+      SameAction (act K n m a) (action K ar r) e ∧
+      SameAction (incidenceAction K n m a) (action K ar r) ((lift K a hn).trans e) ∧
+      (∀ P Q, rk ((e P).val ⊓ (e Q).val) none =
+        finrank (E K ι n) ↥(P.val ⊓ Q.val)) ∧
+      (∀ P Q, dist₀ (e P) (e Q) = (k : ℤ) - finrank (E K ι n) ↥(P.val ⊓ Q.val)) ∧
+      (∀ X Y, dist₀ X Y = 0 ↔ X = (Y : Fiber ar r)) ∧
+      (∀ X Y : Fiber ar r, X ≠ Y → 0 < dist₀ X Y ∧ dist₀ X Y ≤ k) ∧
+      (∀ P, counts P = ordered k dist₀ (e P)) := by
+  have s : Shape a n m := ⟨hn,rows,bound,area⟩
+  obtain ⟨L,_,_,_,ar,hi,⟨u⟩⟩ := packet_bridge K s
+  let r := ranks (heights s) k
+  have q : Problem K ar r := ⟨hi,euler_shape s⟩
+  let e : Raw K n m a ≃ Fiber ar r := (read K n m a).trans u.equiv
+  have iso : SameAction (act K n m a) (action K ar r) e :=
+    (SameAction.of_equivariant (e := read K n m a) (fun σ P => act_read σ P)).trans u.same
+  have mark : SameAction (incidenceAction K n m a) (act K n m a) (lift K a hn) :=
+    SameAction.of_equivariant (fun σ z => lift_action σ hn z)
+  have geom (P Q) : dist₀ (e P) (e Q) =
+      (k : ℤ) - finrank (E K ι n) ↥(P.val ⊓ Q.val) :=
+    u.central (read K n m a P) (read K n m a Q)
+  refine ⟨e.finite_iff.mpr q.finite,act_iff,lift_plane hn,L,inferInstance,inferInstance,
+    inferInstance,ar,r,e,q,iso,mark.trans iso,fun P Q =>
+      u.center (read K n m a P) (read K n m a Q),geom,?_,?_,bins dist₀ e geom⟩
+  · intro X Y
+    obtain ⟨P,rfl⟩ := e.surjective X
+    obtain ⟨Q,rfl⟩ := e.surjective Y
+    rw [geom,e.injective.eq_iff,← (intersection_bound P Q).2]
+    omega
+  intro X Y
+  obtain ⟨P,rfl⟩ := e.surjective X
+  obtain ⟨Q,rfl⟩ := e.surjective Y
+  rw [geom,Ne,e.injective.eq_iff,← (intersection_bound P Q).2]
+  have := (intersection_bound P Q).1
+  omega
+
+#check raw_order
+#print axioms raw_order
+open ThreePlane.Exchange.Wreath
+
+/-- Compare two independent conventions. Enumerating all integer radii and removing
+zero counts gives the same list as sorting the occurring off-diagonal distances. -/
+theorem order_distribution {Ω : Type} [Finite Ω] (d : Ω → Ω → ℤ)
+    (zero : ∀ X Y, d X Y = 0 ↔ X = Y)
+    (bounded : ∀ X Y, X ≠ Y → 0 < d X Y ∧ d X Y ≤ k) (x : Ω) :
+    ordered k d x = distribution d x := by
+  let bin (r : ℤ) := Nat.card {y : Ω // d x y = r}
+  let radii := (List.range k).map fun t : ℕ => (t : ℤ) + 1
+  have eq : ordered k d x = (radii.map bin).filter (fun c => 0 < c) := by
+    rw [show radii = (List.range k).map (fun t : ℕ => (t : ℤ)+1) from rfl,List.map_map]
+    rfl
+  rw [eq,List.filter_map,distribution]
+  apply congrArg (List.map bin)
+  have sort : (radii.filter ((fun c : ℕ => decide (0 < c)) ∘ bin)).SortedLT := by
+    rw [List.sortedLT_iff_pairwise]
+    apply List.Pairwise.filter
+    rw [show radii = (List.range k).map (fun t : ℕ => (t : ℤ)+1) from rfl,List.pairwise_map]
+    exact List.pairwise_lt_range.imp fun lt => by omega
+  apply sort.eq_of_mem_iff (distances_strict _ _)
+  intro r
+  rw [List.mem_filter,distances_mem,(zero x x).mpr rfl]
+  have occ : ((fun c : ℕ => decide (0 < c)) ∘ bin) r = true ↔ ∃ y, d x y = r := by
+    rw [Function.comp_apply,decide_eq_true_eq]
+    unfold bin
+    rw [Nat.card_pos_iff]
+    exact ⟨fun ⟨⟨y⟩,_⟩ => ⟨y.val,y.prop⟩,fun ⟨y,h⟩ => ⟨⟨⟨y,h⟩⟩,inferInstance⟩⟩
+  rw [occ,show radii = (List.range k).map (fun t : ℕ => (t : ℤ)+1) from rfl,List.mem_map]
+  constructor
+  · rintro ⟨⟨i,_,rfl⟩,h⟩
+    exact ⟨by omega,h⟩
+  rintro ⟨ne,y,rfl⟩
+  obtain ⟨pos,cap⟩ := bounded x y (fun e => ne ((zero _ _).mpr e))
+  exact ⟨⟨(d x y).toNat-1,List.mem_range.mpr (by omega),by omega⟩,y,rfl⟩
+
+theorem raw_decode [IsAlgClosed K] (s : Shape a n m) (P : Raw K n m a) :
+    ∃ xs, decodeCounts (counts P) = some xs ∧
+      Tower (act K n m a) xs ∧ Tower (incidenceAction K n m a) xs ∧
+      (∀ Q : Raw K n m a, counts Q = towerCounts xs) ∧
+      Nat.card (Raw K n m a) = (counts P).sum + 1 := by
+  obtain ⟨_,_,_,L,_,_,_,ar,r,e,q,same,actual,_,_,zero,bounds,bins⟩ :=
+    raw_order K a s.size s.rows s.bound s.area
+  have := q.finite
+  have pos := Nat.card_pos_iff.mpr (show Nonempty (Fiber ar r) ∧ Finite (Fiber ar r)
+    from ⟨⟨e P⟩,q.finite⟩)
+  obtain ⟨xs,z,num,steps⟩ := q.numbering pos
+  have all (Q : Raw K n m a) : counts Q = towerCounts xs :=
+    (bins Q).trans ((order_distribution dist₀ zero bounds _).trans
+      (num.distribution dist₀_invariant steps _))
+  have tower := num.tower.transfer same.symm
+  exact ⟨xs,by rw [all,tower.decodeCounts],tower,num.tower.transfer actual.symm,
+    all,by rw [all,tower.card_of_counts]⟩
+
+#check raw_decode
+#print axioms raw_decode
+end ExplicitDistanceAudit
+
+namespace ExplicitRecoveryAudit
+
+open Module Equiv ThreePlane.Frame ThreePlane.Profile ThreePlane.Bridge ThreePlane.Duality
+  ThreePlane.Exchange ThreePlane.Exchange.Letters ThreePlane.Exchange.Wreath
+  ThreePlane.Place
+
+
+variable {K L ι κ : Type} [Field K] [CharZero K] [IsAlgClosed K]
+  [Field L] [CharZero L] [IsAlgClosed L] [Fintype ι] [Fintype κ]
+  {k n m l d c : ℕ} {a : ι → Fin k → ℕ} {b : κ → Fin l → ℕ}
+
+def RawMatch (K L : Type) [Field K] [Field L] (n m d c : ℕ)
+    (a : ι → Fin k → ℕ) (b : κ → Fin l → ℕ) : Prop :=
+  ∃ f : ↥(solutions (geometricCell K ι n) a m) ≃ ↥(solutions (geometricCell L κ d) b c),
+  ∀ x y z w : ↥(solutions (geometricCell K ι n) a m),
+    (finrank (Generic K ι n) ↥(x.val ⊓ y.val) = finrank (Generic K ι n) ↥(z.val ⊓ w.val) ↔
+    finrank (Generic L κ d) ↥((f x).val ⊓ (f y).val) =
+      finrank (Generic L κ d) ↥((f z).val ⊓ (f w).val))
+
+omit [IsAlgClosed K] [IsAlgClosed L] in
+theorem raw_pair_iff (s : Shape a n m) (t : Shape b d c) :
+    RawMatch K L n m d c a b ↔
+    ∃ f, PairData (geometricAction K n m a) (geometricAction L d c b) f := by
+  constructor
+  · rintro ⟨f,h⟩
+    exact ⟨f,fun x y z w => (orbit_iff_center s x y z w).trans
+      ((h x y z w).trans (orbit_iff_center t _ _ _ _).symm)⟩
+  rintro ⟨f,h⟩
+  exact ⟨f,fun x y z w => (orbit_iff_center s x y z w).symm.trans
+    ((h x y z w).trans (orbit_iff_center t _ _ _ _))⟩
+
+theorem raw_alternatives (s : Shape a n m) (t : Shape b d c)
+    (hd : 0 < genericDegree K n m a) (he : 0 < genericDegree L d c b) :
+    ∃ xs ys,
+      Tower (incidenceAction K n m a) xs ∧ Tower (incidenceAction L d c b) ys ∧
+      (RawMatch K L n m d c a b ↔ expandSix xs = expandSix ys) ∧
+      Nat.card {zs // Alternative (geometricAction K n m a) zs} =
+        2 ^ ambiguityCount (expandSix xs) := by
+  obtain ⟨xs,u⟩ := (schubert_full s hd).1.tower
+  obtain ⟨ys,v⟩ := (schubert_full t he).1.tower
+  exact ⟨xs,ys,(incidence_tower_iff K s).mpr u,(incidence_tower_iff L t).mpr v,
+    (raw_pair_iff s t).trans (u.pairData_iff v),u.alternative_count⟩
+
+theorem raw_with_order (s : Shape a n m) (t : Shape b d c)
+    (hd : 0 < genericDegree K n m a) (he : 0 < genericDegree L d c b) :
+    (∃ e, SameAction (geometricAction K n m a) (geometricAction L d c b) e) ↔
+    RawMatch K L n m d c a b ∧
+      imageOrder (geometricAction K n m a) = imageOrder (geometricAction L d c b) := by
+  rw [raw_pair_iff s t]
+  exact (schubert_full s hd).1.same_iff_pairs_order (schubert_full t he).1
+
+theorem support_resolution (s : Shape a n m) (t : Shape b d c)
+    (hd : 0 < genericDegree K n m a) (he : 0 < genericDegree L d c b) :
+    (∃ e, SameAction (incidenceAction K n m a) (incidenceAction L d c b) e) ↔
+     ∃ f, PartitionData (incidenceAction K n m a) (incidenceAction L d c b) f :=
+  (schubert_full s hd).2.same_iff_partitionData (schubert_full t he).2
+
+#check raw_pair_iff
+#print axioms raw_pair_iff
+#check raw_alternatives
+#print axioms raw_alternatives
+#check raw_with_order
+#print axioms raw_with_order
+#check support_resolution
+#print axioms support_resolution
+
+end ExplicitRecoveryAudit
+
 /- A second check follows actual expression dependencies from the consumer and
 the public theorems. It bypasses the module axiom-summary cache. -/
 open Lean in
 run_cmd do
   let env ← getEnv
   let ker := env.checked.get
-  let mut todo : Array Name := #[``ExplicitFlagAudit.realization,
+  let mut todo : Array Name := #[``ExplicitDistanceAudit.raw_order,
+    ``ExplicitDistanceAudit.raw_decode,
+    ``ExplicitRecoveryAudit.raw_pair_iff,
+    ``ExplicitRecoveryAudit.raw_alternatives,
+    ``ExplicitRecoveryAudit.raw_with_order,
+    ``ExplicitRecoveryAudit.support_resolution,
+    ``ExplicitFlagAudit.realization,
     ``ExplicitFlagAudit.unrestricted, ``ExplicitFlagAudit.exact_list,
     ``ExplicitFlagAudit.classification, ``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.primitive,
     ``ThreePlane.Place.schubert_primitive, ``ThreePlane.Place.schubert_primitive_iff,
@@ -878,6 +1173,56 @@ run_cmd do
     ``ThreePlane.Place.schubert_chain,
     ``ThreePlane.Place.schubert_occurs_iff,
     ``ThreePlane.Place.schubert_classification,
+    ``ThreePlane.Exchange.Wreath.Exact.bottom,
+    ``ThreePlane.Exchange.Wreath.Exact.pairRank_fibers,
+    ``ThreePlane.Exchange.Wreath.Tower.unique,
+    ``ThreePlane.Exchange.Wreath.Tower.classifies,
+    ``ThreePlane.Exchange.Wreath.Tower.rank,
+    ``ThreePlane.Exchange.Wreath.Tower.degree,
+    ``ThreePlane.Exchange.Wreath.Tower.profile_bound,
+    ``ThreePlane.Exchange.Wreath.Full.tower,
+    ``ThreePlane.Exchange.Wreath.Full.unique_reading,
+    ``ThreePlane.Exchange.Wreath.Full.tower_iff_reads,
+    ``ThreePlane.Exchange.Wreath.Six.realizable,
+    ``ThreePlane.Exchange.Wreath.realize_list,
+    ``ThreePlane.Exchange.Wreath.Tower.pairData_iff,
+    ``ThreePlane.Exchange.Wreath.Tower.pairPartitions_iff,
+    ``ThreePlane.Exchange.Wreath.Tower.alternative_count,
+    ``ThreePlane.Exchange.Wreath.Alternative.realizable,
+    ``ThreePlane.Exchange.Wreath.Full.same_iff_partitionData,
+    ``ThreePlane.Exchange.Wreath.Full.same_iff_pairs_order,
+    ``ThreePlane.Exchange.Wreath.Tower.order,
+    ``ThreePlane.Exchange.Wreath.Tower.expansion_order,
+    ``ThreePlane.Exchange.Wreath.Exact.image_coordinates,
+    ``ThreePlane.Exchange.Wreath.expandSix_order,
+    ``ThreePlane.Exchange.Wreath.order_separates,
+    ``ThreePlane.Exchange.Wreath.exchange_count,
+    ``ThreePlane.Exchange.Wreath.base_count,
+    ``ThreePlane.Exchange.Wreath.towerCounts_injective,
+    ``ThreePlane.Exchange.Wreath.decodeCounts_eq_some_iff,
+    ``ThreePlane.Exchange.Wreath.decodeCounts_eq_none_iff,
+    ``ThreePlane.Exchange.Wreath.Tower.counts_classify,
+    ``ThreePlane.Exchange.Wreath.Tower.decodeCounts,
+    ``ThreePlane.Exchange.Wreath.decodeCounts_eq_none_iff_no_tower,
+    ``ThreePlane.Exchange.Wreath.Exact.family_same,
+    ``ThreePlane.Exchange.Wreath.Exact.order_step,
+    ``ThreePlane.Exchange.Wreath.Exact.strict_exchanges,
+    ``ThreePlane.Exchange.Wreath.Numbering.orbit,
+    ``ThreePlane.Exchange.Wreath.Numbering.remove_step,
+    ``ThreePlane.Exchange.Wreath.CutNumber.lift,
+    ``ThreePlane.Exchange.Wreath.Numbering.ordered,
+    ``ThreePlane.Exchange.Wreath.Numbering.counts,
+    ``ThreePlane.Exchange.Wreath.Numbering.distribution,
+    ``ThreePlane.Exchange.Wreath.tower_of_shape,
+    ``ThreePlane.Exchange.Wreath.decode_flags,
+    ``ThreePlane.Exchange.Wreath.decode_incidence,
+    ``ThreePlane.Exchange.Wreath.decode_reading,
+    ``ThreePlane.Exchange.Wreath.flagCounts_classify,
+    ``ThreePlane.Exchange.Problem.stairs,
+    ``ThreePlane.Exchange.Problem.compare_marks_of_offset,
+    ``ThreePlane.Exchange.Problem.numbering,
+    ``ThreePlane.Place.schubert_tower,
+    ``ThreePlane.Place.schubert_recovery,
     ``ThreePlane.Profile.Gr510.no_cut]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}
