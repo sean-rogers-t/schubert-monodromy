@@ -26,7 +26,7 @@ Call the class obtained by iterating this operation $\mathcal W$. Singleton clas
 2. The group is the group of permutations preserving each of its orbits on ordered triples. In particular it can be recovered from the simultaneous subspace configurations described below. This also gives equality of arithmetic and geometric generic groups over characteristic-zero constants.
 3. For primitive actions one obtains the ordinary symmetric group on the $j$-subsets with $2j<N$, or the natural two-point group. The [shorter proof](Primitive.md) of that assertion avoids the geometric steps in §§3–6 of this note.
 
-The result of this note leaves open whether nonsingleton synchronization can occur in Schubert geometry. The assertion that every full wreath product in the conjecture actually occurs is a separate inverse problem. The [Lean test for invariant partitions](Blocks.md) detects the chain property on a given input without this recursive theorem.
+The [subsequent argument in Full](Full.md) addresses the remaining synchronization question, and [Wreath](Wreath.md) treats realization of arbitrary full wreath products independently. The [Lean test for invariant partitions](Blocks.md) detects the chain property on a given input without this recursive theorem.
 
 ## 2. Geometric setup and the two cases
 
@@ -251,4 +251,4 @@ This recovery uses ranks **also on the arms** and the dimensions of sums. The [q
 
 ## 9. Verification boundary
 
-The profile theorem, rank bounds, polynomial realization of pair tables and the order isomorphism describing all invariant equivalences are checked in Lean for the independent Grassmannian problem. The quiver transform, rectangle of choices, branch calculations on unrestricted arrows, component ramification lemma, induction, and 3-closure proof above are written mathematics. They need independent scrutiny, in particular the use of the changed diagonal coordinates in §5.3 and the passage from local actions to the global group. The geometric question left by this proof is whether two incomparable invariant partitions are possible. The abstract construction permits them. No example of such an ordinary Grassmannian problem is asserted.
+The profile theorem, rank bounds, polynomial realization of pair tables and the order isomorphism describing all invariant equivalences are checked in Lean for the independent Grassmannian problem. The quiver transform, rectangle of choices, branch calculations on unrestricted arrows, component ramification lemma, induction, and 3-closure proof above are written mathematics. They need independent scrutiny, in particular the use of the changed diagonal coordinates in §5.3 and the passage from local actions to the global group. The geometric question left by this proof is whether two incomparable invariant partitions are possible. The abstract construction permits them. See [Full, §§3–6](Full.md) for the additional geometric argument excluding this possibility.
