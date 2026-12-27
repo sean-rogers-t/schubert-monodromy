@@ -163,6 +163,34 @@ ExplicitRecoveryAudit.support_resolution {K L ι κ : Type} [Field K] [CharZero 
   (∃ e, SameAction (incidenceAction K n m a) (incidenceAction L d c b) e) ↔
     ∃ f, PartitionData (incidenceAction K n m a) (incidenceAction L d c b) f
 'ExplicitRecoveryAudit.support_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExplicitLabelAudit.central {K L ι : Type} [Field K] [Field L] {n : ℕ} {ar : ι → Arrows n L} {r : VectorZ ι n}
+  [Fintype ι] [CharZero K] [Algebra K L] [IsAlgClosed L] (q : Problem K ar r) {X Y Z U V W : Fiber ar r}
+  (xy : pair X Y = pair U V) (xz : pair X Z = pair U W) (yz : pair Y Z = pair V W) (isos : pair X Y = pair X Z)
+  (eq : third X Y Z = third U V W) : rk (↑X ⊓ ↑Y ⊓ ↑Z) = rk (↑U ⊓ ↑V ⊓ ↑W)
+ExplicitLabelAudit.transport {K L ι : Type} [Field K] [Field L] {n : ℕ} {ar : ι → Arrows n L} {r : VectorZ ι n}
+  [Fintype ι] [CharZero K] [IsAlgClosed K] [Algebra K L] [IsAlgClosed L] {A E G : Type} [Group G] [Field E]
+  (ρ : G →* Perm A) (V : A → Submodule E (Fin n → E)) (e : A ≃ Fiber ar r)
+  (same : SameAction ρ (Exchange.action K ar r) e) (d : ∀ (X Y : A), pair (e X) (e Y) = ↑(two V X Y))
+  (t : ∀ (X Y Z : A), third (e X) (e Y) (e Z) = ↑(three V X Y Z)) (q : Problem K ar r) (p : Perm A) :
+  (∃ g, ρ g = p) ↔ Test (two V) (three V) p
+ExplicitLabelAudit.raw {K ι : Type} [Field K] {n k m : ℕ} [Fintype ι] [CharZero K] [IsAlgClosed K] (a : ι → Fin k → ℕ)
+  (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (bound : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) :
+  let A := Planes K m a (col K ι n);
+  have V := Subtype.val;
+  have W := atLift;
+  Finite A ∧
+    (∃ e, ∀ (X : Lifts K n m a), V (e X) = W X) ∧
+      (∀ (p : Perm A),
+          (Test (two V) (three V) p ↔ ∃ σ, ∀ (X : A) (v : Fin n → E K ι n), v ∈ V X ↔ (fun j => σ (v j)) ∈ V (p X)) ∧
+            (Test (two V) (three V) p ↔ AllRanks V p)) ∧
+        ∀ (p : Perm (Lifts K n m a)),
+          (Test (two W) (three W) p ↔
+              ∃ σ, ∀ (X : Lifts K n m a), Spec.map (CommRingCat.ofHom σ.toRingEquiv.toRingHom) ≫ ↑X = ↑(p X)) ∧
+            (Test (two W) (three W) p ↔ AllRanks W p)
+'ExplicitLabelAudit.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitLabelAudit.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitLabelAudit.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
 Repeated entry ThreePlane.Frame.lower.eq_1 in ThreeFlags.Unmix
 Repeated entry ThreePlane.Frame.upper.eq_1 in ThreeFlags.Unmix
 Repeated entry ThreePlane.Frame.cellFrame.eq_1 in ThreeBridge.ActionCell
@@ -192,5 +220,6 @@ Excluded by Lean replay filter ThreeGlobal.ExchangeRecoverExpand ThreePlane.Exch
 Excluded by Lean replay filter ThreeGlobal.ExchangeRecoverPacking ThreePlane.Exchange.Wreath.ambiguityCount._unsafe_rec. Unsafe false, partial true
 Excluded by Lean replay filter ThreeGlobal.ExchangeRecoverOrder ThreePlane.Exchange.Wreath.towerOrder._unsafe_rec. Unsafe false, partial true
 Excluded by Lean replay filter ThreeGlobal.ExchangeRecoverLoss ThreePlane.Exchange.Wreath.orderLoss._unsafe_rec. Unsafe false, partial true
-Imported project modules 1035, entries 12370, unique 12349, unsafe or partial 8
-Traversed 75690 constants, reaching 892 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Repeated entry ThreePlane.Exchange.rk.eq_1 in ThreeGlobal.ExchangeTripleBridge
+Imported project modules 1069, entries 12630, unique 12608, unsafe or partial 8
+Traversed 75974 constants, reaching 926 project modules. Axioms [Quot.sound, Classical.choice, propext]

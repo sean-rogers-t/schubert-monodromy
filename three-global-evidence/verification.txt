@@ -1,7 +1,7 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Reusing 902 unchanged modules from the clean 906-module build after source, dependency and binary digest checks.
 Previous clean sources.json SHA256 124ad686e3d7b10998e6def82a6febe3ee8d0aba9637284f64ef78ff3d380ca1
-Compiling 133 modules. Replaying all 1035 modules.
+Compiling 167 modules. Replaying all 1069 modules.
 check ThreeGlobal.ExchangeOrientation
 check ThreeGlobal.ExchangeOrientationField
 check ThreeGlobal.ExchangeOrientationChart
@@ -134,12 +134,46 @@ check ThreeGlobal.ExchangeRecoverOrder
 check ThreeGlobal.ExchangeRecoverLoss
 check ThreeGlobal.ExchangeRecoverSeparate
 check ThreeGlobal.ExchangeRecover
+check ThreeGlobal.ExchangeGridThreshold
+check ThreeGlobal.ExchangeGridBound
+check ThreeGlobal.ExchangeGridAcross
+check ThreeGlobal.ExchangeGridDescend
+check ThreeGlobal.ExchangeJohnsonGrid
+check ThreeGlobal.ExchangeJohnsonNeighbor
+check ThreeGlobal.ExchangeJohnsonTransport
+check ThreeGlobal.ExchangeJohnsonLift
+check ThreeGlobal.ExchangeJohnsonMirror
+check ThreeGlobal.ExchangeJohnsonCorrect
+check ThreeGlobal.ExchangeGridSubset
+check ThreeGlobal.ExchangeGridAction
+check ThreeGlobal.ExchangeGridTable
+check ThreeGlobal.ExchangeTripleBridge
+check ThreeGlobal.ExchangeGridTransfer
+check ThreeGlobal.ExchangeThreeMarkFace
+check ThreeGlobal.ExchangeThreeMarkCriterion
+check ThreeGlobal.ExchangeThreeMarkLine
+check ThreeGlobal.ExchangeThreeMarkLift
+check ThreeGlobal.ExchangeThreeMarkArc
+check ThreeGlobal.ExchangeThreeMarkTransfer
+check ThreeGlobal.ExchangeThreeMarkFixed
+check ThreeGlobal.ExchangeThreeMarkHom
+check ThreeGlobal.ExchangeThreeMarkUpper
+check ThreeGlobal.ExchangeThreeSplit
+check ThreeGlobal.ExchangeThreeSum
+check ThreeGlobal.ExchangeThreeRank
+check ThreeGlobal.ExchangeThreeMotion
+check ThreeGlobal.ExchangeThreeBetween
+check ThreeGlobal.ExchangeThreeEuler
+check ThreeGlobal.ExchangeThree
+check ThreeGlobal.ExchangeThreeMark
+check ThreeGlobal.ExchangeGridProof
+check ThreeGlobal.ExchangeGridFlags
 check ThreeGlobal
 See statements.txt
 See explicit.txt
 See blocks.txt
-Checked dependencies of 9098 theorem declarations in 1025 project modules.
-Project modules 1035, external imports 192
+Checked dependencies of 9298 theorem declarations in 1059 project modules.
+Project modules 1069, external imports 192
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -1174,6 +1208,40 @@ replayed ThreeGlobal.ExchangeRecoverOrder 20
 replayed ThreeGlobal.ExchangeRecoverLoss 21
 replayed ThreeGlobal.ExchangeRecoverSeparate 4
 replayed ThreeGlobal.ExchangeRecover 3
-replayed ThreeGlobal 43
-Passed 1035 modules with 12370 constant entries
-Verified 1035 modules and 1044 fingerprints.
+replayed ThreeGlobal.ExchangeGridThreshold 23
+replayed ThreeGlobal.ExchangeGridBound 4
+replayed ThreeGlobal.ExchangeGridAcross 2
+replayed ThreeGlobal.ExchangeGridDescend 3
+replayed ThreeGlobal.ExchangeJohnsonGrid 16
+replayed ThreeGlobal.ExchangeJohnsonNeighbor 17
+replayed ThreeGlobal.ExchangeJohnsonTransport 19
+replayed ThreeGlobal.ExchangeJohnsonLift 5
+replayed ThreeGlobal.ExchangeJohnsonMirror 19
+replayed ThreeGlobal.ExchangeJohnsonCorrect 8
+replayed ThreeGlobal.ExchangeGridSubset 2
+replayed ThreeGlobal.ExchangeGridAction 1
+replayed ThreeGlobal.ExchangeGridTable 10
+replayed ThreeGlobal.ExchangeTripleBridge 3
+replayed ThreeGlobal.ExchangeGridTransfer 8
+replayed ThreeGlobal.ExchangeThreeMarkFace 5
+replayed ThreeGlobal.ExchangeThreeMarkCriterion 3
+replayed ThreeGlobal.ExchangeThreeMarkLine 7
+replayed ThreeGlobal.ExchangeThreeMarkLift 30
+replayed ThreeGlobal.ExchangeThreeMarkArc 13
+replayed ThreeGlobal.ExchangeThreeMarkTransfer 1
+replayed ThreeGlobal.ExchangeThreeMarkFixed 3
+replayed ThreeGlobal.ExchangeThreeMarkHom 1
+replayed ThreeGlobal.ExchangeThreeMarkUpper 1
+replayed ThreeGlobal.ExchangeThreeSplit 2
+replayed ThreeGlobal.ExchangeThreeSum 8
+replayed ThreeGlobal.ExchangeThreeRank 12
+replayed ThreeGlobal.ExchangeThreeMotion 6
+replayed ThreeGlobal.ExchangeThreeBetween 5
+replayed ThreeGlobal.ExchangeThreeEuler 7
+replayed ThreeGlobal.ExchangeThree 7
+replayed ThreeGlobal.ExchangeThreeMark 4
+replayed ThreeGlobal.ExchangeGridProof 2
+replayed ThreeGlobal.ExchangeGridFlags 2
+replayed ThreeGlobal 44
+Passed 1069 modules with 12630 constant entries
+Verified 1069 modules and 1078 fingerprints.

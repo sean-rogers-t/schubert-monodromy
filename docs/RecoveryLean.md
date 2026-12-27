@@ -77,3 +77,5 @@ generic flag planes ↔ packets ↔ incidence lifts ─────────�
 ```
 
 The [independent consumer](../checks/ThreeGlobalRaw.lean) constructs planes by coordinate rank inequalities in independent unitriangular matrices. `ExplicitDistanceAudit.raw_decode` counts them using a filter on the entire range of possible distances. It identifies the resulting tower simultaneously for the coefficientwise action and for lifts of the generic incidence map. `ExplicitRecoveryAudit.raw_alternatives` uses a second test comparing equality of intersection dimensions on arbitrary pairs, without assigning a geometric order to the dimensions. The [verification evidence](../three-global-evidence/verification.txt) includes the public signatures, type and proof dependency audits and project kernel replay.
+
+The [labeled theorem](RankTableLean.md) then recovers the actual permutations using triples.

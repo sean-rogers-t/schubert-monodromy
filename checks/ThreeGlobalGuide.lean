@@ -1036,3 +1036,79 @@ end BlockAudit
 #print axioms ThreePlane.Place.schubert_tower
 #check ThreePlane.Place.schubert_recovery
 #print axioms ThreePlane.Place.schubert_recovery
+#check ThreePlane.Exchange.Triple.stable_three
+#print axioms ThreePlane.Exchange.Triple.stable_three
+#check ThreePlane.Exchange.Triple.combined_excess
+#print axioms ThreePlane.Exchange.Triple.combined_excess
+#check ThreePlane.Exchange.Triple.motion
+#print axioms ThreePlane.Exchange.Triple.motion
+#check ThreePlane.Exchange.Triple.excess_bound
+#print axioms ThreePlane.Exchange.Triple.excess_bound
+#check ThreePlane.Exchange.Triple.lower_bound
+#print axioms ThreePlane.Exchange.Triple.lower_bound
+#check ThreePlane.Exchange.Triple.upper_bound
+#print axioms ThreePlane.Exchange.Triple.upper_bound
+#check ThreePlane.Exchange.Triple.formula
+#print axioms ThreePlane.Exchange.Triple.formula
+#check ThreePlane.Exchange.Triple.two_zeros
+#print axioms ThreePlane.Exchange.Triple.two_zeros
+#check ThreePlane.Exchange.Triple.lower_zero
+#print axioms ThreePlane.Exchange.Triple.lower_zero
+#check ThreePlane.Exchange.Triple.cross
+#print axioms ThreePlane.Exchange.Triple.cross
+#check ThreePlane.Exchange.Problem.isosceles_rk
+#print axioms ThreePlane.Exchange.Problem.isosceles_rk
+#check ThreePlane.Exchange.Problem.triple_rk
+#print axioms ThreePlane.Exchange.Problem.triple_rk
+#check ThreePlane.Exchange.packet_bridge_field
+#print axioms ThreePlane.Exchange.packet_bridge_field
+#check ThreePlane.Exchange.packet_bridge_three
+#print axioms ThreePlane.Exchange.packet_bridge_three
+#check ThreePlane.Exchange.Letters.Johnson.lift_corrected
+#print axioms ThreePlane.Exchange.Letters.Johnson.lift_corrected
+#check ThreePlane.Exchange.Letters.Johnson.lift
+#print axioms ThreePlane.Exchange.Letters.Johnson.lift
+#check ThreePlane.Exchange.Letters.Johnson.corner
+#print axioms ThreePlane.Exchange.Letters.Johnson.corner
+#check ThreePlane.Exchange.Letters.Johnson.induced_iff
+#print axioms ThreePlane.Exchange.Letters.Johnson.induced_iff
+#check ThreePlane.Exchange.Letters.Johnson.Preserves.alternative
+#print axioms ThreePlane.Exchange.Letters.Johnson.Preserves.alternative
+#check ThreePlane.Exchange.Letters.Johnson.mirror_outside
+#print axioms ThreePlane.Exchange.Letters.Johnson.mirror_outside
+#check ThreePlane.Exchange.Triple.rigid_line
+#print axioms ThreePlane.Exchange.Triple.rigid_line
+#check ThreePlane.Exchange.Triple.relative_zero
+#print axioms ThreePlane.Exchange.Triple.relative_zero
+#check ThreePlane.Exchange.Triple.Lift.intertwine
+#print axioms ThreePlane.Exchange.Triple.Lift.intertwine
+#check ThreePlane.Exchange.Reduction.mark_iff
+#print axioms ThreePlane.Exchange.Reduction.mark_iff
+#check ThreePlane.Exchange.Reduction.triple_test
+#print axioms ThreePlane.Exchange.Reduction.triple_test
+#check ThreePlane.Exchange.Reduction.triple_fix
+#print axioms ThreePlane.Exchange.Reduction.triple_fix
+#check ThreePlane.Exchange.Wreath.Anchors.descend
+#print axioms ThreePlane.Exchange.Wreath.Anchors.descend
+#check ThreePlane.Exchange.Wreath.Anchors.local_letter
+#print axioms ThreePlane.Exchange.Wreath.Anchors.local_letter
+#check ThreePlane.Exchange.Wreath.Numbering.lift_of_anchors
+#print axioms ThreePlane.Exchange.Wreath.Numbering.lift_of_anchors
+#check ThreePlane.Exchange.Reduction.mixed_corner
+#print axioms ThreePlane.Exchange.Reduction.mixed_corner
+#check ThreePlane.Exchange.Reduction.triangle_at
+#print axioms ThreePlane.Exchange.Reduction.triangle_at
+#check ThreePlane.Exchange.Problem.anchors
+#print axioms ThreePlane.Exchange.Problem.anchors
+#check ThreePlane.Exchange.Problem.rankTable
+#print axioms ThreePlane.Exchange.Problem.rankTable
+#check ThreePlane.Exchange.ByRanks.congr
+#print axioms ThreePlane.Exchange.ByRanks.congr
+#check ThreePlane.Exchange.AllIntersections.small
+#print axioms ThreePlane.Exchange.AllIntersections.small
+#check ThreePlane.Exchange.flag_rank_table
+#print axioms ThreePlane.Exchange.flag_rank_table
+#check ThreePlane.Exchange.incidence_rank_table
+#print axioms ThreePlane.Exchange.incidence_rank_table
+#check ThreePlane.Place.schubert_rank_table
+#print axioms ThreePlane.Place.schubert_rank_table

@@ -2769,3 +2769,277 @@ ThreePlane.Place.schubert_recovery {K ι : Type} [Field K] [CharZero K] [IsAlgCl
                 Nat.card { zs // Exchange.Wreath.Alternative π zs } =
                   2 ^ Exchange.Wreath.ambiguityCount (Exchange.Wreath.expandSix xs)
 'ThreePlane.Place.schubert_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.stable_three {L : Type} [Field L] {m n : ℕ} {A B C : Submodule L (Fin n → L)}
+  {U V W : Submodule L (Fin m → L)} :
+  Profile.stable A U ⊓ Profile.stable B V ⊔ Profile.stable C W = Exchange.Triple.overlap A B C U V W
+'ThreePlane.Exchange.Triple.stable_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.combined_excess {L ι : Type} [Field L] {n : ℕ} [Fintype ι] (A B C : Profile.Packet ι n L) :
+  Profile.excess (Exchange.Triple.combined A B C) =
+    Profile.excess (Exchange.joint A B) + Profile.euler (Exchange.rk C) (Profile.dims ι n - Exchange.rk C) -
+      (Profile.euler (Exchange.rk ((A ⊔ B) ⊓ C)) (Profile.dims ι n - Exchange.rk (A ⊔ B ⊔ C)) +
+                  Profile.euler (Exchange.rk (A ⊓ C)) (Profile.dims ι n - Exchange.rk (A ⊔ C)) -
+                Profile.euler (Exchange.rk (A ⊓ C)) (Profile.dims ι n - Exchange.rk (A ⊔ B ⊔ C)) +
+              Profile.euler (Exchange.rk (B ⊓ C)) (Profile.dims ι n - Exchange.rk (B ⊔ C)) -
+            Profile.euler (Exchange.rk (B ⊓ C)) (Profile.dims ι n - Exchange.rk (A ⊔ B ⊔ C)) +
+          Profile.euler (Exchange.rk (A ⊓ B ⊓ C)) (Profile.dims ι n - Exchange.rk (A ⊓ B ⊔ C)) -
+        Profile.euler (Exchange.rk (A ⊓ B ⊓ C)) (Profile.dims ι n - Exchange.rk ((A ⊔ C) ⊓ (B ⊔ C))))
+'ThreePlane.Exchange.Triple.combined_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.motion {L ι : Type} [Field L] {n : ℕ} {K : Type} [Field K] [Algebra K L] [Fintype ι]
+  [CharZero K] {ar : ι → Pair.Arrows n L} {H P R : Profile.Packet ι n L}
+  (hi : AlgebraicIndependent K (Profile.entries ar)) (h : Profile.preserved ar H) (p : Profile.preserved ar P)
+  (r : Profile.preserved ar R) (N : Profile.Motions ι n L) :
+  ∃ X,
+    ∀ (b : Pair.ArmArrow ι n),
+      N b - Profile.deltaAt ar X b ∈ Exchange.Triple.combined H P R (Pair.armSource b) (Pair.armTarget b)
+'ThreePlane.Exchange.Triple.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.excess_bound {L ι : Type} [Field L] {n : ℕ} {K : Type} [Field K] [Algebra K L] [Fintype ι]
+  [CharZero K] {ar : ι → Pair.Arrows n L} {H P R : Profile.Packet ι n L}
+  (hi : AlgebraicIndependent K (Profile.entries ar)) (h : Profile.preserved ar H) (p : Profile.preserved ar P)
+  (r : Profile.preserved ar R) : 0 ≤ Profile.excess (Exchange.Triple.combined H P R)
+'ThreePlane.Exchange.Triple.excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.lower_bound {L ι : Type} [Field L] {n : ℕ} {K : Type} [Field K] [Algebra K L] [CharZero K]
+  [Fintype ι] {ar : ι → Pair.Arrows n L} {H I D J : Profile.Packet ι n L}
+  (hi : AlgebraicIndependent K (Profile.entries ar)) (h : Exchange.Balanced ar H) (d : Profile.preserved ar D)
+  (i : Profile.preserved ar I) (j : Profile.preserved ar J) (a : I ≤ D) (b : D ≤ J) (c : J ≤ H) :
+  0 ≤ Profile.euler (Exchange.rk I) (Exchange.rk H - Exchange.rk J)
+'ThreePlane.Exchange.Triple.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.upper_bound {L ι : Type} [Field L] {n : ℕ} {K : Type} [Field K] [Algebra K L] [CharZero K]
+  [Fintype ι] {ar : ι → Pair.Arrows n L} {H I D J : Profile.Packet ι n L}
+  (hi : AlgebraicIndependent K (Profile.entries ar)) (h : Exchange.Balanced ar H) (d : Profile.preserved ar D)
+  (i : Profile.preserved ar I) (j : Profile.preserved ar J) (a : I ≤ D) (b : D ≤ J) (c : H ≤ I) :
+  0 ≤ Profile.euler (Exchange.rk I - Exchange.rk H) (Profile.dims ι n - Exchange.rk J)
+'ThreePlane.Exchange.Triple.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.formula {L ι : Type} [Field L] {n : ℕ} [Fintype ι] (A B C : Profile.Packet ι n L) :
+  Profile.excess (Exchange.Triple.combined A B C) =
+    Profile.excess (Exchange.joint A B) + Profile.euler (Exchange.rk C) (Profile.dims ι n - Exchange.rk C) -
+                  Profile.euler (Exchange.rk (A ⊓ C)) (Profile.dims ι n - Exchange.rk (A ⊔ C)) -
+                Profile.euler (Exchange.rk (B ⊓ C)) (Profile.dims ι n - Exchange.rk (B ⊔ C)) +
+              Profile.euler (Exchange.rk (A ⊓ B ⊓ C)) (Profile.dims ι n - Exchange.rk (A ⊔ B)) +
+            Profile.euler (Exchange.rk (A ⊓ B)) (Profile.dims ι n - Exchange.rk (A ⊔ B ⊔ C)) -
+          Profile.euler (Exchange.rk (A ⊓ B ⊓ C)) (Profile.dims ι n - Exchange.rk (A ⊔ B ⊔ C)) -
+        Profile.euler (Exchange.rk (A ⊓ B ⊓ C)) (Exchange.rk C - Exchange.rk (A ⊓ C ⊔ B ⊓ C)) -
+      Profile.euler (Exchange.rk ((A ⊔ C) ⊓ (B ⊔ C)) - Exchange.rk C) (Profile.dims ι n - Exchange.rk (A ⊔ B ⊔ C))
+'ThreePlane.Exchange.Triple.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.two_zeros {L ι : Type} [Field L] {n : ℕ} [Fintype ι] {A B C : Profile.Packet ι n L}
+  {K : Type} [Field K] [Algebra K L] [CharZero K] {ar : ι → Pair.Arrows n L}
+  (hi : AlgebraicIndependent K (Profile.entries ar)) (h : Exchange.Balanced ar A) (p : Exchange.Balanced ar B)
+  (r : Exchange.Balanced ar C) (a : Exchange.rk (A ⊓ C) = Exchange.rk (A ⊓ B))
+  (b : Exchange.rk (A ⊔ C) = Exchange.rk (A ⊔ B)) :
+  Profile.euler (Exchange.rk (A ⊓ B ⊓ C)) (Profile.dims ι n - Exchange.rk (A ⊔ B)) = 0 ∧
+    Profile.euler (Exchange.rk (A ⊓ B)) (Profile.dims ι n - Exchange.rk (A ⊔ B ⊔ C)) = 0
+'ThreePlane.Exchange.Triple.two_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.lower_zero {L ι : Type} [Field L] {n : ℕ} [Fintype ι] {A B C : Profile.Packet ι n L}
+  {K : Type} [Field K] [Algebra K L] [CharZero K] {ar : ι → Pair.Arrows n L}
+  (hi : AlgebraicIndependent K (Profile.entries ar)) (h : Exchange.Balanced ar A) (p : Exchange.Balanced ar B)
+  (r : Exchange.Balanced ar C) (a : Exchange.rk (A ⊓ C) = Exchange.rk (A ⊓ B))
+  (b : Exchange.rk (A ⊔ C) = Exchange.rk (A ⊔ B)) :
+  Profile.euler (Exchange.rk (A ⊓ B ⊓ C)) (Exchange.rk C - Exchange.rk (A ⊓ C ⊔ B ⊓ C)) = 0
+'ThreePlane.Exchange.Triple.lower_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.cross {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ} {ar : ι → Pair.Arrows n L}
+  {r b c : Profile.VectorZ ι n} {X Z U V W : Exchange.Fiber ar r} [Fintype ι] [CharZero K] [IsAlgClosed L]
+  (p : Exchange.Problem K ar r) (xz : Exchange.Edge b X Z) (uw : Exchange.Edge b U W) (vw : Exchange.Edge c V W)
+  (Y : Exchange.Fiber ar r) : 0 ≤ Profile.euler (Exchange.rk (↑X ⊓ ↑Y ⊓ ↑Z)) (b + c - r + Exchange.rk (↑U ⊓ ↑V ⊓ ↑W))
+'ThreePlane.Exchange.Triple.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Problem.isosceles_rk {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {ar : ι → Pair.Arrows n L} {r b c : Profile.VectorZ ι n} {X Y Z U V W : Exchange.Fiber ar r} [Fintype ι] [CharZero K]
+  [IsAlgClosed L] (p : Exchange.Problem K ar r) (xy : Exchange.Edge b X Y) (xz : Exchange.Edge b X Z)
+  (yz : Exchange.Edge c Y Z) (uv : Exchange.Edge b U V) (uw : Exchange.Edge b U W) (vw : Exchange.Edge c V W)
+  (size : Exchange.rk (↑X ⊓ ↑Y ⊓ ↑Z) none = Exchange.rk (↑U ⊓ ↑V ⊓ ↑W) none) :
+  Exchange.rk (↑X ⊓ ↑Y ⊓ ↑Z) = Exchange.rk (↑U ⊓ ↑V ⊓ ↑W)
+'ThreePlane.Exchange.Problem.isosceles_rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Problem.triple_rk {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {ar : ι → Pair.Arrows n L} {r b : Profile.VectorZ ι n} {X Y Z U V W : Exchange.Fiber ar r} [Fintype ι] [CharZero K]
+  [IsAlgClosed L] (p : Exchange.Problem K ar r) (eXY : Exchange.Edge b X Y) (eXZ : Exchange.Edge b X Z)
+  (eYZ : Exchange.Edge b Y Z) (eUV : Exchange.Edge b U V) (eUW : Exchange.Edge b U W) (eVW : Exchange.Edge b V W)
+  (size : Exchange.rk (↑X ⊓ ↑Y ⊓ ↑Z) none = Exchange.rk (↑U ⊓ ↑V ⊓ ↑W) none) :
+  Exchange.rk (↑X ⊓ ↑Y ⊓ ↑Z) = Exchange.rk (↑U ⊓ ↑V ⊓ ↑W)
+'ThreePlane.Exchange.Problem.triple_rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.packet_bridge_field {ι : Type} [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ} (K : Type) [Field K]
+  [CharZero K] (s : Shape a n m) :
+  ∃ L x x_1,
+    ∃ (_ : IsAlgClosed L),
+      ∃ ar,
+        AlgebraicIndependent K (Profile.entries ar) ∧
+          ∃ u f, ∀ (P : ↑(solutions (geometricCell K ι n) a m)), ↑(u.equiv P) none = fieldImage f ↑P
+'ThreePlane.Exchange.packet_bridge_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.packet_bridge_three {ι : Type} [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ} (K : Type) [Field K]
+  [CharZero K] (s : Shape a n m) :
+  ∃ L x x_1,
+    ∃ (_ : IsAlgClosed L),
+      ∃ ar,
+        AlgebraicIndependent K (Profile.entries ar) ∧
+          ∃ u,
+            ∀ (P Q R : ↑(solutions (geometricCell K ι n) a m)),
+              Exchange.rk (↑(u.equiv P) ⊓ ↑(u.equiv Q) ⊓ ↑(u.equiv R)) none = ↑(finrank (Generic K ι n) ↥(↑P ⊓ ↑Q ⊓ ↑R))
+'ThreePlane.Exchange.packet_bridge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Letters.Johnson.lift_corrected {Λ : Type} [DecidableEq Λ] {j : ℕ} [Fintype Λ]
+  (F : Equiv.Perm (Exchange.Letters.Subsets Λ j)) (lo : 1 ≤ j) (hi : 2 * j ≤ Fintype.card Λ)
+  (pres : Exchange.Letters.Johnson.Preserves F)
+  (test :
+    2 ≤ j →
+      ∃ τ A B C,
+        have U := (Exchange.Letters.subsetAction Λ j) τ * F;
+        U A = A ∧
+          U B = B ∧
+            Exchange.Letters.Johnson.dist A B = 1 ∧
+              Exchange.Letters.Johnson.dist A C = 1 ∧
+                Exchange.Letters.Johnson.dist B C = 1 ∧ Exchange.Letters.Johnson.dist C (U C) ≤ 1) :
+  ∃ ξ, F = (Exchange.Letters.subsetAction Λ j) ξ
+'ThreePlane.Exchange.Letters.Johnson.lift_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Letters.Johnson.lift {Λ : Type} [DecidableEq Λ] {j : ℕ} [Fintype Λ]
+  (F : Equiv.Perm (Exchange.Letters.Subsets Λ j)) (lo : 1 ≤ j) (hi : 2 * j ≤ Fintype.card Λ)
+  (distances : ∀ (x y : Exchange.Letters.Subsets Λ j), (↑(F x) \ ↑(F y)).card = (↑x \ ↑y).card)
+  (orient : 2 ≤ j → 2 * j = Fintype.card Λ → Exchange.Letters.Johnson.Oriented F) :
+  ∃ P, F = (Exchange.Letters.subsetAction Λ j) P
+'ThreePlane.Exchange.Letters.Johnson.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Letters.Johnson.corner {Λ : Type} [DecidableEq Λ] {j : ℕ} [Fintype Λ] (lo : 2 ≤ j)
+  (hi : 2 * j ≤ Fintype.card Λ) :
+  ∃ A B D,
+    Exchange.Letters.Johnson.dist A B = 1 ∧
+      Exchange.Letters.Johnson.dist A D = 1 ∧ 1 < Exchange.Letters.Johnson.dist B D
+'ThreePlane.Exchange.Letters.Johnson.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Letters.Johnson.induced_iff {Λ : Type} [DecidableEq Λ] {j : ℕ} [Fintype Λ]
+  (F : Equiv.Perm (Exchange.Letters.Subsets Λ j)) (lo : 1 ≤ j) (hi : 2 * j ≤ Fintype.card Λ) :
+  (∃ P, F = (Exchange.Letters.subsetAction Λ j) P) ↔
+    Exchange.Letters.Johnson.Preserves F ∧ (2 ≤ j → 2 * j = Fintype.card Λ → Exchange.Letters.Johnson.Oriented F)
+'ThreePlane.Exchange.Letters.Johnson.induced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Letters.Johnson.Preserves.alternative {Λ : Type} [DecidableEq Λ] {j : ℕ}
+  {F : Equiv.Perm (Exchange.Letters.Subsets Λ j)} [Fintype Λ] (h : Exchange.Letters.Johnson.Preserves F) (lo : 2 ≤ j)
+  (balance : 2 * j = Fintype.card Λ) (fails : ¬Exchange.Letters.Johnson.Oriented F) :
+  ∃ p, F = Exchange.Letters.Johnson.mirror balance * (Exchange.Letters.subsetAction Λ j) p
+'ThreePlane.Exchange.Letters.Johnson.Preserves.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Letters.Johnson.mirror_outside {Λ : Type} [DecidableEq Λ] {j : ℕ} [Fintype Λ] (lo : 2 ≤ j)
+  (balance : 2 * j = Fintype.card Λ) :
+  ¬∃ p, Exchange.Letters.Johnson.mirror balance = (Exchange.Letters.subsetAction Λ j) p
+'ThreePlane.Exchange.Letters.Johnson.mirror_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.rigid_line {L ι : Type} [Field L] {n : ℕ} {a b : Pair.ArmVertex ι n → ℕ}
+  (U : Exchange.Block.Family a (Polynomial L)) (V : Exchange.Block.Family b (Polynomial L))
+  (Z : Exchange.Obstruction.VertexMaps a b (Polynomial L))
+  (h :
+    ∀ (X : Exchange.Obstruction.VertexMaps a b L),
+      Exchange.Obstruction.Intertwines (fun e => (U e).map ⇑(Polynomial.evalRingHom 0))
+          (fun e => (V e).map ⇑(Polynomial.evalRingHom 0)) X →
+        X = 0)
+  (w : ∀ (e : Pair.ArmArrow ι n), Z (Pair.armTarget e) * U e = V e * Z (Pair.armSource e)) : Z = 0
+'ThreePlane.Exchange.Triple.rigid_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.relative_zero {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r s t : Profile.VectorZ ι n} {g : Exchange.PacketChart K r} {X : g.Graphs L} {ar : ι → Pair.Arrows n L}
+  {A J : Profile.Packet ι n L} (keep : Profile.preserved ar (g.packet X)) (le : g.packet X ≤ J)
+  (hz : Exchange.HomZero ar ⊥ A J ⊤) (a : Exchange.Block.Chart K g.outside s) (x : a.Slot → L)
+  (c : Exchange.Block.Chart K g.outside t) (z : c.Slot → L) (hx : a.outer x = g.quotient X ar)
+  (ha : ∀ (v : Pair.ArmVertex ι n), (a.gauge v).plane (a.gr x v) = g.above X A v) (hm : c.outer z = g.quotient X ar)
+  (hc : ∀ (v : Pair.ArmVertex ι n), (c.gauge v).plane (c.gr z v) = g.above X J v)
+  (B : Exchange.Obstruction.VertexMaps (a.size true) (c.size false) L)
+  (hb : Exchange.Obstruction.Intertwines (a.family x true) (c.family z false) B) : B = 0
+'ThreePlane.Exchange.Triple.relative_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Triple.Lift.intertwine {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {d b : Pair.ArmVertex ι n → ℕ} {M : Exchange.Block.Family d L} {N : Exchange.Block.Family b L}
+  {P : Exchange.Obstruction.VertexMaps d b L} (l : Exchange.Triple.Lift K M N P)
+  (h : AlgebraicIndependent K (Exchange.Block.values M)) (hp : Exchange.Obstruction.Intertwines M N P) {R : Type}
+  [CommRing R] [Algebra K R] (G : Exchange.Block.Family d R) (e : Pair.ArmArrow ι n) :
+  (l.J (Pair.armTarget e)).map ⇑(aeval (Exchange.Block.values G)) * (aeval (Exchange.Block.values G)) l.q • G e =
+    (l.B e).map ⇑(aeval (Exchange.Block.values G)) * (l.J (Pair.armSource e)).map ⇑(aeval (Exchange.Block.values G))
+'ThreePlane.Exchange.Triple.Lift.intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Reduction.mark_iff {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {ar : ι → Pair.Arrows n L} {r t b : Profile.VectorZ ι n} {X Y Z : Exchange.Fiber ar r} [Fintype ι] [CharZero K]
+  [IsAlgClosed L] {f : Exchange.Fiber ar r → Exchange.Fiber ar t} (u : Exchange.Reduction K ar r b t f)
+  (xy : Exchange.Edge b X Y) (xz : Exchange.Edge b X Z) (yz : Exchange.Edge b Y Z) :
+  ↑(f X) ⊓ ↑(f Y) = ↑(f X) ⊓ ↑(f Z) ↔ ↑X ⊓ ↑Y ≤ ↑Z ⊔ ↑(f Z)
+'ThreePlane.Exchange.Reduction.mark_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Reduction.triple_test {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {ar : ι → Pair.Arrows n L} {r t b : Profile.VectorZ ι n} {X Y Z U V W : Exchange.Fiber ar r} [Fintype ι] [CharZero K]
+  [IsAlgClosed L] {f : Exchange.Fiber ar r → Exchange.Fiber ar t} (u : Exchange.Reduction K ar r b t f)
+  (xy : Exchange.Edge b X Y) (xz : Exchange.Edge b X Z) (yz : Exchange.Edge b Y Z) (uv : Exchange.Edge b U V)
+  (uw : Exchange.Edge b U W) (vw : Exchange.Edge b V W)
+  (size : Exchange.rk (↑X ⊓ ↑Y ⊓ ↑Z) = Exchange.rk (↑U ⊓ ↑V ⊓ ↑W)) :
+  ↑(f X) ⊓ ↑(f Y) = ↑(f X) ⊓ ↑(f Z) ↔ ↑(f U) ⊓ ↑(f V) = ↑(f U) ⊓ ↑(f W)
+'ThreePlane.Exchange.Reduction.triple_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Reduction.triple_fix {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {ar : ι → Pair.Arrows n L} {r t b : Profile.VectorZ ι n} {X Y Z W : Exchange.Fiber ar r} [Fintype ι] [CharZero K]
+  [IsAlgClosed L] {f : Exchange.Fiber ar r → Exchange.Fiber ar t} (u : Exchange.Reduction K ar r b t f)
+  (xy : Exchange.Edge b X Y) (xz : Exchange.Edge b X Z) (yz : Exchange.Edge b Y Z) (xw : Exchange.Edge b X W)
+  (yw : Exchange.Edge b Y W) (size : Exchange.rk (↑X ⊓ ↑Y ⊓ ↑Z) none = Exchange.rk (↑X ⊓ ↑Y ⊓ ↑W) none) :
+  ↑(f X) ⊓ ↑(f Y) = ↑(f X) ⊓ ↑(f Z) ↔ ↑(f X) ⊓ ↑(f Y) = ↑(f X) ⊓ ↑(f W)
+'ThreePlane.Exchange.Reduction.triple_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Anchors.descend {G Q Ω I Λ : Type} [Group G] [Group Q] {π : G →* Equiv.Perm Ω}
+  {q : Q →* Equiv.Perm I} {w : I → I → ℕ} {xs : List (ℕ × ℕ)} {j : ℕ} {e : Ω ≃ I × Exchange.Letters.Subsets Λ j}
+  {σ : Equiv.Perm Ω} {δ : Equiv.Perm I} [Nonempty (Exchange.Letters.Subsets Λ j)]
+  (h : Exchange.Wreath.Anchors π (Exchange.Wreath.stepNumber e w) σ) (a : Exchange.Wreath.Numbering q xs w)
+  (s : Exchange.Wreath.Exact π q (Exchange.Letters.subsetAction Λ j) e ⊥) (hδ : ∀ (x : Ω), (e (σ x)).1 = δ (e x).1) :
+  Exchange.Wreath.Anchors q w δ
+'ThreePlane.Exchange.Wreath.Anchors.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Anchors.local_letter {G Q Ω I Λ : Type} [Group G] [Group Q] {π : G →* Equiv.Perm Ω}
+  {q : Q →* Equiv.Perm I} {w : I → I → ℕ} {xs : List (ℕ × ℕ)} {j : ℕ} {e : Ω ≃ I × Exchange.Letters.Subsets Λ j}
+  {σ : Equiv.Perm Ω} {δ : Equiv.Perm I} [Fintype I] [Fintype Λ]
+  (h : Exchange.Wreath.Anchors π (Exchange.Wreath.stepNumber e w) σ) (a : Exchange.Wreath.Numbering q xs w)
+  (s : Exchange.Wreath.Exact π q (Exchange.Letters.subsetAction Λ j) e ⊥) (lo : 1 ≤ j) (hi : 2 * j ≤ Fintype.card Λ)
+  (hz : ∀ (x y : Ω), Exchange.Wreath.stepNumber e w (σ x) (σ y) = Exchange.Wreath.stepNumber e w x y) (i : I)
+  (F : Equiv.Perm (Exchange.Letters.Subsets Λ j))
+  (apply : ∀ (x : Exchange.Letters.Subsets Λ j), e (σ (e.symm (i, x))) = (δ i, F x)) :
+  ∃ ξ, F = (Exchange.Letters.subsetAction Λ j) ξ
+'ThreePlane.Exchange.Wreath.Anchors.local_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Wreath.Numbering.lift_of_anchors {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {z : Ω → Ω → ℕ}
+  {xs : List (ℕ × ℕ)} (a : Exchange.Wreath.Numbering π xs z) (σ : Equiv.Perm Ω)
+  (hz : ∀ (x y : Ω), z (σ x) (σ y) = z x y) (h : Exchange.Wreath.Anchors π z σ) : ∃ g, π g = σ
+'ThreePlane.Exchange.Wreath.Numbering.lift_of_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Reduction.mixed_corner {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {t : Profile.VectorZ ι n}
+  {f : Exchange.Fiber ar r → Exchange.Fiber ar t} {X Y V : Exchange.Fiber ar r} [Fintype ι] [CharZero K] [IsAlgClosed L]
+  [IsAlgClosed K] (u : Exchange.Reduction K ar r b t f) (xy : Exchange.Edge b X Y) (xv : Exchange.Edge b X V)
+  (far : b none < Exchange.dist₀ Y V) :
+  ∃ R Z,
+    Exchange.Edge b R Z ∧
+      Exchange.dist₀ R X < b none ∧
+        Exchange.dist₀ X Z ≤ b none ∧ Exchange.dist₀ Z V ≤ b none ∧ ↑(f X) ⊓ ↑(f Y) = ↑(f X) ⊓ ↑(f Z)
+'ThreePlane.Exchange.Reduction.mixed_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Reduction.triangle_at {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {t : Profile.VectorZ ι n}
+  {f : Exchange.Fiber ar r → Exchange.Fiber ar t} {X Y V : Exchange.Fiber ar r} {xs : List (ℕ × ℕ)}
+  {z : Exchange.Fiber ar r → Exchange.Fiber ar r → ℕ} {c : ℕ} [Fintype ι] [CharZero K] [IsAlgClosed L] [IsAlgClosed K]
+  (u : Exchange.Reduction K ar r b t f)
+  (a : Exchange.Wreath.OrderedNumbers (Exchange.action K ar r) xs Exchange.dist₀ z)
+  (cut : Exchange.Wreath.Threshold z c) (xy : Exchange.Edge b X Y) (xc : z X Y = c) (xv : z X V = c) (yv : c < z Y V) :
+  ∃ Z, z X Z = c ∧ z Y Z = c ∧ ↑(f X) ⊓ ↑(f Y) = ↑(f X) ⊓ ↑(f Z)
+'ThreePlane.Exchange.Reduction.triangle_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Problem.anchors {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ} {r : Profile.VectorZ ι n}
+  {ar : ι → Pair.Arrows n L} {xs : List (ℕ × ℕ)} {z : Exchange.Fiber ar r → Exchange.Fiber ar r → ℕ} [Fintype ι]
+  [CharZero K] [IsAlgClosed L] [IsAlgClosed K] {σ : Equiv.Perm (Exchange.Fiber ar r)} (q : Exchange.Problem K ar r)
+  (a : Exchange.Wreath.OrderedNumbers (Exchange.action K ar r) xs Exchange.dist₀ z)
+  (h : Exchange.ByRanks Exchange.centralPair Exchange.centralThree σ) :
+  Exchange.Wreath.Anchors (Exchange.action K ar r) z σ
+'ThreePlane.Exchange.Problem.anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Problem.rankTable {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ} {r : Profile.VectorZ ι n}
+  {ar : ι → Pair.Arrows n L} [Fintype ι] [CharZero K] [IsAlgClosed L] [IsAlgClosed K] (q : Exchange.Problem K ar r)
+  (pos : 0 < Nat.card (Exchange.Fiber ar r)) (σ : Equiv.Perm (Exchange.Fiber ar r)) :
+  (∃ g, (Exchange.action K ar r) g = σ) ↔ Exchange.ByRanks Exchange.centralPair Exchange.centralThree σ
+'ThreePlane.Exchange.Problem.rankTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.ByRanks.congr {Ω Ψ A B C D : Type} {p : Ω → Ω → A} {t : Ω → Ω → Ω → B} {P : Ψ → Ψ → C}
+  {T : Ψ → Ψ → Ψ → D} (e : Ω ≃ Ψ) {u : A → C} {v : B → D} (iu : Function.Injective u) (iv : Function.Injective v)
+  (hp : ∀ (X Y : Ω), P (e X) (e Y) = u (p X Y)) (ht : ∀ (X Y Z : Ω), T (e X) (e Y) (e Z) = v (t X Y Z))
+  (σ : Equiv.Perm Ω) : Exchange.ByRanks P T (e.permCongr σ) ↔ Exchange.ByRanks p t σ
+'ThreePlane.Exchange.ByRanks.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.AllIntersections.small {n : ℕ} {Ω D : Type} [Field D] {V : Ω → Submodule D (Fin n → D)}
+  {σ : Equiv.Perm Ω} (h : Exchange.AllIntersections V σ) : Exchange.RankTest V σ
+'ThreePlane.Exchange.AllIntersections.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.flag_rank_table {K ι : Type} [Field K] {n : ℕ} [Fintype ι] [CharZero K] [IsAlgClosed K] {k m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (σ : Equiv.Perm ↑(solutions (geometricCell K ι n) a m)) :
+  ((∃ g, (geometricAction K n m a) g = σ) ↔ Exchange.RankTest Subtype.val σ) ∧
+    ((∃ g, (geometricAction K n m a) g = σ) ↔ Exchange.AllIntersections Subtype.val σ)
+'ThreePlane.Exchange.flag_rank_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.incidence_rank_table {K ι : Type} [Field K] {n : ℕ} [Fintype ι] [CharZero K] [IsAlgClosed K]
+  {k m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+  (σ : Equiv.Perm (GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n)))) :
+  have V := fun X => underlying (universalRows K n a m) m ↑X;
+  ((∃ g, (incidenceAction K n m a) g = σ) ↔ Exchange.RankTest V σ) ∧
+    ((∃ g, (incidenceAction K n m a) g = σ) ↔ Exchange.AllIntersections V σ)
+'ThreePlane.Exchange.incidence_rank_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.schubert_rank_table {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) :
+  (∀ (σ : Equiv.Perm ↑(solutions (geometricCell K ι n) a m)),
+      ((∃ g, (geometricAction K n m a) g = σ) ↔ Exchange.RankTest Subtype.val σ) ∧
+        ((∃ g, (geometricAction K n m a) g = σ) ↔ Exchange.AllIntersections Subtype.val σ)) ∧
+    ∀ (σ : Equiv.Perm (GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n)))),
+      have V := fun X => underlying (universalRows K n a m) m ↑X;
+      ((∃ g, (incidenceAction K n m a) g = σ) ↔ Exchange.RankTest V σ) ∧
+        ((∃ g, (incidenceAction K n m a) g = σ) ↔ Exchange.AllIntersections V σ)
+'ThreePlane.Place.schubert_rank_table' depends on axioms: [propext, Classical.choice, Quot.sound]

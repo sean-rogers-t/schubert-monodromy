@@ -42,6 +42,7 @@ public import ThreeGlobal.ExchangeRankConstruction
 public import ThreeGlobal.ExchangeNumberFlags
 public import ThreeGlobal.ExchangeRecover
 public import ThreeGlobal.ExchangeOrderMoveStrict
+public import ThreeGlobal.ExchangeGridFlags
 
 /-!
 # Full classification of Schubert monodromy
@@ -669,5 +670,29 @@ theorem schubert_recovery {L κ : Type} [Field L] [CharZero L] [IsAlgClosed L] [
     u.full.same_iff_pairs_order v.full,u.pairData_iff v,u.alternative_count⟩
 
 end Recovery
+
+section Labeled
+
+open ThreePlane.Exchange
+
+variable {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ}
+
+/-- For permutations on the given labels, the pair dimensions and
+the triple dimensions on equilateral triples suffice. Equivalently
+test the intersection over every subset. Both statements also hold
+on the actual lifts, using the subspace represented by each lift. -/
+theorem schubert_rank_table (s : Shape a n m) :
+    (∀ σ : Equiv.Perm ↥(solutions (geometricCell K ι n) a m),
+      ((∃ g, geometricAction K n m a g = σ) ↔ RankTest Subtype.val σ) ∧
+      ((∃ g, geometricAction K n m a g = σ) ↔ AllIntersections Subtype.val σ)) ∧
+    ∀ σ : Equiv.Perm (GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n))),
+      let V := fun X : GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n)) =>
+        underlying (universalRows K n a m) m X.val
+      ((∃ g, incidenceAction K n m a g = σ) ↔ RankTest V σ) ∧
+      ((∃ g, incidenceAction K n m a g = σ) ↔ AllIntersections V σ) :=
+  ⟨flag_rank_table s,incidence_rank_table s⟩
+
+end Labeled
 
 end ThreePlane.Place

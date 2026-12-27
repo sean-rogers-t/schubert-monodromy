@@ -1,6 +1,6 @@
 # Recovering Schubert monodromy from intersections of at most three solutions
 
-**Status.** Written proof for review, using the [primitive reduction](Primitive.md) and the [recursive proof](Recursive.md). The converse in the theorem below has no Lean proof here. The [mixed-rank comparison](MixedRanks.md) needed in §3 has a Lean proof for the balanced problems on the complete flag star. The recovery argument requires further steps.
+**Lean status.** [The labeled theorem is verified for ordinary Grassmannians](RankTableLean.md), including the converse and the actual incidence action. The proof below is the earlier written argument. The Lean proof uses the full classification, an ordered numbering, a single lifted corner and a direct comparison of marks. It treats the complete flag star with arbitrary balanced rank vectors. The wider scope in this draft for arbitrary inward stars is outside the formal result.
 
 ## 1. What the rank table knows
 

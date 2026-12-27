@@ -960,6 +960,248 @@ theorem support_resolution (s : Shape a n m) (t : Shape b d c)
 
 end ExplicitRecoveryAudit
 
+/- Independent audit of the labeled rank criterion.
+   This consumer spells out the flag field, columns, pointwise action,
+   incidence lifts and both numbers on the labeled points. -/
+namespace ExplicitLabelAudit
+
+open Equiv Module ThreePlane ThreePlane.Frame ThreePlane.Bridge ThreePlane.Place
+open ThreePlane.Profile ThreePlane.Pair ThreePlane.Exchange
+
+variable {K L ι : Type} [Field K] [Field L] {n k m : ℕ} {a : ι → Fin k → ℕ}
+  {ar : ι → Arrows n L} {r : VectorZ ι n}
+
+def Test {A D : Type} (d : A → A → D) (t : A → A → A → D) (p : Perm A) : Prop :=
+  (∀ X Y, d (p X) (p Y) = d X Y) ∧
+    ∀ X Y Z, d X Y = d X Z → d X Y = d Y Z → t (p X) (p Y) (p Z) = t X Y Z
+
+def pair (X Y : Fiber ar r) := rk (X.val ⊓ Y.val) none
+def third (X Y Z : Fiber ar r) := rk (X.val ⊓ Y.val ⊓ Z.val) none
+
+theorem two_shift [Fintype ι] [CharZero K] [Algebra K L] [IsAlgClosed L]
+    (q : Problem K ar r) {X Y U V : Fiber ar r} (eq : pair X Y = pair U V) :
+    Exchange.shift X.val Y.val = Exchange.shift U.val V.val := by
+  apply q.gap
+  rw [Exchange.shift,Exchange.shift,X.prop.2,U.prop.2,Pi.sub_apply,Pi.sub_apply]
+  exact congrArg (r none - ·) eq
+
+/-- Direct check taking just central entries as input, with no prior
+knowledge of the arm data or the triple orbit. -/
+theorem central [Fintype ι] [CharZero K] [Algebra K L] [IsAlgClosed L]
+    (q : Problem K ar r) {X Y Z U V W : Fiber ar r}
+    (xy : pair X Y = pair U V) (xz : pair X Z = pair U W) (yz : pair Y Z = pair V W)
+    (isos : pair X Y = pair X Z) (eq : third X Y Z = third U V W) :
+    rk (X.val ⊓ Y.val ⊓ Z.val) = rk (U.val ⊓ V.val ⊓ W.val) :=
+  q.isosceles_rk (b := Exchange.shift X.val Y.val) (c := Exchange.shift Y.val Z.val)
+    rfl (two_shift q isos.symm) rfl (two_shift q xy.symm)
+    (two_shift q (isos.trans xz).symm) (two_shift q yz.symm) eq
+
+theorem necessary [Algebra K L] (g : fixing K ar) :
+    Test pair third (Exchange.action K ar r g) := by
+  constructor
+  · intro X Y
+    rw [pair,pair,action_val,action_val,← map_inf,rk_move]
+  intro X Y Z _ _
+  rw [third,third,action_val,action_val,action_val,← map_inf,← map_inf,rk_move]
+
+def two {A E : Type} [Field E] (V : A → Submodule E (Fin n → E)) (X Y : A) :=
+  finrank E ↥(V X ⊓ V Y)
+
+def three {A E : Type} [Field E] (V : A → Submodule E (Fin n → E)) (X Y Z : A) :=
+  finrank E ↥(V X ⊓ V Y ⊓ V Z)
+
+variable [Fintype ι]
+
+theorem transport [CharZero K] [IsAlgClosed K] [Algebra K L] [IsAlgClosed L]
+    {A E G : Type} [Group G] [Field E] (ρ : G →* Perm A)
+    (V : A → Submodule E (Fin n → E)) (e : A ≃ Fiber ar r)
+    (same : SameAction ρ (Exchange.action K ar r) e)
+    (d : ∀ X Y, pair (e X) (e Y) = (two V X Y : ℤ))
+    (t : ∀ X Y Z, third (e X) (e Y) (e Z) = (three V X Y Z : ℤ))
+    (q : Problem K ar r)
+    (p : Perm A) :
+    (∃ g, ρ g = p) ↔ Test (two V) (three V) p := by
+  constructor
+  · rintro ⟨g,rfl⟩
+    obtain ⟨h,move⟩ := same.forward g
+    constructor
+    · intro X Y
+      have eq := (necessary h (r := r)).1 (e X) (e Y)
+      rw [← move,← move,d,d] at eq
+      exact Int.ofNat_inj.mp eq
+    intro X Y Z a b
+    have eq := (necessary h).2 (e X) (e Y) (e Z) (by rw [d,d,a]) (by rw [d,d,b])
+    rw [← move,← move,← move,t,t] at eq
+    exact Int.ofNat_inj.mp eq
+  intro test
+  by_cases pos : Nonempty A
+  · have size : 0 < Nat.card (Fiber ar r) := Nat.card_pos_iff.mpr
+      ⟨pos.map e,q.finite⟩
+    let F := e.permCongr p
+    have move (X) : F (e X) = e (p X) := by simp [F]
+    have ok : Test pair third F := by
+      constructor
+      · intro X Y
+        obtain ⟨x,rfl⟩ := e.surjective X
+        obtain ⟨y,rfl⟩ := e.surjective Y
+        rw [move,move,d,d,test.1]
+      intro X Y Z u v
+      obtain ⟨x,rfl⟩ := e.surjective X
+      obtain ⟨y,rfl⟩ := e.surjective Y
+      obtain ⟨z,rfl⟩ := e.surjective Z
+      rw [d,d] at u v
+      rw [move,move,move,t,t,test.2 x y z (Int.ofNat_inj.mp u) (Int.ofNat_inj.mp v)]
+    obtain ⟨h,hh⟩ := (q.rankTable size F).mpr ok
+    obtain ⟨g,hg⟩ := same.backward h
+    refine ⟨g,Perm.ext fun X => e.injective ?_⟩
+    rw [hg,hh,move]
+  exact ⟨1,Perm.ext fun x => (pos ⟨x⟩).elim⟩
+
+theorem slots (ι : Type) (n : ℕ) : strictIndices ι n = {t : ι × Fin n × Fin n | t.2.1 < t.2.2} := rfl
+abbrev Slot (ι : Type) (n : ℕ) := ↥(strictIndices ι n)
+abbrev R (K ι : Type) [Field K] (n : ℕ) := MvPolynomial (Slot ι n) K
+abbrev F (K ι : Type) [Field K] (n : ℕ) := FractionRing (R K ι n)
+abbrev E (K ι : Type) [Field K] (n : ℕ) := AlgebraicClosure (F K ι n)
+abbrev GroupOf (K ι : Type) [Field K] (n : ℕ) := E K ι n ≃ₐ[F K ι n] E K ι n
+
+def col (K ι : Type) [Field K] (n : ℕ) (i : ι) (j r : Fin n) : E K ι n :=
+  if h : j < r then algebraMap (R K ι n) (E K ι n) (MvPolynomial.X ⟨(i,j,r),h⟩)
+  else if j = r then 1 else 0
+
+theorem col_eq (K ι : Type) [Field K] (n : ℕ) :
+    col K ι n = fun i => ⇑(geometricCell K ι n i) := by
+  funext i j r
+  by_cases h : j < r
+  · rw [col,dite_eq_left h,geometricCell,cellFrame,basisOfColumns_coe,lower,
+      ite_eq_left h,cellOver_strict _ _ ⟨(i,j,r),h⟩]
+    exact IsScalarTower.algebraMap_apply _ (F K ι n) _ _
+  rw [col,dite_eq_right h,geometricCell,cellFrame,basisOfColumns_coe,lower,ite_eq_right h]
+
+abbrev Planes (K : Type) [Field K] (m : ℕ) (a : ι → Fin k → ℕ)
+    (c : ι → Fin n → Fin n → E K ι n) :=
+  {P : Submodule (E K ι n) (Fin n → E K ι n) // finrank (E K ι n) P = k ∧
+    ∀ i j, j.val + 1 ≤ finrank (E K ι n) ↥(P ⊓ Submodule.span (E K ι n)
+      (c i '' {t : Fin n | t.val < m + (j.val + 1) - a i j}))}
+
+def AllRanks {A D : Type} [Field D] (V : A → Submodule D (Fin n → D)) (p : Perm A) :=
+  ∀ S : Set A, finrank D ↥(⨅ i ∈ S, V (p i)) = finrank D ↥(⨅ i ∈ S, V i)
+
+theorem implies_test {A D : Type} [Field D] {V : A → Submodule D (Fin n → D)}
+    {p : Perm A} (h : AllRanks V p) : Test (two V) (three V) p := by
+  constructor
+  · intro x y
+    have hp := h {x,y}
+    rw [iInf_pair (f := fun x => V (p x)),iInf_pair (f := V)] at hp
+    exact hp
+  intro x y z _ _
+  have hp := h {x,y,z}
+  rw [iInf_insert (f := fun x => V (p x)),iInf_insert (f := V),
+    iInf_pair (f := fun x => V (p x)),iInf_pair (f := V),← inf_assoc,← inf_assoc] at hp
+  exact hp
+
+theorem all_of_field {A D B : Type} [Field D] [Field B] [Algebra B D]
+    (σ : D ≃ₐ[B] D) {V : A → Submodule D (Fin n → D)}
+    {p : Perm A} (h : ∀ X, conjugatePlane σ (V X) = V (p X)) : AllRanks V p := by
+  intro S
+  have eq : (⨅ i ∈ S, V (p i)) = conjugatePlane σ (⨅ i ∈ S, V i) := by
+    ext x
+    simp only [← h,Submodule.mem_iInf,mem_conjugatePlane]
+  rw [eq,conjugatePlane_eq_fieldImage,fieldImage_finrank]
+
+omit [Fintype ι] in
+theorem move_iff (σ : GroupOf K ι n)
+    (P Q : ↥(solutions (geometricCell K ι n) a m)) :
+    geometricAction K n m a σ P = Q ↔
+      ∀ v, v ∈ P.val ↔ (fun j => σ (v j)) ∈ Q.val := by
+  rw [Subtype.ext_iff]
+  change conjugatePlane σ P.val = Q.val ↔ _
+  constructor
+  · intro h v
+    rw [← h,mem_conjugatePlane]
+    simp
+  intro h
+  ext v
+  rw [mem_conjugatePlane,h]
+  simp
+
+open AlgebraicGeometry CategoryTheory
+
+abbrev Lifts (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :=
+  {X : Spec ↧(E K ι n) ⟶ family (universalRows K n a m) m //
+    X ≫ projection (universalRows K n a m) m =
+      Spec.map (CommRingCat.ofHom (algebraMap (R K ι n) (E K ι n)))}
+
+def atLift (X : Lifts K n m a) := underlying (universalRows K n a m) m X.val
+
+omit [Fintype ι] in
+theorem scheme_iff (σ : GroupOf K ι n) (p : Perm (Lifts K n m a)) :
+    incidenceAction K n m a σ = p ↔
+      ∀ X, Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ X.val = (p X).val :=
+  ⟨fun h X => congrArg Subtype.val (DFunLike.congr_fun h X),
+    fun h => Perm.ext (fun X => Subtype.ext (h X))⟩
+
+/-- A single equivalence on all points, then the labeled membership test on
+both the planes and the lifts. This result consumes the packet implication
+directly and is independent of any final public rank-table wrapper. -/
+theorem raw [CharZero K] [IsAlgClosed K]
+    (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone (a i))
+    (bound : ∀ i j, a i j ≤ m) (area : ∑ i, ∑ j, a i j = k*m) :
+    let A := Planes K m a (col K ι n)
+    let V : A → Submodule (E K ι n) (Fin n → E K ι n) := Subtype.val
+    let W : Lifts K n m a → Submodule (E K ι n) (Fin n → E K ι n) := atLift
+    Finite A ∧ (∃ e : Lifts K n m a ≃ A, ∀ X, V (e X) = W X) ∧
+    (∀ p : Perm A,
+      (Test (two V) (three V) p ↔ ∃ σ : GroupOf K ι n, ∀ X v,
+        v ∈ V X ↔ (fun j => σ (v j)) ∈ V (p X)) ∧
+      (Test (two V) (three V) p ↔ AllRanks V p)) ∧
+    (∀ p : Perm (Lifts K n m a),
+      (Test (two W) (three W) p ↔ ∃ σ : GroupOf K ι n, ∀ X,
+        Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ X.val = (p X).val) ∧
+      (Test (two W) (three W) p ↔ AllRanks W p)) := by
+  rw [col_eq]
+  have shape : Shape a n m := ⟨hn,rows,bound,area⟩
+  obtain ⟨L,_,_,_,ar,free,u,t⟩ := packet_bridge_three K shape
+  have q : Problem K ar (ranks (heights shape) k) := ⟨free,euler_shape shape⟩
+  let V : ↥(solutions (geometricCell K ι n) a m) → Submodule (E K ι n) (Fin n → E K ι n) :=
+    Subtype.val
+  let W : Lifts K n m a → Submodule (E K ι n) (Fin n → E K ι n) := atLift
+  let e := fieldLifts (generic_rows K n m a) hn
+  have plane (X : Lifts K n m a) : V (e X) = W X := fieldLifts_apply _ _ X
+  have same : SameAction (incidenceAction K n m a) (geometricAction K n m a) e :=
+    SameAction.of_equivariant (incidence_equivariant K a hn)
+  have left := transport (geometricAction K n m a) V u.equiv u.same u.center t q
+  have right := transport (incidenceAction K n m a) W (e.trans u.equiv) (same.trans u.same)
+    (fun X Y => by
+      change pair (u.equiv (e X)) (u.equiv (e Y)) = _
+      rw [show pair _ _ = (two V (e X) (e Y) : ℤ) from u.center (e X) (e Y),two,two,plane,plane])
+    (fun X Y Z => by
+      change third (u.equiv (e X)) (u.equiv (e Y)) (u.equiv (e Z)) = _
+      rw [show third _ _ _ = (three V (e X) (e Y) (e Z) : ℤ) from t (e X) (e Y) (e Z),
+        three,three,plane,plane,plane]) q
+  refine ⟨(geometric_cell_finite K shape).1,⟨e,plane⟩,fun p => ?_,fun p => ?_⟩
+  · constructor
+    · refine (left p).symm.trans (exists_congr fun σ => ?_)
+      exact ⟨fun h X => (move_iff σ X (p X)).mp (DFunLike.congr_fun h X),
+        fun h => Perm.ext fun X => (move_iff σ X (p X)).mpr (h X)⟩
+    refine ⟨fun h => ?_,implies_test⟩
+    obtain ⟨σ,hσ⟩ := (left p).mpr h
+    exact all_of_field σ fun X => congrArg Subtype.val (DFunLike.congr_fun hσ X)
+  refine ⟨(right p).symm.trans (exists_congr fun σ => scheme_iff σ p),
+    fun h => ?_,implies_test⟩
+  obtain ⟨σ,hσ⟩ := (right p).mpr h
+  refine all_of_field σ (V := W) fun X => ?_
+  rw [← plane,← plane,← hσ]
+  exact congrArg Subtype.val (incidence_equivariant K a hn σ X).symm
+
+#check central
+#check transport
+#check raw
+#print axioms central
+#print axioms transport
+#print axioms raw
+
+end ExplicitLabelAudit
+
 /- A second check follows actual expression dependencies from the consumer and
 the public theorems. It bypasses the module axiom-summary cache. -/
 open Lean in
@@ -972,6 +1214,9 @@ run_cmd do
     ``ExplicitRecoveryAudit.raw_alternatives,
     ``ExplicitRecoveryAudit.raw_with_order,
     ``ExplicitRecoveryAudit.support_resolution,
+    ``ExplicitLabelAudit.central,
+    ``ExplicitLabelAudit.transport,
+    ``ExplicitLabelAudit.raw,
     ``ExplicitFlagAudit.realization,
     ``ExplicitFlagAudit.unrestricted, ``ExplicitFlagAudit.exact_list,
     ``ExplicitFlagAudit.classification, ``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.primitive,
@@ -1223,6 +1468,44 @@ run_cmd do
     ``ThreePlane.Exchange.Problem.numbering,
     ``ThreePlane.Place.schubert_tower,
     ``ThreePlane.Place.schubert_recovery,
+    ``ThreePlane.Exchange.Triple.stable_three,
+    ``ThreePlane.Exchange.Triple.combined_excess,
+    ``ThreePlane.Exchange.Triple.motion,
+    ``ThreePlane.Exchange.Triple.excess_bound,
+    ``ThreePlane.Exchange.Triple.lower_bound,
+    ``ThreePlane.Exchange.Triple.upper_bound,
+    ``ThreePlane.Exchange.Triple.formula,
+    ``ThreePlane.Exchange.Triple.two_zeros,
+    ``ThreePlane.Exchange.Triple.lower_zero,
+    ``ThreePlane.Exchange.Triple.cross,
+    ``ThreePlane.Exchange.Problem.isosceles_rk,
+    ``ThreePlane.Exchange.Problem.triple_rk,
+    ``ThreePlane.Exchange.packet_bridge_field,
+    ``ThreePlane.Exchange.packet_bridge_three,
+    ``ThreePlane.Exchange.Letters.Johnson.lift_corrected,
+    ``ThreePlane.Exchange.Letters.Johnson.lift,
+    ``ThreePlane.Exchange.Letters.Johnson.corner,
+    ``ThreePlane.Exchange.Letters.Johnson.induced_iff,
+    ``ThreePlane.Exchange.Letters.Johnson.Preserves.alternative,
+    ``ThreePlane.Exchange.Letters.Johnson.mirror_outside,
+    ``ThreePlane.Exchange.Triple.rigid_line,
+    ``ThreePlane.Exchange.Triple.relative_zero,
+    ``ThreePlane.Exchange.Triple.Lift.intertwine,
+    ``ThreePlane.Exchange.Reduction.mark_iff,
+    ``ThreePlane.Exchange.Reduction.triple_test,
+    ``ThreePlane.Exchange.Reduction.triple_fix,
+    ``ThreePlane.Exchange.Wreath.Anchors.descend,
+    ``ThreePlane.Exchange.Wreath.Anchors.local_letter,
+    ``ThreePlane.Exchange.Wreath.Numbering.lift_of_anchors,
+    ``ThreePlane.Exchange.Reduction.mixed_corner,
+    ``ThreePlane.Exchange.Reduction.triangle_at,
+    ``ThreePlane.Exchange.Problem.anchors,
+    ``ThreePlane.Exchange.Problem.rankTable,
+    ``ThreePlane.Exchange.ByRanks.congr,
+    ``ThreePlane.Exchange.AllIntersections.small,
+    ``ThreePlane.Exchange.flag_rank_table,
+    ``ThreePlane.Exchange.incidence_rank_table,
+    ``ThreePlane.Place.schubert_rank_table,
     ``ThreePlane.Profile.Gr510.no_cut]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}

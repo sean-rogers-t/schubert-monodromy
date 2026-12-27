@@ -76,6 +76,12 @@ action up to relabeling. Lean also proves precisely what is lost if
 the pair orbits are supplied without their geometric order. In degree
 six, the groups of orders 24 and 48 give the same pair partition.
 
+**Which permutations on the given solutions come from monodromy?**
+The [labeled rank theorem](docs/RankTableLean.md) gives an exact Lean-verified
+test. Preserve every pair intersection dimension. For each triple with
+three equal pair dimensions, preserve its triple intersection dimension too.
+This is equivalent to preserving intersection ranks on all subsets.
+
 **Further results in written proofs.** The [algorithm](docs/Algorithm.md)
 also computes the group directly from the input partitions. The [general
 pencil theorem](docs/BranchLevels.md) finds a single moving flag step
