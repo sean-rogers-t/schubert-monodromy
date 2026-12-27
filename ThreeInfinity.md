@@ -1,5 +1,7 @@
 # From divisorial inertia to derivatives at infinity
 
+**Subsequent result.** [Duality and ordered pairs](ThreeDuality.md) extends the theorem to $\min(k,n-k)\le 3$ and proves that double transitivity suffices in every Grassmannian. This note describes the earlier step.
+
 **26 December 2026 • Schubert monodromy • Internal proof note**
 
 For a positive-degree Schubert problem on $\operatorname{Gr}(k,n)$ with

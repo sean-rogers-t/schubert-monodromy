@@ -122,7 +122,7 @@ both permutations, even when we expand the solution inequalities and the two
 actions. Empty solution sets are handled separately in this check. -/
 theorem simultaneous
     (hn : n = k + m) (hr : ∀ i, Antitone (a i)) (hb : ∀ i j, a i j ≤ m)
-    (ha : ∑ i, ∑ j, a i j = k*m) (hk : k ≤ 3) :
+    (ha : ∑ i, ∑ j, a i j = k*m) (hk : min k (n-k) ≤ 3) :
     ∃ e : Lifts K n m a ≃ Planes K n m a,
       Finite (Planes K n m a) ∧ Finite (Lifts K n m a) ∧
       (0 < Nat.card (Lifts K n m a) ↔ ∃ P, Solution (geometricCell K ι n) a m P) ∧
@@ -138,7 +138,7 @@ theorem simultaneous
   intro p
   have hs : Function.Surjective (geometricAction K n m a) := by
     by_cases h : ∃ P, Solution (geometricCell K ι n) a m P
-    · exact (schubert_symmetric shape hk h).1
+    · exact (schubert_symmetric_min shape hk h).1
     · exact fun q => ⟨1, Equiv.Perm.ext fun P => (h ⟨P.val,P.property⟩).elim⟩
   obtain ⟨σ,hσ⟩ := hs p
   refine ⟨σ,fun P x => ?_,fun y => ?_⟩
@@ -152,7 +152,7 @@ theorem simultaneous
 /-- Formal nonemptiness check. A single full rectangle prescribes the
 k-plane in the flag, including the boundary cases k = 0 and m = 0. -/
 theorem full_rectangle (K : Type) [Field K] [CharZero K] [IsAlgClosed K]
-    (k m : ℕ) (hk : k ≤ 3) :
+    (k m : ℕ) (hk : min k m ≤ 3) :
     let a : Unit → Fin k → ℕ := fun _ _ => m
     0 < Nat.card (Lifts K (k+m) m a) ∧
       Function.Surjective (geometricAction K (k+m) m a) ∧
@@ -168,11 +168,217 @@ theorem full_rectangle (K : Type) [Field K] [CharZero K] [IsAlgClosed K]
       rw [Nat.add_sub_cancel_left,inf_eq_right.mpr (flag_mono g j.isLt)]
     rw [sub,flag_dim]
     omega
-  obtain ⟨_,_,_,he,_⟩ := simultaneous (K := K) shape.size shape.rows shape.bound shape.area hk
-  exact ⟨he.mpr ⟨H,h⟩,schubert_symmetric shape hk ⟨H,h⟩⟩
+  obtain ⟨_,_,_,he,_⟩ := simultaneous (K := K) shape.size shape.rows shape.bound shape.area (by simpa using hk)
+  exact ⟨he.mpr ⟨H,h⟩,schubert_symmetric_min shape (by simpa using hk) ⟨H,h⟩⟩
 
 #print axioms full_rectangle
 #print axioms simultaneous
 #print axioms entries
 end
 end ActionAudit
+
+/-! Duality, simple local factors, and the ordered-pair criterion. -/
+
+#check ThreePlane.Duality.duality_transfer
+#check ThreePlane.Duality.dual_degree
+#check ThreePlane.Duality.dual_positive
+#check ThreePlane.Duality.dual_actions_with_inertia
+#check ThreePlane.Moving.fiber_duality_all
+#check ThreePlane.Place.nonreduced_divisor_iff_all
+#check ThreePlane.Place.inertia_pairs
+#check ThreePlane.Place.inertia_at_nonreduced
+#check ThreePlane.Place.alternating_iff_even
+#check ThreePlane.Pair.loss_bound_of_twice
+#check ThreePlane.Place.schubert_symmetric_min
+#check ThreePlane.Place.schubert_symmetric_of_twice
+#check ThreePlane.Place.symmetric_iff_loss_bound
+#print axioms ThreePlane.Duality.duality_transfer
+#print axioms ThreePlane.Duality.dual_actions_with_inertia
+#print axioms ThreePlane.Place.schubert_symmetric_min
+#print axioms ThreePlane.Place.nonreduced_divisor_iff_all
+#print axioms ThreePlane.Place.inertia_pairs
+#print axioms ThreePlane.Place.alternating_iff_even
+#print axioms ThreePlane.Pair.loss_bound_of_twice
+#print axioms ThreePlane.Place.schubert_symmetric_of_twice
+#print axioms ThreePlane.Place.symmetric_iff_loss_bound
+
+namespace FiberAudit
+
+
+open Module ThreePlane ThreePlane.Affine ThreePlane.Frame ThreePlane.Bridge
+open ThreePlane.Moving ThreePlane.Duality
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MvPolynomial
+
+#print axioms ThreePlane.Moving.divisorial_fiber
+#print axioms ThreePlane.Moving.no_second_lift_big
+#print axioms ThreePlane.Moving.exists_arc
+#print axioms ThreePlane.Duality.finite_stalk_all
+#check @ThreePlane.Moving.divisorial_fiber
+
+theorem arcAudit {K L ι : Type} [Field K] [CharZero K] [Field L] [Algebra K L]
+    [IsAlgClosed L] [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ}
+    {x : ↥(strictIndices ι n) → L}
+    (size : n = k + m) (rows : ∀ i, Antitone (a i)) (bound : ∀ i j, a i j ≤ m)
+    (area : ∑ i, ∑ j, a i j = k * m)
+    (positive : ∃ H : Submodule (AlgebraicClosure (CellField K ι n))
+          (Fin n → AlgebraicClosure (CellField K ι n)),
+      finrank (AlgebraicClosure (CellField K ι n)) H = k ∧ ∀ i (j : Fin k), j.val + 1 ≤
+        finrank (AlgebraicClosure (CellField K ι n)) ↥(H ⊓ flag (geometricCell K ι n i)
+          (m + (j.val+1) - a i j)))
+    (ht : (aeval (R := K) x).ker.height = 1) :
+    let G := ↥(solutions (geometricCell K ι n) a m)
+    let T := {H : Submodule L (Fin n → L) // finrank L H = k ∧ ∀ i (j : Fin k),
+      j.val + 1 ≤ finrank L ↥(H ⊓ flag (cellFrame (cellOver L x) i) (m + (j.val+1) - a i j))}
+    let d := Nat.card G
+    let r := Nat.card T
+    let A := (Fin (d - r) → DualNumber L) × (Fin (2*r-d) → L)
+    let f := projection (universalRows K n a m) m
+    let y := Spec.map (CommRingCat.ofHom (aeval (R := K) x).toRingHom)
+    Finite G ∧ Finite T ∧ 0 < r ∧ r ≤ d ∧ d ≤ 2*r ∧
+      ∃ e : pullback f y ≅ Spec ↧A,
+        e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap L A)) = pullback.snd f y := by
+  have shape : Shape a n m := ⟨size,rows,bound,area⟩
+  have pos : ∃ H, Solution (geometricCell K ι n) a m H := positive
+  have fg := (geometric_cell_finite K shape).1
+  have fs := finite_special_all shape pos ht
+  have hp : 0 < genericDegree K n m a := Nat.card_pos_iff.mpr
+    ⟨⟨⟨pos.choose, pos.choose_spec⟩⟩, fg⟩
+  obtain ⟨hr,hd,iso⟩ := divisorial_fiber shape pos ht
+  have hs : 0 < Nat.card ↥(solutions (cellFrame (cellOver L x)) a m) := by omega
+  exact ⟨fg,fs,hs,hr,hd,iso⟩
+
+#print axioms arcAudit
+
+open ThreePlane.Trait ThreePlane.Place
+
+theorem arcAuditAtPrime {K ι : Type} [Field K] [CharZero K] [Fintype ι]
+    {n k m : ℕ} {a : ι → Fin k → ℕ}
+    (s : Shape a n m)
+    (positive : ∃ H, Solution (geometricCell K ι n) a m H)
+    (b : Spec ↧(CellRing K ι n)) (ht : b.asIdeal.height = 1)
+    (L : Type) [Field L] [IsAlgClosed L] [Algebra (Ring b) L]
+    [IsLocalHom (algebraMap (Ring b) L)] :
+    let f := schubertMap K n m a
+    let yg := Spec.map (CommRingCat.ofHom
+      (algebraMap (CellRing K ι n) (AlgebraicClosure (CellField K ι n))))
+    let ys := point b L
+    let G := {w : Spec ↧(AlgebraicClosure (CellField K ι n)) ⟶ SchubertIncidence K n m a //
+        w ≫ f = yg}
+    let T := {w : Spec ↧L ⟶ SchubertIncidence K n m a // w ≫ f = ys}
+    let d := Nat.card G
+    let r := Nat.card T
+    let A := (Fin (d - r) → DualNumber L) × (Fin (2*r-d) → L)
+    Finite G ∧ Finite T ∧ 0 < r ∧ r ≤ d ∧ d ≤ 2*r ∧
+      ∃ e : pullback f ys ≅ Spec ↧A,
+        e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap L A)) = pullback.snd f ys := by
+  obtain ⟨_, x, hx, hy⟩ := residue_coordinates b ht L
+  let y := Spec.map (CommRingCat.ofHom (aeval (R := K) x).toRingHom)
+  have spec := specRows (aeval (R := K) x).toRingHom (rowSpans_aeval x a m)
+  rw [← hy] at spec
+  have eg := fieldLifts (generic_rows K n m a) s.size
+  have es := fieldLifts spec s.size
+  have fg := (geometric_cell_finite K s).1
+  have fs := finite_special_all s positive hx
+  have hp : 0 < genericDegree K n m a := Nat.card_pos_iff.mpr
+    ⟨⟨⟨positive.choose, positive.choose_spec⟩⟩, fg⟩
+  obtain ⟨hr,hd,iso⟩ := divisorial_fiber s positive hx
+  have hs : 0 < Nat.card ↥(solutions (cellFrame (cellOver L x)) a m) := by omega
+  refine ⟨eg.finite_iff.mpr fg,es.finite_iff.mpr fs,?_⟩
+  rw [Nat.card_congr eg, Nat.card_congr es, hy]
+  exact ⟨hs,hr,hd,iso⟩
+
+#print axioms arcAuditAtPrime
+end FiberAudit
+
+open Module ThreePlane.Frame ThreePlane.Place ThreePlane.Bridge
+open AlgebraicGeometry CategoryTheory MvPolynomial
+
+namespace OrderedAudit
+
+variable {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+  {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (hn : n = k + m) (hr : ∀ i, Antitone (a i)) (hb : ∀ i j, a i j ≤ m)
+  (ha : ∑ i, ∑ j, a i j = k * m)
+
+local notation "F₀" => FractionRing (CellRing K ι n)
+local notation "Ω₀" => AlgebraicClosure F₀
+local notation "G₀" => (Ω₀ ≃ₐ[F₀] Ω₀)
+abbrev Planes (K ι : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :=
+  { H : Submodule (AlgebraicClosure (CellField K ι n)) (Fin n → AlgebraicClosure (CellField K ι n)) //
+  finrank (AlgebraicClosure (CellField K ι n)) H = k ∧
+    ∀ (i : ι) (j : Fin k), j.val + 1 ≤ finrank (AlgebraicClosure (CellField K ι n))
+      ↥(H ⊓ flag (geometricCell K ι n i) (m + (j.val + 1) - a i j)) }
+local notation "P₀" => Planes K ι n m a
+local notation "I₀" => GeoPoints (schubertMap K n m a) Ω₀
+
+variable (positive : Nonempty (Planes K ι n m a))
+
+include hn hr hb ha positive
+
+/-- Either ordered-pair condition suffices for both full permutation conclusions. -/
+theorem ordered
+    (pairs :
+      (∀ u v x y : P₀, u ≠ v → x ≠ y → ∃ σ : G₀,
+        conjugatePlane σ u.val = x.val ∧ conjugatePlane σ v.val = y.val) ∨
+      (∀ u v x y : I₀, u ≠ v → x ≠ y → ∃ σ : G₀,
+        Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ u.val = x.val ∧
+        Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ v.val = y.val)) :
+    (∀ τ : P₀ ≃ P₀, ∃ σ : G₀, ∀ H : P₀, conjugatePlane σ H.val = (τ H).val) ∧
+    (∀ τ : I₀ ≃ I₀, ∃ σ : G₀, ∀ H : I₀,
+      Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ H.val = (τ H).val) := by
+  have s : Shape a n m := ⟨hn, hr, hb, ha⟩
+  obtain ⟨H⟩ := positive
+  have p : ∃ Q, Solution (geometricCell K ι n) a m Q := ⟨H.val, H.property⟩
+  have h := schubert_symmetric_of_twice s p (by
+    rcases pairs with h | h
+    · intro u v x y huv hxy
+      obtain ⟨σ, f, g⟩ := h u v x y huv hxy
+      exact ⟨σ, Subtype.ext f, Subtype.ext g⟩
+    · apply ThreePlane.Cover.Twice.transfer
+        (fieldLifts (generic_rows K n m a) hn) (incidence_equivariant K a hn)
+      intro u v x y huv hxy
+      obtain ⟨σ, f, g⟩ := h u v x y huv hxy
+      exact ⟨σ, Subtype.ext f, Subtype.ext g⟩)
+  constructor
+  · intro τ
+    obtain ⟨σ, hσ⟩ := h.1 τ
+    exact ⟨σ, fun X => congrArg Subtype.val (DFunLike.congr_fun hσ X)⟩
+  · intro τ
+    obtain ⟨σ, hσ⟩ := h.2 τ
+    exact ⟨σ, fun X => congrArg Subtype.val (DFunLike.congr_fun hσ X)⟩
+
+theorem loss :
+    ((∀ τ : P₀ ≃ P₀, ∃ σ : G₀, ∀ H : P₀, conjugatePlane σ H.val = (τ H).val) ∧
+     (∀ τ : I₀ ≃ I₀, ∃ σ : G₀, ∀ H : I₀,
+       Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ H.val = (τ H).val)) ↔
+     ∀ (L : Type) [Field L] [IsAlgClosed L] [Algebra K L]
+       (x : ↥(strictIndices ι n) → L), (aeval (R := K) x).ker.height = 1 →
+       Nat.card P₀ ≤ Nat.card ↥(solutions (cellFrame (cellOver L x)) a m) + 1 := by
+  obtain ⟨H⟩ := positive
+  have s : Shape a n m := ⟨hn, hr, hb, ha⟩
+  have p : ∃ Q, Solution (geometricCell K ι n) a m Q := ⟨H.val, H.property⟩
+  refine Iff.trans ?_ (symmetric_iff_loss_bound s p)
+  constructor
+  · rintro ⟨h, h'⟩
+    constructor
+    · intro τ
+      obtain ⟨σ, hσ⟩ := h τ
+      exact ⟨σ, Equiv.Perm.ext fun X => Subtype.ext (hσ X)⟩
+    · intro τ
+      obtain ⟨σ, hσ⟩ := h' τ
+      exact ⟨σ, Equiv.Perm.ext fun X => Subtype.ext (hσ X)⟩
+  · rintro ⟨h, h'⟩
+    constructor
+    · intro τ
+      obtain ⟨σ, hσ⟩ := h τ
+      exact ⟨σ, fun X => congrArg Subtype.val (DFunLike.congr_fun hσ X)⟩
+    · intro τ
+      obtain ⟨σ, hσ⟩ := h' τ
+      exact ⟨σ, fun X => congrArg Subtype.val (DFunLike.congr_fun hσ X)⟩
+
+#print axioms ordered
+#print axioms loss
+#print axioms ThreePlane.Place.incidence_symmetric_iff_twice
+#print axioms ThreePlane.Place.symmetric_iff_twice
+
+end OrderedAudit

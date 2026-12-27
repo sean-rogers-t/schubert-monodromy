@@ -349,3 +349,127 @@ ThreePlane.Place.nonreduced_divisor_iff {K ι : Type} [Field K] [CharZero K] [Is
 'ActionAudit.full_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ActionAudit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ActionAudit.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Duality.duality_transfer (K : Type) [Field K] {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ} (hn : n = k + m)
+  (ha : ∀ (i : ι), Antitone (a i)) (hb : ∀ (i : ι) (j : Fin k), a i j ≤ m) :
+  have a' := fun i => Duality.transpose m (a i);
+  (Function.Surjective ⇑(geometricAction K n m a) ↔ Function.Surjective ⇑(geometricAction K n k a')) ∧
+    (Function.Surjective ⇑(incidenceAction K n m a) ↔ Function.Surjective ⇑(incidenceAction K n k a'))
+ThreePlane.Duality.dual_degree (K : Type) [Field K] {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ} (hn : n = k + m)
+  (ha : ∀ (i : ι), Antitone (a i)) (hb : ∀ (i : ι) (j : Fin k), a i j ≤ m) :
+  Nat.card ↑(solutions (geometricCell K ι n) a m) =
+    Nat.card ↑(solutions (geometricCell K ι n) (fun i => Duality.transpose m (a i)) k)
+ThreePlane.Duality.dual_positive (K : Type) [Field K] {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ} (hn : n = k + m)
+  (ha : ∀ (i : ι), Antitone (a i)) (hb : ∀ (i : ι) (j : Fin k), a i j ≤ m) :
+  (∃ P, Solution (geometricCell K ι n) a m P) ↔
+    ∃ P, Solution (geometricCell K ι n) (fun i => Duality.transpose m (a i)) k P
+ThreePlane.Duality.dual_actions_with_inertia (K : Type) [Field K] {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (hn : n = k + m) (ha : ∀ (i : ι), Antitone (a i)) (hb : ∀ (i : ι) (j : Fin k), a i j ≤ m) :
+  have a' := fun i => Duality.transpose m (a i);
+  let G := Gal(Duality.CellClosure K ι n/CellField K ι n);
+  have I := DivisorialAt (CellRing K ι n) (CellField K ι n) (Duality.CellClosure K ι n);
+  ∃ ψ d c,
+    (∀ (σ : Gal(AlgebraicClosure (CellField K ι n)/CellField K ι n)) (P : ↑(solutions (geometricCell K ι n) a m)),
+        d (((geometricAction K n m a) σ) P) = ((geometricAction K n k a') (ψ σ)) (d P)) ∧
+      (∀ (σ : Gal(AlgebraicClosure (CellField K ι n)/CellField K ι n))
+          (y : GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n))),
+          c (((incidenceAction K n m a) σ) y) = ((incidenceAction K n k a') (ψ σ)) (c y)) ∧
+        (∀ (y : GeoPoints (schubertMap K n m a) (Duality.CellClosure K ι n)),
+            (fieldLifts ⋯ ⋯) (c y) = d ((fieldLifts ⋯ hn) y)) ∧
+          (∀ (b : ↥(Spec ↧(CellRing K ι n))) (σ : Gal(Duality.CellClosure K ι n/CellField K ι n)),
+              I b σ ↔ I (Duality.dualCenter K b) (ψ σ)) ∧
+            (∀ (b : ↥(Spec ↧(CellRing K ι n))) (σ : Gal(Duality.CellClosure K ι n/CellField K ι n)),
+                I b σ ↔ I (Duality.dualCenter K b) (ψ.symm σ)) ∧
+              (∀ (σ : Gal(Generic K ι n/CellField K ι n)), σ ∈ Inertia K ι n ↔ ψ σ ∈ Inertia K ι n) ∧
+                ∀ (σ : Gal(Generic K ι n/CellField K ι n)), σ ∈ Inertia K ι n ↔ ψ.symm σ ∈ Inertia K ι n
+ThreePlane.Moving.fiber_duality_all {K L ι : Type} [Field K] [CharZero K] [Field L] [Algebra K L] [IsAlgClosed L]
+  [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ} {x : ↑(strictIndices ι n) → L} (s : Shape a n m)
+  (p : ∃ H, Solution (geometricCell K ι n) a m H) (ht : (MvPolynomial.aeval x).ker.height = 1) :
+  ∃ e,
+    e.hom ≫ Duality.specialProjection K k (fun i => Duality.transpose m (a i)) (Duality.dualPoint K x) =
+      Duality.specialProjection K m a x
+ThreePlane.Place.nonreduced_divisor_iff_all {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (shape : Shape a n m) (positive : ∃ P, Solution (geometricCell K ι n) a m P) :
+  (∃ L x,
+      ∃ (_ : IsAlgClosed L),
+        ∃ x_2 x_3,
+          (MvPolynomial.aeval x_3).ker.height = 1 ∧
+            ¬AlgebraicGeometry.IsReduced
+                (Limits.pullback (schubertMap K n m a)
+                  (Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x_3).toRingHom)))) ↔
+    1 < Nat.card ↑(solutions (geometricCell K ι n) a m)
+ThreePlane.Place.inertia_pairs {K L ι : Type} [Field K] [CharZero K] [Field L] [IsAlgClosed L] [Algebra K L] [Fintype ι]
+  {n k m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H)
+  {x : ↑(strictIndices ι n) → L} {σ : Gal(Generic K ι n/CellField K ι n)}
+  (hi :
+    DivisorialAt (CellRing K ι n) (CellField K ι n) (Generic K ι n)
+      (Trait.affine_prime (MvPolynomial.aeval x).toRingHom) σ)
+  (ne : (geometricAction K n m a) σ ≠ 1) :
+  have loss := Duality.genericDegree K n m a - Nat.card ↑(solutions (cellFrame (cellOver L x)) a m);
+  Moving.Pairs ((geometricAction K n m a) σ) loss ∧ Moving.Pairs ((incidenceAction K n m a) σ) loss
+ThreePlane.Place.inertia_at_nonreduced {K L ι : Type} [Field K] [CharZero K] [Field L] [IsAlgClosed L] [Algebra K L]
+  [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H)
+  {x : ↑(strictIndices ι n) → L} (ht : (MvPolynomial.aeval x).ker.height = 1)
+  (hr : ¬AlgebraicGeometry.IsReduced (Duality.specialFiber K m a x)) :
+  have loss := Duality.genericDegree K n m a - Nat.card ↑(solutions (cellFrame (cellOver L x)) a m);
+  ∃ σ,
+    DivisorialAt (CellRing K ι n) (CellField K ι n) (Generic K ι n)
+        (Trait.affine_prime (MvPolynomial.aeval x).toRingHom) σ ∧
+      (geometricAction K n m a) σ ≠ 1 ∧
+        Moving.Pairs ((geometricAction K n m a) σ) loss ∧ Moving.Pairs ((incidenceAction K n m a) σ) loss
+ThreePlane.Place.alternating_iff_even {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {n k m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H)
+  [Fintype ↑(solutions (geometricCell K ι n) a m)] [DecidableEq ↑(solutions (geometricCell K ι n) a m)] :
+  (∀ (σ : Gal(AlgebraicClosure (CellField K ι n)/CellField K ι n)), Equiv.Perm.sign ((geometricAction K n m a) σ) = 1) ↔
+    ∀ (L : Type) [inst : Field L] [IsAlgClosed L] [inst_2 : Algebra K L] (x : ↑(strictIndices ι n) → L),
+      (MvPolynomial.aeval x).ker.height = 1 →
+        Even (Duality.genericDegree K n m a - Nat.card ↑(solutions (cellFrame (cellOver L x)) a m))
+ThreePlane.Pair.loss_bound_of_twice {K L ι : Type} [Field K] [CharZero K] [Field L] [Algebra K L] [IsAlgClosed L]
+  [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ} {x : ↑(strictIndices ι n) → L} (s : Shape a n m)
+  (p : ∃ H, Solution (geometricCell K ι n) a m H) (ht : (MvPolynomial.aeval x).ker.height = 1)
+  (tr : Cover.Twice (geometricAction K n m a)) :
+  Duality.genericDegree K n m a ≤ Nat.card ↑(solutions (cellFrame (cellOver L x)) a m) + 1
+ThreePlane.Place.schubert_symmetric_min {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (shape : Shape a n m) (small : min k (n - k) ≤ 3)
+  (positive : ∃ P, Solution (geometricCell K ι n) a m P) :
+  Function.Surjective ⇑(geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+ThreePlane.Place.schubert_symmetric_of_twice {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H)
+  (tr : Cover.Twice (geometricAction K n m a)) :
+  Function.Surjective ⇑(geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+ThreePlane.Place.symmetric_iff_loss_bound {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H) :
+  Function.Surjective ⇑(geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a) ↔
+    ∀ (L : Type) [inst : Field L] [IsAlgClosed L] [inst_2 : Algebra K L] (x : ↑(strictIndices ι n) → L),
+      (MvPolynomial.aeval x).ker.height = 1 →
+        Duality.genericDegree K n m a ≤ Nat.card ↑(solutions (cellFrame (cellOver L x)) a m) + 1
+'ThreePlane.Duality.duality_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Duality.dual_actions_with_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.schubert_symmetric_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.nonreduced_divisor_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.inertia_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.alternating_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Pair.loss_bound_of_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.schubert_symmetric_of_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.symmetric_iff_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Moving.divisorial_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Moving.no_second_lift_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Moving.exists_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Duality.finite_stalk_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@divisorial_fiber : ∀ {K L ι : Type} [inst : Field K] [CharZero K] [inst_2 : Field L] [inst_3 : Algebra K L]
+  [IsAlgClosed L] [inst_5 : Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ} {x : ↑(strictIndices ι n) → L},
+  Shape a n m →
+    (∃ H, Solution (geometricCell K ι n) a m H) →
+      (aeval x).ker.height = 1 →
+        have d := genericDegree K n m a;
+        have r := Nat.card ↑(solutions (cellFrame (cellOver L x)) a m);
+        r ≤ d ∧
+          d ≤ 2 * r ∧
+            ∃ e,
+              e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap L (Blocks L (d - r) (2 * r - d)))) =
+                specialProjection K m a x
+'FiberAudit.arcAudit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberAudit.arcAuditAtPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedAudit.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedAudit.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.incidence_symmetric_iff_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.symmetric_iff_twice' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -3,13 +3,16 @@ module
 public import ThreeGlobal.Conclusion
 public import ThreeGlobal.Fixed
 public import ThreeGlobal.ScaledInfinity
+public import ThreeGlobal.Parity
+public import ThreeGlobal.PairRigidity
 
 /-!
-# Full symmetric Galois action in dimensions at most three
+# Symmetric Schubert monodromy and the double transitivity criterion
 
-The field input is proved by scaling at infinity. The symmetry theorem
-requires only the partition hypotheses, the dimension bound and existence
-of a generic solution over algebraically closed constants of characteristic zero.
+Scaling at infinity supplies the field input. Duality on the generic
+flag chart transfers the theorem from dimension to codimension. In any
+rank, the ordered-pair argument gives the converse to the divisorial
+loss criterion and suffices to deduce symmetry from double transitivity.
 -/
 
 @[expose] public section
@@ -47,16 +50,6 @@ theorem symmetric_of_infinity {K ι : Type} [Field K] [CharZero K] [IsAlgClosed 
   exact symmetric_of_fixed_field shape hk positive
     (fixed_of_infinity K ↥(strictIndices ι n) (CellField K ι n) (Generic K ι n) test)
 
-/-- Divisorial inertia generates a dense subgroup on the generic flag
-chart. This assertion is independent of the Schubert partitions. -/
-theorem flag_inertia_dense (K ι : Type) [Field K] [CharZero K] [IsAlgClosed K]
-    [Fintype ι] (n : ℕ) :
-    DenseInertia (CellRing K ι n) (CellField K ι n) (Generic K ι n) := by
-  classical
-  exact fixed_dense _ _ _ fun z =>
-    (fixed_by_divisorial_inertia K ↥(strictIndices ι n) (CellField K ι n)
-      (Generic K ι n) z).mp
-
 /-- For any positive Schubert problem with k at most three over algebraically
 closed constants of characteristic zero, every permutation of the generic
 solution planes occurs, as does every permutation of the generic incidence
@@ -72,11 +65,11 @@ theorem schubert_symmetric {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] 
 open CategoryTheory.Limits MvPolynomial
 
 /-- Density forces an actual divisorial collision as soon as there are
-two distinct generic planes. Conversely a nonreduced fiber at a divisor
-gives a swap of distinct planes. The point may require extending K. -/
-theorem nonreduced_divisor_iff {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+two distinct generic planes. Conversely nontrivial inertia needs at least
+two planes. No rank bound is involved. The point may require extending K. -/
+theorem nonreduced_divisor_iff_all {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
     {k n m : ℕ} {a : ι → Fin k → ℕ}
-    (shape : Shape a n m) (hk : k ≤ 3)
+    (shape : Shape a n m)
     (positive : ∃ P, Solution (geometricCell K ι n) a m P) :
     (∃ (L : Type) (_ : Field L) (_ : IsAlgClosed L) (_ : Algebra K L)
       (x : ↥(strictIndices ι n) → L), (aeval (R := K) x).ker.height = 1 ∧
@@ -86,26 +79,156 @@ theorem nonreduced_divisor_iff {K ι : Type} [Field K] [CharZero K] [IsAlgClosed
   have := (geometric_cell_finite K shape).1
   constructor
   · rintro ⟨_, _, _, _, _, hx, h⟩
-    obtain ⟨_, P, Q, ne, _⟩ := (monodromy_of_nonreduced shape hk positive hx h).2
-    exact Finite.one_lt_card_iff_nontrivial.mpr ⟨P, Q, ne⟩
+    obtain ⟨σ,_,ne⟩ := (nonreduced_iff_inertia shape positive hx).mp h
+    apply Finite.one_lt_card_iff_nontrivial.mpr
+    by_contra! singleton
+    exact ne (Equiv.Perm.ext fun _ => Subsingleton.elim _ _)
   intro hd
   have := Finite.one_lt_card_iff_nontrivial.mp hd
   obtain ⟨P, Q, ne⟩ := exists_pair_ne ↥(solutions (geometricCell K ι n) a m)
-  obtain ⟨σ, hσ⟩ := global_transitive shape hk positive P Q
+  obtain ⟨σ, hσ⟩ := global_transitive_all shape positive P Q
   obtain ⟨τ, hτ, he⟩ := interpolate (flag_inertia_dense K ι n) P σ
   by_contra no
   have sub : Subgroup.closure (Inertia K ι n) ≤ (geometricAction K n m a).ker := by
     apply (Subgroup.closure_le _).mpr
     intro g hg
-    obtain ⟨L, _, _, _, x, hx, p, hp, hr⟩ := inertia_specialization shape hk positive g hg
+    obtain ⟨L, _, _, _, x, hx, p, hp, hr⟩ := inertia_specialization_all shape positive g hg
     have red : AlgebraicGeometry.IsReduced (pullback (schubertMap K n m a)
         (Spec.map (CommRingCat.ofHom (aeval (R := K) x).toRingHom))) := by
       by_contra h
       exact no ⟨L, inferInstance, inferInstance, inferInstance, x, hx, h⟩
-    have size := le_of_not_gt (fun lt => (nonreduced_iff_drop shape hk positive hx).mpr lt red)
+    have size := le_of_not_gt (fun lt => (Duality.nonreduced_iff_drop_all shape positive hx).mpr lt red)
     exact Equiv.Perm.ext fun Z => (hp.bijective_of_nat_card_le size).1 (hr Z)
   have hid : geometricAction K n m a τ = 1 := sub hτ
   rw [hid, Equiv.Perm.one_apply, hσ] at he
   exact ne he
+
+/-- Original small-dimension entry point. -/
+theorem nonreduced_divisor_iff {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ}
+    (shape : Shape a n m) (hk : k ≤ 3)
+    (positive : ∃ P, Solution (geometricCell K ι n) a m P) :
+    (∃ (L : Type) (_ : Field L) (_ : IsAlgClosed L) (_ : Algebra K L)
+      (x : ↥(strictIndices ι n) → L), (aeval (R := K) x).ker.height = 1 ∧
+      ¬ AlgebraicGeometry.IsReduced (pullback (schubertMap K n m a)
+        (Spec.map (CommRingCat.ofHom (aeval (R := K) x).toRingHom)))) ↔
+      1 < Nat.card ↥(solutions (geometricCell K ι n) a m) :=
+  have _ := hk
+  nonreduced_divisor_iff_all shape positive
+
+open ThreePlane.Duality
+
+/-- A numerical sufficient criterion for full symmetry, with no rank bound.
+It permits any number of branch divisors, but at most one lost point at each. -/
+theorem symmetric_of_loss_bound {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+    (p : ∃ H, Solution (geometricCell K ι n) a m H)
+    (bound : ∀ (L : Type) [Field L] [IsAlgClosed L] [Algebra K L]
+      (x : ↥(strictIndices ι n) → L), (aeval (R := K) x).ker.height = 1 →
+      genericDegree K n m a ≤ Nat.card ↥(solutions (cellFrame (cellOver L x)) a m) + 1) :
+    Function.Surjective (geometricAction K n m a) ∧
+      Function.Surjective (incidenceAction K n m a) := by
+  have := (geometric_cell_finite K s).1
+  have all := generated (geometricAction K n m a) (Inertia K ι n) (by
+    intro σ hσ
+    obtain ⟨L,_,_,_,x,hx,q,hq,he⟩ := inertia_specialization_all s p σ hσ
+    exact small_of_loss q hq (bound L x hx) _ he) (by
+    intro P Q
+    obtain ⟨σ,rfl⟩ := global_transitive_all s p P Q
+    exact interpolate (flag_inertia_dense K ι n) P σ)
+  let e := fieldLifts (generic_rows K n m a) s.size
+  exact ⟨all, surjective_of_equivariant e.symm
+    (equivariant_symm e (incidence_equivariant K a s.size)) all⟩
+
+/-- Any exception to full symmetry forces at least two lost points over
+a single flag divisor. The local length theorem upgrades this
+to at least two distinct ramified points. -/
+theorem exceptional_requires_loss {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+    (p : ∃ H, Solution (geometricCell K ι n) a m H)
+    (bad : ¬ (Function.Surjective (geometricAction K n m a) ∧
+      Function.Surjective (incidenceAction K n m a))) :
+    ∃ (L : Type) (_ : Field L) (_ : IsAlgClosed L) (_ : Algebra K L)
+      (x : ↥(strictIndices ι n) → L), (aeval (R := K) x).ker.height = 1 ∧
+      Nat.card ↥(solutions (cellFrame (cellOver L x)) a m) + 1 < genericDegree K n m a ∧
+      ¬ AlgebraicGeometry.IsReduced (specialFiber K m a x) := by
+  by_contra no
+  apply bad
+  apply symmetric_of_loss_bound s p
+  intro L _ _ _ x hx
+  apply le_of_not_gt
+  intro drop
+  exact no ⟨L, inferInstance, inferInstance, inferInstance, x, hx, drop,
+    (nonreduced_iff_drop_all s p hx).mpr (lt_trans (Nat.lt_succ_self _) drop)⟩
+
+/-- All partitions in a rectangle with a side of length at most three.
+The full symmetric group acts on the geometric generic solution planes
+and, under the natural bijection, on the unmarked incidence lifts. -/
+theorem schubert_symmetric_min {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ}
+    (shape : Shape a n m) (small : min k (n - k) ≤ 3)
+    (positive : ∃ P, Solution (geometricCell K ι n) a m P) :
+    Function.Surjective (geometricAction K n m a) ∧
+      Function.Surjective (incidenceAction K n m a) := by
+  by_cases hk : k ≤ 3
+  · exact schubert_symmetric shape hk positive
+  have hm : m ≤ 3 := by
+    have := shape.size
+    omega
+  have pos := (Duality.dual_positive K shape.size shape.rows shape.bound).mp positive
+  have result := schubert_symmetric (Duality.transpose_shape shape) hm pos
+  have transfer := Duality.duality_transfer K shape.size shape.rows shape.bound
+  exact ⟨transfer.1.mpr result.1, transfer.2.mpr result.2⟩
+
+section EveryRank
+
+theorem twice_of_surjective {G Z : Type*} [Group G] {ρ : G →* Equiv.Perm Z}
+    (surj : Function.Surjective ρ) : Twice ρ := by
+  classical
+  intro u v x y huv hxy
+  let s := Equiv.swap u x
+  have hs : s u = x := Equiv.swap_apply_left _ _
+  have hv : x ≠ s v := hs ▸ s.injective.ne huv
+  obtain ⟨σ,he⟩ := surj (Equiv.swap (s v) y * s)
+  refine ⟨σ,?_,?_⟩
+  · rw [he, Equiv.Perm.mul_apply, hs, Equiv.swap_apply_of_ne_of_ne hv hxy]
+  · rw [he, Equiv.Perm.mul_apply, Equiv.swap_apply_left]
+
+variable {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+    (p : ∃ H, Solution (geometricCell K ι n) a m H)
+
+include s p
+
+/-- In all Grassmannians transitivity on distinct ordered pairs suffices.
+There is no additional transposition hypothesis. -/
+theorem schubert_symmetric_of_twice (tr : Twice (geometricAction K n m a)) :
+    Function.Surjective (geometricAction K n m a) ∧
+      Function.Surjective (incidenceAction K n m a) :=
+  symmetric_of_loss_bound s p fun _ _ _ _ _ ht => Pair.loss_bound_of_twice s p ht tr
+
+/-- A group-theoretic test on the unmarked incidence cover itself. -/
+theorem incidence_symmetric_iff_twice :
+    Function.Surjective (incidenceAction K n m a) ↔ Twice (incidenceAction K n m a) :=
+  ⟨twice_of_surjective, fun tr =>
+    (schubert_symmetric_of_twice s p (Twice.transfer
+      (fieldLifts (generic_rows K n m a) s.size) (incidence_equivariant K a s.size) tr)).2⟩
+
+theorem symmetric_iff_twice :
+    Function.Surjective (geometricAction K n m a) ↔ Twice (geometricAction K n m a) :=
+  ⟨twice_of_surjective, fun tr => (schubert_symmetric_of_twice s p tr).1⟩
+
+/-- A geometric test for full symmetry in every rank. Failure is equivalent
+to simultaneous ramification at two distinct geometric points of one divisor. -/
+theorem symmetric_iff_loss_bound :
+    (Function.Surjective (geometricAction K n m a) ∧
+      Function.Surjective (incidenceAction K n m a)) ↔
+    ∀ (L : Type) [Field L] [IsAlgClosed L] [Algebra K L] (x : ↥(strictIndices ι n) → L),
+      (aeval (R := K) x).ker.height = 1 →
+      genericDegree K n m a ≤ Nat.card ↥(solutions (cellFrame (cellOver L x)) a m) + 1 :=
+  ⟨fun h _ _ _ _ _ ht => Pair.loss_bound_of_twice s p ht (twice_of_surjective h.1),
+    symmetric_of_loss_bound s p⟩
+
+end EveryRank
 
 end ThreePlane.Place

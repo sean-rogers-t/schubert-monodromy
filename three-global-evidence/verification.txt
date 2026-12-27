@@ -1,45 +1,10 @@
-Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
-Using 248 modules from the clean bridge build after source hash checks
-Compiling 36 modules. Replaying all 284 modules.
-check ThreeGlobal.Free
-check ThreeGlobal.Definition
-check ThreeGlobal.Place
-check ThreeGlobal.Stage
-check ThreeGlobal.Group
-check ThreeGlobal.Every
-check ThreeGlobal.Reduced
-check ThreeGlobal.Symmetry
-check ThreeGlobal.Conclusion
-check ThreeGlobal.Fixed
-check ThreeGlobal.Absolute
-check ThreeGlobal.LocalTest
-check ThreeGlobal.Trace
-check ThreeGlobal.Reassemble
-check Schubert.Extend
-check Schubert.TargetHeight
-check Schubert.TargetEquation
-check Schubert.BranchPrime
-check Schubert.DetectTranscendence
-check Schubert.Rigidity
-check ThreeGlobal.Descent
-check ThreeGlobal.AffineDerivative
-check ThreeGlobal.Coordinates
-check ThreeGlobal.Infinity
-check ThreeGlobal.DvrStability
-check ThreeGlobal.ScaleBase
-check ThreeGlobal.ScaleDeriv
-check ThreeGlobal.ScaleChart
-check ThreeGlobal.ScaleOrbit
-check ThreeGlobal.ScaleAction
-check ThreeGlobal.ScaleInject
-check ThreeGlobal.ScalePoles
-check ThreeGlobal.ScaleSeparation
-check ThreeGlobal.ScaleMinpoly
-check ThreeGlobal.ScaledInfinity
-check ThreeGlobal
-See statements.txt
-Checked dependencies of 2912 theorem declarations in 278 project modules.
-Project modules 284, external imports 131
+Lean 4.37.1, 26 December 2026. Incremental compilation and kernel replay.
+This checkpoint used existing compiled modules and a fresh kernel environment.
+The source hashes record the checkout. A clean rebuild of these bytes is pending.
+For a clean build and replacement record run lake env python -B checks/verify_three_global.py
+The expanded consumer checks passed with warnings treated as errors. See statements.txt.
+Checked dependencies of 3893 theorem declarations in 360 project modules.
+Project modules 366, external imports 146
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -288,12 +253,14 @@ replayed ThreeBridge.Points 20
 replayed ThreeBridge.Transitive 3
 replayed ThreeBridge.SchemeAction 3
 replayed ThreeBridge 0
-replayed ThreeGlobal.Free 3
 replayed ThreeGlobal.Definition 7
 replayed ThreeGlobal.Place 3
 replayed ThreeGlobal.Stage 1
 replayed ThreeGlobal.Group 5
 replayed ThreeGlobal.Every 9
+replayed ThreeGlobal.DualTrait 1
+replayed ThreeGlobal.DualFinite 11
+replayed ThreeGlobal.Free 4
 replayed ThreeGlobal.Reduced 5
 replayed ThreeGlobal.Symmetry 5
 replayed ThreeGlobal.Conclusion 2
@@ -323,6 +290,85 @@ replayed ThreeGlobal.ScalePoles 3
 replayed ThreeGlobal.ScaleSeparation 1
 replayed ThreeGlobal.ScaleMinpoly 5
 replayed ThreeGlobal.ScaledInfinity 4
-replayed ThreeGlobal 5
-Passed 284 modules with 3817 constant entries
-Verified 284 modules and 291 fingerprints.
+replayed ThreeGlobal.OrbitFiber 2
+replayed ThreeGlobal.DualLength 10
+replayed ThreeGlobal.MovingAlgebra 16
+replayed ThreeGlobal.MovingWeights 13
+replayed ThreeGlobal.MovingTrace 9
+replayed ThreeGlobal.MovingValuation 4
+replayed ThreeGlobal.MovingSync 6
+replayed ThreeGlobal.MovingArc 17
+replayed ThreeGlobal.MovingFrame 1
+replayed ThreeGlobal.MovingField 6
+replayed ThreeGlobal.MovingLine 2
+replayed ThreeGlobal.DualField 5
+replayed ThreeGlobal.DualTransport 15
+replayed ThreeGlobal.MovingProjection 11
+replayed ThreeGlobal.MovingContact 2
+replayed ThreeGlobal.MovingFlags 2
+replayed ThreeGlobal.MovingDescent 13
+replayed ThreeGlobal.DualPairing 21
+replayed ThreeGlobal.DualPartition 22
+replayed ThreeGlobal.DualSolutions 15
+replayed ThreeGlobal.DualChart 18
+replayed ThreeGlobal.DualActions 11
+replayed ThreeGlobal.DualSpecial 10
+replayed ThreeGlobal.DualCount 5
+replayed ThreeGlobal.DualDivisor 13
+replayed ThreeGlobal.DualFiber 19
+replayed ThreeGlobal.MovingSpecial 2
+replayed ThreeGlobal.MovingDivisor 4
+replayed ThreeGlobal.DualInertiaAt 2
+replayed ThreeGlobal.OrbitPlace 12
+replayed ThreeGlobal.DualInertiaTransport 6
+replayed ThreeGlobal.DualInertia 10
+replayed ThreeGlobal.OrbitBranch 8
+replayed ThreeGlobal.MovingPerm 11
+replayed ThreeGlobal.MovingType 5
+replayed ThreeGlobal.Parity 3
+replayed ThreeGlobal.PairFrames 120
+replayed ThreeGlobal.PairFramesBases 27
+replayed ThreeGlobal.PairDomain 16
+replayed ThreeGlobal.PairLiftsData 36
+replayed ThreeGlobal.PairGood 9
+replayed ThreeGlobal.PairFramesChain 63
+replayed ThreeGlobal.PairMarked 5
+replayed ThreeGlobal.PairFiltration 20
+replayed ThreeGlobal.PairArm 13
+replayed ThreeGlobal.PairArmExists 7
+replayed ThreeGlobal.PairRaw 2
+replayed ThreeGlobal.PairArms 10
+replayed ThreeGlobal.PairMatch 15
+replayed ThreeGlobal.PairFramed 6
+replayed ThreeGlobal.PairBlocksGraph 93
+replayed ThreeGlobal.PairBlocksGauge 58
+replayed ThreeGlobal.PairBlocksGaugePlane 8
+replayed ThreeGlobal.PairBlocksPivot 56
+replayed ThreeGlobal.PairBlocksArrow 61
+replayed ThreeGlobal.PairBlocks 88
+replayed ThreeGlobal.PairBlocksEntries 35
+replayed ThreeGlobal.PairSection 36
+replayed ThreeGlobal.PairBlocksChart 27
+replayed ThreeGlobal.PairBlocksRank 9
+replayed ThreeGlobal.PairFramesDiagram 71
+replayed ThreeGlobal.PairBlocksGaugeLift 5
+replayed ThreeGlobal.PairLiftsTensor 38
+replayed ThreeGlobal.PairBlocksPointed 8
+replayed ThreeGlobal.PairFramesAtlas 9
+replayed ThreeGlobal.PairBlocksProjection 2
+replayed ThreeGlobal.PairBlocksChoice 2
+replayed ThreeGlobal.PairFramesExist 1
+replayed ThreeGlobal.PairGauss 13
+replayed ThreeGlobal.PairFramesGauss 30
+replayed ThreeGlobal.PairBlocksYoneda 15
+replayed ThreeGlobal.PairFramesPrincipal 9
+replayed ThreeGlobal.PairLiftsChart 27
+replayed ThreeGlobal.PairLifts 27
+replayed ThreeGlobal.PairLiftsOver 10
+replayed ThreeGlobal.PairLiftsExact 4
+replayed ThreeGlobal.PairJet 3
+replayed ThreeGlobal.PairObstruction 3
+replayed ThreeGlobal.PairDouble 3
+replayed ThreeGlobal.PairRigidity 5
+replayed ThreeGlobal 14
+Passed 366 modules with 5275 constant entries

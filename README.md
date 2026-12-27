@@ -18,10 +18,11 @@ of the problem $(2,1,1,1,1)$ on $\operatorname{Gr}(3,5)$.
 
 [Lean proofs of both rows](PencilExample.lean) · [Explicit discriminants](docs/BranchPair.md) · [Compute the numbers](#reproduce-the-example)
 
-For [arbitrary partitions with $k\leq 3$](#arbitrary-partitions-in-dimension-at-most-three),
-Lean proves full symmetric Galois monodromy when the flags vary independently.
-The proof identifies the action on the incidence scheme with the action
-on solution planes.
+**For independent flags in any Grassmannian**, the [ordered-pair theorem](ThreeDuality.md)
+identifies double transitivity with full symmetric monodromy over algebraically
+closed constants of characteristic zero. For arbitrary positive-degree problems
+with $\min(k,n-k)\le 3$, full symmetry holds unconditionally. Both actions
+on solution planes and unmarked incidence lifts are formalized in Lean.
 
 **How we work.** Sean Rogers sets the questions and directs the research.
 OpenAI Codex agents propose proofs, try to break them, and formalize statements
@@ -151,19 +152,21 @@ and the reduction of general projective-line problems to special conditions.
 The table identifies the formal endpoints. It does not claim a formal
 translation of every argument in the papers.
 
-### Arbitrary partitions in dimension at most three
+### Arbitrary partitions and independent flags
 
 **Theorem checked in Lean.** Take a positive-degree problem on
-$\operatorname{Gr}(k,n)$ with $k\leq 3$ over algebraically closed constants
+$\operatorname{Gr}(k,n)$ with $\min(k,n-k)\leq 3$ over algebraically closed constants
 of characteristic zero. Allow arbitrary partitions in the rectangle whose
 total area is $k(n-k)$. Let $d$ be the number of distinct solutions over
 the geometric generic point of the product of full flag cells. Then
 [the Galois action is $S_d$](ThreeGlobal.lean). The theorem
-`ThreePlane.Place.schubert_symmetric` covers the solution planes and the
+`ThreePlane.Place.schubert_symmetric_min` covers the solution planes and the
 points of the unmarked incidence scheme. [One automorphism realizes the
 same permutation](checks/ThreeGlobalGuide.lean) under the natural bijection.
 
-* [The geometry](ThreeBridge.md) gives transitivity and shows that every
+* [Annihilator duality](ThreeDuality.md) transports both actions, conjugating the
+  Galois group by a lift of the change of flag coordinates.
+* [The geometry in small dimension](ThreeBridge.md) gives transitivity and shows that every
   divisorial inertia element acts trivially or by a single transposition.
   A collection of transpositions can still have several orbits.
 * [The field argument](ThreeInfinity.md) proves that products of these
@@ -175,6 +178,12 @@ same permutation](checks/ThreeGlobalGuide.lean) under the natural bijection.
 * [A nonreduced geometric fiber over a divisor exists exactly when $d>1$](ThreeGlobal.lean).
   At every such divisor the [number of distinct solutions](ThreeGlobal/Reduced.lean)
   drops by exactly one. No branch divisor needs to be supplied as input.
+
+In every rank the [full geometric fiber at a divisor](ThreeGlobal/MovingDivisor.lean)
+has only simple and double points. The [ordered-pair proof](ThreeGlobal/PairRigidity.lean)
+shows that double transitivity rules out two simultaneous double points.
+This gives the Grassmannian case of [Sottile and Yahl's dichotomy](https://arxiv.org/pdf/2108.07905#page=30).
+See the [proof, limitations and next problem](ThreeDuality.md).
 
 This result concerns the universal flag family. It does not establish the
 same statement for arbitrary partitions on a one-input pencil or compare
@@ -250,10 +259,11 @@ lake env lean --run checks/ReplayProject.lean Gap
 lake env python -B checks/verify_three_global.py
 ```
 
-The [flag-cell verification](three-global-evidence/verification.txt) covers
-284 modules, including dependencies shared with the earlier library. It
-checked 2,912 theorem declarations and replayed 3,817 constant entries.
-The two module counts overlap.
+The [flag-cell verification](three-global-evidence/verification.txt) replayed
+5,275 constant entries across 366 modules and checked the dependencies of
+3,893 theorem declarations. This checkpoint uses incrementally compiled
+modules. The clean source rebuild above is pending. Counts overlap with
+the earlier library.
 
 The [verification record](verification-genus.txt) covers **914 library modules**.
 The [kernel replay](verification-genus/replay.txt) checked **9,402 constant entries**.

@@ -1,5 +1,7 @@
 # From Schubert incidence to Galois monodromy
 
+**Subsequent result.** [Duality and ordered pairs](ThreeDuality.md) extends the theorem to $\min(k,n-k)\le 3$ and proves that double transitivity suffices in every Grassmannian. This note describes the earlier step.
+
 **Lean 4.37.1 · Updated 26 December 2026**
 
 [Lean proves full symmetric Galois monodromy](ThreeGlobal.lean) for arbitrary positive-degree Schubert problems with $k\leq 3$ over algebraically closed constants of characteristic zero. The theorem is `ThreePlane.Place.schubert_symmetric`. It applies to the closed Schubert incidence scheme and to the solution planes. The [argument at infinity](ThreeInfinity.md) proves the field assertion used in the last step.
@@ -81,7 +83,7 @@ The conclusion concerns the generic full-flag problem. This proof does not treat
 
 ## Checks and reproduction
 
-The [original comparison](three-bridge-evidence/verification.txt) covered the 248-module bridge. The [current verification](three-global-evidence/verification.txt) covers all **284 modules** in the `ThreeGlobal` dependency graph. It checks the dependencies of 2,912 theorem declarations and replays 3,817 constant entries in a kernel environment containing only external imports. Counts include auxiliaries. The only permitted axiom dependencies were `propext`, `Classical.choice` and `Quot.sound`. The [source hashes](three-global-evidence/sources.json) identify the exact input bytes. Lean and Mathlib are trusted dependencies.
+The [original comparison](three-bridge-evidence/verification.txt) covered the 248-module bridge. The [current verification](three-global-evidence/verification.txt) covers all **366 modules** in the `ThreeGlobal` dependency graph. It checks the dependencies of 3,893 theorem declarations and replays 5,275 constant entries in a kernel environment containing only external imports. Counts include auxiliaries. The only permitted axiom dependencies were `propext`, `Classical.choice` and `Quot.sound`. The [source hashes](three-global-evidence/sources.json) record the working tree at verification. Replay used incrementally compiled modules. A clean rebuild from those hashes remains pending. Lean and Mathlib are trusted dependencies.
 
 With elan, Git, Lake and Python 3.11, run from the repository root. The first command obtains the pinned dependency cache if needed. The second rebuilds the **complete** closure from source and reruns the signature, axiom and replay checks without requiring a previous project build.
 
