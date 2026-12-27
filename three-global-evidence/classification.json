@@ -1,0 +1,57 @@
+{
+  "checker": "leanchecker",
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    },
+    "roots": [
+      "ThreePlane.Exchange.rankConstruction",
+      "ThreePlane.Exchange.Problem.full",
+      "ThreePlane.Place.schubert_full",
+      "ThreePlane.Place.schubert_occurs_iff",
+      "ThreePlane.Place.schubert_classification",
+      "ThreePlane.Exchange.Realize.realize_both",
+      "ThreePlane.Place.schubert_recovery",
+      "ThreePlane.Place.schubert_tower",
+      "ThreePlane.Place.arithmetic_classification",
+      "ThreePlane.Place.schubert_rank_queries",
+      "ThreePlane.Place.schubert_unordered_iff",
+      "ThreePlane.Place.schubert_solution_field",
+      "ThreePlane.Place.schubert_rank_table",
+      "ThreePlane.Place.arithmetic_regular_realization",
+      "ThreePlane.Place.schubert_unordered_compare",
+      "ExplicitFlagAudit.unrestricted",
+      "ExplicitFlagAudit.exact_list",
+      "IndependentPrimary.specific_both",
+      "IndependentPrimary.all_incidence",
+      "ExplicitDistanceAudit.raw_decode",
+      "ExplicitArithmeticAudit.classification",
+      "ExplicitUnorderedAudit.decode_none_iff_no_shape",
+      "ExplicitFieldAudit.raw",
+      "IndependentFieldAuto.independently",
+      "OrdinarySchubert.every_choice",
+      "OrdinarySchubert.forward",
+      "OrdinarySchubert.classification",
+      "OrdinarySchubert.incidence",
+      "OrdinarySchubert.incidence_classification"
+    ],
+    "sha256": "6ad7ad642c108683fd95c54366bd62da2cc9e5eba2b7380c14f692c21b5d56ee",
+    "theorems": 57965
+  },
+  "extra": {
+    "checks/ClassificationConsumer.lean": "8d7165fbbd64c3edd69c175ccb2d47abf098fdc8ab40219795bd58b32cff6f80",
+    "checks/ClassificationStatement.lean": "ab4f192f4502f0186bdbc75a8fac5db9ad19051b2ec0fb29ad1f268946f15049",
+    "checks/ClassificationTypes.lean": "4c80449f4c6b59205e7855f14cb37369688e3fe61ff3db4f005166c3bfb4db40",
+    "checks/verify_classification_export.py": "dda6782ff37038ce8d3fe1b1340ac3e2053a1221299df9e1f923e9e4c0961619"
+  },
+  "manifest": "6ba9072653dfedf180f5b439e5466cad414864a927a17fc64949a20df34e2b84",
+  "modules": 1164,
+  "replay": "passed",
+  "types_sha256": "06f981f511d3516d6a96f259bce0dc1bfc10aa5667a58807a9b97bc3ee12346e"
+}

@@ -1,0 +1,12 @@
+Lean 4.37.1. Extra check using the compiled objects of the clean project build.
+checks/ClassificationBodies.lean SHA256 95cfa7d3a9e9d2fc88a2b865524ddf8a8462a0b4661832c46c277316bbbb9090
+three-global-evidence/sources.json SHA256 6ba9072653dfedf180f5b439e5466cad414864a927a17fc64949a20df34e2b84
+
+lean -j1 -DwarningAsError=true checks/ClassificationBodies.lean
+Shared theorem MvPolynomial.mkDerivation.congr_simp in Schubert.Derivative, indexed under Mathlib.Algebra.MvPolynomial.PDeriv
+Shared theorem Nat.factorial.eq_2 in ThreeGlobal.ExchangeTailLow, indexed under Mathlib.Data.List.Permutation
+Shared theorem Nat.factorial.eq_1 in ThreeGlobal.ExchangeTailLow, indexed under Mathlib.Data.List.Permutation
+Shared theorem Nat.factorial.eq_def in ThreeGlobal.ExchangeTailLow, indexed under Mathlib.Data.List.Permutation
+Project-indexed theorems 10206, distinct stored theorem names 10210
+Dependencies of every safe entry use axioms [Quot.sound, Classical.choice, propext]
+Rechecked 10233 stored theorem bodies under distinct names

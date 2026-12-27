@@ -10,7 +10,7 @@ closed constants of characteristic zero. Each local permutation of the
 letters can be chosen independently. Both the solution planes and the
 lifts to the incidence scheme have this action.
 
-[Forward theorem and converse](ThreeGlobal.lean) · [Explicit flag test](checks/ThreeGlobalRaw.lean) · [Verification record](three-global-evidence/verification.txt)
+[Mathlib-only statement](checks/ClassificationStatement.lean) · [Public theorems](ThreeGlobal.lean) · [Proof guide](docs/ClassificationLean.md) · [Verification and limits](docs/ClassificationChecks.md)
 
 **How much of a Schubert problem has to move to permute all its solutions?**
 For special Schubert problems on complex Grassmannians, one input suffices.
@@ -376,6 +376,15 @@ The [source manifest](three-global-evidence/sources.json) identifies all
 repeated names and generated helpers. The [dependency check](three-global-evidence/explicit.txt)
 started from all 13,674 distinct safe declarations. It reached only
 `propext`, `Classical.choice` and `Quot.sound` as axioms.
+
+A [separate check](docs/ClassificationChecks.md) starts with a
+[Mathlib-only specification](checks/ClassificationStatement.lean) and
+[proves it from the coordinate theorems](checks/ClassificationConsumer.lean).
+It rebuilds the library, then replays the [exported proof dependencies](three-global-evidence/classification.json)
+of 29 selected results from an empty Lean kernel environment, including
+the Mathlib declarations they use. With Python 3.10 or later and a matching
+flag-cell source manifest, run `lake env python -B checks/verify_classification_export.py --jobs 2`.
+
 Counts overlap with the earlier library.
 The [independent internal audit](docs/UniformAudit.md) expands the scheme
 and the two actions, and checks expression dependencies independently.
@@ -387,6 +396,7 @@ declarations** and allowed only `propext`, `Classical.choice` and `Quot.sound`.
 The [global](Audit.lean) and [genus](GenusAudit.lean) audits print dependencies
 for selected statements.
 
+* `python -B checks/verify_classification_record.py` checks source digests, recorded coverage and theorem provenance for the classification without rerunning Lean.
 * `python -B checks/verify_record.py` matches the sources to the saved SHA-256 digests and replay log. It does not run Lean.
 * `lake env python -B checks/branch_cross.py` compares Lean with an independent inverse Pieri calculation.
 * `lake env python -B checks/fresh_genus.py --workers 1` rebuilds the project modules in a new directory and replays them using the existing external dependencies.

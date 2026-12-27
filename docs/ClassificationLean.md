@@ -22,6 +22,8 @@ The formal convention is $n=k+m$ and a row of index $t$ in `Fin k` is row $j=t+1
 
 ## Public declarations
 
+For a short entry point, read [the standalone statement](../checks/ClassificationStatement.lean). It needs only Mathlib and has no parameter for a synchronization relation. A [separate Lean consumer](../checks/ClassificationConsumer.lean) proves it and checks the result on all closed determinantal presentations. See the [audit guide](ClassificationChecks.md) for the precise scope of both checks.
+
 The first four entries are in [ThreeGlobal.lean](../ThreeGlobal.lean) under `ThreePlane.Place`.
 
 | Declaration | What the checker sees |

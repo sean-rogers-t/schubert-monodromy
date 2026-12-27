@@ -1,0 +1,71 @@
+OrdinarySchubert.every_choice {Ω I Λ : Type} [Fintype I] [Fintype Λ] {j : ℕ} (e : Ω ≃ I × { s // s.card = j })
+  (δ : Perm I) (σ : I → Perm Λ) :
+  ∃! p, ∀ (x : Ω), (e (p x)).1 = δ (e x).1 ∧ ∀ (u : Λ), u ∈ ↑(e x).2 ↔ (σ (e x).1) u ∈ ↑(e (p x)).2
+'OrdinarySchubert.every_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrdinarySchubert.incidence_classification {Ω : Type} (A : Perm Ω → Prop) :
+  FullTower A ↔
+    ∃ ι x n m k a,
+      n = k + m ∧
+        0 < k ∧
+          0 < m ∧
+            (∀ (i : ι), ∃ r, 0 < a i r) ∧
+              (∀ (i : ι), Antitone (a i)) ∧
+                (∀ (i : ι) (j : Fin k), a i j ≤ m) ∧
+                  ∑ i, ∑ j, a i j = k * m ∧
+                    ∀ (K : Type) [inst : Field K] [CharZero K] [IsAlgClosed K],
+                      (∃ Z i, IsIncidence a i) ∧
+                        ∀ (Z : Scheme) (i : Z ⟶ BaseProduct K ι n m),
+                          IsIncidence a i →
+                            Nonempty (Lift i) ∧
+                              ∃ e, ∀ (p : Perm Ω), A p ↔ ∃ g, ∀ (X : Lift i), actsL g X (e.symm (p (e X)))
+'OrdinarySchubert.incidence_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OrdinarySchubert.Forward : Prop :=
+∀ (K ι : Type) [inst : Field K] [CharZero K] [IsAlgClosed K] [inst_3 : Fintype ι] (n m k : ℕ) (a : ι → Fin k → ℕ),
+  n = k + m →
+    (∀ (i : ι), Antitone (a i)) →
+      (∀ (i : ι) (j : Fin k), a i j ≤ m) →
+        ∑ i, ∑ j, a i j = k * m →
+          Finite (Planes K n m a) ∧
+            (Nonempty (Planes K n m a) → FullTower fun p => ∃ g, ∀ (P : Planes K n m a), Moves g P (p P))
+def OrdinarySchubert.Classification : Prop :=
+∀ {Ω : Type} (A : Perm Ω → Prop),
+  FullTower A ↔
+    ∃ ι x n m k a,
+      n = k + m ∧
+        0 < k ∧
+          0 < m ∧
+            (∀ (i : ι), ∃ r, 0 < a i r) ∧
+              (∀ (i : ι), Antitone (a i)) ∧
+                (∀ (i : ι) (j : Fin k), a i j ≤ m) ∧
+                  ∑ i, ∑ j, a i j = k * m ∧
+                    ∀ (K : Type) [inst : Field K] [CharZero K] [IsAlgClosed K],
+                      Nonempty (Planes K n m a) ∧
+                        ∃ e, ∀ (p : Perm Ω), A p ↔ ∃ g, ∀ (P : Planes K n m a), Moves g P (e.symm (p (e P)))
+OrdinarySchubert.incidence (K ι : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {n m k : ℕ}
+  (a : ι → Fin k → ℕ) (hn : n = k + m) (hr : ∀ (i : ι), Antitone (a i)) (hb : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (ha : ∑ i, ∑ j, a i j = k * m) {Z : Scheme} (i : Z ⟶ BaseProduct K ι n m) (hi : IsIncidence a i) :
+  Finite (Lift i) ∧ (Nonempty (Lift i) → FullTower fun p => ∃ g, ∀ (X : Lift i), actsL g X (p X))
+'OrdinarySchubert.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinarySchubert.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinarySchubert.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ThreePlane.Place.schubert_full_of_rank, type only true, reaches rank proposition true, reaches rank proof false
+ThreePlane.Place.schubert_full_of_rank, type only false, reaches rank proposition true, reaches rank proof false
+ThreePlane.Exchange.Realize.realize_both, type only true, reaches rank proposition false, reaches rank proof false
+ThreePlane.Exchange.Realize.realize_both, type only false, reaches rank proposition false, reaches rank proof false
+ThreePlane.Exchange.Problem.full, type only true, reaches rank proposition false, reaches rank proof false
+ThreePlane.Exchange.Problem.full, type only false, reaches rank proposition true, reaches rank proof true
+ThreePlane.Place.schubert_full, type only true, reaches rank proposition false, reaches rank proof false
+ThreePlane.Place.schubert_full, type only false, reaches rank proposition true, reaches rank proof true
+ThreePlane.Place.schubert_occurs_iff, type only true, reaches rank proposition false, reaches rank proof false
+ThreePlane.Place.schubert_occurs_iff, type only false, reaches rank proposition true, reaches rank proof true
+ThreePlane.Place.schubert_classification, type only true, reaches rank proposition false, reaches rank proof false
+ThreePlane.Place.schubert_classification, type only false, reaches rank proposition true, reaches rank proof true
+OrdinarySchubert.incidence, type only true, reaches rank proposition false, reaches rank proof false
+OrdinarySchubert.incidence, type only false, reaches rank proposition true, reaches rank proof true
+OrdinarySchubert.incidence_classification, type only true, reaches rank proposition false, reaches rank proof false
+OrdinarySchubert.incidence_classification, type only false, reaches rank proposition true, reaches rank proof true
+OrdinarySchubert.forward, type only true, reaches rank proposition false, reaches rank proof false
+OrdinarySchubert.forward, type only false, reaches rank proposition true, reaches rank proof true
+OrdinarySchubert.classification, type only true, reaches rank proposition false, reaches rank proof false
+OrdinarySchubert.classification, type only false, reaches rank proposition true, reaches rank proof true
