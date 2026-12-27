@@ -93,4 +93,3 @@ theorem Exact.uniform [Nonempty I] [Nonempty X] (old : Exact π h β d B)
   exact Prod.ext rfl ((α (t i)).symm_apply_apply _)
 
 end ThreePlane.Exchange.Wreath
-

@@ -100,4 +100,3 @@ theorem Exact.no_large_refinement [Fintype Λ] {d : Ω ≃ I × Subsets Λ j}
     ru rv (fun eq => au (inj eq)) (fun eq => av (inj eq))))
 
 end ThreePlane.Exchange.Wreath
-

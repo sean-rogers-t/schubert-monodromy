@@ -62,4 +62,3 @@ theorem Recursive.arrange (rec : Recursive π) (inv : Invariant π R)
     exact arr.interchange old b lo hi (parts.refine aligned) parts
 
 end ThreePlane.Exchange.Wreath
-

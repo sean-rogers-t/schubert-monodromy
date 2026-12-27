@@ -89,4 +89,3 @@ theorem Exact.transverse_class [Nontrivial Y] (stage : Exact π q α e B)
     (R.trans t (R.symm rel)))
 
 end ThreePlane.Exchange.Wreath
-

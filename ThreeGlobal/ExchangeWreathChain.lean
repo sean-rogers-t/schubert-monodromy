@@ -108,4 +108,3 @@ theorem full_iff : Full π ↔ Recursive π ∧ Chain π :=
   ⟨fun h => ⟨h.recursive,h.chain⟩,fun h => h.1.full h.2⟩
 
 end ThreePlane.Exchange.Wreath
-

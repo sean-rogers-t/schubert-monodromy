@@ -1,6 +1,6 @@
 # Full wreath products from independent flags
 
-**Status.** Ordinary proofs, with a short argument for the inverse problem that is independent of the recursive classification, the rank-table theorem, and even the all-rank double-transitivity theorem. The [four-rectangle family](../ThreeGlobal/ExchangeExample.lean) has a Lean proof. See [the verification guide](RecursionLean.md) for the scope of the formalization.
+**Status.** Ordinary proofs, with a short argument for the inverse problem that is independent of the recursive classification, the rank-table theorem, and even the all-rank double-transitivity theorem. The [four-rectangle family](../ThreeGlobal/ExchangeExample.lean) has a Lean proof. The field independence criteria and the realization step given the required extension data also have Lean proofs. This does not yet construct those data from arbitrary flags. See [the verification guide](RecursionLean.md) for the scope of the formalization.
 
 ## 1. The inverse problem on ordinary Grassmannians
 

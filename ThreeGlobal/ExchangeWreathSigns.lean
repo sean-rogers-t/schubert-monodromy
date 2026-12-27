@@ -104,4 +104,3 @@ theorem Signed.other_fixed (s : Signed π f d g) (dist : PreservesDistance π d)
   (s.bisector dist hx y).mpr (orb.equal dist xy left ((s.vertical x).trans xy) right)
 
 end ThreePlane.Exchange.Wreath
-

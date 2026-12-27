@@ -70,4 +70,3 @@ theorem full_reorder {G Ω I Λ : Type} [Group G] [Fintype I] [Fintype Λ] [None
     (transport_self tr) stab full
 
 end ThreePlane.Exchange.Wreath
-

@@ -110,4 +110,3 @@ theorem Signed.full [Fintype I] (s : Signed π f d g) (dist : PreservesDistance 
     (fun i j ne h => sep i j ne ((varies_iff_linked c).mp h))
 
 end ThreePlane.Exchange.Wreath
-

@@ -102,4 +102,3 @@ theorem Signed.simple (s : Signed π f d g) (dist : PreservesDistance π d)
 end Simple
 
 end ThreePlane.Exchange.Wreath
-

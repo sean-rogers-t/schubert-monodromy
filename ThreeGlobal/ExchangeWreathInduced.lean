@@ -112,4 +112,3 @@ theorem JointImage.last [Nonempty X] [Nonempty Y] (u : JointImage π h α β a C
   rw [t,a.apply_symm_apply,s.project hproj,show σ j = θ (j,x) from ht _ _ (C.refl j)]
 
 end ThreePlane.Exchange.Wreath
-

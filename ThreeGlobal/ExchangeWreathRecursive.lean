@@ -73,4 +73,3 @@ theorem recursive_lift [Fintype I] (lo : 1 ≤ j) (hi : 2*j < Fintype.card Λ)
   exact Recursive.layer prev low high inv (stage.lift_subsets (u.renumber p) lo (by omega))
 
 end ThreePlane.Exchange.Wreath
-

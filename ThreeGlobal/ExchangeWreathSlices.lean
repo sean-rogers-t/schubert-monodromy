@@ -82,4 +82,3 @@ theorem Exact.crossing (stage : Exact π q α e B) (trans : ∀ i j, ∃ δ, q �
   exact (stage.fiber_iff trans inv i k x y).mp (R.trans (aux x) (R.symm (aux y)))
 
 end ThreePlane.Exchange.Wreath
-

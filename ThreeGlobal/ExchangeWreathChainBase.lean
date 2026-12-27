@@ -106,4 +106,3 @@ theorem Recursive.full (h : Recursive π) (chain : Chain π) : Full π := by
     exact Full.layer prev lo hi (bot ▸ stage)
 
 end ThreePlane.Exchange.Wreath
-

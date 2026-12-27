@@ -1,5 +1,5 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
-Compiling 612 modules. Replaying all 612 modules.
+Compiling 736 modules. Replaying all 736 modules.
 check ThreePlane.MinorSpan
 check ThreePlane.JetRing
 check ThreePlane.Jets
@@ -615,12 +615,138 @@ check ThreeGlobal.BranchArrowValuation
 check ThreeGlobal.BranchArrowPlace
 check ThreeGlobal.BranchArrowFrame
 check ThreeGlobal.BranchArrowInvolution
+check ThreeGlobal.ExchangeConnected
+check ThreeGlobal.ExchangeMiddle
+check ThreeGlobal.BranchArrowNormal
+check ThreeGlobal.BranchCoreDerivative
+check ThreeGlobal.BranchCoreCuts
+check ThreeGlobal.BranchArrowGraphLine
+check ThreeGlobal.BranchArrowCritical
+check ThreeGlobal.BranchArrowResidue
+check ThreeGlobal.BranchArrowSupport
+check ThreeGlobal.BranchArrowDualLine
+check ThreeGlobal.BranchArrowMatch
+check ThreeGlobal.BranchArrowOrbit
+check ThreeGlobal.BranchArrowSignSpan
+check ThreeGlobal.BranchCoreVelocity
+check ThreeGlobal.BranchCoreFixed
+check ThreeGlobal.BranchCoreResidual
+check ThreeGlobal.BranchCoreTangent
+check ThreeGlobal.BranchCoreNonzero
+check ThreeGlobal.BranchCoreProjector
+check ThreeGlobal.BranchCorePivot
+check ThreeGlobal.BranchCoreDistance
+check ThreeGlobal.BranchCoreComparison
+check ThreeGlobal.BranchArrowSignObstacle
+check ThreeGlobal.BranchArrowSignChart
+check ThreeGlobal.BranchCoreDuo
+check ThreeGlobal.BranchCoreProjective
+check ThreeGlobal.BranchCoreLine
+check ThreeGlobal.BranchCoreNormalize
+check ThreeGlobal.BranchCoreAgree
+check ThreeGlobal.BranchCoreSign
+check ThreeGlobal.BranchArrowSignAxis
+check ThreeGlobal.BranchArrowSignJet
+check ThreeGlobal.BranchArrowSignProject
+check ThreeGlobal.BranchArrowSignLine
+check ThreeGlobal.BranchArrowSignSecant
+check ThreeGlobal.BranchArrowSignSplit
+check ThreeGlobal.BranchArrowSignLift
+check ThreeGlobal.BranchArrowSignTrend
+check ThreeGlobal.BranchArrowSignKernel
+check ThreeGlobal.BranchArrowSignSecond
+check ThreeGlobal.BranchArrowSignRank
+check ThreeGlobal.BranchArrowSignPivot
+check ThreeGlobal.BranchArrowSignBuild
+check ThreeGlobal.BranchArrowSignFlat
+check ThreeGlobal.BranchArrowSign
+check ThreeGlobal.BranchCoreInertia
+check ThreeGlobal.BranchConsequences
+check ThreeGlobal.ExchangeWreathParity
+check ThreeGlobal.ExchangeWreathOpposite
+check ThreeGlobal.ExchangeWreathChildren
+check ThreeGlobal.ExchangeWreathColors
+check ThreeGlobal.ExchangeWreathComparison
+check ThreeGlobal.ExchangeWreathMatchedColors
+check ThreeGlobal.ExchangeWreathMatchedSeed
+check ThreeGlobal.ExchangeWreathInternal
+check ThreeGlobal.ExchangeWreathRankData
+check ThreeGlobal.ExchangeWreathColorStep
+check ThreeGlobal.RankObstructionBase
+check ThreeGlobal.RankObstructionCuts
+check ThreeGlobal.RankObstructionCorrespondence
+check ThreeGlobal.RankObstructionQuiet
+check ThreeGlobal.RankObstructionMap
+check ThreeGlobal.RankObstructionSupport
+check ThreeGlobal.RankObstructionPosition
+check ThreeGlobal.RankObstructionPiece
+check ThreeGlobal.RankObstructionField
+check ThreeGlobal.RankObstructionGauge
+check ThreeGlobal.RankObstructionTransfer
+check ThreeGlobal.RankObstructionTwist
+check ThreeGlobal.RankObstructionImage
+check ThreeGlobal.RankObstructionBlocks
+check ThreeGlobal.RankObstructionVisible
+check ThreeGlobal.RankObstructionLift
+check ThreeGlobal.RankObstructionSchur
+check ThreeGlobal.RankObstructionRoot
+check ThreeGlobal.RankObstructionComplete
+check ThreeGlobal.RankObstructionSpecial
+check ThreeGlobal.RankObstructionVelocity
+check ThreeGlobal.RankObstructionGeneric
+check ThreeGlobal.RankObstructionPencil
+check ThreeGlobal.RankObstructionPair
+check ThreeGlobal.RankObstructionSum
+check ThreeGlobal.RankObstruction
+check ThreeGlobal.RankObstructionConstant
+check ThreeGlobal.RankObstructionPresent
+check ThreeGlobal.RankObstructionSplit
+check ThreeGlobal.RankObstructionSpecialize
+check ThreeGlobal.RankObstructionStaticSplit
+check ThreeGlobal.RankObstructionVelocityPair
+check ThreeGlobal.RankObstructionIncompatible
+check ThreeGlobal.RankObstructionSimple
+check ThreeGlobal.RankObstructionLine
+check ThreeGlobal.RealizeShape
+check ThreeGlobal.RealizeConditions
+check ThreeGlobal.RealizeSplit
+check ThreeGlobal.RealizeInterval
+check ThreeGlobal.RealizeComposition
+check ThreeGlobal.RealizeWrap
+check ThreeGlobal.RealizeAssociate
+check ThreeGlobal.RealizeTower
+check ThreeGlobal.RealizeOccurrence
+check ThreeGlobal.RealizeInduction
+check ThreeGlobal.RealizeAlongLine
+Try this:
+  [apply] abel_nf
+check ThreeGlobal.RealizeShear
+check ThreeGlobal.RealizeTranslation
+check ThreeGlobal.RealizeSeparation
+check ThreeGlobal.RealizeRational
+check ThreeGlobal.RealizeSquares
+check ThreeGlobal.RealizeSquareClass
+check ThreeGlobal.RealizeTranspositions
+check ThreeGlobal.RealizeLetterCharacter
+check ThreeGlobal.RealizeDetect
+check ThreeGlobal.RealizeVertical
+check ThreeGlobal.RealizeQuotient
+check ThreeGlobal.RealizeIndependence
+check ThreeGlobal.RealizeRadical
+check ThreeGlobal.RealizeProduct
+check ThreeGlobal.RealizeArtin
+check ThreeGlobal.RealizePullback
+check ThreeGlobal.RealizeOpen
+check ThreeGlobal.RealizeFlags
+check ThreeGlobal.RealizeJoint
+check ThreeGlobal.RealizeObserver
+check ThreeGlobal.RealizeReduction
 check ThreeGlobal
 See statements.txt
 See explicit.txt
 See blocks.txt
-Checked dependencies of 6084 theorem declarations in 602 project modules.
-Project modules 612, external imports 167
+Checked dependencies of 7101 theorem declarations in 726 project modules.
+Project modules 736, external imports 173
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -1232,6 +1358,130 @@ replayed ThreeGlobal.BranchArrowValuation 5
 replayed ThreeGlobal.BranchArrowPlace 3
 replayed ThreeGlobal.BranchArrowFrame 5
 replayed ThreeGlobal.BranchArrowInvolution 4
-replayed ThreeGlobal 26
-Passed 612 modules with 8244 constant entries
-Verified 612 modules and 621 fingerprints.
+replayed ThreeGlobal.ExchangeConnected 12
+replayed ThreeGlobal.ExchangeMiddle 3
+replayed ThreeGlobal.BranchArrowNormal 15
+replayed ThreeGlobal.BranchCoreDerivative 7
+replayed ThreeGlobal.BranchCoreCuts 17
+replayed ThreeGlobal.BranchArrowGraphLine 7
+replayed ThreeGlobal.BranchArrowCritical 5
+replayed ThreeGlobal.BranchArrowResidue 5
+replayed ThreeGlobal.BranchArrowSupport 3
+replayed ThreeGlobal.BranchArrowDualLine 4
+replayed ThreeGlobal.BranchArrowMatch 6
+replayed ThreeGlobal.BranchArrowOrbit 3
+replayed ThreeGlobal.BranchArrowSignSpan 30
+replayed ThreeGlobal.BranchCoreVelocity 11
+replayed ThreeGlobal.BranchCoreFixed 9
+replayed ThreeGlobal.BranchCoreResidual 2
+replayed ThreeGlobal.BranchCoreTangent 11
+replayed ThreeGlobal.BranchCoreNonzero 2
+replayed ThreeGlobal.BranchCoreProjector 10
+replayed ThreeGlobal.BranchCorePivot 4
+replayed ThreeGlobal.BranchCoreDistance 9
+replayed ThreeGlobal.BranchCoreComparison 3
+replayed ThreeGlobal.BranchArrowSignObstacle 6
+replayed ThreeGlobal.BranchArrowSignChart 13
+replayed ThreeGlobal.BranchCoreDuo 31
+replayed ThreeGlobal.BranchCoreProjective 30
+replayed ThreeGlobal.BranchCoreLine 2
+replayed ThreeGlobal.BranchCoreNormalize 5
+replayed ThreeGlobal.BranchCoreAgree 6
+replayed ThreeGlobal.BranchCoreSign 2
+replayed ThreeGlobal.BranchArrowSignAxis 5
+replayed ThreeGlobal.BranchArrowSignJet 23
+replayed ThreeGlobal.BranchArrowSignProject 25
+replayed ThreeGlobal.BranchArrowSignLine 21
+replayed ThreeGlobal.BranchArrowSignSecant 42
+replayed ThreeGlobal.BranchArrowSignSplit 13
+replayed ThreeGlobal.BranchArrowSignLift 12
+replayed ThreeGlobal.BranchArrowSignTrend 21
+replayed ThreeGlobal.BranchArrowSignKernel 7
+replayed ThreeGlobal.BranchArrowSignSecond 17
+replayed ThreeGlobal.BranchArrowSignRank 5
+replayed ThreeGlobal.BranchArrowSignPivot 3
+replayed ThreeGlobal.BranchArrowSignBuild 7
+replayed ThreeGlobal.BranchArrowSignFlat 2
+replayed ThreeGlobal.BranchArrowSign 1
+replayed ThreeGlobal.BranchCoreInertia 1
+replayed ThreeGlobal.BranchConsequences 7
+replayed ThreeGlobal.ExchangeWreathParity 12
+replayed ThreeGlobal.ExchangeWreathOpposite 10
+replayed ThreeGlobal.ExchangeWreathChildren 4
+replayed ThreeGlobal.ExchangeWreathColors 14
+replayed ThreeGlobal.ExchangeWreathComparison 14
+replayed ThreeGlobal.ExchangeWreathMatchedColors 3
+replayed ThreeGlobal.ExchangeWreathMatchedSeed 2
+replayed ThreeGlobal.ExchangeWreathInternal 19
+replayed ThreeGlobal.ExchangeWreathRankData 25
+replayed ThreeGlobal.ExchangeWreathColorStep 2
+replayed ThreeGlobal.RankObstructionBase 35
+replayed ThreeGlobal.RankObstructionCuts 49
+replayed ThreeGlobal.RankObstructionCorrespondence 31
+replayed ThreeGlobal.RankObstructionQuiet 16
+replayed ThreeGlobal.RankObstructionMap 27
+replayed ThreeGlobal.RankObstructionSupport 49
+replayed ThreeGlobal.RankObstructionPosition 16
+replayed ThreeGlobal.RankObstructionPiece 25
+replayed ThreeGlobal.RankObstructionField 6
+replayed ThreeGlobal.RankObstructionGauge 22
+replayed ThreeGlobal.RankObstructionTransfer 9
+replayed ThreeGlobal.RankObstructionTwist 12
+replayed ThreeGlobal.RankObstructionImage 35
+replayed ThreeGlobal.RankObstructionBlocks 21
+replayed ThreeGlobal.RankObstructionVisible 12
+replayed ThreeGlobal.RankObstructionLift 8
+replayed ThreeGlobal.RankObstructionSchur 4
+replayed ThreeGlobal.RankObstructionRoot 8
+replayed ThreeGlobal.RankObstructionComplete 15
+replayed ThreeGlobal.RankObstructionSpecial 3
+replayed ThreeGlobal.RankObstructionVelocity 7
+replayed ThreeGlobal.RankObstructionGeneric 5
+replayed ThreeGlobal.RankObstructionPencil 9
+replayed ThreeGlobal.RankObstructionPair 3
+replayed ThreeGlobal.RankObstructionSum 6
+replayed ThreeGlobal.RankObstruction 4
+replayed ThreeGlobal.RankObstructionConstant 5
+replayed ThreeGlobal.RankObstructionPresent 19
+replayed ThreeGlobal.RankObstructionSplit 33
+replayed ThreeGlobal.RankObstructionSpecialize 20
+replayed ThreeGlobal.RankObstructionStaticSplit 4
+replayed ThreeGlobal.RankObstructionVelocityPair 3
+replayed ThreeGlobal.RankObstructionIncompatible 2
+replayed ThreeGlobal.RankObstructionSimple 6
+replayed ThreeGlobal.RankObstructionLine 3
+replayed ThreeGlobal.RealizeShape 29
+replayed ThreeGlobal.RealizeConditions 22
+replayed ThreeGlobal.RealizeSplit 42
+replayed ThreeGlobal.RealizeInterval 8
+replayed ThreeGlobal.RealizeComposition 34
+replayed ThreeGlobal.RealizeWrap 22
+replayed ThreeGlobal.RealizeAssociate 3
+replayed ThreeGlobal.RealizeTower 4
+replayed ThreeGlobal.RealizeOccurrence 13
+replayed ThreeGlobal.RealizeInduction 9
+replayed ThreeGlobal.RealizeAlongLine 7
+replayed ThreeGlobal.RealizeShear 18
+replayed ThreeGlobal.RealizeTranslation 7
+replayed ThreeGlobal.RealizeSeparation 7
+replayed ThreeGlobal.RealizeRational 8
+replayed ThreeGlobal.RealizeSquares 9
+replayed ThreeGlobal.RealizeSquareClass 7
+replayed ThreeGlobal.RealizeTranspositions 4
+replayed ThreeGlobal.RealizeLetterCharacter 5
+replayed ThreeGlobal.RealizeDetect 4
+replayed ThreeGlobal.RealizeVertical 4
+replayed ThreeGlobal.RealizeQuotient 4
+replayed ThreeGlobal.RealizeIndependence 7
+replayed ThreeGlobal.RealizeRadical 7
+replayed ThreeGlobal.RealizeProduct 1
+replayed ThreeGlobal.RealizeArtin 2
+replayed ThreeGlobal.RealizePullback 4
+replayed ThreeGlobal.RealizeOpen 5
+replayed ThreeGlobal.RealizeFlags 5
+replayed ThreeGlobal.RealizeJoint 3
+replayed ThreeGlobal.RealizeObserver 6
+replayed ThreeGlobal.RealizeReduction 1
+replayed ThreeGlobal 31
+Passed 736 modules with 9682 constant entries
+Verified 736 modules and 745 fingerprints.

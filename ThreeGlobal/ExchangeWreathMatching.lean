@@ -109,4 +109,3 @@ theorem Swaps.chart_relation (s : Swaps π e M) (h : Varies (M i j)) (x : Λ) :
     (match_eq_target s eq.symm ir (representative_rel s.classes i)) x)
 
 end ThreePlane.Exchange.Wreath
-

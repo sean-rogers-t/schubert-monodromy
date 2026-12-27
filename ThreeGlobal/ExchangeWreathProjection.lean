@@ -97,4 +97,3 @@ theorem ProductParts.refine [Nonempty Y] (parts : ProductParts R e L)
   exact fun i k r => (aligned_pair.mp (le ((parts i k x x).mpr ⟨r,rfl⟩))).1
 
 end ThreePlane.Exchange.Wreath
-

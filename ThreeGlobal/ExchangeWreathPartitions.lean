@@ -92,4 +92,3 @@ theorem subset_nontrivial (lo : 1 ≤ r) (hi : 2*r ≤ Fintype.card Λ) :
   exact mem_compl.mp hb h
 
 end ThreePlane.Exchange.Wreath
-

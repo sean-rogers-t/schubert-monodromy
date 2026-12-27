@@ -81,5 +81,5 @@ Excluded by Lean replay filter ThreeGlobal.ExchangeFaces ThreePlane.Exchange.Way
 Repeated entry ThreePlane.Frame.step.eq_1 in ThreeGlobal.ExchangeExampleBasis
 Repeated entry ThreePlane.Frame.flag.eq_1 in ThreeGlobal.ExchangeExampleBasis
 Repeated entry ThreePlane.Frame.mixEntries.eq_1 in ThreeGlobal.ExchangeExampleFlags
-Imported project modules 612, entries 8244, unique 8227, unsafe or partial 2
-Traversed 70935 constants, reaching 471 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Imported project modules 736, entries 9682, unique 9665, unsafe or partial 2
+Traversed 72540 constants, reaching 592 project modules. Axioms [Quot.sound, Classical.choice, propext]

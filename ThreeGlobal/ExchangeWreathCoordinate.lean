@@ -103,4 +103,3 @@ theorem transport_self {q : G →* Perm I}
   exact ⟨fun g => ⟨g,aux g⟩,fun g => ⟨g,aux g⟩⟩
 
 end ThreePlane.Exchange.Wreath
-

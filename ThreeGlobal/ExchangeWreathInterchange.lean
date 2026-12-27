@@ -83,4 +83,3 @@ theorem Exact.joint (old : Exact π q β e B) (inner : Exact q h α d C)
   simp only [θ,d.apply_symm_apply]
 
 end ThreePlane.Exchange.Wreath
-

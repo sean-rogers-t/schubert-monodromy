@@ -89,4 +89,3 @@ theorem Exact.uniform_change (old : Exact π h β d B)
   exact ⟨g,send s hk (fun i x => by simpa only [σ,a.symm_apply_apply] using hp (τ i) x)⟩
 
 end ThreePlane.Exchange.Wreath
-

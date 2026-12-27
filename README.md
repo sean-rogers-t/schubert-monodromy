@@ -40,9 +40,11 @@ $S_N$ on the $j$-subsets of $N$ letters. Here $j$ is one less than the number
 of ordered-pair orbits, and $N$ is determined by $\binom{N}{j}=d$.
 The middle level $2j=N$ is excluded unless $j=1$. The proof also establishes
 the converse for an action of this form. [Four equal rectangles](ThreeGlobal/ExchangeExample.lean)
-realize every allowed pair. In a disconnected nearest-neighbor graph,
-[degree induction](docs/RecursionLean.md) reduces the classification to a
-specific question about swaps inside complete components.
+realize every allowed pair. [Connected nearest graphs](docs/RecursionLean.md)
+are also classified in Lean. The only additional possibility is the middle
+layer of subsets paired by complementation. In the disconnected case,
+[divisorial inertia](docs/BranchLean.md) reduces the recursive step to
+finding an element that moves a point while fixing its component.
 
 **Further results in written proofs.** The [classification argument](docs/Full.md)
 gives iterated full wreath products of symmetric groups acting on subsets.

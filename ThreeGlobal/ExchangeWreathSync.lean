@@ -121,4 +121,3 @@ theorem Swaps.full [Fintype I] (s : Swaps π e M) (tr : Transport π q (natural 
   prev.natural (s.classes_invariant tr) (fun _ => s.discrete sep) (s.exact tr)
 
 end ThreePlane.Exchange.Wreath
-

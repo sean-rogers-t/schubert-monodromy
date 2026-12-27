@@ -625,3 +625,56 @@ end BlockAudit
 #print axioms ThreePlane.Exchange.Problem.arrow_generation
 #print axioms ThreePlane.Exchange.Problem.inertia_square
 #print axioms ThreePlane.Exchange.Problem.exists_inertia_involution
+
+#check ThreePlane.Exchange.Problem.inertia_shift
+#check ThreePlane.Exchange.Problem.inertia_signed
+#check ThreePlane.Exchange.Problem.inertia_pair_orbit
+#check ThreePlane.Exchange.Problem.balanced_symmetric
+#check ThreePlane.Exchange.Problem.balanced_primitive
+#check ThreePlane.Exchange.Problem.nontrivial_quotient
+#check ThreePlane.Exchange.Problem.clique_representative
+#check ThreePlane.Exchange.CliqueMap.signed_of_inertia
+#check ThreePlane.Exchange.Obstruction.horizontal
+#check ThreePlane.Place.schubert_middle
+#check ThreePlane.Place.schubert_uncut
+#check ThreePlane.Place.schubert_recursive_iff_full
+#check ThreePlane.Place.schubert_horizontal
+#check ThreePlane.Exchange.Branch.Duo.flat_or_rev
+#check ThreePlane.Exchange.Branch.Duo.coherent
+#check ThreePlane.Exchange.Branch.Core.residual
+#check ThreePlane.Exchange.Branch.Core.nonzero_all
+#check ThreePlane.Exchange.Wreath.Signed.color_stage
+#check ThreePlane.Exchange.Obstruction.star_obstruction
+#check ThreePlane.Exchange.Obstruction.disjoint_impossible
+#check ThreePlane.Exchange.Obstruction.rigid_general_constant
+#check ThreePlane.Exchange.Realize.Regular.decompose
+#check ThreePlane.Exchange.Realize.FourExtension.realize
+#check ThreePlane.Exchange.Realize.radical_read
+#check ThreePlane.Exchange.Realize.independent_of_pullbacks
+#check ThreePlane.Exchange.Realize.independent_square_classes
+#print axioms ThreePlane.Exchange.Problem.inertia_shift
+#print axioms ThreePlane.Exchange.Problem.inertia_signed
+#print axioms ThreePlane.Exchange.Problem.inertia_pair_orbit
+#print axioms ThreePlane.Exchange.Problem.balanced_symmetric
+#print axioms ThreePlane.Exchange.Problem.balanced_primitive
+#print axioms ThreePlane.Exchange.Problem.nontrivial_quotient
+#print axioms ThreePlane.Exchange.Problem.clique_representative
+#print axioms ThreePlane.Exchange.CliqueMap.signed_of_inertia
+#print axioms ThreePlane.Exchange.Obstruction.horizontal
+#print axioms ThreePlane.Place.schubert_middle
+#print axioms ThreePlane.Place.schubert_uncut
+#print axioms ThreePlane.Place.schubert_recursive_iff_full
+#print axioms ThreePlane.Place.schubert_horizontal
+#print axioms ThreePlane.Exchange.Branch.Duo.flat_or_rev
+#print axioms ThreePlane.Exchange.Branch.Duo.coherent
+#print axioms ThreePlane.Exchange.Branch.Core.residual
+#print axioms ThreePlane.Exchange.Branch.Core.nonzero_all
+#print axioms ThreePlane.Exchange.Wreath.Signed.color_stage
+#print axioms ThreePlane.Exchange.Obstruction.star_obstruction
+#print axioms ThreePlane.Exchange.Obstruction.disjoint_impossible
+#print axioms ThreePlane.Exchange.Obstruction.rigid_general_constant
+#print axioms ThreePlane.Exchange.Realize.Regular.decompose
+#print axioms ThreePlane.Exchange.Realize.FourExtension.realize
+#print axioms ThreePlane.Exchange.Realize.radical_read
+#print axioms ThreePlane.Exchange.Realize.independent_of_pullbacks
+#print axioms ThreePlane.Exchange.Realize.independent_square_classes

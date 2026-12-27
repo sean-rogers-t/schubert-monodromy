@@ -16,6 +16,14 @@ public import ThreeGlobal.ExchangeCount
 public import ThreeGlobal.ExchangeObstruction
 public import ThreeGlobal.ExchangeExample
 public import ThreeGlobal.BranchArrowInvolution
+public import ThreeGlobal.ExchangeMiddle
+public import ThreeGlobal.BranchConsequences
+public import ThreeGlobal.ExchangeWreathColorStep
+public import ThreeGlobal.RankObstructionLine
+public import ThreeGlobal.RealizeComposition
+public import ThreeGlobal.RealizeInduction
+public import ThreeGlobal.RealizeObserver
+public import ThreeGlobal.RealizeReduction
 
 /-!
 # Symmetric and primitive Schubert monodromy
@@ -401,6 +409,63 @@ theorem schubert_obstruction (hd : 0 < genericDegree K n m a) (sync : Bool)
       (fieldLifts (generic_rows K n m a) s.size) :=
     SameAction.of_equivariant (incidence_equivariant K a s.size)
   exact bad ⟨g,g.transfer p.symm⟩
+
+open ThreePlane.Exchange.Letters ThreePlane.Duality
+
+/-- The connected imprimitive case forces the middle layer. -/
+theorem schubert_middle (h : Uncut s) (np : ¬ Blocks.Primitive K n m a) :
+    ∃ j : ℕ, 2 ≤ j ∧ (centers s).ncard = j+1 ∧ genericDegree K n m a = (2*j).choose j ∧
+      (∃ e, SameAction (geometricAction K n m a) (subsetAction (Fin (2*j)) j) e) ∧
+      (∃ e, SameAction (incidenceAction K n m a) (subsetAction (Fin (2*j)) j) e) := by
+  obtain ⟨j,lo,hr,hd,e,he⟩ := h.middle np
+  have p : SameAction (incidenceAction K n m a) (geometricAction K n m a)
+      (fieldLifts (generic_rows K n m a) s.size) :=
+    SameAction.of_equivariant (incidence_equivariant K a s.size)
+  exact ⟨j,lo,hr,hd,⟨e,he⟩,_,p.trans he⟩
+
+/-- Connectivity of the nearest graph, detected by the triple test,
+suffices for full classification even without primitivity. -/
+theorem schubert_uncut (h : Uncut s) (hd : 1 < genericDegree K n m a) :
+    Full (geometricAction K n m a) ∧ Full (incidenceAction K n m a) := by
+  have g : Full (geometricAction K n m a) := by
+    by_cases hp : Blocks.Primitive K n m a
+    · obtain ⟨L,_,j,lo,hi,_,e,he⟩ := (schubert_primitive s hd hp).1
+      exact full_subset lo hi he
+    obtain ⟨j,lo,_,_,e,he⟩ := h.middle hp
+    exact full_subset (by omega) (by rw [Fintype.card_fin]) he
+  have p : SameAction (incidenceAction K n m a) (geometricAction K n m a)
+      (fieldLifts (generic_rows K n m a) s.size) :=
+    SameAction.of_equivariant (incidence_equivariant K a s.size)
+  exact ⟨g,g.transfer p.symm⟩
+
+omit [IsAlgClosed K] in
+/-- At most three orbits on ordered pairs rule out synchronization
+provided a recursive description exists. -/
+theorem schubert_recursive_iff_full (hd : 0 < genericDegree K n m a)
+    (small : (centers s).ncard ≤ 3) :
+    Recursive (geometricAction K n m a) ↔
+    Full (geometricAction K n m a) ∧ Full (incidenceAction K n m a) := by
+  refine ⟨fun r => ?_,fun h => h.1.recursive⟩
+  obtain ⟨⟨X⟩,_⟩ := Nat.card_pos_iff.mp hd
+  have g : Full (geometricAction K n m a) := r.full (fun B C b c =>
+    Blocks.invariant_chain s ⟨X.val,X.property⟩ small B C
+      (invariant_iff.mp b) (invariant_iff.mp c))
+  have p : SameAction (incidenceAction K n m a) (geometricAction K n m a)
+      (fieldLifts (generic_rows K n m a) s.size) :=
+    SameAction.of_equivariant (incidence_equivariant K a s.size)
+  exact ⟨g,g.transfer p.symm⟩
+
+/-- If the recursive class allowing synchronization fails, already in a
+smaller or equal degree every inertia element fixing a clique fixes each
+of its members. The quotient has degree greater than one. -/
+theorem schubert_horizontal (hd : 0 < genericDegree K n m a)
+    (bad : ¬ (Recursive (geometricAction K n m a) ∧
+      Recursive (incidenceAction K n m a))) :
+    ∃ (L : Type) (_ : Field L) (_ : Algebra K L) (_ : IsAlgClosed L)
+      (ar : ι → ThreePlane.Pair.Arrows n L), Nonempty (PacketBridge K s ar) ∧
+      HorizontalObstruction K ar (genericDegree K n m a) := by
+  obtain ⟨L,_,_,_,ar,h,p⟩ := schubert_obstruction s hd true bad
+  exact ⟨L,inferInstance,inferInstance,inferInstance,ar,h,p.horizontal⟩
 
 end RecursiveClassification
 
