@@ -1886,6 +1886,32 @@ ThreePlane.Exchange.PacketChart.marked_pair {K L ι : Type} [Field K] [Field L] 
       c.outer y = g.quotient X ar →
         (∀ (v : Pair.ArmVertex ι n), (c.gauge v).plane (c.gr y v) = g.outsidePart X (↑P) v) →
           AlgebraicIndependent K (Sum.elim x y)
+ThreePlane.Exchange.Block.Chart.agree_fill {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {d : Pair.ArmVertex ι n → ℕ} {r : Profile.VectorZ ι n} {A : Exchange.Block.Subspaces d L}
+  {M W : Exchange.Block.Family d L} (a : Exchange.Block.Chart K d r) {X : a.Graphs L} {w : Bool}
+  (h : Exchange.Block.keeps M A) (u : ∀ (v : Pair.ArmVertex ι n), (a.gauge v).plane (X v) = A v)
+  (k : if w = true then Exchange.Obstruction.Window A ⊤ W else Exchange.Obstruction.Window ⊥ A W) :
+  a.family (a.fill X M) w = a.family (a.fill X (M + W)) w
+ThreePlane.Exchange.Block.Chart.Agrees.perturb {K L ι T J : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {d : Pair.ArmVertex ι n → ℕ} {r : Profile.VectorZ ι n} {A : Exchange.Block.Subspaces d L}
+  {M W : Exchange.Block.Family d L} (a : Exchange.Block.Chart K d r) {X : a.Graphs L}
+  {e : J ≃ Exchange.Block.Index d ⊕ T} {q : MvPolynomial J K} {w : Bool} (ha : a.Agrees e w q)
+  (h : Exchange.Block.keeps M A) (u : ∀ (v : Pair.ArmVertex ι n), (a.gauge v).plane (X v) = A v)
+  (k : if w = true then Exchange.Obstruction.Window A ⊤ W else Exchange.Obstruction.Window ⊥ A W) (i j : T →₀ ℕ) :
+  ((Exchange.CutField.plug K e (Exchange.Block.values M)) q).coeff i *
+      ((Exchange.CutField.plug K e (Exchange.Block.values (M + W))) q).coeff j =
+    ((Exchange.CutField.plug K e (Exchange.Block.values (M + W))) q).coeff i *
+      ((Exchange.CutField.plug K e (Exchange.Block.values M)) q).coeff j
+ThreePlane.Exchange.Block.Chart.perturb_all {K L ι T J : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {d : Pair.ArmVertex ι n → ℕ} {r : Profile.VectorZ ι n} {A : Exchange.Block.Subspaces d L}
+  {M W : Exchange.Block.Family d L} {e : J ≃ Exchange.Block.Index d ⊕ T} {q : MvPolynomial J K} [Infinite K] {w : Bool}
+  (h : Exchange.Block.keeps M A) (rA : Exchange.Block.ranks A = r)
+  (agree : ∀ (c : Exchange.Block.Chart K d r), c.Agrees e w q)
+  (k : if w = true then Exchange.Obstruction.Window A ⊤ W else Exchange.Obstruction.Window ⊥ A W) (i j : T →₀ ℕ) :
+  ((Exchange.CutField.plug K e (Exchange.Block.values M)) q).coeff i *
+      ((Exchange.CutField.plug K e (Exchange.Block.values (M + W))) q).coeff j =
+    ((Exchange.CutField.plug K e (Exchange.Block.values (M + W))) q).coeff i *
+      ((Exchange.CutField.plug K e (Exchange.Block.values M)) q).coeff j
 'ThreePlane.Place.schubert_full_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Exchange.Problem.mixed_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Exchange.Problem.generatorData' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1937,3 +1963,6 @@ ThreePlane.Exchange.PacketChart.marked_pair {K L ι : Type} [Field K] [Field L] 
 'ThreePlane.Exchange.CutRegular.regular_over' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Exchange.PacketChart.separate_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Exchange.PacketChart.marked_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Block.Chart.agree_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Block.Chart.Agrees.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Block.Chart.perturb_all' depends on axioms: [propext, Classical.choice, Quot.sound]

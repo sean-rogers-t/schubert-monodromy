@@ -736,6 +736,9 @@ run_cmd do
     ``ThreePlane.Exchange.CutRegular.regular_over,
     ``ThreePlane.Exchange.PacketChart.separate_crossing,
     ``ThreePlane.Exchange.PacketChart.marked_pair,
+    ``ThreePlane.Exchange.Block.Chart.agree_fill,
+    ``ThreePlane.Exchange.Block.Chart.Agrees.perturb,
+    ``ThreePlane.Exchange.Block.Chart.perturb_all,
     ``ThreePlane.Profile.Gr510.no_cut]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}

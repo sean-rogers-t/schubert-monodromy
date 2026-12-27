@@ -1,7 +1,7 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Reusing 902 unchanged modules from the clean 906-module build after source, dependency and binary digest checks.
 Previous clean sources.json SHA256 124ad686e3d7b10998e6def82a6febe3ee8d0aba9637284f64ef78ff3d380ca1
-Compiling 15 modules. Replaying all 917 modules.
+Compiling 16 modules. Replaying all 918 modules.
 check ThreeGlobal.ExchangeOrientation
 check ThreeGlobal.ExchangeOrientationField
 check ThreeGlobal.ExchangeOrientationChart
@@ -16,12 +16,13 @@ check ThreeGlobal.ExchangeOrientationMarked
 check ThreeGlobal.ExchangeOrientationRegular
 check ThreeGlobal.ExchangeOrientationObservation
 check ThreeGlobal.ExchangeOrientationSeparation
+check ThreeGlobal.ExchangeOrientationWindow
 check ThreeGlobal
 See statements.txt
 See explicit.txt
 See blocks.txt
-Checked dependencies of 8325 theorem declarations in 907 project modules.
-Project modules 917, external imports 180
+Checked dependencies of 8329 theorem declarations in 908 project modules.
+Project modules 918, external imports 180
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -938,6 +939,7 @@ replayed ThreeGlobal.ExchangeOrientationMarked 21
 replayed ThreeGlobal.ExchangeOrientationRegular 3
 replayed ThreeGlobal.ExchangeOrientationObservation 6
 replayed ThreeGlobal.ExchangeOrientationSeparation 4
+replayed ThreeGlobal.ExchangeOrientationWindow 4
 replayed ThreeGlobal 37
-Passed 917 modules with 11350 constant entries
-Verified 917 modules and 926 fingerprints.
+Passed 918 modules with 11354 constant entries
+Verified 918 modules and 927 fingerprints.

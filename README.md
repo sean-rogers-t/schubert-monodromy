@@ -67,7 +67,7 @@ begins with an arbitrary set of permutations satisfying the tower rule
 and ends with an equivalence on actual solution planes. The
 [remaining forward implication](docs/MixedRanks.md) in general rank
 is conditional on the construction and specialization of rank invariants.
-Lean now proves [separation and projective identities on marked charts](docs/MarkedPrime.md).
+Lean now proves [coefficient separation and the effect of perturbations](docs/MarkedPrime.md).
 The step to invariants independent of the choice of frames remains open in Lean.
 
 **Further results in written proofs.** The [classification argument](docs/Full.md)
@@ -344,8 +344,8 @@ gives the declaration audit and kernel replay for the
 [fingerprinted sources](three-global-evidence/sources.json). The recorded run
 reused 902 unchanged modules from the [clean 906-module build](https://github.com/sean-rogers-t/schubert-monodromy/blob/8886e71abb93e12eb5cfa09757a7a03872f82d5a/three-global-evidence/verification.txt)
 after checking source and compiled file digests and the import closure.
-It compiled the 15 affected modules and repeated all consumer checks and
-the full 917-module kernel replay. The command above rebuilds the entire
+It compiled the 16 affected modules and repeated all consumer checks and
+the full 918-module kernel replay. The command above rebuilds the entire
 flag-cell project from source.
 Counts overlap with the earlier library.
 The [independent internal audit](docs/UniformAudit.md) expands the scheme

@@ -93,7 +93,15 @@ $$
 $$
 The equality also holds if $c_\mu$ is identically zero. No division takes place at $s$ or $t$. These conclusions are [projective_inside and projective_outside](../ThreeGlobal/ExchangeOrientationObservation.lean), using [universal_cross](../ThreeGlobal/ExchangeOrientationProjective.lean). They quantify over every extension field in the stated universe. At a zero vector this is an identity of minors, without a claim that the point defines a projective line.
 
-## 5. Boundary of the proof
+## 5. What changes are actually allowed?
+
+Let $M$ be an arrow family and $A$ a subrepresentation. A perturbation $W$ of all its arrows passes the first test if $W_e$ kills $A_s$ for every arrow $e:s\to t$. It passes the second if $W_e$ has image in $A_t$ for every such arrow. Either hypothesis makes $A$ a subrepresentation of $M+W$.
+
+The [finite perturbation argument](../ThreeGlobal/ExchangeOrientationWindow.lean) uses the same graph of $A$ for both families. Write $\iota$ for the graph inclusion and $\pi$ for projection to the quotient. In the first test, $W_e\iota_s=0$. The two identities for $M_e\iota_s$ and $(M_e+W_e)\iota_s$ have the same left side. Multiply by the retraction of $\iota_t$ to see that the restricted arrows coincide. In the second test, $\pi_tW_e=0$. Multiply the two identities on the right by a section of $\pi_s$ to see that the quotient arrows coincide.
+
+In each case all retained coordinates agree. Thus `Agrees` for that chart implies vanishing of every coefficient minor for $M$ and $M+W$. This is the content of `Agrees.perturb`. The variant `perturb_all` assumes the chart identities for every constant chart of the stated rank over an infinite base and chooses one covering $A$. For an application of §4 it would suffice to exhibit one common chart for the collision mark and the desired mark. Showing this compatibility in the whole construction remains a separate step.
+
+## 6. Boundary of the proof
 
 The [remaining construction](MixedRanks.md#5-the-precise-remaining-implication) must still give intrinsic colors in all frames, the weight and observation data, specialization of equal colors, and the comparison rules for inertia. In particular the proofs of chart identities above have explicit hypotheses about the fold, equations, dimensions and supplied marks. The assembly of these data for all required pairs and the removal of graph and frame choices are part of the unfinished proof. The general forward implication in [Full](Full.md) is still a written argument for review.
 

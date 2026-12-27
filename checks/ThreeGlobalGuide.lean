@@ -779,6 +779,9 @@ end BlockAudit
 #check ThreePlane.Exchange.CutRegular.regular_over
 #check ThreePlane.Exchange.PacketChart.separate_crossing
 #check ThreePlane.Exchange.PacketChart.marked_pair
+#check ThreePlane.Exchange.Block.Chart.agree_fill
+#check ThreePlane.Exchange.Block.Chart.Agrees.perturb
+#check ThreePlane.Exchange.Block.Chart.perturb_all
 #print axioms ThreePlane.Place.schubert_full_of_rank
 #print axioms ThreePlane.Exchange.Problem.mixed_flat
 #print axioms ThreePlane.Exchange.Problem.generatorData
@@ -828,3 +831,6 @@ end BlockAudit
 #print axioms ThreePlane.Exchange.CutRegular.regular_over
 #print axioms ThreePlane.Exchange.PacketChart.separate_crossing
 #print axioms ThreePlane.Exchange.PacketChart.marked_pair
+#print axioms ThreePlane.Exchange.Block.Chart.agree_fill
+#print axioms ThreePlane.Exchange.Block.Chart.Agrees.perturb
+#print axioms ThreePlane.Exchange.Block.Chart.perturb_all
