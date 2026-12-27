@@ -1,0 +1,425 @@
+import ThreeGlobal
+import Lean.Util.FoldConsts
+
+/- Independent consumer for the geometric assertions of ThreeGlobal.
+The parameter index set is unfolded by the first theorem below. -/
+noncomputable section
+namespace ExplicitFlagAudit
+
+open Module AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open Schubert.Atlas
+open ThreePlane ThreePlane.Frame ThreePlane.Bridge
+
+theorem indices (ι : Type) (n : ℕ) :
+    strictIndices ι n = {t : ι × Fin n × Fin n | t.2.1 < t.2.2} := rfl
+
+variable {K ι : Type} [Field K] {k n m : ℕ}
+
+abbrev R (K ι : Type) [Field K] (n : ℕ) :=
+  MvPolynomial ↥(strictIndices ι n) K
+abbrev F (K ι : Type) [Field K] (n : ℕ) := FractionRing (R K ι n)
+abbrev E (K ι : Type) [Field K] (n : ℕ) := AlgebraicClosure (F K ι n)
+abbrev Gal (K ι : Type) [Field K] (n : ℕ) := E K ι n ≃ₐ[F K ι n] E K ι n
+
+/-- In column j and row r the free parameters have j < r. -/
+def mat {A : Type} [CommRing A] (φ : R K ι n →+* A) (i : ι) : Matrix (Fin n) (Fin n) A :=
+  Matrix.of fun r j => if h : j < r then φ (MvPolynomial.X ⟨(i,j,r),h⟩)
+                      else if j = r then 1 else 0
+
+theorem mat_eq {A : Type} [CommRing A] (φ : R K ι n →+* A) (i : ι) :
+    mat φ i = cellMatrix (φ ∘ cellParameters K ι n) i := by
+  ext r j
+  by_cases h : j < r <;> simp [mat, cellMatrix, h]
+  exact (congrArg φ (cellParameters_strict K ⟨(i,j,r),h⟩)).symm
+
+theorem unit_det {A : Type} [CommRing A] (φ : R K ι n →+* A) (i : ι) :
+    (mat φ i).det = 1 := by
+  rw [mat_eq, cellMatrix_det]
+
+def columns (K ι : Type) [Field K] (n : ℕ) (i : ι) :=
+  (mat (algebraMap (R K ι n) (E K ι n)) i).col
+
+theorem columns_eq (K ι : Type) [Field K] (n : ℕ) :
+    columns K ι n = fun i => ⇑(geometricCell K ι n i) := by
+  funext i j r
+  rw [columns, mat_eq, cellMatrix_columns, geometricCell]
+  apply congrFun (congrFun (congrArg DFunLike.coe
+    (congrFun (cellFrame_congr (x := algebraMap (R K ι n) (E K ι n) ∘ cellParameters K ι n)
+      (y := cellOver (E K ι n) (cellVariables K ι n)) ?_) i)) j) r
+  intro t
+  rw [Function.comp_apply, cellParameters_strict, cellOver_strict,
+    IsScalarTower.algebraMap_apply (R K ι n) (F K ι n)]
+  rfl
+
+def minorTest {A : Type} [CommRing A] (φ : R K ι n →+* A) (a : ι → Fin k → ℕ)
+    (m : ℕ) (W : Submodule A (Fin n → A)) : Prop :=
+  ∀ i j, ∀ r : Fin (k - (j.val + 1) + 1) → Fin n,
+    (∀ u, m + (j.val + 1) - a i j ≤ (r u).val) →
+    ∀ x : Fin (k - (j.val + 1) + 1) → W,
+      (Matrix.of fun u v => ∑ l, (mat φ i).adjugate (r u) l * (x v).val l).det = 0
+
+theorem minors {A : Type} [CommRing A] (φ : R K ι n →+* A) (a : ι → Fin k → ℕ)
+    (m : ℕ) (W : Submodule A (Fin n → A)) :
+    rule (universalRows K n a m) A φ W = ⊥ ↔ minorTest φ a m W := by
+  unfold rule
+  rw [equations_bot]
+  unfold baseRows universalRows
+  rw [cellRows_map]
+  have eqn (i : ι) (j : Fin k) (r : Fin n)
+      (hr : m + (j.val + 1) - a i j ≤ r.val) (v : W) :
+      rowRead (cellRows (φ ∘ cellParameters K ι n) a m (i,j) r) v.val =
+        ∑ l, (mat φ i).adjugate r l * v.val l := by
+    rw [mat_eq, rowRead_apply, cellRows, suffixRows, prescribedPivots, ite_eq_right (not_lt.mpr hr)]
+    rfl
+  constructor
+  · intro h i j r hr x
+    have d := h (i,j) r x
+    have e := funext fun u => funext fun v => eqn i j (r u) (hr u) (x v)
+    rw [← e]
+    exact d
+  · rintro h ⟨i,j⟩ r x
+    by_cases hr : ∀ u, m + (j.val + 1) - a i j ≤ (r u).val
+    · have e := funext fun u => funext fun v => eqn i j (r u) (hr u) (x v)
+      rw [e]
+      exact h i j r hr x
+    · push Not at hr
+      obtain ⟨u,hu⟩ := hr
+      apply Matrix.det_eq_zero_of_row_eq_zero u
+      intro v
+      rw [Matrix.of_apply, rowRead_apply, cellRows, suffixRows, prescribedPivots, ite_eq_left hu]
+      simp
+
+abbrev BaseProduct (K ι : Type) [Field K] (n m : ℕ) : Scheme.{0} :=
+  (Spec ↧(R K ι n)) ⨯ Grass (Fin n) (Fin 0) m
+
+def planeOf {A : Type} [CommRing A] (x : Spec ↧A ⟶ BaseProduct K ι n m) :
+    Submodule A (Fin n → A) :=
+  (grassPoints (Fin n) (Fin 0) m ↧A (x ≫ prod.snd)).toSubmodule.map
+    (LinearMap.fst A (Fin n → A) (Fin 0 → A))
+
+def IsIncidence (a : ι → Fin k → ℕ) {Z : Scheme.{0}}
+    (i : Z ⟶ BaseProduct K ι n m) : Prop :=
+  IsClosedImmersion i ∧
+    ∀ (A : Type) [CommRing A] (x : Spec ↧A ⟶ BaseProduct K ι n m),
+      (∃ y, y ≫ i = x) ↔ minorTest (Spec.preimage (x ≫ prod.fst)).hom a m (planeOf x)
+
+theorem unmarked (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ) :
+    IsIncidence a (ThreePlane.Closed.inclusion (compatible (universalRows K n a m)) m) := by
+  refine ⟨inferInstance, fun A _ x => ?_⟩
+  exact (ThreePlane.Closed.lift_iff _ _ x).trans
+    (minors (Spec.preimage (x ≫ prod.fst)).hom a m (planeOf x))
+
+abbrev PL (m : ℕ) (a : ι → Fin k → ℕ) (c : ι → Fin n → Fin n → E K ι n) :=
+  {P : Submodule (E K ι n) (Fin n → E K ι n) //
+    finrank (E K ι n) P = k ∧ ∀ (i : ι) (j : Fin k), j.val + 1 ≤
+      finrank (E K ι n) ↥(P ⊓ Submodule.span (E K ι n)
+        (c i '' {l : Fin n | l.val < m + (j.val + 1) - a i j}))}
+
+abbrev Lift {Z : Scheme.{0}} (i : Z ⟶ BaseProduct K ι n m) :=
+  {y : Spec ↧(E K ι n) ⟶ Z // y ≫ i ≫ prod.fst =
+    Spec.map (CommRingCat.ofHom (algebraMap (R K ι n) (E K ι n)))}
+
+def actsP {a : ι → Fin k → ℕ} {c : ι → Fin n → Fin n → E K ι n}
+    (σ : Gal K ι n) (P Q : PL m a c) : Prop :=
+  ∀ v, v ∈ P.val ↔ (fun j => σ (v j)) ∈ Q.val
+
+def actsL {Z : Scheme.{0}} {i : Z ⟶ BaseProduct K ι n m}
+    (σ : Gal K ι n) (x y : Lift i) : Prop :=
+  Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ x.val = y.val
+
+def AllPerms {G X : Type*} (r : G → X → X → Prop) : Prop :=
+  ∀ p : X ≃ X, ∃ σ : G, ∀ x, r σ x (p x)
+
+def AllPairs {G X : Type*} (r : G → X → X → Prop) : Prop :=
+  ∀ x y z t : X, x ≠ y → z ≠ t → ∃ σ : G, r σ x z ∧ r σ y t
+
+theorem relation {G X : Type*} [Group G] (ρ : G →* Equiv.Perm X)
+    (r : G → X → X → Prop) (h : ∀ σ x y, r σ x y ↔ ρ σ x = y) :
+    (AllPerms r ↔ Function.Surjective ρ) ∧ (AllPairs r ↔ ThreePlane.Cover.Twice ρ) := by
+  constructor
+  · constructor
+    · intro H p
+      obtain ⟨σ,hσ⟩ := H p
+      exact ⟨σ, Equiv.Perm.ext fun x => (h _ _ _).mp (hσ x)⟩
+    · intro H p
+      obtain ⟨σ,hσ⟩ := H p
+      exact ⟨σ, fun x => (h _ _ _).mpr (DFunLike.congr_fun hσ x)⟩
+  · simp only [AllPairs, ThreePlane.Cover.Twice, h]
+
+theorem vector_move (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ)
+    (σ : Gal K ι n) (P Q : PL m a (fun i => ⇑(geometricCell K ι n i))) :
+    actsP σ P Q ↔ geometricAction K n m a σ P = Q := by
+  constructor
+  · intro h
+    apply Subtype.ext
+    change conjugatePlane σ P.val = Q.val
+    ext x
+    rw [mem_conjugatePlane, h]
+    simp
+  · rintro rfl v
+    change v ∈ P.val ↔ (fun j => σ (v j)) ∈ conjugatePlane σ P.val
+    rw [mem_conjugatePlane]
+    simp
+
+theorem scheme_move (K : Type) [Field K] (n m : ℕ) (a : ι → Fin k → ℕ)
+    (σ : Gal K ι n)
+    (x y : Lift (ThreePlane.Closed.inclusion (compatible (universalRows K n a m)) m)) :
+    actsL σ x y ↔ incidenceAction K n m a σ x = y :=
+  ⟨fun h => Subtype.ext h, fun h => congrArg Subtype.val h⟩
+
+open ThreePlane.Trait
+
+/-- For any proper determinantal incidence with finite geometric fiber and
+no tangent directions, identify that fiber over the specified field. -/
+theorem splitFiber {A L : Type} [CommRing A] [Field L] [IsAlgClosed L]
+    (φ : A →+* L) {M : ArrayRows ι k n A} {a : ι → Fin k → ℕ}
+    {g : ι → Frame L (Fin n)}
+    (hy : AtFlags M (Spec.map (CommRingCat.ofHom φ)) g a m)
+    (hn : n = k + m) (hf : Finite ↥(solutions g a m))
+    (hb : ¬ Branch (projection M m) (Spec.map (CommRingCat.ofHom φ))) :
+    let f := projection M m
+    let y := Spec.map (CommRingCat.ofHom φ)
+    let B := ↥(solutions g a m) → L
+    ∃ j : pullback f y ≅ Spec ↧B,
+      j.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap L B)) = pullback.snd f y := by
+  obtain ⟨_, _, he⟩ := affine_special φ
+  rw [← he] at hy hb
+  have := isFinite_stalk_of_finite_lifts (projection M m) (affine_prime φ) (L := L)
+    ((fieldLifts hy hn).finite_iff.mpr hf)
+  obtain ⟨S,_,_,_,⟨C⟩⟩ := Trait.affine (projection M m) (affine_prime φ)
+  let T := specialAlgebra C L
+  let e := (Cover.ordinaryEquiv (T.no_first hb)).trans
+    (AlgEquiv.piCongrLeft' L (fun _ => L) (T.planes hy hn))
+  obtain ⟨j,hj⟩ := Duality.chart_fiber_iso C he
+  exact Duality.change_algebra j hj e
+
+theorem read_lift {L : Type} [Field L] [IsAlgClosed L]
+    (M : ArrayRows ι k n (R K ι n)) {a : ι → Fin k → ℕ}
+    {g : ι → Frame L (Fin n)} {y : Spec ↧L ⟶ Spec ↧(R K ι n)}
+    (hy : AtFlags M y g a m) (hn : n = k + m) (x : Above (projection M m) y) :
+    (fieldLifts hy hn x).val =
+      planeOf (x.val ≫ ThreePlane.Closed.inclusion (compatible M) m) := by
+  let i := ThreePlane.Closed.inclusion (compatible M) m
+  let read := fun z : Spec ↧L ⟶ Grass (Fin n) (Fin 0) m =>
+    ThreePlane.Closed.rawPlane (grassPoints (Fin n) (Fin 0) m ↧L z)
+  exact (fieldLifts_apply hy hn x).trans
+    (congrArg read (Category.assoc x.val i prod.snd).symm)
+
+/-- This statement uses explicit matrix columns, actual geometric points, and the
+rank test on *all* coefficient rings in IsIncidence. The splitting is over E.
+Neither normality nor a separate transposition hypothesis is an input. -/
+theorem audit (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone (a i))
+    (bound : ∀ i j, a i j ≤ m) (area : ∑ i, ∑ j, a i j = k * m) :
+    let P := PL m a (columns K ι n)
+    let y := Spec.map (CommRingCat.ofHom (algebraMap (R K ι n) (E K ι n)))
+    let B := P → E K ι n
+    let rp : Gal K ι n → P → P → Prop := actsP
+    Finite P ∧
+    ∃ (Z : Scheme.{0}) (i : Z ⟶ BaseProduct K ι n m),
+      let f := i ≫ prod.fst
+      let rl : Gal K ι n → Lift i → Lift i → Prop := actsL
+      IsIncidence a i ∧
+      (∃ j : pullback f y ≅ Spec ↧B,
+        j.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap (E K ι n) B)) = pullback.snd f y) ∧
+      Finite (Lift i) ∧ Nat.card (Lift i) = Nat.card P ∧
+      (∃ e : Lift i ≃ P, (∀ x, (e x).val = planeOf (x.val ≫ i)) ∧
+        ∀ σ x z, rl σ x z ↔ rp σ (e x) (e z)) ∧
+      (0 < Nat.card P →
+        (min k (n - k) ≤ 3 → AllPerms rp ∧ AllPerms rl) ∧
+        (AllPerms rp ↔ AllPairs rp) ∧ (AllPerms rl ↔ AllPairs rl)) := by
+  rw [columns_eq]
+  have s : Shape a n m := ⟨hn, rows, bound, area⟩
+  obtain ⟨hf,hb⟩ := geometric_cell_finite K s
+  let e := fieldLifts (generic_rows K n m a) hn
+  have hp := relation (geometricAction K n m a) _ (vector_move K n m a)
+  have hl := relation (incidenceAction K n m a) _ (scheme_move K n m a)
+  have hs := splitFiber (algebraMap (R K ι n) (E K ι n)) (generic_rows K n m a) hn hf hb
+  dsimp only
+  refine ⟨hf, SchubertIncidence K n m a,
+    ThreePlane.Closed.inclusion (compatible (universalRows K n a m)) m,
+    unmarked K n m a, hs,
+    e.finite_iff.mpr hf, Nat.card_congr e, ⟨e, ?_, ?_⟩, ?_⟩
+  · exact read_lift _ (generic_rows K n m a) hn
+  · intro σ x z
+    exact (scheme_move K n m a σ x z).trans
+      (e.injective.eq_iff.symm.trans ((iff_of_eq (congrArg (fun w => w = e z)
+        (incidence_equivariant K a hn σ x))).trans
+          (vector_move K n m a σ (e x) (e z)).symm))
+  · intro hd
+    obtain ⟨⟨P⟩,_⟩ := Nat.card_pos_iff.mp hd
+    have pos : ∃ H, Solution (geometricCell K ι n) a m H := ⟨P.val,P.property⟩
+    refine ⟨fun small => ?_,
+      hp.1.trans ((Place.symmetric_iff_twice s pos).trans hp.2.symm),
+      hl.1.trans ((Place.incidence_symmetric_iff_twice s pos).trans hl.2.symm)⟩
+    have both := Place.schubert_symmetric_min s small pos
+    exact ⟨hp.1.mpr both.1, hl.1.mpr both.2⟩
+
+/-- An entirely raw statement for planes, including the parameter index,
+rational function field, lower triangular flags, and coordinate action. -/
+theorem raw (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone (a i))
+    (bound : ∀ i j, a i j ≤ m) (area : ∑ i, ∑ j, a i j = k * m) :
+    let D := {t : ι × Fin n × Fin n // t.2.1 < t.2.2}
+    let A := MvPolynomial D K
+    let L := FractionRing A
+    let Ω := AlgebraicClosure L
+    let u : D → Ω := fun t => algebraMap A Ω (MvPolynomial.X t)
+    let c : ι → Fin n → Fin n → Ω := fun i j r =>
+      if h : j < r then u ⟨(i,j,r),h⟩ else if j = r then 1 else 0
+    let X := {H : Submodule Ω (Fin n → Ω) //
+      finrank Ω H = k ∧ ∀ (i : ι) (j : Fin k), j.val + 1 ≤
+        finrank Ω ↥(H ⊓ Submodule.span Ω
+          (c i '' {l : Fin n | l.val < m + (j.val + 1) - a i j}))}
+    let moves := fun (σ : Ω ≃ₐ[L] Ω) (P Q : X) =>
+      ∀ v, v ∈ P.val ↔ (fun j => σ (v j)) ∈ Q.val
+    let full := ∀ p : X ≃ X, ∃ σ : Ω ≃ₐ[L] Ω, ∀ x, moves σ x (p x)
+    AlgebraicIndependent K u ∧ Finite X ∧
+      (0 < Nat.card X →
+        (min k (n - k) ≤ 3 → full) ∧
+        (full ↔ ∀ x y z t : X, x ≠ y → z ≠ t →
+          ∃ σ : Ω ≃ₐ[L] Ω, moves σ x z ∧ moves σ y t)) := by
+  have indep : AlgebraicIndependent K (fun t : ↥(strictIndices ι n) =>
+      algebraMap (R K ι n) (E K ι n) (MvPolynomial.X t)) := by
+    let f := IsScalarTower.toAlgHom K (R K ι n) (E K ι n)
+    have inj : Function.Injective f :=
+      (algebraMap (F K ι n) (E K ι n)).injective.comp (IsFractionRing.injective _ _)
+    exact (MvPolynomial.algebraicIndependent_X _ K).map (f := f) inj.injOn
+  obtain ⟨hf, _, _, _, _, _, _, _, h⟩ := audit K a hn rows bound area
+  exact ⟨indep, hf, fun hd => ⟨fun small => ((h hd).1 small).1, (h hd).2.1⟩⟩
+
+/-- The point and action results hold for every presentation of this closed
+incidence. No choice of a representing scheme can change the action. -/
+theorem exchange {Z T : Scheme.{0}} {i : Z ⟶ BaseProduct K ι n m}
+    {j : T ⟶ BaseProduct K ι n m} {a : ι → Fin k → ℕ}
+    (hi : IsIncidence a i) (hj : IsIncidence a j) :
+    ∃ e : Lift i ≃ Lift j,
+      (∀ x, (e x).val ≫ j = x.val ≫ i) ∧
+      ∀ σ x y, actsL σ x y ↔ actsL σ (e x) (e y) := by
+  have : IsClosedImmersion i := hi.1
+  have : IsClosedImmersion j := hj.1
+  have ex (x : Lift i) : ∃ z : Lift j, z.val ≫ j = x.val ≫ i := by
+    obtain ⟨t,ht⟩ := (hj.2 _ (x.val ≫ i)).mpr
+      ((hi.2 _ (x.val ≫ i)).mp ⟨x.val,rfl⟩)
+    exact ⟨⟨t, by rw [← Category.assoc, ht, Category.assoc, x.property]⟩, ht⟩
+  choose f hf using ex
+  have bij : Function.Bijective f := by
+    constructor
+    · intro x y eq
+      exact Subtype.ext ((cancel_mono i).mp (by rw [← hf x, ← hf y, eq]))
+    · intro y
+      obtain ⟨t,ht⟩ := (hi.2 _ (y.val ≫ j)).mpr
+        ((hj.2 _ (y.val ≫ j)).mp ⟨y.val,rfl⟩)
+      let x : Lift i := ⟨t, by rw [← Category.assoc, ht, Category.assoc, y.property]⟩
+      exact ⟨x, Subtype.ext ((cancel_mono j).mp ((hf x).trans ht))⟩
+  refine ⟨Equiv.ofBijective f bij, hf, ?_⟩
+  intro σ x y
+  change actsL σ x y ↔ actsL σ (f x) (f y)
+  unfold actsL
+  rw [← cancel_mono i, ← cancel_mono j, Category.assoc, Category.assoc, hf, hf]
+
+theorem all_presentations (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone (a i))
+    (bound : ∀ i j, a i j ≤ m) (area : ∑ i, ∑ j, a i j = k * m)
+    {Z : Scheme.{0}} (i : Z ⟶ BaseProduct K ι n m) (hi : IsIncidence a i) :
+    let P := PL m a (columns K ι n)
+    let acts : Gal K ι n → Lift i → Lift i → Prop := actsL
+    Finite (Lift i) ∧ Nat.card (Lift i) = Nat.card P ∧
+    (∃ e : Lift i ≃ P, (∀ x, (e x).val = planeOf (x.val ≫ i)) ∧
+      ∀ σ x z, acts σ x z ↔ actsP σ (e x) (e z)) ∧
+    (0 < Nat.card (Lift i) →
+      (min k (n - k) ≤ 3 → AllPerms acts) ∧ (AllPerms acts ↔ AllPairs acts)) := by
+  obtain ⟨_, T, j, hj, _, hfin, hcard, ⟨b,hb,hr⟩, h⟩ := audit K a hn rows bound area
+  obtain ⟨e,he,transport⟩ := exchange hi hj
+  have card := (Nat.card_congr e).trans hcard
+  refine ⟨e.finite_iff.mpr hfin, card, ⟨e.trans b, ?_, ?_⟩, ?_⟩
+  · intro x
+    exact (hb _).trans (congrArg planeOf (he x))
+  · exact fun σ x z => (transport σ x z).trans (hr σ _ _)
+  intro hd
+  have h' := h (by rw [← card]; exact hd)
+  have perms : AllPerms (actsL (i := i)) ↔ AllPerms (actsL (i := j)) := by
+    constructor
+    · intro A p
+      obtain ⟨σ,hσ⟩ := A (e.trans (p.trans e.symm))
+      refine ⟨σ,fun y => ?_⟩
+      obtain ⟨x,rfl⟩ := e.surjective y
+      simpa only [Equiv.trans_apply, Equiv.apply_symm_apply] using
+        (transport σ _ _).mp (hσ x)
+    · intro A p
+      obtain ⟨σ,hσ⟩ := A (e.symm.trans (p.trans e))
+      refine ⟨σ,fun x => (transport σ _ _).mpr ?_⟩
+      simpa only [Equiv.trans_apply, Equiv.symm_apply_apply] using hσ (e x)
+  refine ⟨fun small => perms.mpr ((h'.1 small).2), perms.trans (h'.2.2.trans ?_)⟩
+  constructor
+  · intro A u v x y huv hxy
+    obtain ⟨σ,h₁,h₂⟩ := A _ _ _ _ (e.injective.ne huv) (e.injective.ne hxy)
+    exact ⟨σ,(transport σ _ _).mpr h₁,(transport σ _ _).mpr h₂⟩
+  · intro A u v x y huv hxy
+    obtain ⟨u,rfl⟩ := e.surjective u
+    obtain ⟨v,rfl⟩ := e.surjective v
+    obtain ⟨x,rfl⟩ := e.surjective x
+    obtain ⟨y,rfl⟩ := e.surjective y
+    obtain ⟨σ,h₁,h₂⟩ := A u v x y (fun q => huv (congrArg e q)) (fun q => hxy (congrArg e q))
+    exact ⟨σ,(transport σ _ _).mp h₁,(transport σ _ _).mp h₂⟩
+
+#check raw
+#check audit
+#print axioms raw
+#print axioms audit
+#print axioms all_presentations
+#print axioms ThreePlane.Place.schubert_symmetric_min
+#print axioms ThreePlane.Place.symmetric_iff_twice
+#print axioms ThreePlane.Place.incidence_symmetric_iff_twice
+
+end ExplicitFlagAudit
+
+/- A second check follows actual expression dependencies from the consumer and
+the public theorems. It bypasses the module axiom-summary cache. -/
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let ker := env.checked.get
+  let mut todo : Array Name := #[``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.audit, ``ExplicitFlagAudit.all_presentations,
+    ``ThreePlane.Place.schubert_symmetric_min, ``ThreePlane.Place.symmetric_iff_twice,
+    ``ThreePlane.Place.incidence_symmetric_iff_twice]
+  let mut seen : NameSet := {}
+  let mut ax : NameSet := {}
+  let mut project : NameSet := {}
+  let mut count : Nat := 0
+  let mut skipped : Nat := 0
+  let roots := [`ThreeGlobal, `ThreeBridge, `ThreeFlags, `ThreeTest, `ThreePlane, `ThreeCover, `Schubert]
+  let mut defined : NameSet := {}
+  let mut unsafeKeys : NameSet := {}
+  for src in env.header.moduleNames, data in env.header.moduleData do
+    unless roots.any (·.isPrefixOf src) do continue
+    project := project.insert src
+    for ci in data.constants do
+      count := count + 1
+      let name := ci.name
+      if ci.isAxiom then throwError "Unexpected project axiom {name}"
+      if ci.isUnsafe || ci.isPartial then
+        skipped := skipped + 1
+        unsafeKeys := unsafeKeys.insert name
+        logInfo m!"Excluded by Lean replay filter {src} {name}. Unsafe {ci.isUnsafe}, partial {ci.isPartial}"
+      if defined.contains name then logInfo m!"Repeated entry {name} in {src}"
+      defined := defined.insert name
+  let mut used : NameSet := {}
+  while let some key := todo.back? do
+    todo := todo.pop
+    if seen.contains key then continue
+    seen := seen.insert key
+    let some ci := ker.find? key | throwError "No kernel record for {key}"
+    if ci.isAxiom then ax := ax.insert key
+    if let some id := env.getModuleIdxFor? key then
+      let src := env.header.moduleNames[id.toNat]!
+      if project.contains src then used := used.insert src
+    for dep in ci.getUsedConstantsAsSet do
+      unless seen.contains dep do todo := todo.push dep
+  for key in unsafeKeys do
+    if seen.contains key then throwError "Unexpected unsafe or partial dependency {key}"
+  logInfo m!"Imported project modules {project.size}, entries {count}, unique {defined.size}, unsafe or partial {skipped}"
+  logInfo m!"Traversed {seen.size} constants, reaching {used.size} project modules. Axioms {ax.toList}"
+  for key in ax do
+    unless [`Classical.choice, `propext, `Quot.sound].contains key do
+      throwError "Unexpected dependency {key}"

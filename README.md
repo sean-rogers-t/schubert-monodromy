@@ -259,11 +259,12 @@ lake env lean --run checks/ReplayProject.lean Gap
 lake env python -B checks/verify_three_global.py
 ```
 
-The [flag-cell verification](three-global-evidence/verification.txt) replayed
-5,275 constant entries across 366 modules and checked the dependencies of
-3,893 theorem declarations. This checkpoint uses incrementally compiled
-modules. The clean source rebuild above is pending. Counts overlap with
-the earlier library.
+The [clean flag-cell build](three-global-evidence/verification.txt) verified
+366 modules against 373 source fingerprints and checked the dependencies
+of 3,893 theorem declarations. The kernel replay covered modules containing
+5,275 constant entries. Counts overlap with the earlier library.
+The [independent internal audit](docs/UniformAudit.md) expands the scheme
+and the two actions, and checks expression dependencies independently.
 
 The [verification record](verification-genus.txt) covers **914 library modules**.
 The [kernel replay](verification-genus/replay.txt) checked **9,402 constant entries**.
