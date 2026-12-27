@@ -412,6 +412,88 @@ theorem primitive (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
       Equiv.apply_symm_apply]
     rfl
 
+
+/-- A model stated only in terms of permutations and finite sets. At a
+layer, once a permutation of the base is chosen, use one arbitrary
+letter permutation per equivalence class, at the source indices. -/
+inductive Tower (allow : Bool) : {Ω : Type} → (Equiv.Perm Ω → Prop) → Prop
+  | point {Ω : Type} {A : Equiv.Perm Ω → Prop} (one : ∃ x : Ω, ∀ y, y = x)
+      (all : ∀ p, A p) : Tower allow A
+  | step {Ω I Λ : Type} [Fintype I] [Fintype Λ] {j : ℕ}
+      {A : Equiv.Perm Ω → Prop} {Q : Equiv.Perm I → Prop}
+      (e : Ω ≃ I × {s : Finset Λ // s.card = j}) (B : Setoid I)
+      (lo : 1 ≤ j) (hi : 2 * j ≤ Fintype.card Λ)
+      (preserve : ∀ δ, Q δ → ∀ i k, B.r (δ i) (δ k) ↔ B.r i k)
+      (single : allow = false → ∀ i k, B.r i k → i = k)
+      (old : Tower allow Q)
+      (image : ∀ p, A p ↔ ∃ δ, Q δ ∧ ∃ σ : I → Equiv.Perm Λ,
+        (∀ i k, B.r i k → σ i = σ k) ∧ ∀ x,
+          (e (p x)).1 = δ (e x).1 ∧
+          ∀ u, u ∈ (e x).2.val ↔ σ (e x).1 u ∈ (e (p x)).2.val) : Tower allow A
+
+open Exchange.Wreath Exchange.Letters
+
+theorem unpack {G Ω : Type} [Group G] {π : G →* Equiv.Perm Ω} {allow : Bool}
+    (p : Iterated allow π) : Tower allow (fun q => ∃ g, π g = q) := by
+  induction p with
+  | @point G Ω _ π one =>
+    refine .point one (fun p => ⟨1,?_⟩)
+    obtain ⟨x,hx⟩ := one
+    exact Equiv.ext fun y => (hx _).trans (hx _).symm
+  | @layer G Ω Q I Λ _ _ _ _ π q j B e old lo hi inv single stage ih =>
+    refine .step e B lo hi ?_ ?_ ih ?_
+    · rintro _ ⟨δ,rfl⟩
+      exact inv δ
+    · intro k
+      rw [single k]
+      exact fun _ _ a => a
+    intro p
+    constructor
+    · rintro ⟨g,rfl⟩
+      obtain ⟨δ,σ,c,h⟩ := stage.forward g
+      refine ⟨q δ,⟨δ,rfl⟩,σ,c,fun x => ?_⟩
+      obtain ⟨⟨i,y⟩,rfl⟩ := e.symm.surjective x
+      erw [e.apply_symm_apply,h i y]
+      refine ⟨rfl,fun u => ?_⟩
+      simp only [subsetAction_apply,mem_subsetPerm,Equiv.symm_apply_apply]
+    · rintro ⟨_,⟨δ,rfl⟩,σ,c,h⟩
+      obtain ⟨g,hg⟩ := stage.backward δ σ c
+      refine ⟨g,Equiv.ext fun x => e.injective ?_⟩
+      obtain ⟨⟨i,y⟩,rfl⟩ := e.symm.surjective x
+      specialize h (e.symm (i,y))
+      rw [e.apply_symm_apply] at h
+      erw [hg i y]
+      refine Prod.ext h.1.symm (Subtype.ext (Finset.ext fun u => ?_))
+      have w := h.2 ((σ i).symm u)
+      simp only [Equiv.apply_symm_apply] at w
+      erw [subsetAction_apply,mem_subsetPerm]
+      exact w
+
+theorem classification (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone (a i))
+    (bound : ∀ i j, a i j ≤ m) (area : ∑ i, ∑ j, a i j = k * m) :
+    let P := PL m a (columns K ι n)
+    0 < Nat.card P →
+    let A := fun p : Equiv.Perm P => ∃ σ : Gal K ι n, ∀ X, actsP σ X (p X)
+    Tower true A ∧
+      ((min k m ≤ 5 ∨ Fintype.card ι ≤ 3 ∧ min k m ≤ 8) → Tower false A) := by
+  rw [columns_eq]
+  intro P hd A
+  have s : Shape a n m := ⟨hn,rows,bound,area⟩
+  have eq : A = (fun p => ∃ σ, geometricAction K n m a σ = p) := by
+    ext p
+    constructor
+    · rintro ⟨σ,h⟩
+      exact ⟨σ,Equiv.ext fun x => (vector_move K n m a σ x (p x)).mp (h x)⟩
+    rintro ⟨σ,rfl⟩
+    exact ⟨σ,fun x => (vector_move K n m a σ x _).mpr rfl⟩
+  rw [eq]
+  exact ⟨unpack (Place.schubert_recursive s hd).1,
+    fun h => unpack (Place.schubert_full_small s hd (.inr h)).1⟩
+
+#check classification
+#print axioms classification
+
 #check primitive
 #print axioms primitive
 
@@ -432,7 +514,7 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let ker := env.checked.get
-  let mut todo : Array Name := #[``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.primitive,
+  let mut todo : Array Name := #[``ExplicitFlagAudit.classification, ``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.primitive,
     ``ThreePlane.Place.schubert_primitive, ``ThreePlane.Place.schubert_primitive_iff,
     ``ThreePlane.Place.primitive_parameters, ``ThreePlane.Exchange.Problem.reduce,
     ``ThreePlane.Exchange.Reduction.dichotomy, ``ThreePlane.Exchange.Problem.pair_center,
@@ -503,6 +585,31 @@ run_cmd do
     ``ThreePlane.Exchange.Realize.radical_read,
     ``ThreePlane.Exchange.Realize.independent_of_pullbacks,
     ``ThreePlane.Exchange.Realize.independent_square_classes,
+    ``ThreePlane.Place.schubert_recursive,
+    ``ThreePlane.Place.schubert_full_iff,
+    ``ThreePlane.Place.schubert_full_small,
+    ``ThreePlane.Exchange.Problem.recursive,
+    ``ThreePlane.Exchange.vertical_exists,
+    ``ThreePlane.Exchange.VerticalExists.in_clique,
+    ``ThreePlane.Exchange.Problem.complete_drop_euler,
+    ``ThreePlane.Exchange.PacketChart.split_exists,
+    ``ThreePlane.Exchange.PacketChart.exposed,
+    ``ThreePlane.Exchange.PacketChart.exposed_inertia,
+    ``ThreePlane.Exchange.PacketChart.horizontal_label,
+    ``ThreePlane.Exchange.PacketChart.vertical_inertia,
+    ``ThreePlane.Exchange.PacketChart.lift_label_inertia,
+    ``ThreePlane.Exchange.Block.Chart.inertia_perp,
+    ``ThreePlane.Exchange.Residual.At.projections,
+    ``ThreePlane.Exchange.Residual.common_projection,
+    ``ThreePlane.Exchange.Residual.amalgamate,
+    ``ThreePlane.Exchange.Residual.refine_center,
+    ``ThreePlane.Exchange.Residual.Collision.projection,
+    ``ThreePlane.Exchange.Residual.rational_projection,
+    ``ThreePlane.Exchange.Residual.selected_label,
+    ``ThreePlane.Exchange.Residual.proper_horizontal,
+    ``ThreePlane.Exchange.Residual.LinearMotions.rational,
+    ``ThreePlane.Exchange.Obstruction.RankTest.mutual_impossible,
+    ``ThreePlane.Exchange.Realize.four_independent,
     ``ThreePlane.Profile.Gr510.no_cut]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}

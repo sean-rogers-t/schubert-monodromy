@@ -42,9 +42,22 @@ The middle level $2j=N$ is excluded unless $j=1$. The proof also establishes
 the converse for an action of this form. [Four equal rectangles](ThreeGlobal/ExchangeExample.lean)
 realize every allowed pair. [Connected nearest graphs](docs/RecursionLean.md)
 are also classified in Lean. The only additional possibility is the middle
-layer of subsets paired by complementation. In the disconnected case,
-[divisorial inertia](docs/BranchLean.md) reduces the recursive step to
-finding an element that moves a point while fixing its component.
+layer of subsets paired by complementation.
+
+**What happens in arbitrary rank?** The [recursive theorem](docs/RecursionLean.md)
+is now formalized for every positive-degree problem over algebraically
+closed constants of characteristic zero. At each level, the points of the
+previous action are replaced by sets of subsets. Each class of an invariant
+partition of those points gets one independent permutation of the letters.
+Points in the same class use the same permutation. [Divisorial inertia](docs/BranchLean.md)
+and [the motion at a fixed mark](docs/MixedLabels.md) prove this for the actual
+solution and incidence actions.
+
+All local choices are independent exactly when the invariant partitions
+form a chain. Lean proves this equivalence and proves independence whenever
+$\min(k,n-k)\le 5$, through 8 with at most three flags, or whenever
+there are at most three orbits on ordered pairs. Independence gives the
+**full wreath product**. This allows groups smaller than $S_d$.
 
 **Further results in written proofs.** The [classification argument](docs/Full.md)
 gives iterated full wreath products of symmetric groups acting on subsets.

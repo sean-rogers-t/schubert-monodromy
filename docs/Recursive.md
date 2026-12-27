@@ -1,6 +1,6 @@
 # A recursive restriction on Grassmannian monodromy
 
-**Status.** Ordinary mathematical argument under internal review. Only the results explicitly linked to Lean statements have been formally verified. In particular the proof of the recursive restriction uses new geometric arguments about ramification and a separate group-theoretic induction. No assertion of priority or external review is intended.
+**Status.** The recursive restriction of §1 is proved in Lean for both Schubert actions over algebraically closed constants in characteristic zero. See [the exact statement and scope](RecursionLean.md). The [formal proof of vertical inertia](MixedLabels.md) uses a different argument for the diagonal variables. This document also contains further written arguments. No assertion of priority or external review is intended.
 
 ## 1. Statement and scope
 
@@ -251,4 +251,4 @@ This recovery uses ranks **also on the arms** and the dimensions of sums. The [q
 
 ## 9. Verification boundary
 
-See [the Lean proof of the primitive theorem](Exchange.md) and [the status of recursive descent](RecursionLean.md). The full argument above still requires scrutiny, in particular the changed diagonal coordinates in §5.3 and the passage from local actions to the global group. [Full, §§3–6](Full.md) gives the additional geometric argument against incomparable invariant partitions.
+The [primitive theorem](Exchange.md) and the [recursive theorem](RecursionLean.md) are formalized. The Lean proof does not validate every intermediate assertion of the written route through §5.3 or the configuration recovery in §8. [Full, §§3–6](Full.md) gives the additional geometric argument against incomparable invariant partitions.

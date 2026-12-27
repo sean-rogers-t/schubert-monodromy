@@ -1,3 +1,11 @@
+ExplicitFlagAudit.classification {ι : Type} {k n m : ℕ} (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+  (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (bound : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) :
+  let P := PL m a (columns K ι n);
+  0 < Nat.card P →
+    have A := fun p => ∃ σ, ∀ (X : PL m a (columns K ι n)), actsP σ X (p X);
+    Tower true A ∧ (min k m ≤ 5 ∨ Fintype.card ι ≤ 3 ∧ min k m ≤ 8 → Tower false A)
+'ExplicitFlagAudit.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 ExplicitFlagAudit.primitive {ι : Type} {k n m : ℕ} (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
   (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (bound : ∀ (i : ι) (j : Fin k), a i j ≤ m)
   (area : ∑ i, ∑ j, a i j = k * m) :
@@ -81,5 +89,6 @@ Excluded by Lean replay filter ThreeGlobal.ExchangeFaces ThreePlane.Exchange.Way
 Repeated entry ThreePlane.Frame.step.eq_1 in ThreeGlobal.ExchangeExampleBasis
 Repeated entry ThreePlane.Frame.flag.eq_1 in ThreeGlobal.ExchangeExampleBasis
 Repeated entry ThreePlane.Frame.mixEntries.eq_1 in ThreeGlobal.ExchangeExampleFlags
-Imported project modules 736, entries 9682, unique 9665, unsafe or partial 2
-Traversed 72540 constants, reaching 592 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Repeated entry ThreePlane.Exchange.Block.Chart.outer.eq_1 in ThreeGlobal.BranchLabelIntegralChart
+Imported project modules 841, entries 10591, unique 10573, unsafe or partial 2
+Traversed 73396 constants, reaching 698 project modules. Axioms [Quot.sound, Classical.choice, propext]

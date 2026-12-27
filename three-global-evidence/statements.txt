@@ -1209,3 +1209,228 @@ ThreePlane.Exchange.Realize.independent_square_classes {K F I ι κ : Type} [Fie
 'ThreePlane.Exchange.Realize.radical_read' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Exchange.Realize.independent_of_pullbacks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Exchange.Realize.independent_square_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.schubert_recursive {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (hd : 0 < Duality.genericDegree K n m a) :
+  Exchange.Wreath.Recursive (geometricAction K n m a) ∧ Exchange.Wreath.Recursive (incidenceAction K n m a)
+ThreePlane.Place.schubert_full_iff {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (hd : 0 < Duality.genericDegree K n m a) :
+  Exchange.Wreath.Full (geometricAction K n m a) ∧ Exchange.Wreath.Full (incidenceAction K n m a) ↔
+    ∀ (T U : Set ℕ), Blocks.Admissible s T → Blocks.Admissible s U → T ⊆ U ∨ U ⊆ T
+ThreePlane.Place.schubert_full_small {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (hd : 0 < Duality.genericDegree K n m a)
+  (small : (Profile.centers s).ncard ≤ 3 ∨ min k m ≤ 5 ∨ Fintype.card ι ≤ 3 ∧ min k m ≤ 8) :
+  Exchange.Wreath.Full (geometricAction K n m a) ∧ Exchange.Wreath.Full (incidenceAction K n m a)
+ThreePlane.Exchange.Problem.recursive {K L ι : Type} [Field K] [Field L] [Algebra K L] [IsAlgClosed K] [IsAlgClosed L]
+  [CharZero K] [Fintype ι] {n : ℕ} {ar : ι → Pair.Arrows n L} {r : Profile.VectorZ ι n} (p : Exchange.Problem K ar r)
+  (pos : 0 < Nat.card (Exchange.Fiber ar r)) : Exchange.Wreath.Recursive (Exchange.action K ar r)
+ThreePlane.Exchange.vertical_exists {K L ι : Type} [Field K] [Field L] [Algebra K L] [IsAlgClosed K] [IsAlgClosed L]
+  [CharZero K] [Fintype ι] {n : ℕ} {ar : ι → Pair.Arrows n L} : Exchange.VerticalExists K ar
+ThreePlane.Exchange.VerticalExists.in_clique {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {ar : ι → Pair.Arrows n L} {r b t : Profile.VectorZ ι n} {f : Exchange.Fiber ar r → Exchange.Fiber ar t} [Fintype ι]
+  [CharZero K] [IsAlgClosed K] [IsAlgClosed L] (v : Exchange.VerticalExists K ar) (q : Exchange.Problem K ar r)
+  (m : Exchange.Minimum ar r b) (c : Exchange.CliqueMap K ar r b t f) {P Q : Exchange.Fiber ar r}
+  (e : Exchange.Edge b P Q) :
+  ∃ h ∈ Exchange.arrowInertia K ar,
+    ((Exchange.action K ar t) h) (f P) = f P ∧
+      ((Exchange.action K ar r) h) P ≠ P ∧ Exchange.Edge b P (((Exchange.action K ar r) h) P)
+ThreePlane.Exchange.Problem.complete_drop_euler {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {ar : ι → Pair.Arrows n L} {b r : Profile.VectorZ ι n} [Fintype ι] {Z : Exchange.Fiber ar r} [CharZero K]
+  [IsAlgClosed L] [IsAlgClosed K] (q : Exchange.Problem K ar r) (m : Exchange.Minimum ar r b)
+  (complete : ¬Exchange.Missing b Z) :
+  ∃ t f,
+    Exchange.CliqueMap K ar r b t f ∧ ∀ (X : Exchange.Fiber ar r), Exchange.CliqueEuler r t (Exchange.rk (↑X ⊓ ↑(f X)))
+ThreePlane.Exchange.PacketChart.split_exists {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {t r s : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {P : Profile.Packet ι n L} (g : Exchange.PacketChart K t)
+  {X : g.Graphs L} (hx : Profile.preserved ar (g.packet X)) (hp : Profile.preserved ar P)
+  (a : Exchange.Block.Chart K g.inside r) (x : a.Slot → L) (b : Exchange.Block.Chart K g.outside s) (y : b.Slot → L)
+  (hM : a.outer x = g.restriction X ar)
+  (hA : ∀ (v : Pair.ArmVertex ι n), (a.gauge v).plane (a.gr x v) = g.insidePart X P v)
+  (hN : b.outer y = g.quotient X ar)
+  (hB : ∀ (v : Pair.ArmVertex ι n), (b.gauge v).plane (b.gr y v) = g.outsidePart X P v) :
+  ∃ F,
+    (∀ (e : Pair.ArmArrow ι n),
+        a.project x (Pair.armTarget e) * g.extensionBlock X ar e * b.incl y (Pair.armSource e) =
+          F (Pair.armTarget e) * b.family y true e - a.family x false e * F (Pair.armSource e)) ∧
+      ∀ (σ : Gal(L/K)),
+        (∀ (v : Pair.ArmVertex ι n), (X v).map ⇑σ = X v) →
+          (∀ (i : a.Slot), σ (x i) = x i) →
+            (∀ (i : b.Slot), σ (y i) = y i) →
+              (∀ (v : Pair.ArmVertex ι n), (F v).map ⇑σ = F v) →
+                ∀ (v : Pair.ArmVertex ι n), conjugatePlane σ (P v) = P v
+ThreePlane.Exchange.PacketChart.exposed {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r t : Profile.VectorZ ι n} (g : Exchange.PacketChart K t) {ar : ι → Pair.Arrows n L} {X : g.Graphs L}
+  {T : Exchange.Fiber ar t} {P : Exchange.Fiber ar r} [Fintype ι] [CharZero K] [IsAlgClosed L]
+  (p : Exchange.Problem K ar r) (q : Exchange.Problem K ar t) (hx : g.packet X = ↑T)
+  (he : Exchange.CliqueEuler r t (Exchange.rk (↑P ⊓ ↑T))) {z : L}
+  (hz : IsAlgebraic (↥(Exchange.Branch.coordField K (g.labels X ar))) z)
+  (label :
+    ∀ (f : ↥(Exchange.fixing K ar)),
+      ((Exchange.action K ar t) f) T = T → ((Exchange.action K ar r) f) P = P → ↑f z = z) :
+  Exchange.Block.Chart.Exposed K (g.restriction X ar) (g.quotient X ar) (g.insidePart X ↑P) (g.outsidePart X ↑P) z
+ThreePlane.Exchange.PacketChart.exposed_inertia {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r t : Profile.VectorZ ι n} [IsAlgClosed K] [IsAlgClosed L] [CharZero K] [Fintype ι] (g : Exchange.PacketChart K t)
+  {ar : ι → Pair.Arrows n L} {X : g.Graphs L} {T : Exchange.Fiber ar t} {P : Exchange.Fiber ar r}
+  (q : Exchange.Problem K ar t) (p : Exchange.Problem K ar r) (hx : g.packet X = ↑T)
+  {A : Exchange.Block.Subspaces g.inside L} {B : Exchange.Block.Subspaces g.outside L}
+  (a : Exchange.Block.keeps (g.restriction X ar) A) (b : Exchange.Block.keeps (g.quotient X ar) B) {z : L}
+  (hz : IsAlgebraic (↥(Exchange.Branch.coordField K (g.labels X ar))) z)
+  (e : Exchange.Block.Chart.Exposed K (g.restriction X ar) (g.quotient X ar) A B z)
+  (label :
+    ∀ (f : ↥(Exchange.fixing K ar)), ((Exchange.action K ar t) f) T = T → ((Exchange.action K ar r) f) P = P → ↑f z = z)
+  {f : ↥(Exchange.fixing K ar)} (fix : ((Exchange.action K ar t) f) T = T) (ne : ↑f z ≠ z) :
+  ∃ h ∈ Exchange.arrowInertia K ar, ((Exchange.action K ar t) h) T = T ∧ ((Exchange.action K ar r) h) P ≠ P
+ThreePlane.Exchange.PacketChart.horizontal_label {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {t r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} (g : Exchange.PacketChart K t) [Fintype ι] [CharZero K]
+  [IsAlgClosed L] (a : Exchange.PacketChart K r) (q : Exchange.Problem K ar t) (p : Exchange.Problem K ar r)
+  {X : g.Graphs L} {Y : a.Graphs L} {T : Exchange.Fiber ar t} {P : Exchange.Fiber ar r} (hx : g.packet X = ↑T)
+  (hy : a.packet Y = ↑P) {f : ↥(Exchange.fixing K ar)} (fix : ((Exchange.action K ar t) f) T = T)
+  (ne : ((Exchange.action K ar r) f) P ≠ P) :
+  (∃ h ∈ Exchange.arrowInertia K ar, ((Exchange.action K ar t) h) T = T ∧ ((Exchange.action K ar r) h) P ≠ P) ∨
+    ∃ z,
+      IsAlgebraic (↥(Exchange.Branch.coordField K (g.labels X ar))) z ∧
+        ↑f z ≠ z ∧ z ∈ Exchange.Branch.coordField K (Sum.elim (g.parameters X ar) (a.parameters Y ar))
+ThreePlane.Exchange.PacketChart.vertical_inertia {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r t : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} (g : Exchange.PacketChart K t) [Fintype ι] [CharZero K]
+  [IsAlgClosed L] (q : Exchange.Problem K ar t) (p : Exchange.Problem K ar r) {X : g.Graphs L} {T : Exchange.Fiber ar t}
+  (hx : g.packet X = ↑T) {P : Exchange.Fiber ar r} {f : ↥(Exchange.fixing K ar)}
+  (hf : ((Exchange.action K ar t) f) T = T) (hd : ∀ (z : L), IsAlgebraic (↥(g.diagonalField X ar)) z → ↑f z = z)
+  (ne : ((Exchange.action K ar r) f) P ≠ P) :
+  ∃ h ∈ Exchange.arrowInertia K ar, ((Exchange.action K ar t) h) T = T ∧ ((Exchange.action K ar r) h) P ≠ P
+ThreePlane.Exchange.PacketChart.lift_label_inertia {K L E ι : Type} [Field K] [Field L] [Field E] [Algebra K L]
+  [Algebra K E] {n : ℕ} {t : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} (g : Exchange.PacketChart K t) [Fintype ι]
+  [CharZero K] [IsAlgClosed K] [IsAlgClosed L] (q : Exchange.Problem K ar t) {X : g.Graphs L} {T : Exchange.Fiber ar t}
+  (hx : g.packet X = ↑T) {U : Exchange.Block.Family g.inside E} {W : Exchange.Block.Family g.outside E}
+  {σ : Gal(L/↥(Exchange.Branch.coordField K (g.labels X ar)))}
+  (hs : σ ∈ Exchange.Branch.inertiaAt K (g.labels X ar) (Sum.elim (Exchange.Block.values U) (Exchange.Block.values W)))
+  (perp : Exchange.Obstruction.Perp U W) :
+  ∃ h ∈ Exchange.arrowInertia K ar,
+    ((Exchange.action K ar t) h) T = T ∧
+      ∀ (z : L), IsAlgebraic (↥(Exchange.Branch.coordField K (g.labels X ar))) z → ↑h z = σ z
+ThreePlane.Exchange.Block.Chart.inertia_perp {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {d : Pair.ArmVertex ι n → ℕ} [Fintype ι] {d' : Pair.ArmVertex ι n → ℕ} [IsAlgClosed L] [CharZero K]
+  {M : Exchange.Block.Family d L} {N : Exchange.Block.Family d' L} {A : Exchange.Block.Subspaces d L}
+  {B : Exchange.Block.Subspaces d' L} {z : L}
+  (hy : AlgebraicIndependent K (Sum.elim (Exchange.Block.values M) (Exchange.Block.values N)))
+  (s : Exchange.Block.keeps M A) (t : Exchange.Block.keeps N B) (p : Exchange.Obstruction.Perp M N)
+  (e : Exchange.Block.Chart.Exposed K M N A B z)
+  (alg : IsAlgebraic (↥(Exchange.Branch.coordField K (Sum.elim (Exchange.Block.values M) (Exchange.Block.values N)))) z)
+  {σ : Gal(L/↥(Exchange.Branch.coordField K (Sum.elim (Exchange.Block.values M) (Exchange.Block.values N))))}
+  (hi : σ ∈ Exchange.Branch.inertia K (Sum.elim (Exchange.Block.values M) (Exchange.Block.values N))) (ne : σ z ≠ z) :
+  ∃ C D,
+    σ ∈
+        Exchange.Branch.inertiaAt K (Sum.elim (Exchange.Block.values M) (Exchange.Block.values N))
+          (Sum.elim (Exchange.Block.values C) (Exchange.Block.values D)) ∧
+      Exchange.Obstruction.Perp C D
+ThreePlane.Exchange.Residual.At.projections {K L I J : Type} [Field K] [Field L] [Algebra K L] {V E : Type} [CommRing V]
+  [IsDomain V] [ValuationRing V] [Algebra K V] [Field E] [Algebra K E] [Finite J] {y : I → L}
+  {σ : Gal(L/↥(Exchange.Branch.coordField K y))} {i : V →ₐ[K] L} {ρ : V →ₐ[K] E} {l : I → V} [Infinite L]
+  [IsAlgClosed L] (p : Exchange.Residual.At y σ i ρ l) (hy : AlgebraicIndependent K y) {x : J → L}
+  (hx : AlgebraicIndependent K x) (b : I → MvPolynomial J K) (base : ⇑(aeval x) ∘ b = y)
+  (center : Exchange.Residual.Centered i ρ x) {z : L} (hz : z ∈ Exchange.Branch.coordField K x)
+  (ha : IsAlgebraic (↥(Exchange.Branch.coordField K y)) z) (ne : σ z ≠ z) :
+  ∃ u, Cover.entryIdeal K (⇑(aeval u) ∘ b) = Cover.entryIdeal K (⇑ρ ∘ l) ∧ Exchange.Residual.Retains b u
+ThreePlane.Exchange.Residual.common_projection {K L I J : Type} [Field K] [Field L] [Algebra K L] {V : Type}
+  [CommRing V] [IsDomain V] [ValuationRing V] [Algebra K V] [Finite J] [Infinite L] (S : Subalgebra K L)
+  (i k : V →ₐ[K] ↥S) (hi : Function.Injective ⇑i) (hk : Function.Injective ⇑k) (r : ↥S →ₐ[K] L)
+  (eq : ∀ (v : V), r (i v) = r (k v)) (x : J → ↥S) (hx : AlgebraicIndependent K (⇑S.val ∘ x)) (b : I → MvPolynomial J K)
+  (base : AlgebraicIndependent K (⇑(aeval (⇑S.val ∘ x)) ∘ b)) (y : I → V) (a : ⇑(aeval x) ∘ b = ⇑i ∘ y)
+  (e : ⇑i ∘ y = ⇑k ∘ y) (height : (Cover.entryIdeal K (⇑r ∘ x)).height ≤ 1) (v : V)
+  (hz : ↑(i v) ∈ Exchange.Branch.coordField K (⇑S.val ∘ x))
+  (ha : IsAlgebraic ↥(Algebra.adjoin K (Set.range (⇑(aeval (⇑S.val ∘ x)) ∘ b))) ↑(i v)) (ne : i v ≠ k v) {A : Type}
+  (s : A → J)
+  (hs :
+    ∀ {T F : Type} [inst : CommRing T] [inst_1 : Field F] [inst_2 : Algebra K T] [inst_3 : Algebra K F]
+      (j ρ : T →ₐ[K] F), Exchange.Residual.Supported b j ρ s) :
+  AlgebraicIndependent K ((⇑r ∘ x) ∘ s)
+ThreePlane.Exchange.Residual.amalgamate {K V A B E : Type} [Field K] [CommRing V] [CommRing A] [CommRing B] [Field E]
+  [IsDomain V] [IsDomain A] [IsDomain B] [Algebra K V] [Algebra K A] [Algebra K B] [Algebra K E] [ValuationRing V]
+  (i : V →ₐ[K] A) (k : V →ₐ[K] B) (hi : Function.Injective ⇑i) (hk : Function.Injective ⇑k) (r : A →ₐ[K] E)
+  (s : B →ₐ[K] E) (eq : ∀ (v : V), r (i v) = s (k v)) :
+  ∃ D x,
+    ∃ (_ : IsDomain D),
+      ∃ x_2 f g p,
+        Function.Injective ⇑f ∧
+          Function.Injective ⇑g ∧ (∀ (a : A), p (f a) = r a) ∧ (∀ (b : B), p (g b) = s b) ∧ ∀ (v : V), f (i v) = g (k v)
+ThreePlane.Exchange.Residual.refine_center {K L V E I J : Type} [Field K] [Field L] [Algebra K L] [CommRing V]
+  [Algebra K V] [Field E] [Algebra K E] [Finite J] (i : V →ₐ[K] L) (ρ : V →ₐ[K] E) (y : I → V)
+  (ht : (Cover.entryIdeal K (⇑ρ ∘ y)).height = 1) (hy : AlgebraicIndependent K (⇑i ∘ y)) (x : J → L)
+  (hx : AlgebraicIndependent K x) (b : I → MvPolynomial J K) (base : ⇑(aeval x) ∘ b = ⇑i ∘ y)
+  (frac :
+    ∀ (z : V),
+      ∃ a c,
+        _root_.IsIntegral (↥(Algebra.adjoin K (Set.range (⇑i ∘ y)))) (i a) ∧
+          _root_.IsIntegral (↥(Algebra.adjoin K (Set.range (⇑i ∘ y)))) (i c) ∧ ρ c ≠ 0 ∧ z * c = a)
+  {S : Subalgebra K L} (gen : S ≤ Algebra.adjoin K (Set.range ⇑i ∪ Set.range x)) (j : V →ₐ[K] ↥S)
+  (hj : ∀ (z : V), ↑(j z) = i z) (u : J → ↥S) (hu : ∀ (a : J), ↑(u a) = x a) (P : Ideal ↥S) [P.IsPrime]
+  (over : Ideal.comap j.toRingHom P = ρ.ker) :
+  ∃ Q ≤ P, Q.IsPrime ∧ Ideal.comap j.toRingHom Q = ρ.ker ∧ (Ideal.comap (aeval u).toRingHom Q).height ≤ 1
+ThreePlane.Exchange.Residual.Collision.projection {K L R I J : Type} [Field K] [Field L] [CommRing R] [Algebra K L]
+  [Algebra K R] {A : Type} {b : I → MvPolynomial J K} {j ρ : R →ₐ[K] L} {s : A → J} [Finite J] [Infinite L] [IsDomain R]
+  {x y : J → R} (h : Exchange.Residual.Collision b j ρ x y) (u : Exchange.Residual.Supported b j ρ s) :
+  AlgebraicIndependent K ((⇑ρ ∘ x) ∘ s)
+ThreePlane.Exchange.Residual.rational_projection {K L I J T : Type} [Field K] [Field L] [Algebra K L] {x : I → L}
+  {u : J → L} {base : T → L} {z : L} (h : AlgebraicIndependent K (Sum.elim x u))
+  (hb : ∀ (i : T), base i ∈ Exchange.Branch.coordField K x) (hz : z ∈ Exchange.Branch.coordField K (Sum.elim x u))
+  (ha : IsAlgebraic (↥(Exchange.Branch.coordField K base)) z) : z ∈ Exchange.Branch.coordField K x
+ThreePlane.Exchange.Residual.selected_label {K L I : Type} [Field K] [Field L] [Algebra K L] [CharZero K]
+  [IsAlgClosed L] {x : I → L} (S : Set I) (hi : AlgebraicIndependent K x) {w : L}
+  (hw :
+    ∀ (σ : Gal(L/K)),
+      (∀ (j : I), σ (x j) = x j) →
+        (∀ (z : L), IsAlgebraic (↥(Exchange.Branch.coordField K (x ∘ Subtype.val))) z → σ z = z) → σ w = w)
+  {τ : Gal(L/K)} (hx : ∀ (j : I), τ (x j) = x j) (ne : τ w ≠ w) :
+  ∃ z,
+    IsAlgebraic (↥(Exchange.Branch.coordField K (x ∘ Subtype.val))) z ∧
+      τ z ≠ z ∧ ∀ (σ : Gal(L/K)), (∀ (j : I), σ (x j) = x j) → σ w = w → σ z = z
+ThreePlane.Exchange.Residual.proper_horizontal {E L J : Type} [Field E] [Field L] [Algebra E L] [CharZero E]
+  [IsAlgClosed L] {u : J → L} {D : IntermediateField E L} (hi : AlgebraicIndependent E u)
+  (le : Exchange.Branch.coordField E u ≤ D) (proper : D ≠ Exchange.Branch.coordField E u)
+  (fix : ∀ (σ : Gal(L/E)), (∀ (j : J), σ (u j) = u j) → (∀ (z : L), IsAlgebraic E z → σ z = z) → ∀ z ∈ D, σ z = z) :
+  ∃ z ∈ D, IsAlgebraic E z ∧ z ∉ Set.range ⇑(algebraMap E L)
+ThreePlane.Exchange.Residual.LinearMotions.rational {K L I J : Type} [Field K] [Field L] [Algebra K L] [CharZero L]
+  {x : J → L} [Finite J] {F : IntermediateField K L} (m : Exchange.Residual.LinearMotions (↥F) x) {base : I → L}
+  (hb : ∀ (i : I), base i ∈ F) {z : L} (hz : z ∈ Exchange.Branch.coordField (↥F) x)
+  (ha : IsAlgebraic (↥(Exchange.Branch.coordField K base)) z) : z ∈ F
+ThreePlane.Exchange.Obstruction.RankTest.mutual_impossible {L ι : Type} [Field L] {n : ℕ} {a : Pair.ArmVertex ι n → ℕ}
+  {M : Exchange.Block.Family a L} {K : Type} [Field K] [Algebra K L] [Fintype ι] [CharZero K]
+  {p q : Exchange.Obstruction.RankTest M} [IsAlgClosed K] [IsAlgClosed L] (big : Cardinal.aleph0 ≤ Algebra.trdeg K L)
+  (hi : AlgebraicIndependent K (Exchange.Block.values M)) (h : p.Descends q.kernel) (k : q.Descends p.kernel) : False
+ThreePlane.Exchange.Realize.four_independent {K L F ι I : Type} [Field K] [Field F] [Field L] [Algebra F L] [CharZero K]
+  [IsAlgClosed K] [Fintype ι] [Fintype I] [IsAlgClosure F L] {n k m q d u : ℕ}
+  [Algebra (Exchange.Realize.ParameterRing K ι (Fin (q + n)) d) F]
+  [IsFractionRing (Exchange.Realize.ParameterRing K ι (Fin (q + n)) d) F] {a : ι → Fin k → ℕ}
+  {A : I → Submodule K (Exchange.Realize.Vector K d)} {G : Fin 4 → Submodule K (Exchange.Realize.Vector K d)}
+  (s : Shape a n m) (full : Exchange.Wreath.Full (geometricAction K n m a)) (pos : Exchange.Realize.Position G)
+  (out : ∀ (i : I), Exchange.Realize.Outside G u (A i)) (distinct : Function.Injective A) (size : u + u + (q + n) = d)
+  (dim : finrank K ↥(Exchange.Realize.residual G) = n) (lo : 1 ≤ u) :
+  ∃ e,
+    (∀ (i : I), Exchange.Realize.Individual (geometricAction K n m a) (e i)) ∧
+      ∀ (p : I → Gal(Generic K ι n/CellField K ι n)),
+        ∃ g,
+          ∀ (i : I) (y : ↑(solutions (geometricCell K ι n) a m)),
+            ↑((e i) (((geometricAction K n m a) (p i)) y)) = conjugatePlane g ↑((e i) y)
+'ThreePlane.Place.schubert_recursive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.schubert_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.schubert_full_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Problem.recursive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.vertical_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.VerticalExists.in_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Problem.complete_drop_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.split_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.exposed_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.horizontal_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.vertical_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.lift_label_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Block.Chart.inertia_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Residual.At.projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Residual.common_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Residual.amalgamate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Residual.refine_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Residual.Collision.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Residual.rational_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Residual.selected_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Residual.proper_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Residual.LinearMotions.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Obstruction.RankTest.mutual_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Realize.four_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

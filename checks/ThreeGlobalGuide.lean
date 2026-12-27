@@ -678,3 +678,54 @@ end BlockAudit
 #print axioms ThreePlane.Exchange.Realize.radical_read
 #print axioms ThreePlane.Exchange.Realize.independent_of_pullbacks
 #print axioms ThreePlane.Exchange.Realize.independent_square_classes
+
+#check ThreePlane.Place.schubert_recursive
+#check ThreePlane.Place.schubert_full_iff
+#check ThreePlane.Place.schubert_full_small
+#check ThreePlane.Exchange.Problem.recursive
+#check ThreePlane.Exchange.vertical_exists
+#check ThreePlane.Exchange.VerticalExists.in_clique
+#check ThreePlane.Exchange.Problem.complete_drop_euler
+#check ThreePlane.Exchange.PacketChart.split_exists
+#check ThreePlane.Exchange.PacketChart.exposed
+#check ThreePlane.Exchange.PacketChart.exposed_inertia
+#check ThreePlane.Exchange.PacketChart.horizontal_label
+#check ThreePlane.Exchange.PacketChart.vertical_inertia
+#check ThreePlane.Exchange.PacketChart.lift_label_inertia
+#check ThreePlane.Exchange.Block.Chart.inertia_perp
+#check ThreePlane.Exchange.Residual.At.projections
+#check ThreePlane.Exchange.Residual.common_projection
+#check ThreePlane.Exchange.Residual.amalgamate
+#check ThreePlane.Exchange.Residual.refine_center
+#check ThreePlane.Exchange.Residual.Collision.projection
+#check ThreePlane.Exchange.Residual.rational_projection
+#check ThreePlane.Exchange.Residual.selected_label
+#check ThreePlane.Exchange.Residual.proper_horizontal
+#check ThreePlane.Exchange.Residual.LinearMotions.rational
+#check ThreePlane.Exchange.Obstruction.RankTest.mutual_impossible
+#check ThreePlane.Exchange.Realize.four_independent
+#print axioms ThreePlane.Place.schubert_recursive
+#print axioms ThreePlane.Place.schubert_full_iff
+#print axioms ThreePlane.Place.schubert_full_small
+#print axioms ThreePlane.Exchange.Problem.recursive
+#print axioms ThreePlane.Exchange.vertical_exists
+#print axioms ThreePlane.Exchange.VerticalExists.in_clique
+#print axioms ThreePlane.Exchange.Problem.complete_drop_euler
+#print axioms ThreePlane.Exchange.PacketChart.split_exists
+#print axioms ThreePlane.Exchange.PacketChart.exposed
+#print axioms ThreePlane.Exchange.PacketChart.exposed_inertia
+#print axioms ThreePlane.Exchange.PacketChart.horizontal_label
+#print axioms ThreePlane.Exchange.PacketChart.vertical_inertia
+#print axioms ThreePlane.Exchange.PacketChart.lift_label_inertia
+#print axioms ThreePlane.Exchange.Block.Chart.inertia_perp
+#print axioms ThreePlane.Exchange.Residual.At.projections
+#print axioms ThreePlane.Exchange.Residual.common_projection
+#print axioms ThreePlane.Exchange.Residual.amalgamate
+#print axioms ThreePlane.Exchange.Residual.refine_center
+#print axioms ThreePlane.Exchange.Residual.Collision.projection
+#print axioms ThreePlane.Exchange.Residual.rational_projection
+#print axioms ThreePlane.Exchange.Residual.selected_label
+#print axioms ThreePlane.Exchange.Residual.proper_horizontal
+#print axioms ThreePlane.Exchange.Residual.LinearMotions.rational
+#print axioms ThreePlane.Exchange.Obstruction.RankTest.mutual_impossible
+#print axioms ThreePlane.Exchange.Realize.four_independent

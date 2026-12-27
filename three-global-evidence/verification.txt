@@ -1,5 +1,5 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
-Compiling 736 modules. Replaying all 736 modules.
+Compiling 841 modules. Replaying all 841 modules.
 check ThreePlane.MinorSpan
 check ThreePlane.JetRing
 check ThreePlane.Jets
@@ -741,12 +741,117 @@ check ThreeGlobal.RealizeFlags
 check ThreeGlobal.RealizeJoint
 check ThreeGlobal.RealizeObserver
 check ThreeGlobal.RealizeReduction
+check ThreeGlobal.BranchLabelSpecial
+check ThreeGlobal.BranchLabelRationalFree
+check ThreeGlobal.BranchLabelRationalFixed
+check ThreeGlobal.BranchLabelRationalDenominator
+check ThreeGlobal.BranchLabelRationalHorizontal
+check ThreeGlobal.BranchLabelRationalField
+check ThreeGlobal.BranchLabelRationalLinear
+check ThreeGlobal.BranchLabelPaths
+check ThreeGlobal.BranchLabelSegment
+check ThreeGlobal.BranchLabelMixed
+check ThreeGlobal.BranchLabelDivisor
+check ThreeGlobal.BranchLabelTensor
+check ThreeGlobal.BranchLabelResidue
+check ThreeGlobal.BranchLabelProduct
+check ThreeGlobal.BranchLabelDifferent
+check ThreeGlobal.BranchLabelCommon
+check ThreeGlobal.BranchLabelCenter
+check ThreeGlobal.BranchLabelRefine
+check ThreeGlobal.BranchLabelPlaceLocal
+check ThreeGlobal.BranchLabelPlaceClear
+check ThreeGlobal.BranchLabelPlace
+check ThreeGlobal.BranchForgetModel
+check ThreeGlobal.BranchLabelAt
+check ThreeGlobal.BranchLabelProjections
+check ThreeGlobal.BranchLabelChart
+check ThreeGlobal.BranchLabelParallel
+check ThreeGlobal.BranchLabelExact
+check ThreeGlobal.BranchLabelFrame
+check ThreeGlobal.BranchLabelFamily
+check ThreeGlobal.BranchLabelTest
+check ThreeGlobal.BranchLabelPerp
+check ThreeGlobal.BranchLabelIntegralOverring
+check ThreeGlobal.BranchLabelIntegralChart
+check ThreeGlobal.BranchLabelIntegral
+check ThreeGlobal.BranchLabelTransfer
+check ThreeGlobal.BranchForgetPoly
+check ThreeGlobal.BranchForgetFiber
+check ThreeGlobal.BranchForget
+check ThreeGlobal.BranchForgetConstants
+check ThreeGlobal.BranchForgetVertical
+check ThreeGlobal.BranchForgetDiagonal
+check ThreeGlobal.BranchForgetPerp
+check ThreeGlobal.BranchForgetPartial
+check ThreeGlobal.BranchForgetGauss
+check ThreeGlobal.BranchForgetBase
+check ThreeGlobal.BranchForgetPolynomial
+check ThreeGlobal.BranchForgetExtend
+check ThreeGlobal.BranchForgetPick
+check ThreeGlobal.BranchForgetPerpTransfer
+check ThreeGlobal.BranchForgetInterpolate
+check ThreeGlobal.BranchForgetAction
+check ThreeGlobal.BranchForgetLabel
+check ThreeGlobal.BranchLabelLift
+check ThreeGlobal.BranchCliqueEuler
+check ThreeGlobal.BranchClique
+check ThreeGlobal.BranchCliqueSlots
+check ThreeGlobal.BranchCliqueLift
+check ThreeGlobal.BranchCliqueGeneric
+check ThreeGlobal.BranchSplitFrame
+check ThreeGlobal.BranchSplitGraph
+check ThreeGlobal.BranchSplit
+check ThreeGlobal.BranchExposedIndex
+check ThreeGlobal.BranchExposedFree
+check ThreeGlobal.BranchExposedLabel
+check ThreeGlobal.BranchLabelRationalSelected
+check ThreeGlobal.BranchLabelRationalPacket
+check ThreeGlobal.BranchVertical
+check ThreeGlobal.BranchExposed
+check ThreeGlobal.RankObstructionNewSector
+check ThreeGlobal.RankObstructionNewWindow
+check ThreeGlobal.RankObstructionNewUniversal
+check ThreeGlobal.RankObstructionNewClean
+check ThreeGlobal.RankObstructionNewGeneral
+check ThreeGlobal.RankObstructionNewGradient
+check ThreeGlobal.RankObstructionNewTrace
+check ThreeGlobal.RankObstructionNewMark
+check ThreeGlobal.RankObstructionNewChosen
+check ThreeGlobal.RankObstructionNewRigid
+check ThreeGlobal.RankObstructionNewProjection
+check ThreeGlobal.RankObstructionNewRank
+check ThreeGlobal.RankObstructionNewObservation
+check ThreeGlobal.RankObstructionNewExchange
+check ThreeGlobal.RankObstructionNewQuiet
+check ThreeGlobal.RankObstructionNewMutual
+check ThreeGlobal.RealizeLift
+check ThreeGlobal.RealizeLiftClass
+check ThreeGlobal.RealizeLiftExists
+check ThreeGlobal.RealizeEmbedding
+check ThreeGlobal.RealizePlanes
+check ThreeGlobal.RealizeProjected
+check ThreeGlobal.RealizeJointAction
+check ThreeGlobal.RealizeIndividual
+check ThreeGlobal.RealizeShort
+check ThreeGlobal.RealizeUnmix
+check ThreeGlobal.RealizeMiddle
+check ThreeGlobal.RealizeAdapted
+check ThreeGlobal.RealizeLiftCell
+check ThreeGlobal.RealizeChart
+check ThreeGlobal.RealizeBase
+check ThreeGlobal.RealizePoints
+check ThreeGlobal.RealizeSingle
+check ThreeGlobal.RealizeSplitBasis
+check ThreeGlobal.RealizeExtendLinear
+check ThreeGlobal.RealizeExtendAdapted
+check ThreeGlobal.RealizeIndependent
 check ThreeGlobal
 See statements.txt
 See explicit.txt
 See blocks.txt
-Checked dependencies of 7101 theorem declarations in 726 project modules.
-Project modules 736, external imports 173
+Checked dependencies of 7748 theorem declarations in 831 project modules.
+Project modules 841, external imports 177
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -1482,6 +1587,111 @@ replayed ThreeGlobal.RealizeFlags 5
 replayed ThreeGlobal.RealizeJoint 3
 replayed ThreeGlobal.RealizeObserver 6
 replayed ThreeGlobal.RealizeReduction 1
-replayed ThreeGlobal 31
-Passed 736 modules with 9682 constant entries
-Verified 736 modules and 745 fingerprints.
+replayed ThreeGlobal.BranchLabelSpecial 5
+replayed ThreeGlobal.BranchLabelRationalFree 3
+replayed ThreeGlobal.BranchLabelRationalFixed 4
+replayed ThreeGlobal.BranchLabelRationalDenominator 2
+replayed ThreeGlobal.BranchLabelRationalHorizontal 2
+replayed ThreeGlobal.BranchLabelRationalField 1
+replayed ThreeGlobal.BranchLabelRationalLinear 4
+replayed ThreeGlobal.BranchLabelPaths 2
+replayed ThreeGlobal.BranchLabelSegment 8
+replayed ThreeGlobal.BranchLabelMixed 5
+replayed ThreeGlobal.BranchLabelDivisor 18
+replayed ThreeGlobal.BranchLabelTensor 6
+replayed ThreeGlobal.BranchLabelResidue 2
+replayed ThreeGlobal.BranchLabelProduct 13
+replayed ThreeGlobal.BranchLabelDifferent 1
+replayed ThreeGlobal.BranchLabelCommon 1
+replayed ThreeGlobal.BranchLabelCenter 8
+replayed ThreeGlobal.BranchLabelRefine 10
+replayed ThreeGlobal.BranchLabelPlaceLocal 2
+replayed ThreeGlobal.BranchLabelPlaceClear 1
+replayed ThreeGlobal.BranchLabelPlace 1
+replayed ThreeGlobal.BranchForgetModel 8
+replayed ThreeGlobal.BranchLabelAt 16
+replayed ThreeGlobal.BranchLabelProjections 2
+replayed ThreeGlobal.BranchLabelChart 16
+replayed ThreeGlobal.BranchLabelParallel 17
+replayed ThreeGlobal.BranchLabelExact 9
+replayed ThreeGlobal.BranchLabelFrame 15
+replayed ThreeGlobal.BranchLabelFamily 10
+replayed ThreeGlobal.BranchLabelTest 9
+replayed ThreeGlobal.BranchLabelPerp 2
+replayed ThreeGlobal.BranchLabelIntegralOverring 11
+replayed ThreeGlobal.BranchLabelIntegralChart 6
+replayed ThreeGlobal.BranchLabelIntegral 4
+replayed ThreeGlobal.BranchLabelTransfer 3
+replayed ThreeGlobal.BranchForgetPoly 6
+replayed ThreeGlobal.BranchForgetFiber 10
+replayed ThreeGlobal.BranchForget 5
+replayed ThreeGlobal.BranchForgetConstants 9
+replayed ThreeGlobal.BranchForgetVertical 2
+replayed ThreeGlobal.BranchForgetDiagonal 9
+replayed ThreeGlobal.BranchForgetPerp 4
+replayed ThreeGlobal.BranchForgetPartial 4
+replayed ThreeGlobal.BranchForgetGauss 4
+replayed ThreeGlobal.BranchForgetBase 1
+replayed ThreeGlobal.BranchForgetPolynomial 4
+replayed ThreeGlobal.BranchForgetExtend 5
+replayed ThreeGlobal.BranchForgetPick 2
+replayed ThreeGlobal.BranchForgetPerpTransfer 3
+replayed ThreeGlobal.BranchForgetInterpolate 3
+replayed ThreeGlobal.BranchForgetAction 6
+replayed ThreeGlobal.BranchForgetLabel 13
+replayed ThreeGlobal.BranchLabelLift 2
+replayed ThreeGlobal.BranchCliqueEuler 25
+replayed ThreeGlobal.BranchClique 5
+replayed ThreeGlobal.BranchCliqueSlots 14
+replayed ThreeGlobal.BranchCliqueLift 10
+replayed ThreeGlobal.BranchCliqueGeneric 9
+replayed ThreeGlobal.BranchSplitFrame 21
+replayed ThreeGlobal.BranchSplitGraph 8
+replayed ThreeGlobal.BranchSplit 3
+replayed ThreeGlobal.BranchExposedIndex 36
+replayed ThreeGlobal.BranchExposedFree 4
+replayed ThreeGlobal.BranchExposedLabel 2
+replayed ThreeGlobal.BranchLabelRationalSelected 1
+replayed ThreeGlobal.BranchLabelRationalPacket 3
+replayed ThreeGlobal.BranchVertical 8
+replayed ThreeGlobal.BranchExposed 3
+replayed ThreeGlobal.RankObstructionNewSector 5
+replayed ThreeGlobal.RankObstructionNewWindow 15
+replayed ThreeGlobal.RankObstructionNewUniversal 5
+replayed ThreeGlobal.RankObstructionNewClean 5
+replayed ThreeGlobal.RankObstructionNewGeneral 6
+replayed ThreeGlobal.RankObstructionNewGradient 34
+replayed ThreeGlobal.RankObstructionNewTrace 9
+replayed ThreeGlobal.RankObstructionNewMark 6
+replayed ThreeGlobal.RankObstructionNewChosen 4
+replayed ThreeGlobal.RankObstructionNewRigid 8
+replayed ThreeGlobal.RankObstructionNewProjection 26
+replayed ThreeGlobal.RankObstructionNewRank 12
+replayed ThreeGlobal.RankObstructionNewObservation 36
+replayed ThreeGlobal.RankObstructionNewExchange 7
+replayed ThreeGlobal.RankObstructionNewQuiet 8
+replayed ThreeGlobal.RankObstructionNewMutual 25
+replayed ThreeGlobal.RealizeLift 6
+replayed ThreeGlobal.RealizeLiftClass 4
+replayed ThreeGlobal.RealizeLiftExists 2
+replayed ThreeGlobal.RealizeEmbedding 17
+replayed ThreeGlobal.RealizePlanes 5
+replayed ThreeGlobal.RealizeProjected 16
+replayed ThreeGlobal.RealizeJointAction 2
+replayed ThreeGlobal.RealizeIndividual 12
+replayed ThreeGlobal.RealizeShort 16
+replayed ThreeGlobal.RealizeUnmix 19
+replayed ThreeGlobal.RealizeMiddle 9
+replayed ThreeGlobal.RealizeAdapted 30
+replayed ThreeGlobal.RealizeLiftCell 3
+replayed ThreeGlobal.RealizeChart 7
+replayed ThreeGlobal.RealizeBase 5
+replayed ThreeGlobal.RealizePoints 21
+replayed ThreeGlobal.RealizeSingle 3
+replayed ThreeGlobal.RealizeSplitBasis 17
+replayed ThreeGlobal.RealizeExtendLinear 18
+replayed ThreeGlobal.RealizeExtendAdapted 5
+replayed ThreeGlobal.RealizeIndependent 5
+replayed ThreeGlobal 36
+Passed 841 modules with 10591 constant entries
+Verified 841 modules and 850 fingerprints.

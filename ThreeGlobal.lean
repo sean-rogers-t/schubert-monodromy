@@ -24,16 +24,23 @@ public import ThreeGlobal.RealizeComposition
 public import ThreeGlobal.RealizeInduction
 public import ThreeGlobal.RealizeObserver
 public import ThreeGlobal.RealizeReduction
+public import ThreeGlobal.BranchLabelRationalField
+public import ThreeGlobal.BranchLabelRationalLinear
+public import ThreeGlobal.BranchExposed
+public import ThreeGlobal.RankObstructionNewMutual
+public import ThreeGlobal.RealizeIndependent
 
 /-!
-# Symmetric and primitive Schubert monodromy
+# Recursive classification of Schubert monodromy
 
 Scaling at infinity supplies the field input. Duality on the generic
 flag chart transfers the theorem from dimension to codimension. In any
 rank, the ordered-pair argument gives the converse to the divisorial
 loss criterion and suffices to deduce symmetry from double transitivity.
 The canonical reduction and the exchange argument classify the primitive
-permutation actions by two numerical parameters.
+permutation actions by two numerical parameters. Vertical ramification
+proves the recursive description in all ranks and reduces independence
+to the chain test on the invariant partitions.
 -/
 
 @[expose] public section
@@ -466,6 +473,60 @@ theorem schubert_horizontal (hd : 0 < genericDegree K n m a)
       HorizontalObstruction K ar (genericDegree K n m a) := by
   obtain ⟨L,_,_,_,ar,h,p⟩ := schubert_obstruction s hd true bad
   exact ⟨L,inferInstance,inferInstance,inferInstance,ar,h,p.horizontal⟩
+
+/-- All positive-degree ordinary Grassmannian problems admit an exact
+iterated subset presentation. Different fibers may be synchronized. -/
+theorem schubert_recursive (hd : 0 < genericDegree K n m a) :
+    Recursive (geometricAction K n m a) ∧ Recursive (incidenceAction K n m a) := by
+  apply Classical.byContradiction
+  intro bad
+  obtain ⟨L,_,_,_,ar,_,horiz⟩ := schubert_horizontal s hd bad
+  exact vertical_exists.no_horizontal _ horiz
+
+open ThreePlane.Blocks
+
+/-- Equivalence with an inclusion test on sets of central intersection
+dimensions, using the actual pair and triple predicates. -/
+theorem schubert_full_iff (hd : 0 < genericDegree K n m a) :
+    (Full (geometricAction K n m a) ∧ Full (incidenceAction K n m a)) ↔
+      ∀ T U, Admissible s T → Admissible s U → T ⊆ U ∨ U ⊆ T := by
+  obtain ⟨⟨X⟩,_⟩ := Nat.card_pos_iff.mp hd
+  have pos : ∃ P, Solution (geometricCell K ι n) a m P := ⟨X.val,X.property⟩
+  let e := blockOrder s pos
+  constructor
+  · intro h T U hT hU
+    have v := h.1.chain (decode s K hT) (decode s K hU)
+      (invariant_iff.mpr (decode_invariant s K hT))
+      (invariant_iff.mpr (decode_invariant s K hU))
+    exact Or.imp
+      (fun h => (e.symm.map_rel_iff' (a := ⟨T,hT⟩) (b := ⟨U,hU⟩)).mp h)
+      (fun h => (e.symm.map_rel_iff' (a := ⟨U,hU⟩) (b := ⟨T,hT⟩)).mp h) v
+  intro chain
+  have g : Full (geometricAction K n m a) := by
+    apply (schubert_recursive s hd).1.full
+    intro B C b c
+    have b' := invariant_iff.mp b
+    have c' := invariant_iff.mp c
+    exact Or.imp
+      (fun h => (e.map_rel_iff' (a := ⟨B,b'⟩) (b := ⟨C,c'⟩)).mp h)
+      (fun h => (e.map_rel_iff' (a := ⟨C,c'⟩) (b := ⟨B,b'⟩)).mp h)
+      (chain _ _ (encoded_admissible s pos b') (encoded_admissible s pos c'))
+  have p : SameAction (incidenceAction K n m a) (geometricAction K n m a)
+      (fieldLifts (generic_rows K n m a) s.size) :=
+    SameAction.of_equivariant (incidence_equivariant K a s.size)
+  exact ⟨g,g.transfer p.symm⟩
+
+/-- Here the full wreath conclusion is unconditional. -/
+theorem schubert_full_small (hd : 0 < genericDegree K n m a)
+    (small : (centers s).ncard ≤ 3 ∨ min k m ≤ 5 ∨ Fintype.card ι ≤ 3 ∧ min k m ≤ 8) :
+    Full (geometricAction K n m a) ∧ Full (incidenceAction K n m a) := by
+  apply (schubert_recursive_iff_full s hd _).mp (schubert_recursive s hd).1
+  rcases small with h|h|⟨h,t⟩
+  · exact h
+  · have := rank_bound s
+    omega
+  have := rank_bound_three s h
+  omega
 
 end RecursiveClassification
 

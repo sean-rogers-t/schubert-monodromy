@@ -22,11 +22,11 @@ Divide the differences of the two lifts in each moving pair by **one** largest e
 
 For the comparison that preserves ranks, an invertible minor permits specialization of the intersection and sum. The two motions agree from the intersection to the quotient by the sum. Passing to the common test gives agreement up to reversing one swap. Propagating from a nonzero motion rules out zero motion for the others. Agreement in **both** orientations would identify a nonzero class with its negative. The equality case for central distances would give both comparisons. This proves the strict sign rule in `Branch.Duo.coherent`.
 
-## What remains in a disconnected graph?
+## What if the nearest graph is disconnected?
 
 When a generator moves a vertex to a neighbor in a complete nearest component, all its displacements are nearest. Thus it fixes every component as a set. Its signs supply exactly the vertical element needed in [recursive descent](RecursionLean.md). The [obstruction theorem](../ThreeGlobal/BranchConsequences.lean) says that a failure would give a balanced problem in which **every** divisorial inertia element fixing a component fixes every vertex in it. The component quotient would already be classified and have degree at least two.
 
-This argument does not assert that such a generator exists. The next task is to find it on the space marking a component and show that forgetting the mark preserves divisorial ramification. Proving that step still leaves the separate question of independent permutations in different components.
+The [marked-label proof](MixedLabels.md) now supplies such a generator. It proves that the obstruction above is impossible. The question of independent permutations in different components remains separate.
 
 ## Verification
 
