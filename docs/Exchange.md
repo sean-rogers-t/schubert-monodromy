@@ -1,5 +1,7 @@
 # From a Schubert problem to a symmetric group on subsets
 
+For imprimitive actions see the [full classification in Lean](ClassificationLean.md).
+
 ## Result
 
 Fix an algebraically closed field of characteristic zero and independent complete flags. Let $d>1$ be the geometric generic degree of an ordinary Grassmannian problem of total codimension $k(n-k)$. All input flags are labeled. Write $\Omega$ for its solutions and $G$ for the image of the geometric Galois action.

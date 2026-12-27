@@ -1,3 +1,31 @@
+ExplicitFlagAudit.unrestricted {ι : Type} {k n m : ℕ} (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+  (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (bound : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) :
+  let P := PL m a (columns K ι n);
+  0 < Nat.card P →
+    (Tower false fun p => ∃ σ, ∀ (X : PL m a (columns K ι n)), actsP σ X (p X)) ∧
+      ∃ Z i,
+        IsIncidence a i ∧
+          (Tower false fun p => ∃ σ, ∀ (X : Lift i), actsL σ X (p X)) ∧
+            ∃ e,
+              (∀ (x : Lift i), ↑(e x) = planeOf (↑x ≫ i)) ∧
+                ∀ (σ : Gal K ι n) (x z : Lift i), actsL σ x z ↔ actsP σ (e x) (e z)
+'ExplicitFlagAudit.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExplicitFlagAudit.exact_list {Ω : Type} (A : Equiv.Perm Ω → Prop) :
+  Tower false A ↔
+    ∃ ι x n m k a,
+      n = k + m ∧
+        0 < k ∧
+          0 < m ∧
+            (∀ (i : ι), ∃ r, 0 < a i r) ∧
+              (∀ (i : ι), Antitone (a i)) ∧
+                (∀ (i : ι) (j : Fin k), a i j ≤ m) ∧
+                  ∑ i, ∑ j, a i j = k * m ∧
+                    ∀ (K : Type) [inst : Field K] [CharZero K] [IsAlgClosed K],
+                      0 < Nat.card (PL m a (columns K ι n)) ∧
+                        ∃ e,
+                          ∀ (p : Equiv.Perm Ω), A p ↔ ∃ σ, ∀ (X : PL m a (columns K ι n)), actsP σ X (e.symm (p (e X)))
+'ExplicitFlagAudit.exact_list' depends on axioms: [propext, Classical.choice, Quot.sound]
 ExplicitFlagAudit.realization {Ω : Type} {A : Equiv.Perm Ω → Prop} (t : Tower false A) :
   ∃ ι x n m k a,
     n = k + m ∧
@@ -105,5 +133,5 @@ Repeated entry ThreePlane.Exchange.Block.Chart.outer.eq_1 in ThreeGlobal.BranchL
 Repeated entry ThreePlane.Frame.cellOver.eq_1 in ThreeGlobal.RealizeTransport
 Repeated entry ThreePlane.Exchange.Realize.Spread.first.eq_1 in ThreeGlobal.RealizeSpreadFree
 Repeated entry ThreePlane.Exchange.Realize.Spread.tail.eq_1 in ThreeGlobal.RealizeSpreadFree
-Imported project modules 956, entries 11666, unique 11645, unsafe or partial 2
-Traversed 74783 constants, reaching 811 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Imported project modules 978, entries 11790, unique 11769, unsafe or partial 2
+Traversed 74920 constants, reaching 835 project modules. Axioms [Quot.sound, Classical.choice, propext]

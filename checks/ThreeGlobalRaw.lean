@@ -564,6 +564,93 @@ theorem realization {Ω : Type} {A : Equiv.Perm Ω → Prop} (t : Tower false A)
     exact (e.eq_symm_apply.mp ((vector_move K n m a σ X _).mp (hσ X))).symm.trans (hg X)
   exact diff.symm ▸ g.property
 
+theorem from_action {G Ω : Type} [Group G] (π : G →* Equiv.Perm Ω)
+    (r : G → Ω → Ω → Prop) (hr : ∀ σ x y, r σ x y ↔ π σ x = y) (h : Full π) :
+    Tower false (fun p : Equiv.Perm Ω => ∃ σ : G, ∀ x, r σ x (p x)) := by
+  have eq : (fun p : Equiv.Perm Ω => ∃ σ : G, ∀ x, r σ x (p x)) = (fun p => ∃ σ, π σ = p) := by
+    ext p
+    simp only [hr,Equiv.ext_iff]
+  rw [eq]
+  exact unpack h
+
+/-- Unrestricted forward theorem in coordinates, for lifts of the
+closed determinantal incidence as well as planes. The equivalence uses
+the same field automorphism on both sets. -/
+theorem unrestricted (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone (a i))
+    (bound : ∀ i j, a i j ≤ m) (area : ∑ i, ∑ j, a i j = k * m) :
+    let P := PL m a (columns K ι n)
+    0 < Nat.card P →
+    Tower false (fun p : Equiv.Perm P => ∃ σ : Gal K ι n, ∀ X, actsP σ X (p X)) ∧
+    ∃ (Z : Scheme.{0}) (i : Z ⟶ BaseProduct K ι n m), IsIncidence a i ∧
+      Tower false (fun p : Equiv.Perm (Lift i) => ∃ σ : Gal K ι n, ∀ X, actsL σ X (p X)) ∧
+      ∃ e : Lift i ≃ P, (∀ x, (e x).val = planeOf (x.val ≫ i)) ∧
+        ∀ (σ : Gal K ι n) x z, actsL σ x z ↔ actsP σ (e x) (e z) := by
+  rw [columns_eq]
+  intro P hd
+  have s : Shape a n m := ⟨hn,rows,bound,area⟩
+  obtain ⟨u,v⟩ := Place.schubert_full s hd
+  let e := fieldLifts (generic_rows K n m a) hn
+  refine ⟨?_,_,_,unmarked K n m a,?_,e,read_lift _ (generic_rows K n m a) hn,?_⟩
+  · exact from_action _ _ (vector_move K n m a) u
+  · exact from_action _ _ (scheme_move K n m a) v
+  intro σ x z
+  exact (scheme_move K n m a σ x z).trans
+    (e.injective.eq_iff.symm.trans ((iff_of_eq (congrArg (fun w => w = e z)
+      (incidence_equivariant K a hn σ x))).trans
+        (vector_move K n m a σ (e x) (e z)).symm))
+
+/-- Equality of permutation predicates on an arbitrary underlying type.
+No group structure or closure is assumed of the input predicate. -/
+theorem exact_list {Ω : Type} (A : Equiv.Perm Ω → Prop) :
+    Tower false A ↔
+    ∃ ι : Type, ∃ (_ : Fintype ι) (n m k : ℕ) (a : ι → Fin k → ℕ),
+      n = k + m ∧ 0 < k ∧ 0 < m ∧ (∀ i, ∃ r, 0 < a i r) ∧
+      (∀ i, Antitone (a i)) ∧ (∀ i j, a i j ≤ m) ∧ (∑ i, ∑ j, a i j = k * m) ∧
+      ∀ (K : Type) [Field K] [CharZero K] [IsAlgClosed K],
+        0 < Nat.card (PL m a (columns K ι n)) ∧
+        ∃ e : PL m a (columns K ι n) ≃ Ω,
+          ∀ p, A p ↔ ∃ σ : Gal K ι n, ∀ X, actsP σ X (e.symm (p (e X))) := by
+  constructor
+  · intro t
+    obtain ⟨_,h,_⟩ := pack t
+    obtain ⟨ι,fi,n,m,k,a,size,hk,hm,pos,rows,bound,area,all⟩ := realization t
+    refine ⟨ι,fi,n,m,k,a,size,hk,hm,pos,rows,bound,area,fun K _ _ _ => ?_⟩
+    obtain ⟨e,hg⟩ := all K
+    exact ⟨(Nat.card_congr e).symm ▸ Nat.card_pos_iff.mpr ⟨h.nonempty,h.finite⟩,e,hg⟩
+  rintro ⟨ι,t,n,m,k,a,hn,_,_,_,rows,bound,area,all⟩
+  let K := AlgebraicClosure ℚ
+  have z := all K
+  rw [columns_eq] at z
+  obtain ⟨hd,e,occ⟩ := z
+  let q := e.permCongrHom.toMonoidHom.comp (geometricAction K n m a)
+  have same : Exchange.SameAction (geometricAction K n m a) q e :=
+    Exchange.SameAction.of_equivariant (fun σ X =>
+      congrArg (fun Y => e (geometricAction K n m a σ Y)) (e.symm_apply_apply X).symm)
+  have s : Shape a n m := ⟨hn,rows,bound,area⟩
+  have eq : A = (fun p => ∃ σ, q σ = p) := by
+    ext p
+    rw [occ]
+    constructor
+    · rintro ⟨σ,h⟩
+      refine ⟨σ,Equiv.ext fun x => ?_⟩
+      obtain ⟨X,rfl⟩ := e.surjective x
+      change e (geometricAction K n m a σ (e.symm (e X))) = _
+      rw [e.symm_apply_apply]
+      exact e.eq_symm_apply.mp ((vector_move K n m a σ X _).mp (h X))
+    rintro ⟨σ,rfl⟩
+    refine ⟨σ,fun X => (vector_move K n m a σ X _).mpr ?_⟩
+    change _ = e.symm (e (geometricAction K n m a σ (e.symm (e X))))
+    rw [e.symm_apply_apply]
+    exact (e.symm_apply_apply _).symm
+  rw [eq]
+  exact unpack ((Place.schubert_full s hd).1.transfer same)
+
+#check unrestricted
+#print axioms unrestricted
+#check exact_list
+#print axioms exact_list
+
 #check realization
 #print axioms realization
 
@@ -591,6 +678,7 @@ run_cmd do
   let env ← getEnv
   let ker := env.checked.get
   let mut todo : Array Name := #[``ExplicitFlagAudit.realization,
+    ``ExplicitFlagAudit.unrestricted, ``ExplicitFlagAudit.exact_list,
     ``ExplicitFlagAudit.classification, ``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.primitive,
     ``ThreePlane.Place.schubert_primitive, ``ThreePlane.Place.schubert_primitive_iff,
     ``ThreePlane.Place.primitive_parameters, ``ThreePlane.Exchange.Problem.reduce,
@@ -763,6 +851,33 @@ run_cmd do
     ``ThreePlane.Exchange.Branch.exterior_not_solvable,
     ``ThreePlane.Exchange.PacketChart.ordinary_exterior,
     ``ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent,
+    ``ThreePlane.Exchange.Branch.Reservoir.exists_family,
+    ``ThreePlane.Exchange.Branch.RankDivisor.at_left,
+    ``ThreePlane.Exchange.Branch.RankDivisor.at_right,
+    ``ThreePlane.Exchange.PacketChart.uniform_orientation,
+    ``ThreePlane.Exchange.PacketChart.swap_divisor,
+    ``ThreePlane.Exchange.PacketChart.short_pair,
+    ``ThreePlane.Exchange.PacketChart.Comparison.ordinary,
+    ``ThreePlane.Exchange.PacketChart.ShortPair.comparison,
+    ``ThreePlane.Exchange.PacketChart.color_inside_depends,
+    ``ThreePlane.Exchange.PacketChart.color_outside_depends,
+    ``ThreePlane.Exchange.PacketChart.specialize_inside,
+    ``ThreePlane.Exchange.PacketChart.specialize_outside,
+    ``ThreePlane.Exchange.PacketChart.nearest_inside,
+    ``ThreePlane.Exchange.PacketChart.nearest_outside,
+    ``ThreePlane.Exchange.PacketChart.shorter_inside,
+    ``ThreePlane.Exchange.PacketChart.shorter_outside,
+    ``ThreePlane.Exchange.PacketChart.test_inside,
+    ``ThreePlane.Exchange.PacketChart.test_outside,
+    ``ThreePlane.Exchange.PacketChart.has_rank_inside,
+    ``ThreePlane.Exchange.PacketChart.has_rank_outside,
+    ``ThreePlane.Exchange.Problem.has_rank_incidence,
+    ``ThreePlane.Exchange.rankConstruction,
+    ``ThreePlane.Exchange.Problem.full,
+    ``ThreePlane.Place.schubert_full,
+    ``ThreePlane.Place.schubert_chain,
+    ``ThreePlane.Place.schubert_occurs_iff,
+    ``ThreePlane.Place.schubert_classification,
     ``ThreePlane.Profile.Gr510.no_cut]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}

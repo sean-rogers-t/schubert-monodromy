@@ -882,3 +882,57 @@ end BlockAudit
 #print axioms ThreePlane.Exchange.PacketChart.ordinary_exterior
 #check ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent
 #print axioms ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent
+#check ThreePlane.Exchange.Branch.Reservoir.exists_family
+#print axioms ThreePlane.Exchange.Branch.Reservoir.exists_family
+#check ThreePlane.Exchange.Branch.RankDivisor.at_left
+#print axioms ThreePlane.Exchange.Branch.RankDivisor.at_left
+#check ThreePlane.Exchange.Branch.RankDivisor.at_right
+#print axioms ThreePlane.Exchange.Branch.RankDivisor.at_right
+#check ThreePlane.Exchange.PacketChart.uniform_orientation
+#print axioms ThreePlane.Exchange.PacketChart.uniform_orientation
+#check ThreePlane.Exchange.PacketChart.swap_divisor
+#print axioms ThreePlane.Exchange.PacketChart.swap_divisor
+#check ThreePlane.Exchange.PacketChart.short_pair
+#print axioms ThreePlane.Exchange.PacketChart.short_pair
+#check ThreePlane.Exchange.PacketChart.Comparison.ordinary
+#print axioms ThreePlane.Exchange.PacketChart.Comparison.ordinary
+#check ThreePlane.Exchange.PacketChart.ShortPair.comparison
+#print axioms ThreePlane.Exchange.PacketChart.ShortPair.comparison
+#check ThreePlane.Exchange.PacketChart.color_inside_depends
+#print axioms ThreePlane.Exchange.PacketChart.color_inside_depends
+#check ThreePlane.Exchange.PacketChart.color_outside_depends
+#print axioms ThreePlane.Exchange.PacketChart.color_outside_depends
+#check ThreePlane.Exchange.PacketChart.specialize_inside
+#print axioms ThreePlane.Exchange.PacketChart.specialize_inside
+#check ThreePlane.Exchange.PacketChart.specialize_outside
+#print axioms ThreePlane.Exchange.PacketChart.specialize_outside
+#check ThreePlane.Exchange.PacketChart.nearest_inside
+#print axioms ThreePlane.Exchange.PacketChart.nearest_inside
+#check ThreePlane.Exchange.PacketChart.nearest_outside
+#print axioms ThreePlane.Exchange.PacketChart.nearest_outside
+#check ThreePlane.Exchange.PacketChart.shorter_inside
+#print axioms ThreePlane.Exchange.PacketChart.shorter_inside
+#check ThreePlane.Exchange.PacketChart.shorter_outside
+#print axioms ThreePlane.Exchange.PacketChart.shorter_outside
+#check ThreePlane.Exchange.PacketChart.test_inside
+#print axioms ThreePlane.Exchange.PacketChart.test_inside
+#check ThreePlane.Exchange.PacketChart.test_outside
+#print axioms ThreePlane.Exchange.PacketChart.test_outside
+#check ThreePlane.Exchange.PacketChart.has_rank_inside
+#print axioms ThreePlane.Exchange.PacketChart.has_rank_inside
+#check ThreePlane.Exchange.PacketChart.has_rank_outside
+#print axioms ThreePlane.Exchange.PacketChart.has_rank_outside
+#check ThreePlane.Exchange.Problem.has_rank_incidence
+#print axioms ThreePlane.Exchange.Problem.has_rank_incidence
+#check ThreePlane.Exchange.rankConstruction
+#print axioms ThreePlane.Exchange.rankConstruction
+#check ThreePlane.Exchange.Problem.full
+#print axioms ThreePlane.Exchange.Problem.full
+#check ThreePlane.Place.schubert_full
+#print axioms ThreePlane.Place.schubert_full
+#check ThreePlane.Place.schubert_chain
+#print axioms ThreePlane.Place.schubert_chain
+#check ThreePlane.Place.schubert_occurs_iff
+#print axioms ThreePlane.Place.schubert_occurs_iff
+#check ThreePlane.Place.schubert_classification
+#print axioms ThreePlane.Place.schubert_classification

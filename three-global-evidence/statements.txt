@@ -2196,3 +2196,258 @@ ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent {K L E ι : Type} [
 'ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+ThreePlane.Exchange.Branch.Reservoir.exists_family {ι : Type} {n : ℕ} [Fintype ι] (K : Type) [Field K]
+  (a : Pair.ArmVertex ι n → ℕ) :
+  ∃ E x,
+    ∃ (_ : IsAlgClosed E),
+      ∃ x_2 M, Cardinal.aleph0 ≤ Algebra.trdeg K E ∧ AlgebraicIndependent K (Exchange.Block.values M)
+'ThreePlane.Exchange.Branch.Reservoir.exists_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Branch.RankDivisor.at_left {K L E ι : Type} [Field K] [Field L] [Field E] [Algebra K L]
+  [Algebra K E] {n : ℕ} {h z : Pair.ArmVertex ι n → ℕ} {H : Exchange.Block.Family h L} {Z : Exchange.Block.Family z L}
+  {b : Profile.VectorZ ι n} [Fintype ι] [IsAlgClosed E] (d : Exchange.Branch.RankDivisor K H Z b)
+  (big : Cardinal.aleph0 ≤ Algebra.trdeg K E) {M : Exchange.Block.Family h E}
+  (hi : AlgebraicIndependent K (Exchange.Block.values M)) :
+  ∃ D,
+    Exchange.Branch.RankDivisor K M D b ∧
+      Cover.entryIdeal K (Sum.elim (Exchange.Block.values M) (Exchange.Block.values D)) =
+        Cover.entryIdeal K (Sum.elim (Exchange.Block.values H) (Exchange.Block.values Z))
+'ThreePlane.Exchange.Branch.RankDivisor.at_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Branch.RankDivisor.at_right {K L E ι : Type} [Field K] [Field L] [Field E] [Algebra K L]
+  [Algebra K E] {n : ℕ} {h z : Pair.ArmVertex ι n → ℕ} {H : Exchange.Block.Family h L} {Z : Exchange.Block.Family z L}
+  {b : Profile.VectorZ ι n} [Fintype ι] [IsAlgClosed E] (d : Exchange.Branch.RankDivisor K H Z b)
+  (big : Cardinal.aleph0 ≤ Algebra.trdeg K E) {M : Exchange.Block.Family z E}
+  (hi : AlgebraicIndependent K (Exchange.Block.values M)) :
+  ∃ D,
+    Exchange.Branch.RankDivisor K D M b ∧
+      Cover.entryIdeal K (Sum.elim (Exchange.Block.values D) (Exchange.Block.values M)) =
+        Cover.entryIdeal K (Sum.elim (Exchange.Block.values H) (Exchange.Block.values Z))
+'ThreePlane.Exchange.Branch.RankDivisor.at_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.uniform_orientation {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b t : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} [Fintype ι] [CharZero K]
+  [IsAlgClosed K] [IsAlgClosed L] (g : Exchange.PacketChart K r) {π : Exchange.Fiber ar r → Exchange.Fiber ar t}
+  {H : Exchange.Fiber ar r} (q : Exchange.Problem K ar r) (m : Exchange.Minimum ar r b)
+  (c : Exchange.CliqueMap K ar r b t π) (hf : f ∈ Exchange.arrowInertia K ar)
+  (edge : Exchange.Edge b H (((Exchange.action K ar r) f) H)) :
+  ∃ p,
+    Prime p ∧
+      Exchange.Branch.incidenceIdeal K g.inside g.outside b = Ideal.span {p} ∧
+        (Exchange.Block.AbsoluteAt (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside)) p ∧
+            Exchange.Block.RegularAt K g.inside (Profile.asInt g.inside - b) ∨
+          Exchange.Block.AbsoluteAt (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside)) p ∧
+            Exchange.Block.RegularAt K g.outside b)
+'ThreePlane.Exchange.PacketChart.uniform_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.swap_divisor {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} (g : Exchange.PacketChart K r)
+  {X : Exchange.Fiber ar r} [Fintype ι] [CharZero K] [IsAlgClosed L] (q : Exchange.Problem K ar r)
+  (hf : f ∈ Exchange.arrowInertia K ar) (u : ((Exchange.action K ar r) f) X ≠ X) :
+  ∃ E x x_1,
+    ∃ (_ : IsAlgClosed E),
+      ∃ H Z,
+        Exchange.Branch.RankDivisor K H Z (Exchange.shift ↑X ↑(((Exchange.action K ar r) f) X)) ∧
+          Cover.entryIdeal K (Sum.elim (Exchange.Block.values H) (Exchange.Block.values Z)) =
+            Exchange.Branch.incidenceIdeal K g.inside g.outside (Exchange.shift ↑X ↑(((Exchange.action K ar r) f) X))
+'ThreePlane.Exchange.PacketChart.swap_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.short_pair {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} {H P : Exchange.Fiber ar r}
+  [Fintype ι] [CharZero K] [IsAlgClosed L] (g : Exchange.PacketChart K r) (q : Exchange.Problem K ar r)
+  (hf : f ∈ Exchange.arrowInertia K ar) (u : ((Exchange.action K ar r) f) H ≠ H)
+  (v : ((Exchange.action K ar r) f) P ≠ P)
+  (lt : Exchange.dist₀ H P < Exchange.dist₀ (((Exchange.action K ar r) f) H) P) :
+  ∃ E x x_1, ∃ (_ : IsAlgClosed E), ∃ a U V, g.ShortPair q f H P a U V
+'ThreePlane.Exchange.PacketChart.short_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.Comparison.ordinary {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {g : Exchange.PacketChart K r} {X Y : g.Graphs L} {ar : ι → Pair.Arrows n L} [Fintype ι]
+  [CharZero K] {H P : Exchange.Fiber ar r} (q : Exchange.Problem K ar r) (hx : g.packet X = ↑H) (hy : g.packet Y = ↑P) :
+  g.Comparison X Y ar
+'ThreePlane.Exchange.PacketChart.Comparison.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.ShortPair.comparison {K L E ι : Type} [Field K] [Field L] [Field E] [Algebra K L]
+  [Algebra K E] {n : ℕ} {r : Profile.VectorZ ι n} {g : Exchange.PacketChart K r} {ar : ι → Pair.Arrows n L} [Fintype ι]
+  [CharZero K] {H P : Exchange.Fiber ar r} {f : ↥(Exchange.fixing K ar)} {q : Exchange.Problem K ar r}
+  {u : ι → Pair.Arrows n E} {U V : g.Graphs E} (s : g.ShortPair q f H P u U V) : g.Comparison U V u
+'ThreePlane.Exchange.PacketChart.ShortPair.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.color_inside_depends {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} [Fintype ι] [CharZero K] (g : Exchange.PacketChart K r)
+  (q : Exchange.Problem K ar r) {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K}
+  (H P : Exchange.Fiber ar r)
+  (h :
+    g.color q g.inSlot (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside)) p H =
+      g.color q g.inSlot (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside)) p P)
+  (np : p ≠ 0) :
+  Exchange.Block.Depends (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside)) true p
+    (Profile.asInt g.inside - Exchange.shift ↑H ↑P)
+'ThreePlane.Exchange.PacketChart.color_inside_depends' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.color_outside_depends {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} [Fintype ι] [CharZero K] (g : Exchange.PacketChart K r)
+  (q : Exchange.Problem K ar r) {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K}
+  (H P : Exchange.Fiber ar r)
+  (h :
+    g.color q g.outSlot (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside)) p H =
+      g.color q g.outSlot (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside)) p P)
+  (np : p ≠ 0) :
+  Exchange.Block.Depends (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside)) false p
+    (Exchange.shift ↑H ↑P)
+'ThreePlane.Exchange.PacketChart.color_outside_depends' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.specialize_inside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} [Fintype ι] [CharZero K] (g : Exchange.PacketChart K r)
+  (q : Exchange.Problem K ar r) {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K}
+  [IsAlgClosed L] {f : ↥(Exchange.fixing K ar)} (np : p ≠ 0) (hf : f ∈ Exchange.arrowInertia K ar) :
+  Exchange.Wreath.ShorterRule ((Exchange.action K ar r) f) Exchange.dist₀
+    (g.color q g.inSlot (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside)) p)
+'ThreePlane.Exchange.PacketChart.specialize_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.specialize_outside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} [Fintype ι] [CharZero K] (g : Exchange.PacketChart K r)
+  (q : Exchange.Problem K ar r) {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K}
+  [IsAlgClosed L] {f : ↥(Exchange.fixing K ar)} (np : p ≠ 0) (hf : f ∈ Exchange.arrowInertia K ar) :
+  Exchange.Wreath.ShorterRule ((Exchange.action K ar r) f) Exchange.dist₀
+    (g.color q g.outSlot (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside)) p)
+'ThreePlane.Exchange.PacketChart.specialize_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.nearest_inside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} (g : Exchange.PacketChart K r)
+  {H : Exchange.Fiber ar r} [Fintype ι] [CharZero K] [IsAlgClosed L] (q : Exchange.Problem K ar r)
+  {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K}
+  (hf : f ∈ Exchange.arrowInertia K ar) (mv : ((Exchange.action K ar r) f) H ≠ H) (np : p ≠ 0)
+  (ideal :
+    Exchange.Branch.incidenceIdeal K g.inside g.outside (Exchange.shift ↑H ↑(((Exchange.action K ar r) f) H)) =
+      Ideal.span {p})
+  (abs : Exchange.Block.AbsoluteAt (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside)) p)
+  (h : ↥(Exchange.fixing K ar)) :
+  Exchange.Wreath.EqualOnShorter ((Exchange.action K ar r) (h * f * h⁻¹)) Exchange.dist₀
+    (g.color q g.inSlot (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside)) p)
+'ThreePlane.Exchange.PacketChart.nearest_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.nearest_outside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} (g : Exchange.PacketChart K r)
+  {H : Exchange.Fiber ar r} [Fintype ι] [CharZero K] [IsAlgClosed L] (q : Exchange.Problem K ar r)
+  {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K}
+  (hf : f ∈ Exchange.arrowInertia K ar) (mv : ((Exchange.action K ar r) f) H ≠ H) (np : p ≠ 0)
+  (ideal :
+    Exchange.Branch.incidenceIdeal K g.inside g.outside (Exchange.shift ↑H ↑(((Exchange.action K ar r) f) H)) =
+      Ideal.span {p})
+  (abs : Exchange.Block.AbsoluteAt (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside)) p)
+  (h : ↥(Exchange.fixing K ar)) :
+  Exchange.Wreath.EqualOnShorter ((Exchange.action K ar r) (h * f * h⁻¹)) Exchange.dist₀
+    (g.color q g.outSlot (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside)) p)
+'ThreePlane.Exchange.PacketChart.nearest_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.shorter_inside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} (g : Exchange.PacketChart K r)
+  {X Y : Exchange.Fiber ar r} [Fintype ι] [CharZero K] [IsAlgClosed L] (q : Exchange.Problem K ar r)
+  (hf : f ∈ Exchange.arrowInertia K ar) (u : ((Exchange.action K ar r) f) X ≠ X)
+  (v : ((Exchange.action K ar r) f) Y ≠ Y) (edge : Exchange.Edge b X Y)
+  (lt : Exchange.dist₀ X Y < Exchange.dist₀ X (((Exchange.action K ar r) f) Y))
+  (reg : Exchange.Block.RegularAt K g.inside (Profile.asInt g.inside - b)) :
+  ∃ p,
+    Prime p ∧
+      Exchange.Branch.incidenceIdeal K g.inside g.outside (Exchange.shift ↑X ↑(((Exchange.action K ar r) f) X)) =
+          Ideal.span {p} ∧
+        Exchange.Block.Depends (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside)) true p
+          (Profile.asInt g.inside - b)
+'ThreePlane.Exchange.PacketChart.shorter_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.shorter_outside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} (g : Exchange.PacketChart K r)
+  {X Y : Exchange.Fiber ar r} [Fintype ι] [CharZero K] [IsAlgClosed L] (q : Exchange.Problem K ar r)
+  (hf : f ∈ Exchange.arrowInertia K ar) (u : ((Exchange.action K ar r) f) X ≠ X)
+  (v : ((Exchange.action K ar r) f) Y ≠ Y) (edge : Exchange.Edge b X Y)
+  (lt : Exchange.dist₀ X Y < Exchange.dist₀ X (((Exchange.action K ar r) f) Y))
+  (reg : Exchange.Block.RegularAt K g.outside b) :
+  ∃ p,
+    Prime p ∧
+      Exchange.Branch.incidenceIdeal K g.inside g.outside (Exchange.shift ↑X ↑(((Exchange.action K ar r) f) X)) =
+          Ideal.span {p} ∧
+        Exchange.Block.Depends (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside)) false p
+          b
+'ThreePlane.Exchange.PacketChart.shorter_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.test_inside {K L E ι : Type} [Field K] [Field L] [Field E] [Algebra K E] [Algebra K L]
+  {n : ℕ} {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} [Fintype ι] [CharZero K]
+  [IsAlgClosed L] [IsAlgClosed E] (g : Exchange.PacketChart K r) (q : Exchange.Problem K ar r) {H : Exchange.Fiber ar r}
+  (hf : f ∈ Exchange.arrowInertia K ar) (mv : ((Exchange.action K ar r) f) H ≠ H)
+  {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K}
+  (gen :
+    Exchange.Branch.incidenceIdeal K g.inside g.outside (Exchange.shift ↑H ↑(((Exchange.action K ar r) f) H)) =
+      Ideal.span {p})
+  {M : Exchange.Block.Family g.inside E} (big : Cardinal.aleph0 ≤ Algebra.trdeg K E)
+  (mi : AlgebraicIndependent K (Exchange.Block.values M)) :
+  ∃ test,
+    test.kernel = Profile.asInt g.inside - Exchange.shift ↑H ↑(((Exchange.action K ar r) f) H) ∧
+      ∀ (Y Z : Exchange.Fiber ar r),
+        Exchange.Block.Depends (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside)) true p
+            (Profile.asInt g.inside - Exchange.shift ↑Y ↑Z) →
+          test.Descends (Profile.asInt g.inside - Exchange.shift ↑Y ↑Z)
+'ThreePlane.Exchange.PacketChart.test_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.test_outside {K L E ι : Type} [Field K] [Field L] [Field E] [Algebra K E] [Algebra K L]
+  {n : ℕ} {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} [Fintype ι] [CharZero K]
+  [IsAlgClosed L] [IsAlgClosed E] (g : Exchange.PacketChart K r) (q : Exchange.Problem K ar r) {H : Exchange.Fiber ar r}
+  (hf : f ∈ Exchange.arrowInertia K ar) (mv : ((Exchange.action K ar r) f) H ≠ H)
+  {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K}
+  (gen :
+    Exchange.Branch.incidenceIdeal K g.inside g.outside (Exchange.shift ↑H ↑(((Exchange.action K ar r) f) H)) =
+      Ideal.span {p})
+  {M : Exchange.Block.Family g.outside E} (big : Cardinal.aleph0 ≤ Algebra.trdeg K E)
+  (mi : AlgebraicIndependent K (Exchange.Block.values M)) :
+  ∃ test,
+    test.image = Exchange.shift ↑H ↑(((Exchange.action K ar r) f) H) ∧
+      ∀ (Y Z : Exchange.Fiber ar r),
+        Exchange.Block.Depends (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside)) false p
+            (Exchange.shift ↑Y ↑Z) →
+          test.Descends (Exchange.shift ↑Y ↑Z)
+'ThreePlane.Exchange.PacketChart.test_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.has_rank_inside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} [Fintype ι] [CharZero K]
+  [IsAlgClosed L] (g : Exchange.PacketChart K r) (q : Exchange.Problem K ar r) {H : Exchange.Fiber ar r}
+  (hf : f ∈ Exchange.arrowInertia K ar) (mv : ((Exchange.action K ar r) f) H ≠ H)
+  (edge : Exchange.Edge b H (((Exchange.action K ar r) f) H))
+  {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K} (np : p ≠ 0)
+  (gen : Exchange.Branch.incidenceIdeal K g.inside g.outside b = Ideal.span {p})
+  (abs : Exchange.Block.AbsoluteAt (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside)) p)
+  (reg : Exchange.Block.RegularAt K g.inside (Profile.asInt g.inside - b)) : Exchange.HasRankIncidence K ar r b f
+'ThreePlane.Exchange.PacketChart.has_rank_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.PacketChart.has_rank_outside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} [Fintype ι] [CharZero K]
+  [IsAlgClosed L] (g : Exchange.PacketChart K r) (q : Exchange.Problem K ar r) {H : Exchange.Fiber ar r}
+  (hf : f ∈ Exchange.arrowInertia K ar) (mv : ((Exchange.action K ar r) f) H ≠ H)
+  (edge : Exchange.Edge b H (((Exchange.action K ar r) f) H))
+  {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K} (np : p ≠ 0)
+  (gen : Exchange.Branch.incidenceIdeal K g.inside g.outside b = Ideal.span {p})
+  (abs : Exchange.Block.AbsoluteAt (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside)) p)
+  (reg : Exchange.Block.RegularAt K g.outside b) : Exchange.HasRankIncidence K ar r b f
+'ThreePlane.Exchange.PacketChart.has_rank_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Problem.has_rank_incidence {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {f : ↥(Exchange.fixing K ar)} [Fintype ι] [CharZero K]
+  [IsAlgClosed L] [IsAlgClosed K] (q : Exchange.Problem K ar r) (m : Exchange.Minimum ar r b) {H : Exchange.Fiber ar r}
+  (nc : ¬Exchange.Missing b H) (hf : f ∈ Exchange.arrowInertia K ar)
+  (edge : Exchange.Edge b H (((Exchange.action K ar r) f) H)) : Exchange.HasRankIncidence K ar r b f
+'ThreePlane.Exchange.Problem.has_rank_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.rankConstruction {L ι : Type} [Field L] {n : ℕ} [Fintype ι] [IsAlgClosed L] (K : Type) [Field K]
+  [Algebra K L] [CharZero K] [IsAlgClosed K] (ar : ι → Pair.Arrows n L) : Exchange.RankConstruction K ar
+'ThreePlane.Exchange.rankConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Exchange.Problem.full {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ} {r : Profile.VectorZ ι n}
+  {ar : ι → Pair.Arrows n L} [Fintype ι] [CharZero K] [IsAlgClosed L] [IsAlgClosed K] (q : Exchange.Problem K ar r)
+  (pos : 0 < Nat.card (Exchange.Fiber ar r)) : Exchange.Wreath.Full (Exchange.action K ar r)
+'ThreePlane.Exchange.Problem.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.schubert_full {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (hd : 0 < Duality.genericDegree K n m a) :
+  Exchange.Wreath.Full (geometricAction K n m a) ∧ Exchange.Wreath.Full (incidenceAction K n m a)
+'ThreePlane.Place.schubert_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.schubert_chain {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (hd : 0 < Duality.genericDegree K n m a) (T U : Set ℕ) :
+  Blocks.Admissible s T → Blocks.Admissible s U → T ⊆ U ∨ U ⊆ T
+'ThreePlane.Place.schubert_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.schubert_occurs_iff {G Ω : Type} [Group G] (π : G →* Equiv.Perm Ω) (K : Type) [Field K] [CharZero K]
+  [IsAlgClosed K] :
+  (∃ ι x n m k a,
+      Shape a n m ∧
+        0 < Duality.genericDegree K n m a ∧
+          ((∃ e, Exchange.SameAction (geometricAction K n m a) π e) ∨
+            ∃ e, Exchange.SameAction (incidenceAction K n m a) π e)) ↔
+    Exchange.Wreath.Full π
+'ThreePlane.Place.schubert_occurs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.schubert_classification {G Ω : Type} [Group G] (π : G →* Equiv.Perm Ω) :
+  Exchange.Wreath.Full π ↔
+    ∃ ι x n m k a,
+      Shape a n m ∧
+        0 < k ∧
+          0 < m ∧
+            (∀ (i : ι), ∃ t, 0 < a i t) ∧
+              ∀ (K : Type) [inst : Field K] [CharZero K] [IsAlgClosed K],
+                0 < Duality.genericDegree K n m a ∧
+                  (∃ e, Exchange.SameAction (geometricAction K n m a) π e) ∧
+                    ∃ e, Exchange.SameAction (incidenceAction K n m a) π e
+'ThreePlane.Place.schubert_classification' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
-# What remains for full independence?
+# From mixed ranks to independent permutations
 
-**Conclusion.** For every positive-degree ordinary Grassmannian problem over algebraically closed constants of characteristic zero with independent generic flags, Lean proves the [recursive restriction](RecursionLean.md). It also proves the [inverse theorem](RealizationLean.md) for full towers. The general assertion that every such problem has independent letter permutations is still conditional in Lean. The condition in `schubert_full_of_rank` is `RankConstruction`. [Full](Full.md) is the written argument for independence, subject to review.
+**Conclusion.** The [unrestricted classification](ClassificationLean.md) holds in Lean. The [rank construction](../ThreeGlobal/ExchangeRankConstruction.lean) discharges the last hypothesis of `schubert_full_of_rank`. The formal proof uses the [recursive restriction](RecursionLean.md), [marked comparisons](MarkedPrime.md) and [two geometric tests](RankTests.md). The [inverse theorem](RealizationLean.md) is independent.
 
 The Lean geometry uses complete flag arms, with the ambient dimensions fixed by $n$. The inductive problems on these same arrows allow arbitrary balanced subdimensions. The result here makes no assertion about arbitrary ambient star dimensions or orientations.
 
@@ -17,7 +17,7 @@ ordinary generic flags → balanced packets, same permutation images
   ├─ collision → intrinsic mixed prime and its derivative
   ├─ nearest pair → one regular orientation and an absolute equation
   ├─ two marked charts → height bounds → coefficient identities
-  └─ [open] coefficient invariant and specialization → RankConstruction
+  └─ frame covariance and coefficient invariant and specialization → RankConstruction
            ↓
      joint support obstruction → rank separation and no mutual descent
            ↓
@@ -26,7 +26,7 @@ ordinary generic flags → balanced packets, same permutation images
      independent layer → full action on both Schubert fibers
 ~~~
 
-The [marked comparison theorems](MarkedPrime.md) address the geometric inputs to the open step. The conditional induction does not infer that step from them.
+The [final assembly](ClassificationLean.md) uses the same orientation and the same generic family for both tests in any comparison.
 
 ## 2. Mixed ranks and simultaneous signs
 
@@ -90,22 +90,22 @@ A map $U\to M/U$ has quiet image for both weights, so its kernel is simultaneous
 
 On the restriction side the [least supporting cuts](../ThreeGlobal/RankObstructionNewMutual.lean) supply the two witnesses. On the quotient side take the greatest lower cut for each test. It contains all images of the indicated dimension, so the opposite rule makes it upper for the other test. There is no reason for it to be the least such upper cut. The joint proof resolves precisely this issue. [SideTest.mutual_impossible](../ThreeGlobal/RankObstructionDual.lean) includes equal ranks, so it also proves separation within a clique once equality implies dependence.
 
-## 5. The precise remaining implication
+## 5. The geometric construction
 
-[RankConstruction](../ThreeGlobal/ExchangeRankInduction.lean) is only asked for complete steps with no isolated nearest swap. Given a vertical inertia generator moving $X$ to a nearest neighbor, supply a color of each point and [RankIncidence](../ThreeGlobal/ExchangeRankColor.lean). The intended color is the projective coefficient value on a marked solution. An auxiliary algebraically closed field of at least countable transcendence degree carries one generic block and the tests. The missing inputs include the following.
+[RankConstruction](../ThreeGlobal/ExchangeRankInduction.lean) is only asked for complete steps with no isolated nearest swap. Given a vertical inertia generator moving $X$ to a nearest neighbor, supply a color of each point and [RankIncidence](../ThreeGlobal/ExchangeRankColor.lean). The color is the projective coefficient value on a marked solution. An auxiliary algebraically closed field of at least countable transcendence degree carries one generic block and the tests. The proof supplies all of the following.
 
 * **Coefficient data.** Supply semistability, a nonzero linear differential annihilating infinitesimal orbit motions and weight-zero extensions, the invariant observation and the appropriate rigid-cut rule. The [observation predicates](../ThreeGlobal/RankObstructionNewObservation.lean) quantify over *all* representations with the specified evaluation, including those reached after splitting and exchanging equal-sized sections. Generic differential vanishing by itself is insufficient.
 * **Equality.** Equality of colors is invariant under the action. Equal colors of distinct points imply dependence on the slot of their displacement, including the weight-zero assertion.
 * **Comparison of two different swaps.** For every conjugate of the chosen generator, endpoints on the shorter comparison have the same color. For every inertia generator, if two compared endpoints already agree in color and switching one makes the comparison shorter, that agreement persists after switching.
 * **Reverse dependence.** Whenever the shorter comparison of two swaps of a generator is nearest, supply the test for the displacement of that generator on the same side, with dependence on the nearest slot.
 
-The [marked comparison proof](MarkedPrime.md) now supplies separate chart genericity, relative height bounds, field transfer for both uses of [Full, §5.3](Full.md), and vanishing minors on the corresponding charts. It also proves separation for a pair of the displacement defining the equation. To apply these lemmas in the general induction, assemble compatible charts for the required pairs, remove the frame choices and pass to the observation predicates. For the specialization rule one must still control the common intersection and exterior variables at a pair of critical points. Separate freeness of the two marked charts does not imply joint freeness.
+The [marked comparison proof](MarkedPrime.md) now supplies separate chart genericity, relative height bounds, field transfer for both uses of [Full, §5.3](Full.md), and vanishing minors on the corresponding charts. It also proves separation for a pair of the displacement defining the equation. [The comparison on two graphs](../ThreeGlobal/ExchangeGaugeComparison.lean) works for ordinary and critical pairs. At the latter the [exterior rectangle](../ThreeGlobal/ExchangeExterior.lean) accounts for the one possible lost relation. This permits variation of the other coordinates without assuming joint freeness of the two marked charts. [Equality and specialization](../ThreeGlobal/ExchangeGaugeRules.lean) follow, and the [two tests on a common family](../ThreeGlobal/ExchangeRankTests.lean) give the descent statements.
 
-## 6. How this finishes the induction once supplied
+## 6. Finishing the induction
 
 [RankIncidence.toData](../ThreeGlobal/ExchangeRankColor.lean) uses the central gap theorem to identify full displacement vectors from central distances. A self-dependency would violate the joint obstruction. Two opposite dependencies at different displacements would violate it as well. These consequences give separation and the absence of a two-cycle of dependencies in the exact form needed by [Signed.color_stage](../ThreeGlobal/ExchangeWreathColorStep.lean). The latter rules out a generator moving a clique within its synchronized class. It also handles the residual possibility of complementary subsets using sign transfer and the shorter-comparison rule.
 
-[Problem.full_of_rank](../ThreeGlobal/ExchangeRankInduction.lean) now inducts on the actual number of packets. The noncomplete case needs no rank data. In the complete case an isolated swap suffices on its own. Otherwise take the generator furnished by [vertical inertia](MixedLabels.md), present the smaller quotient with the correct nearest edges, and apply the preceding argument. [schubert_full_of_rank](../ThreeGlobal.lean) transfers the conditional conclusion to both geometric solution planes and incidence points.
+[Problem.full_of_rank](../ThreeGlobal/ExchangeRankInduction.lean) now inducts on the actual number of packets. The noncomplete case needs no rank data. In the complete case an isolated swap suffices on its own. Otherwise take the generator furnished by [vertical inertia](MixedLabels.md), present the smaller quotient with the correct nearest edges, and apply the preceding argument. [schubert_full_of_rank](../ThreeGlobal.lean) transfers the conclusion to both geometric solution planes and incidence points. [`schubert_full`](../ThreeGlobal.lean) applies this result to the proved `rankConstruction` without additional input.
 
 ## 7. Review and verification
 

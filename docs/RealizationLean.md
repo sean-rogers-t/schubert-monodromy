@@ -4,6 +4,8 @@
 
 The argument for independence here uses quadratic characters of quotients of the inner group. This is enough for the inverse problem because every inner problem in the construction already has a full tower action. The proof uses no assumption about the classification of all Schubert groups.
 
+[`schubert_classification`](../ThreeGlobal.lean) combines this proof with the [unrestricted forward theorem](ClassificationLean.md) to give an equivalence.
+
 ## 1. Statement and scope
 
 The strongest statement is [`ThreePlane.Exchange.Realize.realize_both`](../ThreeGlobal/UniformRealization.lean). It first chooses a Grassmannian $\operatorname{Gr}(k,n)$ with $0<k<n$ and a finite tuple of nonempty partitions. For **every** algebraically closed field $K$ of characteristic zero it then identifies both the action on solution subspaces and the action on geometric points of the incidence cover with the prescribed permutation image. The same partitions serve both identifications.

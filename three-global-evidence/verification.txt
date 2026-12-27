@@ -1,7 +1,7 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Reusing 902 unchanged modules from the clean 906-module build after source, dependency and binary digest checks.
 Previous clean sources.json SHA256 124ad686e3d7b10998e6def82a6febe3ee8d0aba9637284f64ef78ff3d380ca1
-Compiling 54 modules. Replaying all 956 modules.
+Compiling 76 modules. Replaying all 978 modules.
 check ThreeGlobal.ExchangeOrientation
 check ThreeGlobal.ExchangeOrientationField
 check ThreeGlobal.ExchangeOrientationChart
@@ -55,12 +55,34 @@ check ThreeGlobal.ExchangeExteriorMotion
 check ThreeGlobal.ExchangeExteriorFrame
 check ThreeGlobal.ExchangeExteriorGeneric
 check ThreeGlobal.ExchangeExterior
+check ThreeGlobal.ExchangeGaugeMotion
+check ThreeGlobal.ExchangeGaugePair
+check ThreeGlobal.ExchangeGaugeChoice
+check ThreeGlobal.ExchangeGaugeShort
+check ThreeGlobal.ExchangeGaugeNearest
+check ThreeGlobal.ExchangeGaugeReverse
+check ThreeGlobal.ExchangeReservoirLine
+check ThreeGlobal.ExchangeReservoirField
+check ThreeGlobal.ExchangeReservoirMove
+check ThreeGlobal.ExchangeRankTests
+check ThreeGlobal.ExchangeGaugeRates
+check ThreeGlobal.ExchangeGaugeLift
+check ThreeGlobal.ExchangeGaugeCross
+check ThreeGlobal.ExchangeGaugeShift
+check ThreeGlobal.ExchangeGaugeFixed
+check ThreeGlobal.ExchangeGaugeFreeze
+check ThreeGlobal.ExchangeGaugeInner
+check ThreeGlobal.ExchangeGaugeOuter
+check ThreeGlobal.ExchangeGaugeComparison
+check ThreeGlobal.ExchangeGaugeConsumers
+check ThreeGlobal.ExchangeGaugeRules
+check ThreeGlobal.ExchangeRankConstruction
 check ThreeGlobal
 See statements.txt
 See explicit.txt
 See blocks.txt
-Checked dependencies of 8570 theorem declarations in 946 project modules.
-Project modules 956, external imports 183
+Checked dependencies of 8666 theorem declarations in 968 project modules.
+Project modules 978, external imports 185
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -1016,6 +1038,28 @@ replayed ThreeGlobal.ExchangeExteriorMotion 31
 replayed ThreeGlobal.ExchangeExteriorFrame 12
 replayed ThreeGlobal.ExchangeExteriorGeneric 2
 replayed ThreeGlobal.ExchangeExterior 1
-replayed ThreeGlobal 37
-Passed 956 modules with 11666 constant entries
-Verified 956 modules and 965 fingerprints.
+replayed ThreeGlobal.ExchangeGaugeMotion 14
+replayed ThreeGlobal.ExchangeGaugePair 26
+replayed ThreeGlobal.ExchangeGaugeChoice 4
+replayed ThreeGlobal.ExchangeGaugeShort 5
+replayed ThreeGlobal.ExchangeGaugeNearest 3
+replayed ThreeGlobal.ExchangeGaugeReverse 3
+replayed ThreeGlobal.ExchangeReservoirLine 2
+replayed ThreeGlobal.ExchangeReservoirField 3
+replayed ThreeGlobal.ExchangeReservoirMove 4
+replayed ThreeGlobal.ExchangeRankTests 2
+replayed ThreeGlobal.ExchangeGaugeRates 3
+replayed ThreeGlobal.ExchangeGaugeLift 4
+replayed ThreeGlobal.ExchangeGaugeCross 3
+replayed ThreeGlobal.ExchangeGaugeShift 4
+replayed ThreeGlobal.ExchangeGaugeFixed 6
+replayed ThreeGlobal.ExchangeGaugeFreeze 4
+replayed ThreeGlobal.ExchangeGaugeInner 2
+replayed ThreeGlobal.ExchangeGaugeOuter 2
+replayed ThreeGlobal.ExchangeGaugeComparison 15
+replayed ThreeGlobal.ExchangeGaugeConsumers 2
+replayed ThreeGlobal.ExchangeGaugeRules 4
+replayed ThreeGlobal.ExchangeRankConstruction 5
+replayed ThreeGlobal 41
+Passed 978 modules with 11790 constant entries
+Verified 978 modules and 987 fingerprints.

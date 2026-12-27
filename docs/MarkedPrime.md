@@ -2,7 +2,7 @@
 
 ## What this proves
 
-The [recursive action theorem](RecursionLean.md) allows one letter permutation to act on several different fibers. To prove that these permutations can always be chosen independently, the [conditional induction](MixedRanks.md) needs invariants of marked solutions and control of their values when a pair of solutions collides. The results here concern that last issue. They apply to general ranks on the flag star. They are separate from the already unconditional [primitive theorem](Exchange.md).
+The [recursive action theorem](RecursionLean.md) allows one letter permutation to act on several different fibers. To prove that these permutations can always be chosen independently, the [rank induction](MixedRanks.md) needs invariants of marked solutions and control of their values when a pair of solutions collides. The results here concern that last issue. They apply to general ranks on the flag star. They are separate from the already unconditional [primitive theorem](Exchange.md).
 
 Let $K$ be algebraically closed of characteristic zero. At a solution write $H$ for the arrow matrices on the subrepresentation and $Z$ for the induced matrices on the quotient. Let $b$ be the vector of ranks of the crossing from one solution to the quotient by another. At a divisorial collision of this type there is a prime equation
 $$
@@ -16,7 +16,7 @@ For a fixed equation, one candidate invariant is the coefficient vector of $J_b(
 2. In a complete nearest component, for a divisorial nearest swap, **one and the same side** has an absolutely irreducible equation after substitution and a regular marked field.
 3. At a pair of critical packets, under the precise comparison hypotheses below, either of the field properties on the tested side gives polynomial identities on the entire specified pointed chart. The identities apply even when the coefficient vector vanishes. No choice of a nonvanishing denominator is required at either endpoint.
 
-The third conclusion still retains the graph coordinates of the mark. Global invariance under changes of frame and the remaining hypotheses of [RankConstruction](../ThreeGlobal/ExchangeRankInduction.lean) are separate obligations.
+The third conclusion still retains the graph coordinates of the mark. See the [two rank tests](RankTests.md) for frame covariance and [the final comparison](ClassificationLean.md) for the proof of all the rank hypotheses.
 
 ## 1. A direct test for separation
 
@@ -103,6 +103,6 @@ In each case all retained coordinates agree. Thus `Agrees` for that chart implie
 
 ## 6. Boundary of the proof
 
-The [two geometric tests](RankTests.md) now include intrinsic colors, weights, observations, arbitrary field extensions and the exterior dependence theorem. The [assembly problem](MixedRanks.md) asks for specialization of equal colors and the two comparison rules for inertia simultaneously in the same orientation.
+The [two geometric tests](RankTests.md) now include intrinsic colors, weights, observations, arbitrary field extensions and the exterior dependence theorem. The [assembly](MixedRanks.md) supplies specialization of equal colors and the two comparison rules for inertia simultaneously in the same orientation.
 
 The arguments in this note are project deductions. Separate internal readings checked the two orders of the crossed tuple, the factor descent, both height estimates, the transfer between fields, the two velocity identities and the distinction between minors and defined projective points. See the [checked signatures](../three-global-evidence/statements.txt) and [independent consumer and dependency scan](../three-global-evidence/explicit.txt).

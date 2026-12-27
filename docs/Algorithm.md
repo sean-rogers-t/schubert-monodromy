@@ -1,6 +1,6 @@
 # Computing the permutation action from the input partitions
 
-**Scope.** Ordinary Grassmannian, independent flags, generic problem, characteristic zero. The [full-symmetry criterion](Profiles.md) has its own Lean proof. The calculation below uses the **written** full classification in [Full](Full.md). It gives the group **as a permutation group up to relabeling**. It does not compute a polynomial for a solution field, label individual solutions of a numerical instance, or determine the arithmetic group of a specialization.
+**Scope.** Ordinary Grassmannian, independent flags, generic problem, characteristic zero. The [full-symmetry criterion](Profiles.md) has its own Lean proof. The calculation below uses the [full classification verified in Lean](ClassificationLean.md). It gives the group **as a permutation group up to relabeling**. It does not compute a polynomial for a solution field, label individual solutions of a numerical instance, or determine the arithmetic group of a specialization.
 
 Two routes give the same answer.
 

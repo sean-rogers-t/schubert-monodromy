@@ -38,9 +38,10 @@ public import ThreeGlobal.ExchangeOrientationWindow
 public import ThreeGlobal.ExchangeCovariance
 public import ThreeGlobal.ExchangeObserveRank
 public import ThreeGlobal.ExchangeExterior
+public import ThreeGlobal.ExchangeRankConstruction
 
 /-!
-# Recursive classification of Schubert monodromy
+# Full classification of Schubert monodromy
 
 Scaling at infinity supplies the field input. Duality on the generic
 flag chart transfers the theorem from dimension to codimension. In any
@@ -51,7 +52,7 @@ permutation actions by two numerical parameters. Vertical ramification
 proves the recursive description in all ranks and reduces independence
 to the chain test on the invariant partitions. Every independent tower
 is realized by one shape over all algebraically closed fields of
-characteristic zero. Universal independence remains conditional.
+characteristic zero. The rank construction proves full independence in every rank.
 -/
 
 @[expose] public section
@@ -540,7 +541,7 @@ theorem schubert_full_small (hd : 0 < genericDegree K n m a)
   omega
 
 /-- Geometric rank descent is sufficient for full independence.
-This theorem is conditional. The recursive theorem above is unconditional. -/
+The next theorem supplies this input for every balanced rank vector. -/
 theorem schubert_full_of_rank (hd : 0 < genericDegree K n m a)
     (seed : ∀ (L : Type) [Field L] [Algebra K L] [IsAlgClosed L]
       (ar : ι → ThreePlane.Pair.Arrows n L), Nonempty (PacketBridge K s ar) →
@@ -556,6 +557,66 @@ theorem schubert_full_of_rank (hd : 0 < genericDegree K n m a)
     SameAction.of_equivariant (incidence_equivariant K a s.size)
   exact ⟨g,g.transfer p.symm⟩
 
+/-- Unrestricted forward classification. The base of each wreath layer
+is the entire product of the local symmetric groups on subsets.
+This concerns permutation images on actual planes and incidence lifts. -/
+theorem schubert_full (hd : 0 < genericDegree K n m a) :
+    Full (geometricAction K n m a) ∧ Full (incidenceAction K n m a) :=
+  schubert_full_of_rank s hd (fun _ _ _ _ ar _ => rankConstruction K ar)
+
+/-- The admissible sets defined by the pair and triple predicates form
+a chain without any restriction on the number of dimensions. -/
+theorem schubert_chain (hd : 0 < genericDegree K n m a) :
+    ∀ T U, Admissible s T → Admissible s U → T ⊆ U ∨ U ⊆ T :=
+  (schubert_full_iff s hd).mp (schubert_full s hd)
+
 end RecursiveClassification
+
+section ExactClassification
+
+open ThreePlane.Exchange ThreePlane.Exchange.Wreath
+
+variable {G Ω : Type} [Group G] (π : G →* Equiv.Perm Ω)
+
+/-- Occurrence up to permutation equivalence over a specified constant
+field. The degree must be positive, including the one-point case. -/
+theorem schubert_occurs_iff (K : Type) [Field K] [CharZero K] [IsAlgClosed K] :
+    (∃ ι : Type, ∃ (_ : Fintype ι) (n m k : ℕ) (a : ι → Fin k → ℕ),
+      Shape a n m ∧ 0 < genericDegree K n m a ∧
+      ((∃ e, SameAction (geometricAction K n m a) π e) ∨
+       ∃ e, SameAction (incidenceAction K n m a) π e)) ↔ Full π := by
+  constructor
+  · rintro ⟨ι,t,n,m,k,a,s,hd,⟨_,h⟩|⟨_,h⟩⟩
+    · exact (schubert_full s hd).1.transfer h
+    exact (schubert_full s hd).2.transfer h
+  intro h
+  obtain ⟨ι,t,n,m,k,a,s,_,_,_,all⟩ := Realize.realize_both h
+  obtain ⟨e,hg⟩ := (all K).1
+  have full := h.transfer hg.symm
+  exact ⟨ι,t,n,m,k,a,s,Nat.card_pos_iff.mpr ⟨full.nonempty,full.finite⟩,.inl ⟨e,hg⟩⟩
+
+/-- A single list of nonempty partitions on a proper Grassmannian works
+over every algebraically closed field of characteristic zero for both
+actions, precisely for the full subset towers. -/
+theorem schubert_classification :
+    Full π ↔
+    ∃ ι : Type, ∃ (_ : Fintype ι) (n m k : ℕ) (a : ι → Fin k → ℕ),
+      Shape a n m ∧ 0 < k ∧ 0 < m ∧ (∀ i, ∃ t, 0 < a i t) ∧
+      ∀ (K : Type) [Field K] [CharZero K] [IsAlgClosed K],
+        0 < genericDegree K n m a ∧
+        (∃ e, SameAction (geometricAction K n m a) π e) ∧
+        ∃ e, SameAction (incidenceAction K n m a) π e := by
+  constructor
+  · intro h
+    obtain ⟨ι,t,n,m,k,a,s,hk,hm,pos,all⟩ := Realize.realize_both h
+    refine ⟨ι,t,n,m,k,a,s,hk,hm,pos,fun K _ _ _ => ?_⟩
+    obtain ⟨e,hg⟩ := (all K).1
+    have full := h.transfer hg.symm
+    exact ⟨Nat.card_pos_iff.mpr ⟨full.nonempty,full.finite⟩,all K⟩
+  rintro ⟨ι,t,n,m,k,a,s,_,_,_,all⟩
+  obtain ⟨hd,⟨_,hg⟩,_⟩ := all (AlgebraicClosure ℚ)
+  exact (schubert_full s hd).1.transfer hg
+
+end ExactClassification
 
 end ThreePlane.Place

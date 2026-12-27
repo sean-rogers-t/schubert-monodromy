@@ -2,6 +2,16 @@
 
 [![Verify Lean](https://github.com/sean-rogers-t/schubert-monodromy/actions/workflows/lean.yml/badge.svg?branch=main&event=push)](https://github.com/sean-rogers-t/schubert-monodromy/actions/workflows/lean.yml)
 
+**Which permutation groups occur in ordinary Grassmannian Schubert problems?**
+The [classification in Lean](docs/ClassificationLean.md) gives exactly the
+iterated full imprimitive wreath products of symmetric groups on subsets.
+It applies to positive degree, independent generic flags and algebraically
+closed constants of characteristic zero. Each local permutation of the
+letters can be chosen independently. Both the solution planes and the
+lifts to the incidence scheme have this action.
+
+[Forward theorem and converse](ThreeGlobal.lean) · [Explicit flag test](checks/ThreeGlobalRaw.lean) · [Verification record](three-global-evidence/verification.txt)
+
 **How much of a Schubert problem has to move to permute all its solutions?**
 For special Schubert problems on complex Grassmannians, one input suffices.
 Choose any input, fix the others generally, and move the chosen one along a
@@ -44,37 +54,22 @@ realize every allowed pair. [Connected nearest graphs](docs/RecursionLean.md)
 are also classified in Lean. The only additional possibility is the middle
 layer of subsets paired by complementation.
 
-**What happens in arbitrary rank?** The [recursive theorem](docs/RecursionLean.md)
-is now formalized for every positive-degree problem over algebraically
-closed constants of characteristic zero. At each level, the points of the
-previous action are replaced by sets of subsets. Each class of an invariant
-partition of those points gets one independent permutation of the letters.
-Points in the same class use the same permutation. [Divisorial inertia](docs/BranchLean.md)
-and [the motion at a fixed mark](docs/MixedLabels.md) prove this for the actual
-solution and incidence actions.
+**How do the layers fit together?** Starting at one point, replace
+each point $i$ by all $j$-subsets of $N$ letters, where $1\le j\le N/2$.
+A permutation of the previous points moves these copies. Within each
+copy, an arbitrary permutation of its letters acts on the subsets.
+The [recursive argument](docs/RecursionLean.md) initially allowed some
+copies to have synchronized permutations. The [two geometric tests](docs/RankTests.md)
+and [specialization argument](docs/ClassificationLean.md) rule this out
+in every rank. The invariant partitions always form a chain.
 
-All local choices are independent exactly when the invariant partitions
-form a chain. Lean proves this equivalence and proves independence whenever
-$\min(k,n-k)\le 5$, through 8 with at most three flags, or whenever
-there are at most three orbits on ordered pairs. Independence gives the
-**full wreath product**. This allows groups smaller than $S_d$.
+**Does every such tower occur?** Yes. The [realization theorem](docs/RealizationLean.md)
+constructs one list of nonempty partitions that works over every
+algebraically closed field of characteristic zero. The [independent consumer](checks/ThreeGlobalRaw.lean)
+starts with a predicate on permutations and proves a necessary and
+sufficient condition for its realization on the actual solutions.
 
-**Does every such tower occur?** Yes for the full wreath towers.
-The [realization theorem](docs/RealizationLean.md) constructs a single
-list of nonempty partitions that works in every algebraically closed
-field of characteristic zero. The [independent statement](checks/ThreeGlobalRaw.lean)
-begins with an arbitrary set of permutations satisfying the tower rule
-and ends with an equivalence on actual solution planes. The
-[remaining forward implication](docs/MixedRanks.md) in general rank
-is conditional on the construction and specialization of rank invariants.
-Lean now proves [coefficient separation and the effect of perturbations](docs/MarkedPrime.md).
-The [two geometric rank tests](docs/RankTests.md) include frame covariance,
-a nonzero differential, weight-zero splitting and exterior dependence.
-The specialization and assembly of the tests remain separate steps.
-
-**Further results in written proofs.** The [classification argument](docs/Full.md)
-gives iterated full wreath products of symmetric groups acting on subsets.
-The [algorithm](docs/Algorithm.md) reads the group from the partitions or
+**Further results in written proofs.** The [algorithm](docs/Algorithm.md) reads the group from the partitions or
 from the ordered counts of how many solutions meet a single solution in
 each dimension. The [general pencil theorem](docs/BranchLevels.md) finds a
 single moving flag step that realizes that entire group. These stronger
@@ -346,8 +341,8 @@ gives the declaration audit and kernel replay for the
 [fingerprinted sources](three-global-evidence/sources.json). The recorded run
 reused 902 unchanged modules from the [clean 906-module build](https://github.com/sean-rogers-t/schubert-monodromy/blob/8886e71abb93e12eb5cfa09757a7a03872f82d5a/three-global-evidence/verification.txt)
 after checking source and compiled file digests and the import closure.
-It compiled the 54 affected modules and repeated all consumer checks and
-the full 956-module kernel replay. The command above rebuilds the entire
+It compiled the 76 affected modules and repeated all consumer checks and
+the full 978-module kernel replay. The command above rebuilds the entire
 flag-cell project from source.
 Counts overlap with the earlier library.
 The [independent internal audit](docs/UniformAudit.md) expands the scheme
