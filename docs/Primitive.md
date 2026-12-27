@@ -1,6 +1,6 @@
 # Primitive monodromy of ordinary Grassmannian Schubert problems
 
-*Research argument for independent checking. The central orbit theorem and the full-symmetry criterion used below have Lean proofs. The reduction, exchange argument and resulting primitive classification in this note are ordinary mathematical proofs under internal review.*
+*The [Lean proof and audit](Exchange.md) cover the canonical transformation and the primitive classification, including the converse for a given action and the unique parameters. This note gives the underlying geometric argument. Some intermediate proofs in Lean take a different route.*
 
 ## The classification for primitive actions
 

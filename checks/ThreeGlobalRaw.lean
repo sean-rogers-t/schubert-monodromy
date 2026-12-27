@@ -363,6 +363,58 @@ theorem all_presentations (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fin
     obtain ⟨σ,h₁,h₂⟩ := A u v x y (fun q => huv (congrArg e q)) (fun q => hxy (congrArg e q))
     exact ⟨σ,(transport σ _ _).mp h₁,(transport σ _ _).mp h₂⟩
 
+
+/-- Independent interface for the primitive theorem. The solutions are
+given by rank conditions on columns of the universal flag matrices. On
+the left all permutations come from field automorphisms, tested vector
+by vector. On the right they permute a numbered set of letters. -/
+theorem primitive (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ i, Antitone (a i))
+    (bound : ∀ i j, a i j ≤ m) (area : ∑ i, ∑ j, a i j = k * m) :
+    let P := PL m a (columns K ι n)
+    1 < Nat.card P →
+    (∀ B : Setoid P, (∀ (σ : Gal K ι n) (X Y U V : P),
+      B.r X Y → actsP σ X U → actsP σ Y V → B.r U V) →
+        (∀ X Y, B.r X Y → X = Y) ∨ (∀ X Y, B.r X Y)) →
+    ∃ j N : ℕ, 1 ≤ j ∧ 2*j ≤ N ∧ (1 < j → 2*j < N) ∧ Nat.card P = N.choose j ∧
+      ∃ e : P ≃ {s : Finset (Fin N) // s.card = j}, ∀ p : P ≃ P,
+        (∃ σ : Gal K ι n, ∀ X, actsP σ X (p X)) ↔
+        ∃ τ : Fin N ≃ Fin N, ∀ X i, i ∈ (e X).val ↔ τ i ∈ (e (p X)).val := by
+  rw [columns_eq]
+  intro P hd hp
+  have s : Shape a n m := ⟨hn, rows, bound, area⟩
+  have h : Blocks.Primitive K n m a := by
+    intro B hB
+    apply hp B
+    intro σ X Y U V e x y
+    rw [← (vector_move K n m a σ X U).mp x, ← (vector_move K n m a σ Y V).mp y]
+    exact hB σ X Y e
+  obtain ⟨j,N,lo,hi,strict,_,d,e,w⟩ :=
+    (Place.schubert_primitive s hd h).1.standard s
+  refine ⟨j,N,lo,hi,strict,d,e,fun p => ?_⟩
+  constructor
+  · rintro ⟨σ,t⟩
+    obtain ⟨τ,y⟩ := w.forward σ
+    refine ⟨τ,fun X i => ?_⟩
+    rw [← (vector_move K n m a σ X (p X)).mp (t X)]
+    erw [y X,
+      Exchange.Letters.subsetAction_apply,Exchange.Letters.mem_subsetPerm,
+      Equiv.symm_apply_apply]
+    rfl
+  · rintro ⟨τ,t⟩
+    obtain ⟨σ,y⟩ := w.backward τ
+    refine ⟨σ,fun X => (vector_move K n m a σ X (p X)).mpr (e.injective ?_)⟩
+    erw [y X]
+    apply Subtype.ext
+    apply Finset.ext
+    intro i
+    erw [Exchange.Letters.subsetAction_apply,Exchange.Letters.mem_subsetPerm,t,
+      Equiv.apply_symm_apply]
+    rfl
+
+#check primitive
+#print axioms primitive
+
 #check raw
 #check audit
 #print axioms raw
@@ -380,7 +432,12 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let ker := env.checked.get
-  let mut todo : Array Name := #[``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.audit, ``ExplicitFlagAudit.all_presentations,
+  let mut todo : Array Name := #[``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.primitive,
+    ``ThreePlane.Place.schubert_primitive, ``ThreePlane.Place.schubert_primitive_iff,
+    ``ThreePlane.Place.primitive_parameters, ``ThreePlane.Exchange.Problem.reduce,
+    ``ThreePlane.Exchange.Reduction.dichotomy, ``ThreePlane.Exchange.Problem.pair_center,
+    ``ThreePlane.Exchange.Problem.primitive_model, ``ThreePlane.Exchange.supported_cuts,
+    ``ExplicitFlagAudit.audit, ``ExplicitFlagAudit.all_presentations,
     ``ThreePlane.Place.schubert_symmetric_min, ``ThreePlane.Place.symmetric_iff_twice,
     ``ThreePlane.Place.incidence_symmetric_iff_twice,
     ``ThreePlane.Place.classify_schubert, ``ThreePlane.Profile.orbit_iff_center,
@@ -399,6 +456,27 @@ run_cmd do
     ``ThreePlane.Profile.Tile.nonempty_of_packing,
     ``ThreePlane.Profile.cutting_bound,
     ``ThreePlane.Profile.Gr510.disjoint_pair,
+    ``ThreePlane.Exchange.Problem.component,
+    ``ThreePlane.Exchange.Problem.complete_drop,
+    ``ThreePlane.Exchange.Problem.noncomplete_drop,
+    ``ThreePlane.Exchange.Problem.decrease,
+    ``ThreePlane.Exchange.Problem.noncomplete_full,
+    ``ThreePlane.Exchange.Problem.full_of_isolated,
+    ``ThreePlane.Exchange.Problem.recursive_of_signed,
+    ``ThreePlane.Exchange.Problem.full_iff_chain,
+    ``ThreePlane.Exchange.Problem.obstruction,
+    ``ThreePlane.Place.schubert_obstruction,
+    ``ThreePlane.Exchange.Wreath.full_iff,
+    ``ThreePlane.Exchange.Wreath.Signed.exact,
+    ``ThreePlane.Exchange.Wreath.recursive_lift,
+    ``ThreePlane.Exchange.Wreath.full_reorder,
+    ``ThreePlane.Exchange.Four.realize,
+    ``ThreePlane.Exchange.Four.family,
+    ``ThreePlane.Exchange.Four.primitive_iff,
+    ``ThreePlane.Exchange.Four.primitive_realization,
+    ``ThreePlane.Exchange.Problem.arrow_generation,
+    ``ThreePlane.Exchange.Problem.inertia_square,
+    ``ThreePlane.Exchange.Problem.exists_inertia_involution,
     ``ThreePlane.Profile.Gr510.no_cut]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}

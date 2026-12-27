@@ -34,6 +34,16 @@ gives full symmetry for two arbitrary conditions and any number contained
 in $(2,1)$. For three flags in total the [stronger spacing estimate](ThreeGlobal/ProfileFew.lean)
 gives full symmetry through $\min(k,n-k)=5$.
 
+**Which primitive groups occur?** The [primitive classification](docs/Exchange.md)
+is proved in Lean. Whenever $d>1$ and the action is primitive, it is exactly
+$S_N$ on the $j$-subsets of $N$ letters. Here $j$ is one less than the number
+of ordered-pair orbits, and $N$ is determined by $\binom{N}{j}=d$.
+The middle level $2j=N$ is excluded unless $j=1$. The proof also establishes
+the converse for an action of this form. [Four equal rectangles](ThreeGlobal/ExchangeExample.lean)
+realize every allowed pair. In a disconnected nearest-neighbor graph,
+[degree induction](docs/RecursionLean.md) reduces the classification to a
+specific question about swaps inside complete components.
+
 **Further results in written proofs.** The [classification argument](docs/Full.md)
 gives iterated full wreath products of symmetric groups acting on subsets.
 The [algorithm](docs/Algorithm.md) reads the group from the partitions or
@@ -298,10 +308,10 @@ lake env lean --run checks/ReplayProject.lean Gap
 lake env python -B checks/verify_three_global.py
 ```
 
-The [clean flag-cell build](three-global-evidence/verification.txt) verified
-484 modules against 493 source fingerprints and checked the dependencies
-of 4,735 theorem declarations. The kernel replay covered modules containing
-6,380 constant entries. Counts overlap with the earlier library.
+The [clean flag-cell build](three-global-evidence/verification.txt) lists
+the modules, declaration audit and kernel replay for the
+[fingerprinted sources](three-global-evidence/sources.json).
+Counts overlap with the earlier library.
 The [independent internal audit](docs/UniformAudit.md) expands the scheme
 and the two actions, and checks expression dependencies independently.
 

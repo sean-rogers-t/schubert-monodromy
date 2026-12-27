@@ -1,3 +1,21 @@
+ExplicitFlagAudit.primitive {ι : Type} {k n m : ℕ} (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+  (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (bound : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) :
+  let P := PL m a (columns K ι n);
+  1 < Nat.card P →
+    (∀ (B : Setoid P),
+        (∀ (σ : Gal K ι n) (X Y U V : P), B X Y → actsP σ X U → actsP σ Y V → B U V) →
+          (∀ (X Y : P), B X Y → X = Y) ∨ ∀ (X Y : P), B X Y) →
+      ∃ j N,
+        1 ≤ j ∧
+          2 * j ≤ N ∧
+            (1 < j → 2 * j < N) ∧
+              Nat.card P = N.choose j ∧
+                ∃ e,
+                  ∀ (p : P ≃ P),
+                    (∃ σ, ∀ (X : PL m a (columns K ι n)), actsP σ X (p X)) ↔
+                      ∃ τ, ∀ (X : P) (i : Fin N), i ∈ ↑(e X) ↔ τ i ∈ ↑(e (p X))
+'ExplicitFlagAudit.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
 ExplicitFlagAudit.raw {ι : Type} {k n m : ℕ} (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
   (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (bound : ∀ (i : ι) (j : Fin k), a i j ≤ m)
   (area : ∑ i, ∑ j, a i j = k * m) :
@@ -58,5 +76,10 @@ Repeated entry ThreePlane.Profile.code.eq_1 in ThreeGlobal.ProfileSupportRealize
 Repeated entry ThreePlane.Pair.heights.congr_simp in ThreeGlobal.ProfileInteger
 Repeated entry ThreePlane.Frame.step.eq_1 in ThreeGlobal.BlockInputs
 Repeated entry ThreePlane.Frame.flag.eq_1 in ThreeGlobal.BlockInputs
-Imported project modules 484, entries 6380, unique 6367, unsafe or partial 1
-Traversed 69042 constants, reaching 344 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Repeated entry ThreePlane.Exchange.rk.eq_1 in ThreeGlobal.ExchangeHom
+Excluded by Lean replay filter ThreeGlobal.ExchangeFaces ThreePlane.Exchange.Way.ctorIdx._impl. Unsafe true, partial false
+Repeated entry ThreePlane.Frame.step.eq_1 in ThreeGlobal.ExchangeExampleBasis
+Repeated entry ThreePlane.Frame.flag.eq_1 in ThreeGlobal.ExchangeExampleBasis
+Repeated entry ThreePlane.Frame.mixEntries.eq_1 in ThreeGlobal.ExchangeExampleFlags
+Imported project modules 612, entries 8244, unique 8227, unsafe or partial 2
+Traversed 70935 constants, reaching 471 project modules. Axioms [Quot.sound, Classical.choice, propext]

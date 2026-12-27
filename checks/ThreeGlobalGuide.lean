@@ -534,3 +534,94 @@ end BlockAudit
 #print axioms ThreePlane.Profile.ignored_estimate
 #print axioms ThreePlane.Profile.far_gap_three
 #print axioms ThreePlane.Place.schubert_symmetric_staircase
+
+/- Balanced packets, the canonical change and the primitive theorem. -/
+#check ThreePlane.Exchange.pair_zero
+#check ThreePlane.Exchange.change_exists
+#check ThreePlane.Exchange.Change.unique
+#check ThreePlane.Exchange.Change.balanced
+#check ThreePlane.Exchange.exchange_table
+#check ThreePlane.Exchange.shift_bound
+#check ThreePlane.Exchange.Problem.reduce
+#check ThreePlane.Exchange.Reduction.dichotomy
+#check ThreePlane.Exchange.Problem.pair_center
+#check ThreePlane.Exchange.PacketBridge.same
+#check ThreePlane.Exchange.split_unique
+#check ThreePlane.Exchange.independent_action
+#check ThreePlane.Exchange.supported_cuts
+#check ThreePlane.Exchange.Orbital.rectangular
+#check ThreePlane.Exchange.Rectangular.exchange_out
+#check ThreePlane.Exchange.Rectangular.exchange_in
+#check ThreePlane.Exchange.Letters.Labels.classify_noncomplete
+#check ThreePlane.Exchange.Letters.Labels.classify_connected
+#check ThreePlane.Exchange.Problem.primitive_model
+#check ThreePlane.Exchange.SameAction
+#check ThreePlane.Exchange.SubsetModel
+#check ThreePlane.Place.schubert_primitive
+#check ThreePlane.Place.schubert_primitive_iff
+#check ThreePlane.Place.primitive_parameters
+#print axioms ThreePlane.Exchange.pair_zero
+#print axioms ThreePlane.Exchange.change_exists
+#print axioms ThreePlane.Exchange.Change.unique
+#print axioms ThreePlane.Exchange.Change.balanced
+#print axioms ThreePlane.Exchange.exchange_table
+#print axioms ThreePlane.Exchange.shift_bound
+#print axioms ThreePlane.Exchange.Problem.reduce
+#print axioms ThreePlane.Exchange.Reduction.dichotomy
+#print axioms ThreePlane.Exchange.Problem.pair_center
+#print axioms ThreePlane.Exchange.PacketBridge.same
+#print axioms ThreePlane.Exchange.split_unique
+#print axioms ThreePlane.Exchange.independent_action
+#print axioms ThreePlane.Exchange.supported_cuts
+#print axioms ThreePlane.Exchange.Orbital.rectangular
+#print axioms ThreePlane.Exchange.Rectangular.exchange_out
+#print axioms ThreePlane.Exchange.Rectangular.exchange_in
+#print axioms ThreePlane.Exchange.Letters.Labels.classify_noncomplete
+#print axioms ThreePlane.Exchange.Letters.Labels.classify_connected
+#print axioms ThreePlane.Exchange.Problem.primitive_model
+#print axioms ThreePlane.Place.schubert_primitive
+#print axioms ThreePlane.Place.schubert_primitive_iff
+#print axioms ThreePlane.Place.primitive_parameters
+
+#check ThreePlane.Exchange.Problem.component
+#check ThreePlane.Exchange.Problem.complete_drop
+#check ThreePlane.Exchange.Problem.noncomplete_drop
+#check ThreePlane.Exchange.Problem.decrease
+#check ThreePlane.Exchange.Problem.noncomplete_full
+#check ThreePlane.Exchange.Problem.full_of_isolated
+#check ThreePlane.Exchange.Problem.recursive_of_signed
+#check ThreePlane.Exchange.Problem.full_iff_chain
+#check ThreePlane.Exchange.Problem.obstruction
+#check ThreePlane.Place.schubert_obstruction
+#check ThreePlane.Exchange.Wreath.full_iff
+#check ThreePlane.Exchange.Wreath.Signed.exact
+#check ThreePlane.Exchange.Wreath.recursive_lift
+#check ThreePlane.Exchange.Wreath.full_reorder
+#check ThreePlane.Exchange.Four.realize
+#check ThreePlane.Exchange.Four.family
+#check ThreePlane.Exchange.Four.primitive_iff
+#check ThreePlane.Exchange.Four.primitive_realization
+#check ThreePlane.Exchange.Problem.arrow_generation
+#check ThreePlane.Exchange.Problem.inertia_square
+#check ThreePlane.Exchange.Problem.exists_inertia_involution
+#print axioms ThreePlane.Exchange.Problem.component
+#print axioms ThreePlane.Exchange.Problem.complete_drop
+#print axioms ThreePlane.Exchange.Problem.noncomplete_drop
+#print axioms ThreePlane.Exchange.Problem.decrease
+#print axioms ThreePlane.Exchange.Problem.noncomplete_full
+#print axioms ThreePlane.Exchange.Problem.full_of_isolated
+#print axioms ThreePlane.Exchange.Problem.recursive_of_signed
+#print axioms ThreePlane.Exchange.Problem.full_iff_chain
+#print axioms ThreePlane.Exchange.Problem.obstruction
+#print axioms ThreePlane.Place.schubert_obstruction
+#print axioms ThreePlane.Exchange.Wreath.full_iff
+#print axioms ThreePlane.Exchange.Wreath.Signed.exact
+#print axioms ThreePlane.Exchange.Wreath.recursive_lift
+#print axioms ThreePlane.Exchange.Wreath.full_reorder
+#print axioms ThreePlane.Exchange.Four.realize
+#print axioms ThreePlane.Exchange.Four.family
+#print axioms ThreePlane.Exchange.Four.primitive_iff
+#print axioms ThreePlane.Exchange.Four.primitive_realization
+#print axioms ThreePlane.Exchange.Problem.arrow_generation
+#print axioms ThreePlane.Exchange.Problem.inertia_square
+#print axioms ThreePlane.Exchange.Problem.exists_inertia_involution

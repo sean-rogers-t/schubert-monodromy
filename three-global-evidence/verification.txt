@@ -1,5 +1,5 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
-Compiling 484 modules. Replaying all 484 modules.
+Compiling 612 modules. Replaying all 612 modules.
 check ThreePlane.MinorSpan
 check ThreePlane.JetRing
 check ThreePlane.Jets
@@ -487,12 +487,140 @@ check ThreeGlobal.DisjointOne
 check ThreeGlobal.DisjointShape
 check ThreeGlobal.DisjointSquare
 check ThreeGlobal.TileExample
+check ThreeGlobal.ExchangeBase
+check ThreeGlobal.ExchangeBridgePackets
+check ThreeGlobal.ExchangeRank
+check ThreeGlobal.ExchangeHomBase
+check ThreeGlobal.ExchangeHom
+check ThreeGlobal.ExchangeExtremes
+check ThreeGlobal.ExchangeMotion
+check ThreeGlobal.ExchangeMotionSolve
+check ThreeGlobal.ExchangeGeneric
+check ThreeGlobal.ExchangeCuts
+check ThreeGlobal.ExchangeHomUnique
+check ThreeGlobal.ExchangeTable
+check ThreeGlobal.ExchangeIsotropic
+check ThreeGlobal.ExchangeDistance
+check ThreeGlobal.ExchangeOrbitField
+check ThreeGlobal.ExchangeOrbitChart
+check ThreeGlobal.ExchangeOrbit
+check ThreeGlobal.ExchangeAction
+check ThreeGlobal.ExchangeMinimum
+check ThreeGlobal.ExchangeReduction
+check ThreeGlobal.ExchangeDichotomy
+check ThreeGlobal.ExchangePerm
+check ThreeGlobal.ExchangePermJohnson
+check ThreeGlobal.ExchangePermPrimitive
+check ThreeGlobal.ExchangeImages
+check ThreeGlobal.ExchangeBridgeField
+check ThreeGlobal.ExchangeBridge
+check ThreeGlobal.ExchangeOrbital
+check ThreeGlobal.ExchangeLabel
+check ThreeGlobal.ExchangeLabelAction
+check ThreeGlobal.ExchangeRectangleBase
+check ThreeGlobal.ExchangeRectangle
+check ThreeGlobal.ExchangeLocalChart
+check ThreeGlobal.ExchangeLocalProjection
+check ThreeGlobal.ExchangeLocalCuts
+check ThreeGlobal.ExchangeLocalSupport
+check ThreeGlobal.ExchangeIndependentTensor
+check ThreeGlobal.ExchangeIndependentEmbedding
+check ThreeGlobal.ExchangeIndependentFactors
+check ThreeGlobal.ExchangeIndependent
+check ThreeGlobal.ExchangeLocal
+check ThreeGlobal.ExchangeIndependence
+check ThreeGlobal.ExchangeAlphabet
+check ThreeGlobal.ExchangeStar
+check ThreeGlobal.ExchangePermCover
+check ThreeGlobal.ExchangePermAction
+check ThreeGlobal.ExchangePermConverse
+check ThreeGlobal.ExchangePrimitive
+check ThreeGlobal.ExchangePairKernel
+check ThreeGlobal.ExchangePairGraph
+check ThreeGlobal.ExchangePairLink
+check ThreeGlobal.ExchangePair
+check ThreeGlobal.ExchangeConverse
+check ThreeGlobal.ExchangeHomSplit
+check ThreeGlobal.ExchangeCountSubsets
+check ThreeGlobal.ExchangeCount
+check ThreeGlobal.ExchangeComponents
+check ThreeGlobal.ExchangePool
+check ThreeGlobal.ExchangeRectanglePart
+check ThreeGlobal.ExchangeJohnson
+check ThreeGlobal.ExchangePartMap
+check ThreeGlobal.ExchangeFaces
+check ThreeGlobal.ExchangeView
+check ThreeGlobal.ExchangeTrace
+check ThreeGlobal.ExchangeRegion
+check ThreeGlobal.ExchangeArea
+check ThreeGlobal.ExchangeSmaller
+check ThreeGlobal.ExchangeClique
+check ThreeGlobal.ExchangeDecrease
+check ThreeGlobal.ExchangeWreathBase
+check ThreeGlobal.ExchangeWreathSwap
+check ThreeGlobal.ExchangeWreath
+check ThreeGlobal.ExchangeWreathFibers
+check ThreeGlobal.ExchangeWreathLift
+check ThreeGlobal.ExchangeWreathMatrix
+check ThreeGlobal.ExchangeWreathLinked
+check ThreeGlobal.ExchangeWreathMatching
+check ThreeGlobal.ExchangeWreathSync
+check ThreeGlobal.ExchangeWreathSigns
+check ThreeGlobal.ExchangeWreathOrbital
+check ThreeGlobal.ExchangeSimple
+check ThreeGlobal.ExchangeBundle
+check ThreeGlobal.ExchangeIndex
+check ThreeGlobal.ExchangeFaceChart
+check ThreeGlobal.ExchangeConsecutive
+check ThreeGlobal.ExchangeWreathPartitions
+check ThreeGlobal.ExchangeWreathChainBase
+check ThreeGlobal.ExchangeWreathSlices
+check ThreeGlobal.ExchangeWreathChain
+check ThreeGlobal.ExchangeWreathMinimal
+check ThreeGlobal.ExchangeWreathCoordinate
+check ThreeGlobal.ExchangeWreathReorder
+check ThreeGlobal.ExchangeInduction
+check ThreeGlobal.ExchangeWreathSigned
+check ThreeGlobal.ExchangeWreathTransverse
+check ThreeGlobal.ExchangeWreathProjection
+check ThreeGlobal.ExchangeWreathInterchange
+check ThreeGlobal.ExchangeWreathInduced
+check ThreeGlobal.ExchangeWreathArrange
+check ThreeGlobal.ExchangeWreathRelabel
+check ThreeGlobal.ExchangeWreathUniform
+check ThreeGlobal.ExchangeWreathRecursive
+check ThreeGlobal.ExchangeRecursion
+check ThreeGlobal.ExchangeObstruction
+check ThreeGlobal.ExchangeExampleShape
+check ThreeGlobal.ExchangeExampleBasis
+check ThreeGlobal.ExchangeExampleDiagonal
+check ThreeGlobal.ExchangeExampleSolution
+check ThreeGlobal.ExchangeExampleVelocity
+check ThreeGlobal.ExchangeExampleData
+check ThreeGlobal.ExchangeExampleGeneric
+check ThreeGlobal.ExchangeExampleFlags
+check ThreeGlobal.ExchangeExampleLabels
+check ThreeGlobal.ExchangeExampleFamily
+check ThreeGlobal.ExchangeExample
+check ThreeGlobal.BranchArrowField
+check ThreeGlobal.BranchArrowCoordinates
+check ThreeGlobal.BranchArrowTangent
+check ThreeGlobal.BranchArrowRectangle
+check ThreeGlobal.BranchArrowHeight
+check ThreeGlobal.BranchArrowMixed
+check ThreeGlobal.BranchArrowPolynomial
+check ThreeGlobal.BranchArrowCollision
+check ThreeGlobal.BranchArrow
+check ThreeGlobal.BranchArrowValuation
+check ThreeGlobal.BranchArrowPlace
+check ThreeGlobal.BranchArrowFrame
+check ThreeGlobal.BranchArrowInvolution
 check ThreeGlobal
 See statements.txt
 See explicit.txt
 See blocks.txt
-Checked dependencies of 4735 theorem declarations in 476 project modules.
-Project modules 484, external imports 157
+Checked dependencies of 6084 theorem declarations in 602 project modules.
+Project modules 612, external imports 167
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -976,6 +1104,134 @@ replayed ThreeGlobal.DisjointOne 6
 replayed ThreeGlobal.DisjointShape 16
 replayed ThreeGlobal.DisjointSquare 4
 replayed ThreeGlobal.TileExample 16
-replayed ThreeGlobal 21
-Passed 484 modules with 6380 constant entries
-Verified 484 modules and 493 fingerprints.
+replayed ThreeGlobal.ExchangeBase 1
+replayed ThreeGlobal.ExchangeBridgePackets 13
+replayed ThreeGlobal.ExchangeRank 27
+replayed ThreeGlobal.ExchangeHomBase 2
+replayed ThreeGlobal.ExchangeHom 30
+replayed ThreeGlobal.ExchangeExtremes 38
+replayed ThreeGlobal.ExchangeMotion 15
+replayed ThreeGlobal.ExchangeMotionSolve 7
+replayed ThreeGlobal.ExchangeGeneric 19
+replayed ThreeGlobal.ExchangeCuts 20
+replayed ThreeGlobal.ExchangeHomUnique 5
+replayed ThreeGlobal.ExchangeTable 16
+replayed ThreeGlobal.ExchangeIsotropic 20
+replayed ThreeGlobal.ExchangeDistance 10
+replayed ThreeGlobal.ExchangeOrbitField 5
+replayed ThreeGlobal.ExchangeOrbitChart 44
+replayed ThreeGlobal.ExchangeOrbit 2
+replayed ThreeGlobal.ExchangeAction 45
+replayed ThreeGlobal.ExchangeMinimum 34
+replayed ThreeGlobal.ExchangeReduction 29
+replayed ThreeGlobal.ExchangeDichotomy 17
+replayed ThreeGlobal.ExchangePerm 15
+replayed ThreeGlobal.ExchangePermJohnson 28
+replayed ThreeGlobal.ExchangePermPrimitive 35
+replayed ThreeGlobal.ExchangeImages 18
+replayed ThreeGlobal.ExchangeBridgeField 5
+replayed ThreeGlobal.ExchangeBridge 24
+replayed ThreeGlobal.ExchangeOrbital 9
+replayed ThreeGlobal.ExchangeLabel 29
+replayed ThreeGlobal.ExchangeLabelAction 21
+replayed ThreeGlobal.ExchangeRectangleBase 22
+replayed ThreeGlobal.ExchangeRectangle 17
+replayed ThreeGlobal.ExchangeLocalChart 44
+replayed ThreeGlobal.ExchangeLocalProjection 31
+replayed ThreeGlobal.ExchangeLocalCuts 15
+replayed ThreeGlobal.ExchangeLocalSupport 15
+replayed ThreeGlobal.ExchangeIndependentTensor 4
+replayed ThreeGlobal.ExchangeIndependentEmbedding 5
+replayed ThreeGlobal.ExchangeIndependentFactors 11
+replayed ThreeGlobal.ExchangeIndependent 14
+replayed ThreeGlobal.ExchangeLocal 1
+replayed ThreeGlobal.ExchangeIndependence 5
+replayed ThreeGlobal.ExchangeAlphabet 34
+replayed ThreeGlobal.ExchangeStar 6
+replayed ThreeGlobal.ExchangePermCover 34
+replayed ThreeGlobal.ExchangePermAction 16
+replayed ThreeGlobal.ExchangePermConverse 10
+replayed ThreeGlobal.ExchangePrimitive 4
+replayed ThreeGlobal.ExchangePairKernel 3
+replayed ThreeGlobal.ExchangePairGraph 11
+replayed ThreeGlobal.ExchangePairLink 3
+replayed ThreeGlobal.ExchangePair 4
+replayed ThreeGlobal.ExchangeConverse 5
+replayed ThreeGlobal.ExchangeHomSplit 2
+replayed ThreeGlobal.ExchangeCountSubsets 15
+replayed ThreeGlobal.ExchangeCount 13
+replayed ThreeGlobal.ExchangeComponents 36
+replayed ThreeGlobal.ExchangePool 33
+replayed ThreeGlobal.ExchangeRectanglePart 5
+replayed ThreeGlobal.ExchangeJohnson 8
+replayed ThreeGlobal.ExchangePartMap 11
+replayed ThreeGlobal.ExchangeFaces 50
+replayed ThreeGlobal.ExchangeView 17
+replayed ThreeGlobal.ExchangeTrace 8
+replayed ThreeGlobal.ExchangeRegion 10
+replayed ThreeGlobal.ExchangeArea 17
+replayed ThreeGlobal.ExchangeSmaller 15
+replayed ThreeGlobal.ExchangeClique 14
+replayed ThreeGlobal.ExchangeDecrease 7
+replayed ThreeGlobal.ExchangeWreathBase 33
+replayed ThreeGlobal.ExchangeWreathSwap 7
+replayed ThreeGlobal.ExchangeWreath 22
+replayed ThreeGlobal.ExchangeWreathFibers 23
+replayed ThreeGlobal.ExchangeWreathLift 4
+replayed ThreeGlobal.ExchangeWreathMatrix 12
+replayed ThreeGlobal.ExchangeWreathLinked 37
+replayed ThreeGlobal.ExchangeWreathMatching 11
+replayed ThreeGlobal.ExchangeWreathSync 18
+replayed ThreeGlobal.ExchangeWreathSigns 17
+replayed ThreeGlobal.ExchangeWreathOrbital 10
+replayed ThreeGlobal.ExchangeSimple 8
+replayed ThreeGlobal.ExchangeBundle 50
+replayed ThreeGlobal.ExchangeIndex 26
+replayed ThreeGlobal.ExchangeFaceChart 4
+replayed ThreeGlobal.ExchangeConsecutive 13
+replayed ThreeGlobal.ExchangeWreathPartitions 11
+replayed ThreeGlobal.ExchangeWreathChainBase 8
+replayed ThreeGlobal.ExchangeWreathSlices 8
+replayed ThreeGlobal.ExchangeWreathChain 10
+replayed ThreeGlobal.ExchangeWreathMinimal 8
+replayed ThreeGlobal.ExchangeWreathCoordinate 4
+replayed ThreeGlobal.ExchangeWreathReorder 2
+replayed ThreeGlobal.ExchangeInduction 8
+replayed ThreeGlobal.ExchangeWreathSigned 11
+replayed ThreeGlobal.ExchangeWreathTransverse 9
+replayed ThreeGlobal.ExchangeWreathProjection 6
+replayed ThreeGlobal.ExchangeWreathInterchange 15
+replayed ThreeGlobal.ExchangeWreathInduced 8
+replayed ThreeGlobal.ExchangeWreathArrange 3
+replayed ThreeGlobal.ExchangeWreathRelabel 8
+replayed ThreeGlobal.ExchangeWreathUniform 3
+replayed ThreeGlobal.ExchangeWreathRecursive 5
+replayed ThreeGlobal.ExchangeRecursion 15
+replayed ThreeGlobal.ExchangeObstruction 3
+replayed ThreeGlobal.ExchangeExampleShape 22
+replayed ThreeGlobal.ExchangeExampleBasis 20
+replayed ThreeGlobal.ExchangeExampleDiagonal 9
+replayed ThreeGlobal.ExchangeExampleSolution 20
+replayed ThreeGlobal.ExchangeExampleVelocity 10
+replayed ThreeGlobal.ExchangeExampleData 47
+replayed ThreeGlobal.ExchangeExampleGeneric 9
+replayed ThreeGlobal.ExchangeExampleFlags 6
+replayed ThreeGlobal.ExchangeExampleLabels 11
+replayed ThreeGlobal.ExchangeExampleFamily 16
+replayed ThreeGlobal.ExchangeExample 12
+replayed ThreeGlobal.BranchArrowField 5
+replayed ThreeGlobal.BranchArrowCoordinates 4
+replayed ThreeGlobal.BranchArrowTangent 4
+replayed ThreeGlobal.BranchArrowRectangle 4
+replayed ThreeGlobal.BranchArrowHeight 4
+replayed ThreeGlobal.BranchArrowMixed 9
+replayed ThreeGlobal.BranchArrowPolynomial 15
+replayed ThreeGlobal.BranchArrowCollision 2
+replayed ThreeGlobal.BranchArrow 15
+replayed ThreeGlobal.BranchArrowValuation 5
+replayed ThreeGlobal.BranchArrowPlace 3
+replayed ThreeGlobal.BranchArrowFrame 5
+replayed ThreeGlobal.BranchArrowInvolution 4
+replayed ThreeGlobal 26
+Passed 612 modules with 8244 constant entries
+Verified 612 modules and 621 fingerprints.

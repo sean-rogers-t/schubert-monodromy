@@ -10,14 +10,22 @@ public import ThreeGlobal.ProfileIgnore
 public import ThreeGlobal.BlockChain
 public import ThreeGlobal.TableAction
 public import ThreeGlobal.TileExample
+public import ThreeGlobal.ExchangeConverse
+public import ThreeGlobal.ExchangeHomSplit
+public import ThreeGlobal.ExchangeCount
+public import ThreeGlobal.ExchangeObstruction
+public import ThreeGlobal.ExchangeExample
+public import ThreeGlobal.BranchArrowInvolution
 
 /-!
-# Symmetric Schubert monodromy and the double transitivity criterion
+# Symmetric and primitive Schubert monodromy
 
 Scaling at infinity supplies the field input. Duality on the generic
 flag chart transfers the theorem from dimension to codimension. In any
 rank, the ordered-pair argument gives the converse to the divisorial
 loss criterion and suffices to deduce symmetry from double transitivity.
+The canonical reduction and the exchange argument classify the primitive
+permutation actions by two numerical parameters.
 -/
 
 @[expose] public section
@@ -304,5 +312,96 @@ theorem schubert_symmetric_staircase (D : Finset ι)
   symmetric_of_twice_any_constants s p (twice_staircase K s D small few)
 
 end Classification
+
+
+section PrimitiveClassification
+
+open ThreePlane.Profile ThreePlane.Exchange ThreePlane.Exchange.Letters
+
+variable {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+    (hd : 1 < genericDegree K n m a) (hp : Blocks.Primitive K n m a)
+
+include s hd hp
+
+/-- For independent full flags on any ordinary Grassmannian, a primitive
+action of degree greater than one is the full symmetric group acting on
+subsets. This concerns both the subspaces and the actual incidence cover. -/
+theorem schubert_primitive :
+    SubsetModel (geometricAction K n m a) ∧ SubsetModel (incidenceAction K n m a) := by
+  have hm : SubsetModel (geometricAction K n m a) := by
+    by_cases h : Twice (geometricAction K n m a)
+    · obtain ⟨⟨X⟩,fin⟩ := Nat.card_pos_iff.mp (show 0 < genericDegree K n m a by omega)
+      have hn := Finite.one_lt_card_iff_nontrivial.mp hd
+      exact model_of_symmetric (schubert_symmetric_of_twice s ⟨X.val,X.property⟩ h).1
+    · exact model_of_not_twice s hp h
+  have e : SameAction (incidenceAction K n m a) (geometricAction K n m a)
+      (fieldLifts (generic_rows K n m a) s.size) :=
+    SameAction.of_equivariant (incidence_equivariant K a s.size)
+  exact ⟨hm,e.model hm⟩
+
+/-- The number of ordered-pair orbits and the degree identify the model
+uniquely. Both permutation actions are identified on one numbered alphabet. -/
+theorem primitive_parameters :
+    (∃! p : ℕ × ℕ, (centers s).ncard = p.1 + 1 ∧ genericDegree K n m a = p.2.choose p.1) ∧
+    ∀ j N : ℕ, (centers s).ncard = j+1 → genericDegree K n m a = N.choose j →
+      1 ≤ j ∧ 2*j ≤ N ∧ (1 < j → 2*j < N) ∧
+      (∃ e, SameAction (geometricAction K n m a) (subsetAction (Fin N) j) e) ∧
+      (∃ e, SameAction (incidenceAction K n m a) (subsetAction (Fin N) j) e) := by
+  have h := (schubert_primitive s hd hp).1
+  refine ⟨h.count_unique s, fun j N hr hn => ?_⟩
+  obtain ⟨lo,hi,strict,e,he⟩ := h.recover s hr hn
+  have p : SameAction (incidenceAction K n m a) (geometricAction K n m a)
+      (fieldLifts (generic_rows K n m a) s.size) :=
+    SameAction.of_equivariant (incidence_equivariant K a s.size)
+  exact ⟨lo,hi,strict,⟨e,he⟩,⟨_,p.trans he⟩⟩
+
+omit hp in
+/-- Equivalence for an actual problem. This is not an existence assertion
+for a prescribed subset action. -/
+theorem schubert_primitive_iff :
+    Blocks.Primitive K n m a ↔ SubsetModel (incidenceAction K n m a) := by
+  refine ⟨fun h => (schubert_primitive s hd h).2, fun h => ?_⟩
+  have p : SameAction (incidenceAction K n m a) (geometricAction K n m a)
+      (fieldLifts (generic_rows K n m a) s.size) :=
+    SameAction.of_equivariant (incidence_equivariant K a s.size)
+  exact p.primitive h.primitive
+
+end PrimitiveClassification
+
+section RecursiveClassification
+
+open ThreePlane.Pair ThreePlane.Profile ThreePlane.Exchange ThreePlane.Exchange.Wreath
+
+variable {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+
+include s
+
+/-- Any failure of the iterated description would already occur in a
+balanced problem of no larger degree with a classified clique quotient.
+For false this concerns full independence. For true it permits
+synchronized letter permutations. -/
+theorem schubert_obstruction (hd : 0 < genericDegree K n m a) (sync : Bool)
+    (bad : ¬ (Iterated sync (geometricAction K n m a) ∧
+      Iterated sync (incidenceAction K n m a))) :
+    ∃ (L : Type) (_ : Field L) (_ : Algebra K L) (_ : IsAlgClosed L)
+      (ar : ι → ThreePlane.Pair.Arrows n L), Nonempty (PacketBridge K s ar) ∧
+      Obstruction K ar (genericDegree K n m a) sync := by
+  obtain ⟨L,_,_,_,ar,hi,⟨u⟩⟩ := packet_bridge K s
+  have q : Problem K ar (ranks (heights s) k) := ⟨hi,euler_shape s⟩
+  have card : genericDegree K n m a = Nat.card (Fiber ar (ranks (heights s) k)) :=
+    Nat.card_congr u.equiv
+  refine ⟨L,inferInstance,inferInstance,inferInstance,ar,⟨u⟩,?_⟩
+  rw [card]
+  apply q.obstruction (card ▸ hd)
+  intro h
+  have g := h.transfer u.same.symm
+  have p : SameAction (incidenceAction K n m a) (geometricAction K n m a)
+      (fieldLifts (generic_rows K n m a) s.size) :=
+    SameAction.of_equivariant (incidence_equivariant K a s.size)
+  exact bad ⟨g,g.transfer p.symm⟩
+
+end RecursiveClassification
 
 end ThreePlane.Place
