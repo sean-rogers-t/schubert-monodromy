@@ -240,6 +240,22 @@ private theorem preserved_cut {a : fixing K ar} (hx : g.packet X = H.val)
   rintro _ ⟨_,⟨x,hx,rfl⟩,rfl⟩
   exact ⟨a.val ∘ x,pp _ _ hx,(fixed_image a.val (g.fixed_proj a.val hh v) x).symm⟩
 
+theorem cut_inside (hx : g.packet X = H.val)
+    (low : PairRegular K (values (g.restriction X ar)) H P) :
+    CutRegular K (g.restriction X ar) (g.insidePart X P.val) := by
+  intro σ hσ
+  obtain ⟨a,ha,hp,eq⟩ := low σ hσ
+  obtain ⟨ht,hi,_⟩ := g.preserved_cut hx ha hp
+  exact ⟨a.val,fun i => ht (g.inSlot i),hi,eq⟩
+
+theorem cut_outside (hx : g.packet X = H.val)
+    (high : PairRegular K (values (g.quotient X ar)) H P) :
+    CutRegular K (g.quotient X ar) (g.outsidePart X P.val) := by
+  intro σ hσ
+  obtain ⟨a,ha,hp,eq⟩ := high σ hσ
+  obtain ⟨ht,_,ho⟩ := g.preserved_cut hx ha hp
+  exact ⟨a.val,fun i => ht (g.outSlot i),ho,eq⟩
+
 /-- Connected orientation for a complete nearest component. -/
 theorem orientation [Fintype ι] [CharZero K] [IsAlgClosed K] [IsAlgClosed L]
     {f : Fiber ar r → Fiber ar t} (hx : g.packet X = H.val)
@@ -247,19 +263,8 @@ theorem orientation [Fintype ι] [CharZero K] [IsAlgClosed K] [IsAlgClosed L]
     (c : CliqueMap K ar r b t f) (e : Edge b H P) :
     CutRegular K (g.restriction X ar) (g.insidePart X P.val) ∨
       CutRegular K (g.quotient X ar) (g.outsidePart X P.val) := by
-  rcases g.pair_regular hx q m c e with low | high
-  · left
-    intro σ hσ
-    obtain ⟨a,ha,hp,eq⟩ := low σ hσ
-    obtain ⟨ht,hi,_⟩ := g.preserved_cut hx ha hp
-    exact ⟨a.val,fun i => ht (g.inSlot i),hi,eq⟩
-  right
-  intro σ hσ
-  obtain ⟨a,ha,hp,eq⟩ := high σ hσ
-  obtain ⟨ht,_,ho⟩ := g.preserved_cut hx ha hp
-  exact ⟨a.val,fun i => ht (g.outSlot i),ho,eq⟩
+  exact (g.pair_regular hx q m c e).imp (g.cut_inside hx) (g.cut_outside hx)
 
 end PacketChart
-
 
 end ThreePlane.Exchange

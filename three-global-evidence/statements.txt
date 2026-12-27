@@ -1657,6 +1657,235 @@ ThreePlane.Exchange.PacketChart.gradient_test {K E ι : Type} [Field K] [Field E
         (Sum.elim (Exchange.Block.values Y) (Exchange.Block.values T)) =
       0 ↔
     N ∈ Exchange.Branch.attained ar (g.packet P)
+ThreePlane.Exchange.CutField.absolute {K L I T : Type} [Field K] [Field L] [Algebra K L] {x : I → L} [CharZero K]
+  [IsAlgClosed L] {y : T → L} (matchers : Exchange.CutField.Matches K x y)
+  {p : MvPolynomial T ↥(Exchange.Branch.coordField K x)} (hp : Irreducible p)
+  (hy : (eval y) ((map (Exchange.Branch.coordField K x).val.toRingHom) p) = 0)
+  (s : ∃ i, (eval y) ((pderiv i) ((map (Exchange.Branch.coordField K x).val.toRingHom) p)) ≠ 0) :
+  Irreducible ((map (Exchange.Branch.coordField K x).val.toRingHom) p)
+ThreePlane.Exchange.CutField.absolute_mixed {K L I J T : Type} [Field K] [Field L] [Algebra K L] {x : I → L} {y : T → L}
+  (e : J ≃ I ⊕ T) [CharZero K] [IsAlgClosed L] {p : MvPolynomial J K}
+  (hp : Cover.entryIdeal K (Sum.elim x y ∘ ⇑e) = Ideal.span {p}) (hy : ∃ i, e.symm (Sum.inr i) ∈ p.vars)
+  (h : Exchange.CutField.Matches K x y) : Prime ((Exchange.CutField.plug K e x) p)
+ThreePlane.Exchange.CutField.relative_ideal {K L I J T : Type} [Field K] [Field L] [Algebra K L] {x : I → L} {y : T → L}
+  (e : J ≃ I ⊕ T) {p : MvPolynomial J K} (hp : Cover.entryIdeal K (Sum.elim x y ∘ ⇑e) = Ideal.span {p})
+  {f : MvPolynomial T ↥(Exchange.Branch.coordField K x)}
+  (hf : (map (Exchange.Branch.coordField K x).val.toRingHom) f = (Exchange.CutField.plug K e x) p) :
+  Cover.entryIdeal (↥(Exchange.Branch.coordField K x)) y = Ideal.span {f}
+ThreePlane.Exchange.PacketChart.mixed_matches {K L ι : Type} [Field K] [Field L] [Algebra K L] [Fintype ι] [CharZero K]
+  [IsAlgClosed K] [IsAlgClosed L] {n : ℕ} {ar : ι → Pair.Arrows n L} {r b t : Profile.VectorZ ι n}
+  {H P : Exchange.Fiber ar r} {f : Exchange.Fiber ar r → Exchange.Fiber ar t} (g : Exchange.PacketChart K r)
+  {X Y : g.Graphs L} (hx : g.packet X = ↑H) (hy : g.packet Y = ↑P) (q : Exchange.Problem K ar r)
+  (m : Exchange.Minimum ar r b) (c : Exchange.CliqueMap K ar r b t f) (e : Exchange.Edge b H P) :
+  Exchange.PacketChart.PairRegular K (Exchange.Block.values (g.restriction X ar)) H P ∧
+      Exchange.CutField.Matches K (Exchange.Block.values (g.restriction X ar))
+        (Exchange.Block.values (g.quotient Y ar)) ∨
+    Exchange.PacketChart.PairRegular K (Exchange.Block.values (g.quotient X ar)) H P ∧
+      Exchange.CutField.Matches K (Exchange.Block.values (g.quotient X ar)) (Exchange.Block.values (g.restriction Y ar))
+ThreePlane.Exchange.Branch.Duo.absolute_side {K L E ι : Type} [Field K] [Field L] [Field E] [Algebra K L] [Algebra K E]
+  {n : ℕ} {r b t : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {a : ι → Pair.Arrows n E} {R : Type} [CommRing R]
+  [Algebra K R] {f : ↥(Exchange.fixing K ar)} {j : R →ₐ[K] L} {ρ : R →ₐ[K] E} {X : Exchange.Fiber ar r} [Fintype ι]
+  [CharZero K] [IsAlgClosed K] [IsAlgClosed L] [IsAlgClosed E] (d : Exchange.Branch.Duo f j ρ X)
+  (q : Exchange.Problem K ar r) (m : Exchange.Minimum ar r b) {π : Exchange.Fiber ar r → Exchange.Fiber ar t}
+  (c : Exchange.CliqueMap K ar r b t π) (edge : Exchange.Edge b X (((Exchange.action K ar r) f) X))
+  (hj : Function.Injective ⇑j) (i : L →ₐ[K] E) (x : Profile.Entry ι n → R) (ex : ⇑j ∘ x = Profile.entries ar)
+  (ey : ⇑ρ ∘ x = Profile.entries a) (ht : (Cover.entryIdeal K (Profile.entries a)).height = 1) :
+  have U := fun v => (d.U v).map ⇑j;
+  have A := Exchange.Block.values (d.g.restriction U ar);
+  have B := Exchange.Block.values (d.g.quotient U ar);
+  ∃ p,
+    Prime p ∧
+      Exchange.Branch.incidenceIdeal K d.g.inside d.g.outside b = Ideal.span {p} ∧
+        (Exchange.PacketChart.PairRegular K A X (((Exchange.action K ar r) f) X) ∧
+            Exchange.CutRegular K (d.g.restriction U ar) (d.g.insidePart U ↑(((Exchange.action K ar r) f) X)) ∧
+              Prime
+                ((Exchange.CutField.plug K
+                    (Equiv.refl (Exchange.Block.Index d.g.inside ⊕ Exchange.Block.Index d.g.outside)) A)
+                  p) ∨
+          Exchange.PacketChart.PairRegular K B X (((Exchange.action K ar r) f) X) ∧
+            Exchange.CutRegular K (d.g.quotient U ar) (d.g.outsidePart U ↑(((Exchange.action K ar r) f) X)) ∧
+              Prime
+                ((Exchange.CutField.plug K
+                    (Equiv.sumComm (Exchange.Block.Index d.g.inside) (Exchange.Block.Index d.g.outside)) B)
+                  p))
+ThreePlane.Exchange.CutField.projective {K L S T I J : Type} [Field K] [Field L] [Algebra K L] {a : S → L} {y : T → L}
+  {x : I → L} {A : Set S} {E : Type} [CommRing E] [Algebra K E] {r s : S → E} (e : J ≃ I ⊕ T) (u : I → MvPolynomial S K)
+  {p : MvPolynomial J K} [Fintype J] [CharZero K] [IsAlgClosed L] (ha : AlgebraicIndependent K a)
+  (h : ⇑(aeval a) ∘ u = x) (rel : Cover.entryIdeal K (Sum.elim x y ∘ ⇑e) = Ideal.span {p})
+  (nz : (Exchange.CutField.plug K e x) p ≠ 0)
+  (regular :
+    Prime ((Exchange.CutField.plug K e x) p) ∨
+      Exchange.Branch.coordField K x ≤ Exchange.Branch.coordField K a ∧
+        ∀ z ∈ Exchange.Branch.coordField K a,
+          IsAlgebraic (↥(Exchange.Branch.coordField K x)) z → z ∈ Exchange.Branch.coordField K x)
+  (ht : (Cover.entryIdeal (↥(Exchange.Branch.coordField K a)) y).height ≤ 1)
+  (vanish :
+    ∀ i ∈ A,
+      (Exchange.Branch.Incidence.gradient (Sum.elim x y ∘ ⇑e) p)
+          (Sum.elim (fun k => (aeval a) ((pderiv i) (u k))) 0 ∘ ⇑e) =
+        0)
+  (same : ∀ i ∉ A, r i = s i) (d f : T →₀ ℕ) :
+  (aeval r) (((Exchange.CutField.separate e u) p).coeff d) * (aeval s) (((Exchange.CutField.separate e u) p).coeff f) =
+    (aeval s) (((Exchange.CutField.separate e u) p).coeff d) * (aeval r) (((Exchange.CutField.separate e u) p).coeff f)
+ThreePlane.Exchange.CutField.separate_chain {K L S T I J : Type} [Field K] [Field L] [Algebra K L] {a : S → L}
+  {y : T → L} {x : I → L} (i : S) (e : J ≃ I ⊕ T) (u : I → MvPolynomial S K) [Fintype J] (p : MvPolynomial J K)
+  (h : ⇑(aeval a) ∘ u = x) {v : I → L} (hv : ∀ (k : I), v k = (aeval a) ((pderiv i) (u k))) :
+  (aeval y) ((map (Exchange.CutField.chart K a)) (Exchange.CutField.change i ((Exchange.CutField.separate e u) p))) =
+    (Exchange.Branch.Incidence.gradient (Sum.elim x y ∘ ⇑e) p) (Sum.elim v 0 ∘ ⇑e)
+ThreePlane.Exchange.CutField.universal_cross {K S : Type} [Field K] {A : Set S} {E : Type} [CommRing E] [Algebra K E]
+  {r s : S → E} [CharZero K] {p q : MvPolynomial S K} (h : ∀ i ∈ A, (pderiv i) p * q = (pderiv i) q * p)
+  (same : ∀ i ∉ A, r i = s i) : (aeval r) p * (aeval s) q = (aeval s) p * (aeval r) q
+ThreePlane.Exchange.CutField.transfer_prime {K L E I J T : Type} [Field K] [Field L] [Field E] [Algebra K L]
+  [Algebra K E] {x : I → L} {z : I → E} (e : J ≃ I ⊕ T) [Finite I] [CharZero K] [IsAlgClosed L] {p : MvPolynomial J K}
+  (hp : Prime ((Exchange.CutField.plug K e x) p)) (h : Cover.entryIdeal K x = Cover.entryIdeal K z) :
+  Prime ((Exchange.CutField.plug K e z) p)
+ThreePlane.Exchange.PacketChart.DivisorAt.marked_data {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {g : Exchange.PacketChart K r} {ar : ι → Pair.Arrows n L} {X : g.Graphs L} [Fintype ι]
+  (d : g.DivisorAt X ar b) (balanced : Profile.euler r (Profile.dims ι n - r) = 0) {P : Profile.Packet ι n L}
+  (hp : Profile.preserved ar P) (rp : Exchange.rk P = r)
+  (ext : Profile.euler (Exchange.rk (P ⊓ g.packet X)) (Profile.dims ι n - Exchange.rk (P ⊔ g.packet X)) = 0)
+  (a : Exchange.Block.Chart K g.inside (Exchange.Block.ranks (g.insidePart X P))) (x : a.Slot → L)
+  (c : Exchange.Block.Chart K g.outside (Exchange.Block.ranks (g.outsidePart X P))) (y : c.Slot → L) :
+  a.outer x = g.restriction X ar →
+    (∀ (v : Pair.ArmVertex ι n), (a.gauge v).plane (a.gr x v) = g.insidePart X P v) →
+      c.outer y = g.quotient X ar →
+        (∀ (v : Pair.ArmVertex ι n), (c.gauge v).plane (c.gr y v) = g.outsidePart X P v) →
+          (AlgebraicIndependent K x ∧ AlgebraicIndependent K y) ∧
+            (Cover.entryIdeal (↥(Exchange.Branch.coordField K x)) (Exchange.Block.values (g.quotient X ar))).height ≤
+                1 ∧
+              (Cover.entryIdeal (↥(Exchange.Branch.coordField K y))
+                    (Exchange.Block.values (g.restriction X ar))).height ≤
+                1
+ThreePlane.Exchange.PacketChart.DivisorAt.marked_height {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {g : Exchange.PacketChart K r} {ar : ι → Pair.Arrows n L} {X : g.Graphs L} [Fintype ι]
+  (d : g.DivisorAt X ar b) (balanced : Profile.euler r (Profile.dims ι n - r) = 0) {P : Profile.Packet ι n L}
+  (hp : Profile.preserved ar P) (rp : Exchange.rk P = r)
+  (ext : Profile.euler (Exchange.rk (P ⊓ g.packet X)) (Profile.dims ι n - Exchange.rk (P ⊔ g.packet X)) = 0)
+  (a : Exchange.Block.Chart K g.inside (Exchange.Block.ranks (g.insidePart X P))) (x : a.Slot → L)
+  (c : Exchange.Block.Chart K g.outside (Exchange.Block.ranks (g.outsidePart X P))) (y : c.Slot → L) :
+  a.outer x = g.restriction X ar →
+    (∀ (v : Pair.ArmVertex ι n), (a.gauge v).plane (a.gr x v) = g.insidePart X P v) →
+      c.outer y = g.quotient X ar →
+        (∀ (v : Pair.ArmVertex ι n), (c.gauge v).plane (c.gr y v) = g.outsidePart X P v) →
+          (Cover.entryIdeal (↥(Exchange.Branch.coordField K x)) (Exchange.Block.values (g.quotient X ar))).height ≤ 1 ∧
+            (Cover.entryIdeal (↥(Exchange.Branch.coordField K y)) (Exchange.Block.values (g.restriction X ar))).height ≤
+              1
+ThreePlane.Exchange.PacketChart.exterior_euler_of_flat {K L E ι : Type} [Field K] [Field L] [Field E] [Algebra K E]
+  {n : ℕ} {r : Profile.VectorZ ι n} [Fintype ι] [CharZero K] {u : ι → Pair.Arrows n E} (q : Exchange.Problem K u r)
+  (Y Z : Exchange.Fiber u r) {H P : Profile.Packet ι n L} (rh : Exchange.rk H = r) (rp : Exchange.rk P = r)
+  (flat : Exchange.rk (↑Y ⊔ ↑Z) = Exchange.rk (H ⊔ P)) :
+  Profile.euler (Exchange.rk (P ⊓ H)) (Profile.dims ι n - Exchange.rk (P ⊔ H)) = 0
+ThreePlane.Exchange.Block.Chart.velocity_inside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {d : Pair.ArmVertex ι n → ℕ} {r : Profile.VectorZ ι n} (g : Exchange.Block.Chart K d r) {x : g.Slot → L} [Fintype ι]
+  [CharZero K] (hi : AlgebraicIndependent K x) {i : g.Slot} (test : i ∈ g.discard true) :
+  ∃ Y,
+    (∀ (k : Exchange.Block.Index d), Exchange.Block.values Y k = (aeval x) ((pderiv i) (g.polynomials k))) ∧
+      ∀ (b : Pair.ArmArrow ι n),
+        ∀ z ∈ (g.gauge (Pair.armSource b)).plane (g.gr x (Pair.armSource b)), (Y b).mulVec z = 0
+ThreePlane.Exchange.Block.Chart.velocity_outside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {d : Pair.ArmVertex ι n → ℕ} {r : Profile.VectorZ ι n} (g : Exchange.Block.Chart K d r) {x : g.Slot → L} [Fintype ι]
+  [CharZero K] (hi : AlgebraicIndependent K x) {i : g.Slot} (test : i ∈ g.discard false) :
+  ∃ Y,
+    (∀ (k : Exchange.Block.Index d), Exchange.Block.values Y k = (aeval x) ((pderiv i) (g.polynomials k))) ∧
+      ∀ (b : Pair.ArmArrow ι n) (z : Fin (d (Pair.armSource b)) → L),
+        (Y b).mulVec z ∈ (g.gauge (Pair.armTarget b)).plane (g.gr x (Pair.armTarget b))
+ThreePlane.Exchange.PacketChart.DivisorAt.projective_inside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {g : Exchange.PacketChart K r} {X : g.Graphs L}
+  {P : Profile.Packet ι n L} {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K}
+  [Fintype ι] [CharZero K] [IsAlgClosed L] (D : g.DivisorAt X ar b)
+  (ht : (Cover.entryIdeal K (Profile.entries ar)).height = 1) (h : Exchange.Balanced ar (g.packet X))
+  (hf : Exchange.Branch.Fold ar (g.packet X)) (gen : Cover.entryIdeal K (g.labels X ar) = Ideal.span {p})
+  (zero : Profile.euler r (Profile.dims ι n - r) = 0) (hp : Profile.preserved ar P) (rp : Exchange.rk P = r)
+  (cp : Exchange.Branch.attained ar P ≠ ⊤)
+  (ext : Profile.euler (Exchange.rk (P ⊓ g.packet X)) (Profile.dims ι n - Exchange.rk (P ⊔ g.packet X)) = 0)
+  (a : Exchange.Block.Chart K g.inside (Exchange.Block.ranks (g.insidePart X P))) (x : a.Slot → L)
+  (c : Exchange.Block.Chart K g.outside (Exchange.Block.ranks (g.outsidePart X P))) (y : c.Slot → L)
+  (hm : a.outer x = g.restriction X ar)
+  (ha : ∀ (v : Pair.ArmVertex ι n), (a.gauge v).plane (a.gr x v) = g.insidePart X P v)
+  (hn : c.outer y = g.quotient X ar)
+  (hc : ∀ (v : Pair.ArmVertex ι n), (c.gauge v).plane (c.gr y v) = g.outsidePart X P v)
+  (reg :
+    Prime
+        ((Exchange.CutField.plug K (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside))
+            (Exchange.Block.values (g.restriction X ar)))
+          p) ∨
+      Exchange.CutField.RegularOver K (Exchange.Block.values (g.restriction X ar)) x) :
+  a.Agrees (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside)) true p
+ThreePlane.Exchange.PacketChart.DivisorAt.projective_outside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {g : Exchange.PacketChart K r} {X : g.Graphs L}
+  {P : Profile.Packet ι n L} {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K}
+  [Fintype ι] [CharZero K] [IsAlgClosed L] (D : g.DivisorAt X ar b)
+  (ht : (Cover.entryIdeal K (Profile.entries ar)).height = 1) (h : Exchange.Balanced ar (g.packet X))
+  (hf : Exchange.Branch.Fold ar (g.packet X)) (gen : Cover.entryIdeal K (g.labels X ar) = Ideal.span {p})
+  (zero : Profile.euler r (Profile.dims ι n - r) = 0) (hp : Profile.preserved ar P) (rp : Exchange.rk P = r)
+  (cp : Exchange.Branch.attained ar P ≠ ⊤)
+  (ext : Profile.euler (Exchange.rk (P ⊓ g.packet X)) (Profile.dims ι n - Exchange.rk (P ⊔ g.packet X)) = 0)
+  (a : Exchange.Block.Chart K g.inside (Exchange.Block.ranks (g.insidePart X P))) (x : a.Slot → L)
+  (c : Exchange.Block.Chart K g.outside (Exchange.Block.ranks (g.outsidePart X P))) (y : c.Slot → L)
+  (hm : a.outer x = g.restriction X ar)
+  (ha : ∀ (v : Pair.ArmVertex ι n), (a.gauge v).plane (a.gr x v) = g.insidePart X P v)
+  (hn : c.outer y = g.quotient X ar)
+  (hc : ∀ (v : Pair.ArmVertex ι n), (c.gauge v).plane (c.gr y v) = g.outsidePart X P v)
+  (reg :
+    Prime
+        ((Exchange.CutField.plug K (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside))
+            (Exchange.Block.values (g.quotient X ar)))
+          p) ∨
+      Exchange.CutField.RegularOver K (Exchange.Block.values (g.quotient X ar)) y) :
+  c.Agrees (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside)) false p
+ThreePlane.Exchange.PacketChart.cut_inside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {H P : Exchange.Fiber ar r} (g : Exchange.PacketChart K r)
+  {X : g.Graphs L} (hx : g.packet X = ↑H)
+  (low : Exchange.PacketChart.PairRegular K (Exchange.Block.values (g.restriction X ar)) H P) :
+  Exchange.CutRegular K (g.restriction X ar) (g.insidePart X ↑P)
+ThreePlane.Exchange.PacketChart.cut_outside {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} {H P : Exchange.Fiber ar r} (g : Exchange.PacketChart K r)
+  {X : g.Graphs L} (hx : g.packet X = ↑H)
+  (high : Exchange.PacketChart.PairRegular K (Exchange.Block.values (g.quotient X ar)) H P) :
+  Exchange.CutRegular K (g.quotient X ar) (g.outsidePart X ↑P)
+ThreePlane.Exchange.CutField.transfer_regular {K L E S I : Type} [Field K] [Field L] [Field E] [Algebra K L]
+  [Algebra K E] [Finite S] {a : S → L} {c : S → E} {x : I → L} {w : I → E} (u : I → MvPolynomial S K)
+  (ha : AlgebraicIndependent K a) (hc : AlgebraicIndependent K c) (hx : AlgebraicIndependent K x)
+  (hw : AlgebraicIndependent K w) (ea : ⇑(aeval a) ∘ u = x) (ec : ⇑(aeval c) ∘ u = w)
+  (reg : Exchange.CutField.RegularOver K x a) : Exchange.CutField.RegularOver K w c
+ThreePlane.Exchange.CutRegular.regular_over {K L E ι : Type} [Field K] [Field L] [Field E] [Algebra K L] [Algebra K E]
+  [Fintype ι] [CharZero K] [IsAlgClosed L] {n : ℕ} {d : Pair.ArmVertex ι n → ℕ} {r : Profile.VectorZ ι n}
+  {M : Exchange.Block.Family d L} {N : Exchange.Block.Family d E} {A : Exchange.Block.Subspaces d L}
+  (s : Exchange.CutRegular K M A) (a : Exchange.Block.Chart K d r) {x : a.Slot → L} {y : a.Slot → E}
+  (hx : AlgebraicIndependent K x) (hy : AlgebraicIndependent K y)
+  (fm : AlgebraicIndependent K (Exchange.Block.values M)) (fn : AlgebraicIndependent K (Exchange.Block.values N))
+  (hm : a.outer x = M) (hn : a.outer y = N) (ha : ∀ (v : Pair.ArmVertex ι n), (a.gauge v).plane (a.gr x v) = A v) :
+  Exchange.CutField.RegularOver K (Exchange.Block.values N) y
+ThreePlane.Exchange.PacketChart.separate_crossing {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r b : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} (g : Exchange.PacketChart K r) {X Y : g.Graphs L}
+  {p : MvPolynomial (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside) K} [Fintype ι]
+  (q : Exchange.Problem K ar r) (hr : 0 ≤ r) (hx : Profile.preserved ar (g.packet X))
+  (hy : Profile.preserved ar (g.packet Y)) (hb : Exchange.shift (g.packet X) (g.packet Y) = b) (np : p ≠ 0)
+  (mem : p ∈ Exchange.Branch.incidenceIdeal K g.inside g.outside b) :
+  ¬Associated
+        ((Exchange.CutField.plug K (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside))
+            (Exchange.Block.values (g.restriction X ar)))
+          p)
+        ((Exchange.CutField.plug K (Equiv.refl (Exchange.Block.Index g.inside ⊕ Exchange.Block.Index g.outside))
+            (Exchange.Block.values (g.restriction Y ar)))
+          p) ∧
+    ¬Associated
+        ((Exchange.CutField.plug K (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside))
+            (Exchange.Block.values (g.quotient Y ar)))
+          p)
+        ((Exchange.CutField.plug K (Equiv.sumComm (Exchange.Block.Index g.inside) (Exchange.Block.Index g.outside))
+            (Exchange.Block.values (g.quotient X ar)))
+          p)
+ThreePlane.Exchange.PacketChart.marked_pair {K L ι : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {r : Profile.VectorZ ι n} {ar : ι → Pair.Arrows n L} (g : Exchange.PacketChart K r) {X : g.Graphs L} [Fintype ι]
+  [CharZero K] (q : Exchange.Problem K ar r) {H P : Exchange.Fiber ar r} (hx : g.packet X = ↑H)
+  (a : Exchange.Block.Chart K g.inside (Exchange.Block.ranks (g.insidePart X ↑P))) (x : a.Slot → L)
+  (c : Exchange.Block.Chart K g.outside (Exchange.Block.ranks (g.outsidePart X ↑P))) (y : c.Slot → L) :
+  a.outer x = g.restriction X ar →
+    (∀ (v : Pair.ArmVertex ι n), (a.gauge v).plane (a.gr x v) = g.insidePart X (↑P) v) →
+      c.outer y = g.quotient X ar →
+        (∀ (v : Pair.ArmVertex ι n), (c.gauge v).plane (c.gr y v) = g.outsidePart X (↑P) v) →
+          AlgebraicIndependent K (Sum.elim x y)
 'ThreePlane.Place.schubert_full_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Exchange.Problem.mixed_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Exchange.Problem.generatorData' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1684,3 +1913,27 @@ ThreePlane.Exchange.PacketChart.gradient_test {K E ι : Type} [Field K] [Field E
 'ThreePlane.Exchange.Branch.Duo.rank_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Exchange.PacketChart.gradient_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Exchange.PacketChart.gradient_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.CutField.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.CutField.absolute_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.CutField.relative_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.mixed_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Branch.Duo.absolute_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.CutField.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.CutField.separate_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.CutField.universal_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.CutField.transfer_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.DivisorAt.marked_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.DivisorAt.marked_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.exterior_euler_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Block.Chart.velocity_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.Block.Chart.velocity_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.DivisorAt.projective_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.DivisorAt.projective_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreePlane.Exchange.PacketChart.cut_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.cut_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.CutField.transfer_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.CutRegular.regular_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.separate_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Exchange.PacketChart.marked_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

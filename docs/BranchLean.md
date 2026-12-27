@@ -30,4 +30,4 @@ The [marked-label proof](MixedLabels.md) now supplies such a generator. It prove
 
 ## Verification
 
-The common-endpoint argument and the mixed second-derivative comparison were implemented separately and then cross-checked. The reviews checked the nonzero quadratic obstruction, simultaneous normalization, the rank-preserving comparison and the direction of the strict inequality. The [clean replay](../three-global-evidence/verification.txt) and [expanded dependency audit](../three-global-evidence/explicit.txt) check the combined formal result. Internal review and Lean verification do not establish priority in the literature.
+The common-endpoint argument and the mixed second-derivative comparison were implemented separately and then cross-checked. The reviews checked the nonzero quadratic obstruction, simultaneous normalization, the rank-preserving comparison and the direction of the strict inequality. The [kernel replay](../three-global-evidence/verification.txt) and [expanded dependency audit](../three-global-evidence/explicit.txt) check the combined formal result. Internal review and Lean verification do not establish priority in the literature.

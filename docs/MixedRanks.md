@@ -15,7 +15,8 @@ ordinary generic flags → balanced packets, same permutation images
   │          ├─ mixed comparison → compatible signs on both ranks
   │          └─ quotient presentation → actual nearest edges in coordinates
   ├─ collision → intrinsic mixed prime and its derivative
-  ├─ nearest pair → one regular orientation and irreducibility over its cut
+  ├─ nearest pair → one regular orientation and an absolute equation
+  ├─ two marked charts → height bounds → coefficient identities
   └─ [open] coefficient invariant and specialization → RankConstruction
            ↓
      joint support obstruction → rank separation and no mutual descent
@@ -25,7 +26,7 @@ ordinary generic flags → balanced packets, same permutation images
      independent layer → full action on both Schubert fibers
 ~~~
 
-The solid results on the mixed prime and the regular orientation are inputs to a proposed proof of the open step. The conditional induction does not infer that step from them.
+The [marked comparison theorems](MarkedPrime.md) address the geometric inputs to the open step. The conditional induction does not infer that step from them.
 
 ## 2. Mixed ranks and simultaneous signs
 
@@ -98,7 +99,7 @@ On the restriction side the [least supporting cuts](../ThreeGlobal/RankObstructi
 * **Comparison of two different swaps.** For every conjugate of the chosen generator, endpoints on the shorter comparison have the same color. For every inertia generator, if two compared endpoints already agree in color and switching one makes the comparison shorter, that agreement persists after switching.
 * **Reverse dependence.** Whenever the shorter comparison of two swaps of a generator is nearest, supply the test for the displacement of that generator on the same side, with dependence on the nearest slot.
 
-The projective values must be related to the same equations throughout the argument. In particular the derivative at a mixed zero must be converted to a statement about the coefficient vector on the appropriate marked chart. The proof must justify the chart's genericity, irreducibility after marking in both uses of [Full, §5.3](Full.md), and passage from generic equalities of ratios to the observation predicates. These are substantive open obligations in Lean.
+The [marked comparison proof](MarkedPrime.md) now supplies separate chart genericity, relative height bounds, field transfer for both uses of [Full, §5.3](Full.md), and vanishing minors on the corresponding charts. It also proves separation for a pair of the displacement defining the equation. To apply these lemmas in the general induction, assemble compatible charts for the required pairs, remove the frame choices and pass to the observation predicates. For the specialization rule one must still control the common intersection and exterior variables at a pair of critical points. Separate freeness of the two marked charts does not imply joint freeness.
 
 ## 6. How this finishes the induction once supplied
 

@@ -5,10 +5,10 @@ For notation and the input hypotheses see the [primitive theorem](Exchange.md). 
 ## The all-rank theorem
 
 Work with independent generic flags, positive degree and algebraically closed constants of characteristic zero. The [public theorem](../ThreeGlobal.lean) `schubert_recursive` proves that the actual permutations, both on the solution planes and on the incidence fiber, admit the following construction. Start at one point. If the preceding group acts as $Q$ on $I$, choose a $Q$-invariant equivalence $\mathcal B$ on $I$, and a $j$-subset level $1\le j\le N/2$. Replace the points by pairs
-$
+$$
  (i,A)\in I\times\binom{[N]}{j},\qquad
  (i,A)\longmapsto(\pi i,\sigma_{[i]}A).
-$
+$$
 Every $\pi\in Q$ and **every** choice of a letter permutation $\sigma_C\in S_N$ for each class $C$ occurs. Conversely every geometric permutation has this form. The [independent statement](../checks/ThreeGlobalRaw.lean) uses an inductive predicate on sets of permutations, arbitrary bijections of labels and explicit membership of letters. It starts at the matrices giving the flags.
 
 The full case allows separate permutations for every $i$. By `schubert_full_iff` it occurs precisely when any two admissible subsets of the attainable pair dimensions are comparable by inclusion. See the [pair and triple test](Blocks.md). The new direction uses the recursive theorem. A nonsingleton synchronization class would give incomparable equivalences, by grouping copies along the original fibers and along corresponding subset labels.

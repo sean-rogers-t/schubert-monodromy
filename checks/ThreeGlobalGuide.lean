@@ -757,6 +757,28 @@ end BlockAudit
 #check ThreePlane.Exchange.Branch.Duo.rank_gradient
 #check ThreePlane.Exchange.PacketChart.gradient_vanish
 #check ThreePlane.Exchange.PacketChart.gradient_test
+#check ThreePlane.Exchange.CutField.absolute
+#check ThreePlane.Exchange.CutField.absolute_mixed
+#check ThreePlane.Exchange.CutField.relative_ideal
+#check ThreePlane.Exchange.PacketChart.mixed_matches
+#check ThreePlane.Exchange.Branch.Duo.absolute_side
+#check ThreePlane.Exchange.CutField.projective
+#check ThreePlane.Exchange.CutField.separate_chain
+#check ThreePlane.Exchange.CutField.universal_cross
+#check ThreePlane.Exchange.CutField.transfer_prime
+#check ThreePlane.Exchange.PacketChart.DivisorAt.marked_data
+#check ThreePlane.Exchange.PacketChart.DivisorAt.marked_height
+#check ThreePlane.Exchange.PacketChart.exterior_euler_of_flat
+#check ThreePlane.Exchange.Block.Chart.velocity_inside
+#check ThreePlane.Exchange.Block.Chart.velocity_outside
+#check ThreePlane.Exchange.PacketChart.DivisorAt.projective_inside
+#check ThreePlane.Exchange.PacketChart.DivisorAt.projective_outside
+#check ThreePlane.Exchange.PacketChart.cut_inside
+#check ThreePlane.Exchange.PacketChart.cut_outside
+#check ThreePlane.Exchange.CutField.transfer_regular
+#check ThreePlane.Exchange.CutRegular.regular_over
+#check ThreePlane.Exchange.PacketChart.separate_crossing
+#check ThreePlane.Exchange.PacketChart.marked_pair
 #print axioms ThreePlane.Place.schubert_full_of_rank
 #print axioms ThreePlane.Exchange.Problem.mixed_flat
 #print axioms ThreePlane.Exchange.Problem.generatorData
@@ -784,3 +806,25 @@ end BlockAudit
 #print axioms ThreePlane.Exchange.Branch.Duo.rank_gradient
 #print axioms ThreePlane.Exchange.PacketChart.gradient_vanish
 #print axioms ThreePlane.Exchange.PacketChart.gradient_test
+#print axioms ThreePlane.Exchange.CutField.absolute
+#print axioms ThreePlane.Exchange.CutField.absolute_mixed
+#print axioms ThreePlane.Exchange.CutField.relative_ideal
+#print axioms ThreePlane.Exchange.PacketChart.mixed_matches
+#print axioms ThreePlane.Exchange.Branch.Duo.absolute_side
+#print axioms ThreePlane.Exchange.CutField.projective
+#print axioms ThreePlane.Exchange.CutField.separate_chain
+#print axioms ThreePlane.Exchange.CutField.universal_cross
+#print axioms ThreePlane.Exchange.CutField.transfer_prime
+#print axioms ThreePlane.Exchange.PacketChart.DivisorAt.marked_data
+#print axioms ThreePlane.Exchange.PacketChart.DivisorAt.marked_height
+#print axioms ThreePlane.Exchange.PacketChart.exterior_euler_of_flat
+#print axioms ThreePlane.Exchange.Block.Chart.velocity_inside
+#print axioms ThreePlane.Exchange.Block.Chart.velocity_outside
+#print axioms ThreePlane.Exchange.PacketChart.DivisorAt.projective_inside
+#print axioms ThreePlane.Exchange.PacketChart.DivisorAt.projective_outside
+#print axioms ThreePlane.Exchange.PacketChart.cut_inside
+#print axioms ThreePlane.Exchange.PacketChart.cut_outside
+#print axioms ThreePlane.Exchange.CutField.transfer_regular
+#print axioms ThreePlane.Exchange.CutRegular.regular_over
+#print axioms ThreePlane.Exchange.PacketChart.separate_crossing
+#print axioms ThreePlane.Exchange.PacketChart.marked_pair
