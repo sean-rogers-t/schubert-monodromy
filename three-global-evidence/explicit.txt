@@ -105,5 +105,5 @@ Repeated entry ThreePlane.Exchange.Block.Chart.outer.eq_1 in ThreeGlobal.BranchL
 Repeated entry ThreePlane.Frame.cellOver.eq_1 in ThreeGlobal.RealizeTransport
 Repeated entry ThreePlane.Exchange.Realize.Spread.first.eq_1 in ThreeGlobal.RealizeSpreadFree
 Repeated entry ThreePlane.Exchange.Realize.Spread.tail.eq_1 in ThreeGlobal.RealizeSpreadFree
-Imported project modules 918, entries 11354, unique 11333, unsafe or partial 2
-Traversed 74360 constants, reaching 775 project modules. Axioms [Quot.sound, Classical.choice, propext]
+Imported project modules 956, entries 11666, unique 11645, unsafe or partial 2
+Traversed 74783 constants, reaching 811 project modules. Axioms [Quot.sound, Classical.choice, propext]

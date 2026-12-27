@@ -834,3 +834,51 @@ end BlockAudit
 #print axioms ThreePlane.Exchange.Block.Chart.agree_fill
 #print axioms ThreePlane.Exchange.Block.Chart.Agrees.perturb
 #print axioms ThreePlane.Exchange.Block.Chart.perturb_all
+#check ThreePlane.Exchange.Branch.FrameLaw.char_scale
+#print axioms ThreePlane.Exchange.Branch.FrameLaw.char_scale
+#check ThreePlane.Exchange.Branch.FrameLaw.Stable.over_constants
+#print axioms ThreePlane.Exchange.Branch.FrameLaw.Stable.over_constants
+#check ThreePlane.Exchange.Branch.FrameLaw.Stable.covariance
+#print axioms ThreePlane.Exchange.Branch.FrameLaw.Stable.covariance
+#check ThreePlane.Exchange.Branch.RankDivisor.covariance
+#print axioms ThreePlane.Exchange.Branch.RankDivisor.covariance
+#check ThreePlane.Exchange.Obstruction.Covariant.associated
+#print axioms ThreePlane.Exchange.Obstruction.Covariant.associated
+#check ThreePlane.Exchange.Obstruction.Covariant.semi
+#print axioms ThreePlane.Exchange.Obstruction.Covariant.semi
+#check ThreePlane.Exchange.Obstruction.Covariant.split
+#print axioms ThreePlane.Exchange.Obstruction.Covariant.split
+#check ThreePlane.Exchange.Obstruction.Covariant.weight_zero_of_extension
+#print axioms ThreePlane.Exchange.Obstruction.Covariant.weight_zero_of_extension
+#check ThreePlane.Exchange.Obstruction.MixedAt.gradient
+#print axioms ThreePlane.Exchange.Obstruction.MixedAt.gradient
+#check ThreePlane.Exchange.Obstruction.MixedAt.observation
+#print axioms ThreePlane.Exchange.Obstruction.MixedAt.observation
+#check ThreePlane.Exchange.Obstruction.kernel_test
+#print axioms ThreePlane.Exchange.Obstruction.kernel_test
+#check ThreePlane.Exchange.Obstruction.image_test
+#print axioms ThreePlane.Exchange.Obstruction.image_test
+#check ThreePlane.Exchange.CutField.conjugate_minors
+#print axioms ThreePlane.Exchange.CutField.conjugate_minors
+#check ThreePlane.Exchange.Block.Chart.common
+#print axioms ThreePlane.Exchange.Block.Chart.common
+#check ThreePlane.Exchange.Block.Chart.pointed_eq
+#print axioms ThreePlane.Exchange.Block.Chart.pointed_eq
+#check ThreePlane.Exchange.Block.Depends.of_mark
+#print axioms ThreePlane.Exchange.Block.Depends.of_mark
+#check ThreePlane.Exchange.PacketChart.ordinary_coordinates
+#print axioms ThreePlane.Exchange.PacketChart.ordinary_coordinates
+#check ThreePlane.Exchange.PacketChart.color_stable
+#print axioms ThreePlane.Exchange.PacketChart.color_stable
+#check ThreePlane.Exchange.PacketChart.color_specialize
+#print axioms ThreePlane.Exchange.PacketChart.color_specialize
+#check ThreePlane.Exchange.PacketChart.DivisorAt.depends_inside
+#print axioms ThreePlane.Exchange.PacketChart.DivisorAt.depends_inside
+#check ThreePlane.Exchange.PacketChart.DivisorAt.depends_outside
+#print axioms ThreePlane.Exchange.PacketChart.DivisorAt.depends_outside
+#check ThreePlane.Exchange.Branch.exterior_not_solvable
+#print axioms ThreePlane.Exchange.Branch.exterior_not_solvable
+#check ThreePlane.Exchange.PacketChart.ordinary_exterior
+#print axioms ThreePlane.Exchange.PacketChart.ordinary_exterior
+#check ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent
+#print axioms ThreePlane.Exchange.PacketChart.DivisorAt.exterior_dependent

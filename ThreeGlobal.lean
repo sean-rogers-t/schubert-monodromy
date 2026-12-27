@@ -35,6 +35,9 @@ public import ThreeGlobal.BranchIncidence
 public import ThreeGlobal.ExchangeOrientationChart
 public import ThreeGlobal.BranchGradient
 public import ThreeGlobal.ExchangeOrientationWindow
+public import ThreeGlobal.ExchangeCovariance
+public import ThreeGlobal.ExchangeObserveRank
+public import ThreeGlobal.ExchangeExterior
 
 /-!
 # Recursive classification of Schubert monodromy

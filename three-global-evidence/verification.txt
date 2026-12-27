@@ -1,7 +1,7 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 Reusing 902 unchanged modules from the clean 906-module build after source, dependency and binary digest checks.
 Previous clean sources.json SHA256 124ad686e3d7b10998e6def82a6febe3ee8d0aba9637284f64ef78ff3d380ca1
-Compiling 16 modules. Replaying all 918 modules.
+Compiling 54 modules. Replaying all 956 modules.
 check ThreeGlobal.ExchangeOrientation
 check ThreeGlobal.ExchangeOrientationField
 check ThreeGlobal.ExchangeOrientationChart
@@ -17,12 +17,50 @@ check ThreeGlobal.ExchangeOrientationRegular
 check ThreeGlobal.ExchangeOrientationObservation
 check ThreeGlobal.ExchangeOrientationSeparation
 check ThreeGlobal.ExchangeOrientationWindow
+check ThreeGlobal.ExchangeObserveBase
+check ThreeGlobal.ExchangeCovAction
+check ThreeGlobal.ExchangeCovWitness
+check ThreeGlobal.ExchangeCovMatrix
+check ThreeGlobal.ExchangeCovExponent
+check ThreeGlobal.ExchangeCovCharacter
+check ThreeGlobal.ExchangeCovExtension
+check ThreeGlobal.ExchangeCovariance
+check ThreeGlobal.ExchangeObserveDifferential
+check ThreeGlobal.ExchangeObserveScale
+check ThreeGlobal.ExchangeObserveWeight
+check ThreeGlobal.ExchangeObserveOrbit
+check ThreeGlobal.ExchangeGaugeCommon
+check ThreeGlobal.ExchangeGaugeDepend
+check ThreeGlobal.ExchangeObserveTest
+check ThreeGlobal.ExchangeObserveConjugate
+check ThreeGlobal.ExchangeObserveDescent
+check ThreeGlobal.ExchangeObserveWitness
+check ThreeGlobal.ExchangeGaugeMark
+check ThreeGlobal.ExchangeObserveRigid
+check ThreeGlobal.ExchangeObserveRefresh
+check ThreeGlobal.ExchangeObserveDepends
+check ThreeGlobal.ExchangeWeightDeriv
+check ThreeGlobal.ExchangeWeightPrime
+check ThreeGlobal.ExchangeWeightLine
+check ThreeGlobal.ExchangeWeightCoefficient
+check ThreeGlobal.ExchangeWeight
+check ThreeGlobal.ExchangeReservoirMark
+check ThreeGlobal.ExchangeObserveRank
+check ThreeGlobal.ExchangeGaugeGeneric
+check ThreeGlobal.ExchangeGaugeReframe
+check ThreeGlobal.ExchangeGaugeColor
+check ThreeGlobal.ExchangeGaugeWindow
+check ThreeGlobal.ExchangeGaugeEquality
+check ThreeGlobal.ExchangeExteriorMotion
+check ThreeGlobal.ExchangeExteriorFrame
+check ThreeGlobal.ExchangeExteriorGeneric
+check ThreeGlobal.ExchangeExterior
 check ThreeGlobal
 See statements.txt
 See explicit.txt
 See blocks.txt
-Checked dependencies of 8329 theorem declarations in 908 project modules.
-Project modules 918, external imports 180
+Checked dependencies of 8570 theorem declarations in 946 project modules.
+Project modules 956, external imports 183
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -940,6 +978,44 @@ replayed ThreeGlobal.ExchangeOrientationRegular 3
 replayed ThreeGlobal.ExchangeOrientationObservation 6
 replayed ThreeGlobal.ExchangeOrientationSeparation 4
 replayed ThreeGlobal.ExchangeOrientationWindow 4
+replayed ThreeGlobal.ExchangeObserveBase 4
+replayed ThreeGlobal.ExchangeCovAction 38
+replayed ThreeGlobal.ExchangeCovWitness 5
+replayed ThreeGlobal.ExchangeCovMatrix 17
+replayed ThreeGlobal.ExchangeCovExponent 16
+replayed ThreeGlobal.ExchangeCovCharacter 5
+replayed ThreeGlobal.ExchangeCovExtension 17
+replayed ThreeGlobal.ExchangeCovariance 3
+replayed ThreeGlobal.ExchangeObserveDifferential 8
+replayed ThreeGlobal.ExchangeObserveScale 9
+replayed ThreeGlobal.ExchangeObserveWeight 9
+replayed ThreeGlobal.ExchangeObserveOrbit 3
+replayed ThreeGlobal.ExchangeGaugeCommon 4
+replayed ThreeGlobal.ExchangeGaugeDepend 10
+replayed ThreeGlobal.ExchangeObserveTest 18
+replayed ThreeGlobal.ExchangeObserveConjugate 4
+replayed ThreeGlobal.ExchangeObserveDescent 3
+replayed ThreeGlobal.ExchangeObserveWitness 6
+replayed ThreeGlobal.ExchangeGaugeMark 9
+replayed ThreeGlobal.ExchangeObserveRigid 3
+replayed ThreeGlobal.ExchangeObserveRefresh 5
+replayed ThreeGlobal.ExchangeObserveDepends 3
+replayed ThreeGlobal.ExchangeWeightDeriv 4
+replayed ThreeGlobal.ExchangeWeightPrime 6
+replayed ThreeGlobal.ExchangeWeightLine 3
+replayed ThreeGlobal.ExchangeWeightCoefficient 6
+replayed ThreeGlobal.ExchangeWeight 1
+replayed ThreeGlobal.ExchangeReservoirMark 1
+replayed ThreeGlobal.ExchangeObserveRank 3
+replayed ThreeGlobal.ExchangeGaugeGeneric 12
+replayed ThreeGlobal.ExchangeGaugeReframe 6
+replayed ThreeGlobal.ExchangeGaugeColor 14
+replayed ThreeGlobal.ExchangeGaugeWindow 6
+replayed ThreeGlobal.ExchangeGaugeEquality 5
+replayed ThreeGlobal.ExchangeExteriorMotion 31
+replayed ThreeGlobal.ExchangeExteriorFrame 12
+replayed ThreeGlobal.ExchangeExteriorGeneric 2
+replayed ThreeGlobal.ExchangeExterior 1
 replayed ThreeGlobal 37
-Passed 918 modules with 11354 constant entries
-Verified 918 modules and 927 fingerprints.
+Passed 956 modules with 11666 constant entries
+Verified 956 modules and 965 fingerprints.
