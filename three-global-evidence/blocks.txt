@@ -35,3 +35,14 @@ Referee.intersections {ι I : Type} {n m k : ℕ} [Fintype ι] {J : Type} (K : T
       (∀ (i j : I), finrank (E K ι n) ↥(↑(p i) ⊓ ↑(p j)) = D i j) ∧
         ∀ (j : J), finrank (E K ι n) ↥((S j).inf fun i => ↑(p i)) = r j
 'Referee.intersections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.square {ι : Type} {k : ℕ} [Fintype ι] (K : Type) [Field K] [CharZero K] (a : ι → Fin k → ℕ)
+  (rows : ∀ (i : ι), Antitone (a i)) (fit : ∀ (i : ι) (j : Fin k), a i j ≤ k) (area : ∑ i, ∑ j, a i j = k * k)
+  (positive : Nonempty (Raw k a (cols K ι (k + k)))) :
+  (∃ P Q, ↑P ⊓ ↑Q = ⊥) ↔ ∀ (i : ι) (j : Fin k), a i j + (↑j + 1) ≤ k
+'Referee.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.obstruction (K : Type) [Field K] [CharZero K] :
+  (∃ P Q, ↑P ⊓ ↑Q = ⊥) ∧
+    ¬∃ V,
+        finrank (E K (Fin 9) 10) ↥V = 5 ∧
+          ∀ (P : Raw 5 sizes (cols K (Fin 9) 10)), 3 ≤ finrank (E K (Fin 9) 10) ↥(V ⊓ ↑P)
+'Referee.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

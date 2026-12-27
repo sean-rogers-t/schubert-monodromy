@@ -393,7 +393,12 @@ run_cmd do
     ``ThreePlane.Blocks.primitive_iff, ``ThreePlane.Blocks.primitive_arithmetic,
     ``ThreePlane.Blocks.invariant_chain, ``ThreePlane.Blocks.small_chain,
     ``ThreePlane.Tables.rational_test, ``ThreePlane.Tables.enumeration_iff,
-    ``ThreePlane.Tables.necessary, ``ThreePlane.Tables.preserves_blocks]
+    ``ThreePlane.Tables.necessary, ``ThreePlane.Tables.preserves_blocks,
+    ``ThreePlane.Profile.disjoint_iff_staircase,
+    ``ThreePlane.Profile.Tile.nonempty_of_packing,
+    ``ThreePlane.Profile.cutting_bound,
+    ``ThreePlane.Profile.Gr510.disjoint_pair,
+    ``ThreePlane.Profile.Gr510.no_cut]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}
   let mut project : NameSet := {}

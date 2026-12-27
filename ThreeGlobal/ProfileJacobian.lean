@@ -56,7 +56,7 @@ private theorem transcendental_of_derivative [CharZero F] {s : Set F} {x : F}
   rw [minpoly.aeval, map_zero, smul_eq_mul] at hz
   exact hx ((mul_eq_zero.mp hz.symm).resolve_left hn)
 
-private theorem algebraicIndependent_iff_separating_derivations [CharZero F] (x : α → F) :
+theorem algebraicIndependent_iff_separating_derivations [CharZero F] (x : α → F) :
     AlgebraicIndependent K x ↔ ∀ i, ∃ D : Derivation K F F,
       D (x i) ≠ 0 ∧ ∀ j, j ≠ i → D (x j) = 0 := by
   constructor

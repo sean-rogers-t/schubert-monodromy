@@ -258,4 +258,39 @@ theorem intersections (K : Type) [Field K] [CharZero K] [Finite I] [Finite J]
 #check intersections
 #print axioms intersections
 
+theorem square (K : Type) [Field K] [CharZero K] (a : ι → Fin k → ℕ)
+    (rows : ∀ i, Antitone (a i)) (fit : ∀ i j, a i j ≤ k)
+    (area : ∑ i, ∑ j, a i j = k * k) (positive : Nonempty (Raw k a (cols K ι (k+k)))) :
+    (∃ P Q : Raw k a (cols K ι (k+k)), P.val ⊓ Q.val = ⊥) ↔
+      ∀ i j, a i j + (j.val+1) ≤ k := by
+  rw [cols_eq] at positive ⊢
+  obtain ⟨P⟩ := positive
+  have s : Shape a (k+k) k := ⟨rfl,rows,fit,area⟩
+  simp only [← disjoint_iff]
+  exact disjoint_iff_staircase (K := K) s ⟨P.val,P.property⟩
+
+/-- Nine explicitly selected partitions, independent of the packing witness. -/
+def sizes (i : Fin 9) (j : Fin 5) : ℕ :=
+  if i.val = 3 then if j.val < 4 then 1 else 0
+  else if i.val = 4 then if j.val < 3 then 1 else 0
+  else if j.val ≠ 0 then 0 else if i.val < 3 then 4 else if i.val < 7 then 2 else 1
+
+theorem obstruction (K : Type) [Field K] [CharZero K] :
+    (∃ P Q : Raw 5 sizes (cols K (Fin 9) 10), P.val ⊓ Q.val = ⊥) ∧
+    ¬ ∃ V : Submodule (E K (Fin 9) 10) (Fin 10 → E K (Fin 9) 10),
+      finrank (E K (Fin 9) 10) V = 5 ∧
+      ∀ P : Raw 5 sizes (cols K (Fin 9) 10),
+        3 ≤ finrank (E K (Fin 9) 10) ↥(V ⊓ P.val) := by
+  have he : sizes = Gr510.partitions := by
+    have e : ∀ i j, sizes i j = Gr510.partitions i j := by decide
+    exact funext fun i => funext (e i)
+  rw [he, cols_eq]
+  obtain ⟨P,Q,hd⟩ := Gr510.disjoint_pair K
+  exact ⟨⟨P,Q,hd.eq_bot⟩,Gr510.no_cut K⟩
+
+#check square
+#print axioms square
+#check obstruction
+#print axioms obstruction
+
 end Referee

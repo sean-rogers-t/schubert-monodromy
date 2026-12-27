@@ -507,3 +507,19 @@ end BlockAudit
 #print axioms ThreePlane.Tables.enumeration_iff
 #print axioms ThreePlane.Tables.necessary
 #print axioms ThreePlane.Tables.preserves_blocks
+
+#check ThreePlane.Profile.Motion.regular_of_independent
+#check ThreePlane.Profile.Motion.independent_of_regular
+#check ThreePlane.Profile.Motion.combine
+#check ThreePlane.Profile.Motion.disjoint_free
+#check ThreePlane.Profile.feasible_zero_iff
+#check ThreePlane.Profile.feasible_of_disjoint
+#check ThreePlane.Profile.disjoint_iff_staircase
+#check ThreePlane.Profile.Tile.nonempty_of_packing
+#check ThreePlane.Profile.cutting_bound
+#check ThreePlane.Profile.Gr510.positive
+#check ThreePlane.Profile.Gr510.disjoint_pair
+#check ThreePlane.Profile.Gr510.no_cut
+#print axioms ThreePlane.Profile.disjoint_iff_staircase
+#print axioms ThreePlane.Profile.Tile.nonempty_of_packing
+#print axioms ThreePlane.Profile.Gr510.no_cut

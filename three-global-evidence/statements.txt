@@ -630,3 +630,49 @@ ThreePlane.Tables.preserves_blocks {K ι I : Type} [Field K] {n k m : ℕ} {a : 
 'ThreePlane.Tables.enumeration_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Tables.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Tables.preserves_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Profile.Motion.regular_of_independent {ι K L : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {x : Profile.Vars ι n → L} {p : Profile.Entry ι n → Prop} {g : Profile.Motion.Bases ι n L} [CharZero K] [Fintype ι]
+  (hi : AlgebraicIndependent K (Profile.Motion.values (Profile.Motion.act g (Profile.Motion.mask p x)))) :
+  Profile.Motion.Regular p (Profile.Motion.mask p x)
+ThreePlane.Profile.Motion.independent_of_regular {ι K L : Type} [Field K] [Field L] [Algebra K L] {n : ℕ}
+  {x : Profile.Vars ι n → L} {p : Profile.Entry ι n → Prop} {g : Profile.Motion.Bases ι n L} [CharZero K] [Fintype ι]
+  (hi : AlgebraicIndependent K x) (hg : ∀ (v : Pair.ArmVertex ι n), ↑(g v) = Profile.vertexMatrix x v)
+  (h : Profile.Motion.Regular p (Profile.Motion.mask p x)) :
+  AlgebraicIndependent K (Profile.Motion.values (Profile.Motion.act g (Profile.Motion.mask p x)))
+ThreePlane.Profile.Motion.combine {ι L : Type} [Field L] {n k : ℕ} {h : ι → Fin (n + 1) → ℕ} (x : Profile.Vars ι n → L)
+  (hr :
+    ∀ (c : Bool),
+      Profile.Motion.Regular (Profile.Motion.loose h k c) (Profile.Motion.mask (Profile.Motion.loose h k c) x)) :
+  Profile.Motion.Regular (Profile.Motion.joint h k) (Profile.Motion.mask (Profile.Motion.joint h k) x)
+ThreePlane.Profile.Motion.disjoint_free {ι K E : Type} [Field K] [Field E] [Algebra K E] {n k : ℕ}
+  {h : ι → Fin (n + 1) → ℕ} [CharZero K] [Fintype ι] (z : Pair.ChainPair h k E)
+  (ha : AlgebraicIndependent K (Profile.entries z.ar)) (f : Profile.Feasible h k fun x => 0) (hn : n = k + k)
+  (hm : ∀ (b : Pair.ArmArrow ι n), Pair.armRank h k (Pair.armSource b) ≤ Pair.armRank h k (Pair.armTarget b)) :
+  Profile.FreeOccurrence K h k fun x => 0
+ThreePlane.Profile.feasible_zero_iff {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m) :
+  (Profile.Feasible (Pair.heights s) k fun x => 0) ↔ k ≤ m ∧ ∀ (i : ι) (j : Fin k), a i j + (↑j + 1) ≤ m
+ThreePlane.Profile.feasible_of_disjoint {ι K : Type} [Field K] {n k m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] [CharZero K]
+  (s : Shape a n m) (P Q : ↑(solutions (geometricCell K ι n) a m)) (hd : Disjoint ↑P ↑Q) :
+  Profile.Feasible (Pair.heights s) k fun x => 0
+ThreePlane.Profile.disjoint_iff_staircase {ι K : Type} [Field K] {n k : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] [CharZero K]
+  (s : Shape a n k) (p : ∃ P, Solution (geometricCell K ι n) a k P) :
+  (∃ P Q, Disjoint ↑P ↑Q) ↔ ∀ (i : ι) (j : Fin k), a i j + (↑j + 1) ≤ k
+ThreePlane.Profile.Tile.nonempty_of_packing {ι : Type} {n k m : ℕ} {a : ι → Fin k → ℕ} (K : Type) [Field K] [CharZero K]
+  [Fintype ι] (s : Shape a n m) {σ : ι → Equiv.Perm (Fin n)} {o : Fin n → Fin n → ι} (hp : Profile.Tile.Pivots s σ)
+  (ht : Profile.Tile.Packing k σ o) : ∃ P, Solution (geometricCell K ι n) a m P
+ThreePlane.Profile.cutting_bound {K ι : Type} [Field K] [CharZero K] [Fintype ι] {n k r : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n k) (p : ∃ P, Solution (geometricCell K ι n) a k P)
+  (stair : ∀ (i : ι) (j : Fin k), a i j + (↑j + 1) ≤ k) (V : Submodule (Generic K ι n) (Fin n → Generic K ι n))
+  (h : ∀ (P : ↑(solutions (geometricCell K ι n) a k)), r ≤ finrank (Generic K ι n) ↥(V ⊓ ↑P)) :
+  r + r ≤ finrank (Generic K ι n) ↥V
+ThreePlane.Profile.Gr510.positive (K : Type) [Field K] [CharZero K] :
+  ∃ P, Solution (geometricCell K (Fin 9) 10) Profile.Gr510.partitions 5 P
+ThreePlane.Profile.Gr510.disjoint_pair (K : Type) [Field K] [CharZero K] : ∃ P Q, Disjoint ↑P ↑Q
+ThreePlane.Profile.Gr510.no_cut (K : Type) [Field K] [CharZero K] :
+  ¬∃ V,
+      finrank (Generic K (Fin 9) 10) ↥V = 5 ∧
+        ∀ (P : ↑(solutions (geometricCell K (Fin 9) 10) Profile.Gr510.partitions 5)),
+          3 ≤ finrank (Generic K (Fin 9) 10) ↥(V ⊓ ↑P)
+'ThreePlane.Profile.disjoint_iff_staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Profile.Tile.nonempty_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Profile.Gr510.no_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
