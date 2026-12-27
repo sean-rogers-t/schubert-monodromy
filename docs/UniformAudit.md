@@ -36,7 +36,7 @@ To rerun the baseline library check with dependencies installed, use
 lake env python -B checks/verify_three_global.py
 ```
 
-The additional consumer was run with `lean -j1 -DwarningAsError=true checks/ThreeGlobalRaw.lean` using a copy of the fresh output directory followed by the external packages on `LEAN_PATH`. To reproduce that step in the baseline script, insert `run("-j1", "-DwarningAsError=true", "checks/ThreeGlobalRaw.lean")` before the call to `ThreeGlobalDependencies.lean` and start a new build.
+The [historical records](../three-global-evidence/baseline/) preserve the original verification from commit `952a528` and the [clean rebuild](../three-global-evidence/baseline/clean.txt) from `e36a230`. At baseline the additional raw consumer was run against copies of the fresh build outputs. The current verifier runs that consumer directly on the fresh build before the dependency audit and kernel replay. Its [report](../three-global-evidence/explicit.txt) includes the transitive expression walk.
 
 The [live verification record](../three-global-evidence/verification.txt) tracks the current theorem set. The counts above describe the baseline before adding the profile criterion. This audit concerns the geometric generic action. Comparison with analytic loops, specialized flags, arithmetic specializations and other flag manifolds requires additional arguments.
 

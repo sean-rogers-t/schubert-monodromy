@@ -1,0 +1,60 @@
+ExplicitFlagAudit.raw {ι : Type} {k n m : ℕ} (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+  (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (bound : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) :
+  let D := { t // t.2.1 < t.2.2 };
+  let A := MvPolynomial D K;
+  let L := FractionRing A;
+  let Ω := AlgebraicClosure L;
+  have u := fun t => (algebraMap A Ω) (MvPolynomial.X t);
+  have c := fun i j r => if h : j < r then u ⟨(i, j, r), h⟩ else if j = r then 1 else 0;
+  let X :=
+    { H //
+      finrank Ω ↥H = k ∧
+        ∀ (i : ι) (j : Fin k), ↑j + 1 ≤ finrank Ω ↥(H ⊓ Submodule.span Ω (c i '' {l | ↑l < m + (↑j + 1) - a i j})) };
+  have moves := fun σ P Q => ∀ (v : Fin n → Ω), v ∈ ↑P ↔ (fun j => σ (v j)) ∈ ↑Q;
+  have full := ∀ (p : X ≃ X), ∃ σ, ∀ (x : X), moves σ x (p x);
+  AlgebraicIndependent K u ∧
+    Finite X ∧
+      (0 < Nat.card X →
+        (min k (n - k) ≤ 3 → full) ∧ (full ↔ ∀ (x y z t : X), x ≠ y → z ≠ t → ∃ σ, moves σ x z ∧ moves σ y t))
+ExplicitFlagAudit.audit {ι : Type} {k n m : ℕ} (K : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι]
+  (a : ι → Fin k → ℕ) (hn : n = k + m) (rows : ∀ (i : ι), Antitone (a i)) (bound : ∀ (i : ι) (j : Fin k), a i j ≤ m)
+  (area : ∑ i, ∑ j, a i j = k * m) :
+  let P := PL m a (columns K ι n);
+  have y := Spec.map (CommRingCat.ofHom (algebraMap (R K ι n) (E K ι n)));
+  let B := P → E K ι n;
+  have rp := actsP;
+  Finite P ∧
+    ∃ Z i,
+      have f := i ≫ prod.fst;
+      have rl := actsL;
+      IsIncidence a i ∧
+        (∃ j, j.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap (E K ι n) B)) = pullback.snd f y) ∧
+          Finite (Lift i) ∧
+            Nat.card (Lift i) = Nat.card P ∧
+              (∃ e,
+                  (∀ (x : Lift i), ↑(e x) = planeOf (↑x ≫ i)) ∧
+                    ∀ (σ : Gal K ι n) (x z : Lift i), rl σ x z ↔ rp σ (e x) (e z)) ∧
+                (0 < Nat.card P →
+                  (min k (n - k) ≤ 3 → AllPerms rp ∧ AllPerms rl) ∧
+                    (AllPerms rp ↔ AllPairs rp) ∧ (AllPerms rl ↔ AllPairs rl))
+'ExplicitFlagAudit.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFlagAudit.audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitFlagAudit.all_presentations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.schubert_symmetric_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.symmetric_iff_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.incidence_symmetric_iff_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repeated entry ThreePlane.Frame.lower.eq_1 in ThreeFlags.Unmix
+Repeated entry ThreePlane.Frame.upper.eq_1 in ThreeFlags.Unmix
+Repeated entry ThreePlane.Frame.cellFrame.eq_1 in ThreeBridge.ActionCell
+Excluded by Lean replay filter ThreeGlobal.Descent ThreePlane.Place.MixedVanish._unsafe_rec. Unsafe false, partial true
+Repeated entry ThreePlane.Place.Scale.t.eq_1 in ThreeGlobal.ScaleAction
+Repeated entry ThreePlane.Place.Scale.t.eq_1 in ThreeGlobal.ScaleInject
+Repeated entry ThreePlane.Bridge.cellParameters.eq_1 in ThreeGlobal.PairFramesBases
+Repeated entry ThreePlane.Bridge.pivotInclusion.eq_1 in ThreeGlobal.ProfileSupportPlanes
+Repeated entry Schubert.Dependence.activeSpan.eq_1 in Schubert.Local
+Repeated entry ThreePlane.Pair.mark.congr_simp in ThreeGlobal.ProfilePositionMarks
+Repeated entry ThreePlane.Profile.code.eq_1 in ThreeGlobal.ProfileSupportRealize
+Repeated entry ThreePlane.Pair.heights.congr_simp in ThreeGlobal.ProfileInteger
+Imported project modules 452, entries 5967, unique 5956, unsafe or partial 1
+Traversed 68479 constants, reaching 311 project modules. Axioms [Quot.sound, Classical.choice, propext]

@@ -382,3 +382,67 @@ theorem loss :
 #print axioms ThreePlane.Place.symmetric_iff_twice
 
 end OrderedAudit
+
+namespace ProfileAudit
+
+open ThreePlane.Frame ThreePlane.Profile ThreePlane.Pair Module
+
+#check orbit_iff_center
+#check profile_gap
+#check difference_bound
+#check orbit_count
+#check rank_bound
+#check swap_pair
+#check invariant_matrices_commute
+#check centers_iff
+#check top_mem_centers_iff
+#check bounded_iff
+#check mem_centerValues
+#check classify_schubert
+#check schubert_symmetric_min_arithmetic
+#print ThreePlane.Profile.Pass
+#print ThreePlane.Profile.integralTemplate
+#print ThreePlane.Profile.sweepMatrix
+#print ThreePlane.Profile.Allowed
+#print ThreePlane.Profile.jacobianMinor
+
+variable {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ}
+    {a : ι → Fin k → ℕ}
+
+theorem pair (s : Shape a n m)
+    (A B C D : ↥(solutions (geometricCell K ι n) a m)) :
+    (∃ σ : Generic K ι n ≃ₐ[CellField K ι n] Generic K ι n,
+      geometricAction K n m a σ A = C ∧ geometricAction K n m a σ B = D) ↔
+      finrank (Generic K ι n) ↥(A.val ⊓ B.val) = finrank (Generic K ι n) ↥(C.val ⊓ D.val) :=
+  orbit_iff_center s A B C D
+
+open scoped Classical in
+/-- This set is specified without any field or geometric parameters. -/
+def fromMinors (s : Shape a n m) : Set ℕ :=
+  {t | ∃ d : ArmVertex ι n → Fin (n+1), (d none).val = t ∧
+    Feasible (heights s) k (fun v => (d v).val) ∧
+    ∃ c : Entry ι n → Vars ι n,
+      (Matrix.of fun i j : Entry ι n => MvPolynomial.pderiv (c j)
+        (integralTemplate (heights s) k (fun v => (d v).val) i)).det ≠ 0}
+
+theorem fromMinors_eq (s : Shape a n m) : fromMinors s = centers s := by
+  ext t
+  rw [bounded_iff]
+  exact exists_congr (fun _ => and_comm)
+
+theorem test (K : Type) [Field K] [CharZero K] (s : Shape a n m) :
+    (k ∈ fromMinors s ↔ ∃ H, Solution (geometricCell K ι n) a m H) ∧
+    (fromMinors s).ncard ≤ min k m / 2 + 1 ∧
+    (k ∈ fromMinors s →
+      (Function.Surjective (geometricAction K n m a) ↔ (fromMinors s).ncard ≤ 2) ∧
+      (Function.Surjective (incidenceAction K n m a) ↔ (fromMinors s).ncard ≤ 2)) := by
+  rw [fromMinors_eq]
+  exact ⟨top_mem_centers_iff K s,rank_bound s,fun h =>
+    classify_schubert s ((top_mem_centers_iff K s).mp h)⟩
+
+#print axioms pair
+#print axioms test
+#print axioms ThreePlane.Profile.invariant_matrices_commute
+#print axioms ThreePlane.Place.schubert_symmetric_min_arithmetic
+
+end ProfileAudit

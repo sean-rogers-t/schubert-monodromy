@@ -1,0 +1,475 @@
+ThreePlane.Bridge.schubert_parametrized {K ι : Type} [Field K] {k n m : ℕ} {a : ι → Fin k → ℕ} [CharZero K] [Fintype ι]
+  (shape : Frame.Shape a n m) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (b : ↥(AlgebraicGeometry.Spec ↧(CellRing K ι n))) (ht : b.asIdeal.height = 1) : Parametrized (schubertMap K n m a) b
+ThreePlane.Bridge.incidence_normal_trait {K ι : Type} [Field K] [CharZero K] [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ}
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (b : ↥(AlgebraicGeometry.Spec ↧(CellRing K ι n))) (ht : b.asIdeal.height = 1) :
+  ∃ S x x_1,
+    Module.Finite (Trait.Ring b) S ∧
+      Module.Free (Trait.Ring b) S ∧
+        IsDomain S ∧ IsIntegrallyClosed S ∧ Nonempty (Trait.Chart (schubertMap K n m a) b S)
+ThreePlane.Bridge.incidence_finite_flat {K ι : Type} [Field K] [CharZero K] [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ}
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (b : ↥(AlgebraicGeometry.Spec ↧(CellRing K ι n))) (ht : b.asIdeal.height = 1) :
+  AlgebraicGeometry.IsIntegral
+      (CategoryTheory.Limits.pullback (schubertMap K n m a)
+        ((AlgebraicGeometry.Spec ↧(CellRing K ι n)).fromSpecStalk b)) ∧
+    AlgebraicGeometry.IsFinite
+        (CategoryTheory.Limits.pullback.snd (schubertMap K n m a)
+          ((AlgebraicGeometry.Spec ↧(CellRing K ι n)).fromSpecStalk b)) ∧
+      AlgebraicGeometry.Flat
+        (CategoryTheory.Limits.pullback.snd (schubertMap K n m a)
+          ((AlgebraicGeometry.Spec ↧(CellRing K ι n)).fromSpecStalk b))
+ThreePlane.Bridge.incidence_branch_iff_nonreduced {L ι : Type} [Field L] [IsAlgClosed L] {n k m : ℕ} {K : Type}
+  [Field K] [CharZero K] [Algebra K L] [Fintype ι] {a : ι → Fin k → ℕ} {x : ↑(Frame.strictIndices ι n) → L}
+  (s : Frame.Shape a n m) (hk : k ≤ 3) (p : ∃ H, Frame.Solution (Frame.geometricCell K ι n) a m H)
+  (ht : (MvPolynomial.aeval x).ker.height = 1) :
+  Branch (schubertMap K n m a) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x).toRingHom)) ↔
+    ¬AlgebraicGeometry.IsReduced
+        (CategoryTheory.Limits.pullback (schubertMap K n m a)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x).toRingHom)))
+ThreePlane.Bridge.incidence_count {K L ι : Type} [Field K] [Field L] [Algebra K L] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  {x : ↑(Frame.strictIndices ι n) → L} [CharZero K] [Fintype ι] (shape : Frame.Shape a n m)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P) (ht : (MvPolynomial.aeval x).ker.height = 1)
+  [IsAlgClosed L] (hk : k ≤ 3) :
+  Nat.card ↑(Frame.solutions (Frame.geometricCell K ι n) a m) =
+    Nat.card ↑(Frame.solutions (Frame.cellFrame (Frame.cellOver L x)) a m) +
+      if
+          Branch (schubertMap K n m a)
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x).toRingHom)) then
+        1
+      else 0
+ThreePlane.Bridge.nonreduced_iff_drop {L ι : Type} [Field L] [IsAlgClosed L] {n k m : ℕ} {K : Type} [Field K]
+  [CharZero K] [Algebra K L] [Fintype ι] {a : ι → Fin k → ℕ} {x : ↑(Frame.strictIndices ι n) → L}
+  (s : Frame.Shape a n m) (hk : k ≤ 3) (p : ∃ H, Frame.Solution (Frame.geometricCell K ι n) a m H)
+  (ht : (MvPolynomial.aeval x).ker.height = 1) :
+  ¬AlgebraicGeometry.IsReduced
+        (CategoryTheory.Limits.pullback (schubertMap K n m a)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x).toRingHom))) ↔
+    Nat.card ↑(Frame.solutions (Frame.cellFrame (Frame.cellOver L x)) a m) <
+      Nat.card ↑(Frame.solutions (Frame.geometricCell K ι n) a m)
+ThreePlane.Bridge.monodromy_of_nonreduced {L ι : Type} [Field L] [IsAlgClosed L] {n k m : ℕ} {K : Type} [Field K]
+  [CharZero K] [Algebra K L] [Fintype ι] {a : ι → Fin k → ℕ} {x : ↑(Frame.strictIndices ι n) → L}
+  (s : Frame.Shape a n m) (hk : k ≤ 3) (p : ∃ H, Frame.Solution (Frame.geometricCell K ι n) a m H)
+  (ht : (MvPolynomial.aeval x).ker.height = 1)
+  (h :
+    ¬AlgebraicGeometry.IsReduced
+        (CategoryTheory.Limits.pullback (schubertMap K n m a)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x).toRingHom)))) :
+  Cover.HasSwap (incidenceAction K n m a) ∧ Cover.HasSwap (Frame.geometricAction K n m a)
+ThreePlane.Bridge.incidence_equivariant {ι : Type} {k n m : ℕ} (K : Type) [Field K] (a : ι → Fin k → ℕ) (hn : n = k + m)
+  (σ : Gal(AlgebraicClosure (Frame.CellField K ι n)/Frame.CellField K ι n))
+  (y : GeoPoints (schubertMap K n m a) (AlgebraicClosure (Frame.CellField K ι n))) :
+  (fieldLifts ⋯ hn) (((incidenceAction K n m a) σ) y) = ((Frame.geometricAction K n m a) σ) ((fieldLifts ⋯ hn) y)
+ThreePlane.Bridge.global_transitive {K ι : Type} [Field K] [CharZero K] [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ}
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (P Q : ↑(Frame.solutions (Frame.geometricCell K ι n) a m)) : ∃ σ, ((Frame.geometricAction K n m a) σ) P = Q
+ThreePlane.Place.transitive {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (u v : GeoPoints (schubertMap K n m a) (Generic K ι n)) : ∃ σ, ((incidenceAction K n m a) σ) u = v
+ThreePlane.Place.onto (R S F E L : Type) [CommRing R] [CommRing S] [IsDomain R] [IsDomain S] [Algebra R S]
+  [Module.Finite R S] [FaithfulSMul R S] [IsIntegrallyClosed R] [Field F] [CharZero F] [Algebra R F]
+  [IsFractionRing R F] [Field E] [Algebra F E] [Algebra R E] [IsScalarTower R F E] [IsAlgClosure F E] [Field L]
+  [CharZero L] [Algebra R L] [IsAlgClosed L] (ψ : ↥(integralClosure R E) →ₐ[R] L) (x : S →ₐ[R] L) : ∃ f, ψ.comp f = x
+ThreePlane.Place.specializes {R S F E L X Y : Type} [CommRing R] [CommRing S] [Algebra R S] [Field E] [Field F]
+  [Field L] [Algebra R L] [Algebra R F] [Algebra R E] [Algebra F E] [IsScalarTower R F E] [IsDomain R]
+  [IsIntegrallyClosed R] [IsFractionRing R F] [IsAlgClosed L] [CharZero L] [IsAlgClosure F E] [CharZero F] [IsDomain S]
+  [Module.Finite R S] [FaithfulSMul R S] (ψ : ↥(integralClosure R E) →ₐ[R] L) (ρ : Gal(E/F) →* Equiv.Perm X)
+  (e : (S →ₐ[R] E) ≃ X) (d : (S →ₐ[R] L) ≃ Y)
+  (he : ∀ (σ : Gal(E/F)) (f : S →ₐ[R] E), e (((Cover.genericAction R S F E) σ) f) = (ρ σ) (e f)) :
+  ∃ p, Function.Surjective p ∧ ∀ (σ : Gal(E/F)), Inertial ψ σ → ∀ (y : X), p ((ρ σ) y) = p y
+def ThreePlane.Place.Inertial : {R F E L : Type} →
+  [inst : CommRing R] →
+    [inst_1 : Field F] →
+      [inst_2 : Field E] →
+        [inst_3 : Algebra R E] →
+          [inst_4 : Algebra F E] →
+            [inst_5 : Field L] → [inst_6 : Algebra R L] → (↥(integralClosure R E) →ₐ[R] L) → Gal(E/F) → Prop :=
+fun {R F E L} [CommRing R] [Field F] [Field E] [Algebra R E] [Algebra F E] [Field L] [Algebra R L] ψ σ =>
+  ∀ (u v : ↥(integralClosure R E)), ↑v = σ ↑u → ψ v = ψ u
+def ThreePlane.Place.divisorialInertia : (R F E : Type) →
+  [inst : CommRing R] → [inst_1 : Field F] → [inst_2 : Field E] → [Algebra R E] → [inst : Algebra F E] → Set Gal(E/F) :=
+fun R F E [CommRing R] [Field F] [Field E] [Algebra R E] [Algebra F E] =>
+  {σ |
+    ∃ b,
+      ∃ (_ : b.asIdeal.height = 1),
+        ∃ x x_1,
+          ∃ (_ : IsFractionRing (Trait.Ring b) F) (_ : IsScalarTower (Trait.Ring b) F E) (_ :
+            Trait.point b E = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R E))),
+            ∃ Ω x,
+              ∃ (_ : IsAlgClosed Ω) (_ : CharZero Ω),
+                ∃ x_5, ∃ (_ : IsLocalHom (algebraMap (Trait.Ring b) Ω)), ∃ ψ, Inertial ψ σ}
+def ThreePlane.Place.Small : {Z : Type} → Equiv.Perm Z → Prop :=
+fun {Z} p => p = 1 ∨ ∃ u v, u ≠ v ∧ p u = v ∧ p v = u ∧ ∀ (z : Z), z ≠ u → z ≠ v → p z = z
+ThreePlane.Place.every_inertia {K ι : Type} [Field K] {k n m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] [CharZero K]
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (σ : Gal(Generic K ι n/Frame.CellField K ι n)) (hi : σ ∈ Inertia K ι n) :
+  Place.Small ((Frame.geometricAction K n m a) σ)
+ThreePlane.Place.prime_nonreduced {K ι : Type} [Field K] {k n m : ℕ} {a : ι → Fin k → ℕ} [CharZero K] [Fintype ι]
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P) {L : Type}
+  [Field L] [Algebra K L] [IsAlgClosed L] {x : ↑(Frame.strictIndices ι n) → L}
+  (hd : Nat.Prime (Nat.card ↑(Frame.solutions (Frame.geometricCell K ι n) a m)))
+  (ht : (MvPolynomial.aeval x).ker.height = 1)
+  (h :
+    ¬AlgebraicGeometry.IsReduced
+        (CategoryTheory.Limits.pullback (schubertMap K n m a)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x).toRingHom)))) :
+  Function.Surjective ⇑(Frame.geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+def ThreePlane.Place.DenseInertia : (R F E : Type) →
+  [inst : CommRing R] → [inst_1 : Field F] → [inst_2 : Field E] → [Algebra R E] → [Algebra F E] → Prop :=
+fun R F E [CommRing R] [Field F] [Field E] [Algebra R E] [Algebra F E] =>
+  ∀ (s : Set E), s.Finite → ∀ (σ : Gal(E/F)), ∃ τ ∈ Subgroup.closure (divisorialInertia R F E), ∀ z ∈ s, τ z = σ z
+ThreePlane.Place.symmetric_of_density {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (density : DenseInertia (CellRing K ι n) (Frame.CellField K ι n) (Generic K ι n)) :
+  Function.Surjective ⇑(Frame.geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+'ThreePlane.Bridge.incidence_branch_iff_nonreduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Bridge.nonreduced_iff_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Bridge.monodromy_of_nonreduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.every_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.prime_nonreduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.symmetric_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.fixed_dense (R F E : Type) [CommRing R] [Field F] [Field E] [Algebra R E] [Algebra F E] [CharZero F]
+  [IsAlgClosure F E] (h : ∀ (x : E), (∀ σ ∈ divisorialInertia R F E, σ x = x) → ∃ c, (algebraMap F E) c = x) :
+  DenseInertia R F E
+ThreePlane.Place.symmetric_of_fixed_field {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (shape : Frame.Shape a n m) (hk : k ≤ 3)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (base :
+    ∀ (z : Generic K ι n),
+      (∀ σ ∈ Inertia K ι n, σ z = z) → ∃ c, (algebraMap (Frame.CellField K ι n) (Generic K ι n)) c = z) :
+  Function.Surjective ⇑(Frame.geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+'ThreePlane.Place.fixed_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.symmetric_of_fixed_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.absolute_orbit {R F E Ω : Type} [CommRing R] [Field F] [Field E] [Field Ω] [Algebra R F] [Algebra R E]
+  [Algebra F E] [IsScalarTower R F E] [CharZero Ω] [IsGalois F E] (H : Subgroup Gal(E/F)) (hH : IsClosed ↑H)
+  (f g : ↥(integralClosure R E) →+* Ω) (eq : ∀ (x : ↥(integralClosure R E)), (∀ h ∈ H, h ↑x = ↑x) → f x = g x) :
+  ∃ h ∈ H, ∀ (x : ↥(integralClosure R E)), f x = g ((onIntegral h) x)
+ThreePlane.Place.restrict_inertial_iff {R F E Ω : Type} [CommRing R] [Field F] [Field E] [Field Ω] [Algebra R F]
+  [Algebra R E] [Algebra F E] [IsScalarTower R F E] [CharZero Ω] [IsGalois F E] [Algebra R Ω]
+  (M : IntermediateField F E) [_root_.Normal F ↥M] (ψ : ↥(integralClosure R E) →ₐ[R] Ω) (u : Gal(↥M/F)) :
+  (∀ (x y : ↥(integralClosure R E)) (hx : ↑x ∈ M), ↑y = ↑(u ⟨↑x, hx⟩) → ψ y = ψ x) ↔
+    ∃ σ, Inertial ψ σ ∧ (AlgEquiv.restrictNormalHom ↥M) σ = u
+ThreePlane.Place.fixed_iff_separation {R F E Ω : Type} [CommRing R] [Field F] [Field E] [Field Ω] [Algebra R F]
+  [Algebra R E] [Algebra F E] [IsScalarTower R F E] [CharZero Ω] [IsGalois F E] [Algebra R Ω]
+  (ψ : ↥(integralClosure R E) →ₐ[R] Ω) (z : E) :
+  (∀ (σ : Gal(E/F)), Inertial ψ σ → σ z = z) ↔ ∀ (τ : Gal(E/F)), τ z ≠ z → ∃ x, ↑x ∈ F⟮z⟯ ∧ ψ ((onIntegral τ) x) ≠ ψ x
+ThreePlane.Place.local_integral_derivative {K R F E : Type} [Field K] [CommRing R] [Field F] [Field E] [Algebra K E]
+  [Algebra R F] [Algebra R E] [Algebra F E] [IsScalarTower R F E] [IsIntegrallyClosed R] [IsFractionRing R F]
+  [IsGalois F E] [IsLocalRing R] [CharZero K] (v : K →+* R) (D : Derivation K E E)
+  (preserves : ∀ (r : R), IsIntegral R (D ((algebraMap R E) r))) (z : E) (hz : IsIntegral R z)
+  (fixed :
+    ∀ (L : Type) [inst : Field L] [IsAlgClosed L] [CharZero L] [inst_3 : Algebra R L] [IsLocalHom (algebraMap R L)]
+      (ψ : ↥(integralClosure R E) →ₐ[R] L) (σ : Gal(E/F)), Inertial ψ σ → σ z = z) :
+  IsIntegral R (D z)
+ThreePlane.Place.affine_integral_derivative {K A F E : Type} [Field K] [CommRing A] [Field E] [Field F] [Algebra K E]
+  [Algebra A E] [Algebra A F] [Algebra F E] [IsScalarTower A F E] [IsDomain A] [UniqueFactorizationMonoid A]
+  [IsNoetherianRing A] [IsFractionRing A F] [IsGalois F E] [CharZero K] (v : K →+* A) (D : Derivation K E E)
+  (base : ∀ (a : A), IsIntegral A (D ((algebraMap A E) a))) (z : E) (hz : IsIntegral A z)
+  (fixed : ∀ σ ∈ divisorialInertia A F E, σ z = z) : IsIntegral A (D z)
+ThreePlane.Place.polynomial_affine_stability (K ι F E : Type) [Field K] [Field F] [Field E] [Algebra K E]
+  [Algebra (MvPolynomial ι K) E] [CharZero K] [CharZero E] [Algebra K F] [Algebra F E] [IsScalarTower K F E]
+  [Algebra (MvPolynomial ι K) F] [IsFractionRing (MvPolynomial ι K) F] [IsScalarTower (MvPolynomial ι K) F E]
+  [IsScalarTower K (MvPolynomial ι K) F] [IsScalarTower K (MvPolynomial ι K) E] [IsGalois F E] [Fintype ι] :
+  ∃ D,
+    (∀ (i : ι) (a : MvPolynomial ι K),
+        (D i) ((algebraMap (MvPolynomial ι K) E) a) = (algebraMap (MvPolynomial ι K) E) ((MvPolynomial.pderiv i) a)) ∧
+      ∀ (i : ι), ∀ y ∈ affineFixedRing (MvPolynomial ι K) F E, (D i) y ∈ affineFixedRing (MvPolynomial ι K) F E
+ThreePlane.Place.mixed_descent.{u_1, u_2, u_3, u_4} {K : Type u_1} {E : Type u_2} {ι : Type u_3} [Field K] [Field E]
+  [Algebra K E] (D : ι → Derivation K E E) [CharZero E] [Fintype ι] [DecidableEq ι] (x : ι → E)
+  (alg : Algebra.IsAlgebraic (↥(IntermediateField.adjoin K (Set.range x))) E)
+  (coord : ∀ (i j : ι), (D i) (x j) = if i = j then 1 else 0) [IsAlgClosed K] (F : Type u_4) [Field F] [Algebra K F]
+  [Algebra F E] [IsScalarTower K F E] [IsGalois F E] (hx : ∀ (i : ι), x i ∈ Set.range ⇑(algebraMap F E)) {n : ℕ} {z : E}
+  (h : MixedVanish D n z) : ∃ c, (algebraMap F E) c = z
+ThreePlane.Place.scaled_vanishing.{u_1, u_2, u_3, u_4} {K : Type u_1} {E : Type u_2} {ι : Type u_3} [Field K] [Field E]
+  [Algebra K E] (D : ι → Derivation K E E) {Ω : Type u_4} [Field Ω] [Algebra K Ω] (S : Subring E) (O : Subring Ω)
+  (γ : E →+* Ω) (t : Ω) (δ : ι → Derivation K Ω Ω) (stable : ∀ (i : ι), ∀ y ∈ S, (D i) y ∈ S)
+  (regular : ∀ (i : ι), ∀ a ∈ O, (δ i) a ∈ O) (nonzero : t ≠ 0) (constant : ∀ (i : ι), (δ i) t = 0)
+  (scale : ∀ (i : ι) (y : E), (δ i) (γ y) = t⁻¹ * γ ((D i) y)) (separate : ∀ y ∈ S, (∃ a ∈ O, γ y = t * a) → y = 0)
+  {m : ℕ} {z : E} (hz : z ∈ S) (bound : t ^ m * γ z ∈ O) : MixedVanish D (m + 1) z
+def ThreePlane.Place.InfinityTest : (K ι E : Type) →
+  [inst : Field K] → [inst_1 : Field E] → [Algebra K E] → [Algebra (MvPolynomial ι K) E] → Prop :=
+fun K ι E [Field K] [Field E] [Algebra K E] [Algebra (MvPolynomial ι K) E] =>
+  ∀ (D : ι → Derivation K E E),
+    (∀ (i : ι) (a : MvPolynomial ι K),
+        (D i) ((algebraMap (MvPolynomial ι K) E) a) = (algebraMap (MvPolynomial ι K) E) ((MvPolynomial.pderiv i) a)) →
+      ∃ Ω x x_1 O γ t δ,
+        t ≠ 0 ∧
+          (∀ (i : ι), (δ i) t = 0) ∧
+            (∀ (i : ι), ∀ a ∈ O, (δ i) a ∈ O) ∧
+              (∀ (i : ι) (y : E), (δ i) (γ y) = t⁻¹ * γ ((D i) y)) ∧
+                (∀ (y : E), IsIntegral (MvPolynomial ι K) y → (∃ a ∈ O, γ y = t * a) → y = 0) ∧
+                  ∀ (y : E), IsIntegral (MvPolynomial ι K) y → ∃ m, t ^ m * γ y ∈ O
+ThreePlane.Place.fixed_of_infinity (K ι F E : Type) [Field K] [Field F] [Field E] [Algebra K E]
+  [Algebra (MvPolynomial ι K) E] [CharZero K] [CharZero E] [Algebra K F] [Algebra F E] [IsScalarTower K F E]
+  [Algebra (MvPolynomial ι K) F] [IsFractionRing (MvPolynomial ι K) F] [IsScalarTower (MvPolynomial ι K) F E]
+  [IsScalarTower K (MvPolynomial ι K) F] [IsScalarTower K (MvPolynomial ι K) E] [IsGalois F E] [Fintype ι]
+  [IsAlgClosed K] (test : InfinityTest K ι E) (z : E)
+  (fixed : ∀ σ ∈ divisorialInertia (MvPolynomial ι K) F E, σ z = z) : ∃ c, (algebraMap F E) c = z
+ThreePlane.Place.symmetric_of_infinity {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (shape : Frame.Shape a n m) (hk : k ≤ 3)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (test : InfinityTest K (↑(Frame.strictIndices ι n)) (Generic K ι n)) :
+  Function.Surjective ⇑(Frame.geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+'ThreePlane.Place.restrict_inertial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.polynomial_affine_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.symmetric_of_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Place.Scale.b_separation (K ι : Type) [Field K] (E : Type) [Field E] [Algebra (MvPolynomial ι K) E]
+  [Algebra K E] [IsScalarTower K (MvPolynomial ι K) E] (hinj : Function.Injective ⇑(algebraMap (MvPolynomial ι K) E))
+  (c : MvPolynomial ι K) (f g : MvPolynomial (Option ι) K) (hf : ¬MvPolynomial.X none ∣ f)
+  (he :
+    (algebraMap E (Scale.Omega E)) ((algebraMap (MvPolynomial ι K) E) c) * (Scale.b K ι E) f =
+      Scale.t E * (Scale.b K ι E) g) :
+  c = 0
+ThreePlane.Place.Scale.pole_bound (K ι E R : Type) [Field K] [Field E] [Algebra K E] [Algebra (MvPolynomial ι K) E]
+  [IsScalarTower K (MvPolynomial ι K) E] [CommRing R] [Algebra R (Scale.Omega E)]
+  (hb : ∀ (c : MvPolynomial (Option ι) K), (Scale.b K ι E) c ∈ Set.range ⇑(algebraMap R (Scale.Omega E))) (y : E)
+  (hy : IsIntegral (MvPolynomial ι K) y) : ∃ m, IsIntegral R (Scale.t E ^ m * (algebraMap E (Scale.Omega E)) y)
+ThreePlane.Place.Scale.orbit_witness (A F : Type) {E : Type} [CommRing A] [IsIntegrallyClosed A] [Field F] [Field E]
+  [Algebra A F] [IsFractionRing A F] [Algebra A E] [Algebra F E] [IsScalarTower A F E] [IsGalois F E] (P : E → Prop)
+  (mul : ∀ (x y : E), P x → P y → P (x * y)) (y : E) (hy : IsIntegral A y) (ne : y ≠ 0)
+  (all : ∀ (σ : Gal(E/F)), P (σ y)) : ∃ c, c ≠ 0 ∧ P ((algebraMap A E) c)
+ThreePlane.Place.Scale.separation (K ι F E R H : Type) [Field K] [Field F] [Field E] [Algebra K F] [Algebra K E]
+  [Algebra F E] [IsScalarTower K F E] [Algebra (MvPolynomial ι K) F] [Algebra (MvPolynomial ι K) E]
+  [IsScalarTower (MvPolynomial ι K) F E] [IsScalarTower K (MvPolynomial ι K) E] [IsFractionRing (MvPolynomial ι K) F]
+  [IsGalois F E] [CommRing R] [Field H] [Algebra R H] [IsFractionRing R H] [Algebra R (Scale.Omega E)]
+  [Algebra H (Scale.Omega E)] [IsScalarTower R H (Scale.Omega E)] [IsIntegrallyClosed R]
+  (chart : Scale.Chart (Scale.b K ι E).toRingHom (MvPolynomial.X none) R)
+  (hinj : Function.Injective ⇑(algebraMap (MvPolynomial ι K) E)) (y : E) (hy : IsIntegral (MvPolynomial ι K) y)
+  (div : ∃ a, IsIntegral R a ∧ (algebraMap E (Scale.Omega E)) y = Scale.t E * a) : y = 0
+ThreePlane.Place.Scale.separation_minpoly (K ι E R H : Type) [Field K] [Field E] [Algebra K E]
+  [Algebra (MvPolynomial ι K) E] [IsScalarTower K (MvPolynomial ι K) E] [CommRing R] [Field H] [Algebra R H]
+  [IsFractionRing R H] [Algebra R (Scale.Omega E)] [Algebra H (Scale.Omega E)] [IsScalarTower R H (Scale.Omega E)]
+  [IsIntegrallyClosed R] (chart : Scale.Chart (Scale.b K ι E).toRingHom (MvPolynomial.X none) R)
+  (hinj : Function.Injective ⇑(algebraMap (MvPolynomial ι K) E)) (y : E) (hy : IsIntegral (MvPolynomial ι K) y)
+  (div : ∃ a, IsIntegral R a ∧ (algebraMap E (Scale.Omega E)) y = Scale.t E * a) : y = 0
+ThreePlane.Place.Scale.scaled_derivations {K ι E : Type} [Field K] [Field E] [Algebra K E]
+  [Algebra (MvPolynomial ι K) E] (D : ι → Derivation K E E)
+  (hd :
+    ∀ (i : ι) (p : MvPolynomial ι K),
+      (D i) ((algebraMap (MvPolynomial ι K) E) p) = (algebraMap (MvPolynomial ι K) E) ((MvPolynomial.pderiv i) p)) :
+  ∃ δ,
+    (∀ (i : ι), (δ i) (Scale.t E) = 0) ∧
+      (∀ (i : ι) (y : E),
+          (δ i) ((algebraMap E (Scale.Omega E)) y) = (Scale.t E)⁻¹ * (algebraMap E (Scale.Omega E)) ((D i) y)) ∧
+        ∀ (i : ι) (a : MvPolynomial (Option ι) K),
+          (δ i) ((Scale.b K ι E) a) = (Scale.b K ι E) ((MvPolynomial.pderiv (some i)) a)
+ThreePlane.Place.dvr_integral_derivative.{u_1, u_2, u_5, u_6} {R : Type u_1} {K : Type u_2} {E : Type u_5}
+  {F : Type u_6} [Field K] [CharZero K] [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field F] [Field E]
+  [Algebra R F] [IsFractionRing R F] [Algebra R E] [Algebra F E] [IsScalarTower R F E] [Algebra K E] (v : K →+* R)
+  (D : Derivation K E E) (t : R) (ht : Irreducible t) (dt : D ((algebraMap R E) t) = 0)
+  (base : ∀ (r : R), D ((algebraMap R E) r) ∈ Set.range ⇑(algebraMap R E)) (z : E) (hz : IsIntegral R z) :
+  IsIntegral R (D z)
+ThreePlane.Place.infinity_test_of_injective (K ι E : Type) [Field K] [Field E] [CharZero K] [Algebra K E]
+  [Algebra (MvPolynomial ι K) E] [IsScalarTower K (MvPolynomial ι K) E]
+  (hinj : Function.Injective ⇑(algebraMap (MvPolynomial ι K) E)) : InfinityTest K ι E
+ThreePlane.Place.infinity_test (K ι F E : Type) [Field K] [Field E] [CharZero K] [Algebra K E]
+  [Algebra (MvPolynomial ι K) E] [IsScalarTower K (MvPolynomial ι K) E] [Field F] [Algebra K F] [Algebra F E]
+  [IsScalarTower K F E] [Algebra (MvPolynomial ι K) F] [IsFractionRing (MvPolynomial ι K) F]
+  [IsScalarTower (MvPolynomial ι K) F E] [IsGalois F E] : InfinityTest K ι E
+ThreePlane.Place.fixed_by_divisorial_inertia (K ι F E : Type) [Field K] [Field E] [CharZero K] [Algebra K E]
+  [Algebra (MvPolynomial ι K) E] [IsScalarTower K (MvPolynomial ι K) E] [Field F] [Algebra K F] [Algebra F E]
+  [IsScalarTower K F E] [Algebra (MvPolynomial ι K) F] [IsFractionRing (MvPolynomial ι K) F]
+  [IsScalarTower (MvPolynomial ι K) F E] [IsGalois F E] [Fintype ι] [IsAlgClosed K]
+  [IsScalarTower K (MvPolynomial ι K) F] (z : E) :
+  (∀ σ ∈ divisorialInertia (MvPolynomial ι K) F E, σ z = z) ↔ ∃ c, (algebraMap F E) c = z
+ThreePlane.Place.flag_inertia_dense (K ι : Type) [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] (n : ℕ) :
+  DenseInertia (CellRing K ι n) (Frame.CellField K ι n) (Generic K ι n)
+structure ThreePlane.Frame.Shape.{u_3} {ι : Type u_3} {k : ℕ} (a : ι → Fin k → ℕ) [Fintype ι] (n m : ℕ) : Prop
+number of parameters: 6
+fields:
+  ThreePlane.Frame.Shape.size : n = k + m
+  ThreePlane.Frame.Shape.rows : ∀ (i : ι), Antitone (a i)
+  ThreePlane.Frame.Shape.bound : ∀ (i : ι) (j : Fin k), a i j ≤ m
+  ThreePlane.Frame.Shape.area : ∑ i, ∑ j, a i j = k * m
+constructor:
+  ThreePlane.Frame.Shape.mk.{u_3} {ι : Type u_3} {k : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] {n m : ℕ} (size : n = k + m)
+    (rows : ∀ (i : ι), Antitone (a i)) (bound : ∀ (i : ι) (j : Fin k), a i j ≤ m) (area : ∑ i, ∑ j, a i j = k * m) :
+    Frame.Shape a n m
+def ThreePlane.Frame.Solution.{u_2, u_3} : {L : Type u_2} →
+  {ι : Type u_3} →
+    [inst : Field L] → {n k : ℕ} → (ι → Frame L (Fin n)) → (ι → Fin k → ℕ) → ℕ → Submodule L (Fin n → L) → Prop :=
+fun {L} {ι} [Field L] {n k} g a m H =>
+  Module.finrank L ↥H = k ∧ ∀ (i : ι) (j : Fin k), ↑j + 1 ≤ Module.finrank L ↥(H ⊓ Frame.steps g a m i j)
+def ThreePlane.Frame.geometricAction.{u_4, u_5} : {ι : Type u_4} →
+  {k : ℕ} →
+    (K : Type u_5) →
+      [inst : Field K] →
+        (n m : ℕ) →
+          (a : ι → Fin k → ℕ) →
+            let F := Frame.CellField K ι n;
+            Gal(AlgebraicClosure F/F) →* Equiv.Perm ↑(Frame.solutions (Frame.geometricCell K ι n) a m) :=
+fun {ι} {k} K [Field K] n m a => Frame.solutionAction a m ⋯
+@[reducible] def ThreePlane.Bridge.incidenceAction : {ι : Type} →
+  {k : ℕ} →
+    (K : Type) →
+      [inst : Field K] →
+        (n m : ℕ) →
+          (a : ι → Fin k → ℕ) →
+            Gal(AlgebraicClosure (Frame.CellField K ι n)/Frame.CellField K ι n) →*
+              Equiv.Perm (GeoPoints (schubertMap K n m a) (AlgebraicClosure (Frame.CellField K ι n))) :=
+fun {ι} {k} K [Field K] n m a =>
+  schemeAction (Frame.CellField K ι n) (schubertMap K n m a) (AlgebraicClosure (Frame.CellField K ι n))
+ThreePlane.Place.schubert_symmetric {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (shape : Frame.Shape a n m) (hk : k ≤ 3)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P) :
+  Function.Surjective ⇑(Frame.geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+ThreePlane.Place.inertia_specialization {K ι : Type} [Field K] {k n m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] [CharZero K]
+  (shape : Frame.Shape a n m) (hk : k ≤ 3) (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P)
+  (σ : Gal(Generic K ι n/Frame.CellField K ι n)) (hi : σ ∈ Inertia K ι n) :
+  ∃ L x,
+    ∃ (_ : IsAlgClosed L),
+      ∃ x_2 x_3,
+        (MvPolynomial.aeval x_3).ker.height = 1 ∧
+          ∃ p,
+            Function.Surjective p ∧
+              ∀ (P : ↑(Frame.solutions (Frame.geometricCell K ι n) a m)),
+                p (((Frame.geometricAction K n m a) σ) P) = p P
+ThreePlane.Place.nonreduced_divisor_iff {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (shape : Frame.Shape a n m) (hk : k ≤ 3)
+  (positive : ∃ P, Frame.Solution (Frame.geometricCell K ι n) a m P) :
+  (∃ L x,
+      ∃ (_ : IsAlgClosed L),
+        ∃ x_2 x_3,
+          (MvPolynomial.aeval x_3).ker.height = 1 ∧
+            ¬AlgebraicGeometry.IsReduced
+                (CategoryTheory.Limits.pullback (schubertMap K n m a)
+                  (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x_3).toRingHom)))) ↔
+    1 < Nat.card ↑(Frame.solutions (Frame.geometricCell K ι n) a m)
+'ThreePlane.Place.dvr_integral_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.Scale.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.Scale.separation_minpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.infinity_test_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.infinity_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.fixed_by_divisorial_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.flag_inertia_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.schubert_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.nonreduced_divisor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActionAudit.full_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActionAudit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActionAudit.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Duality.duality_transfer (K : Type) [Field K] {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ} (hn : n = k + m)
+  (ha : ∀ (i : ι), Antitone (a i)) (hb : ∀ (i : ι) (j : Fin k), a i j ≤ m) :
+  have a' := fun i => Duality.transpose m (a i);
+  (Function.Surjective ⇑(geometricAction K n m a) ↔ Function.Surjective ⇑(geometricAction K n k a')) ∧
+    (Function.Surjective ⇑(incidenceAction K n m a) ↔ Function.Surjective ⇑(incidenceAction K n k a'))
+ThreePlane.Duality.dual_degree (K : Type) [Field K] {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ} (hn : n = k + m)
+  (ha : ∀ (i : ι), Antitone (a i)) (hb : ∀ (i : ι) (j : Fin k), a i j ≤ m) :
+  Nat.card ↑(solutions (geometricCell K ι n) a m) =
+    Nat.card ↑(solutions (geometricCell K ι n) (fun i => Duality.transpose m (a i)) k)
+ThreePlane.Duality.dual_positive (K : Type) [Field K] {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ} (hn : n = k + m)
+  (ha : ∀ (i : ι), Antitone (a i)) (hb : ∀ (i : ι) (j : Fin k), a i j ≤ m) :
+  (∃ P, Solution (geometricCell K ι n) a m P) ↔
+    ∃ P, Solution (geometricCell K ι n) (fun i => Duality.transpose m (a i)) k P
+ThreePlane.Duality.dual_actions_with_inertia (K : Type) [Field K] {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (hn : n = k + m) (ha : ∀ (i : ι), Antitone (a i)) (hb : ∀ (i : ι) (j : Fin k), a i j ≤ m) :
+  have a' := fun i => Duality.transpose m (a i);
+  let G := Gal(Duality.CellClosure K ι n/CellField K ι n);
+  have I := DivisorialAt (CellRing K ι n) (CellField K ι n) (Duality.CellClosure K ι n);
+  ∃ ψ d c,
+    (∀ (σ : Gal(AlgebraicClosure (CellField K ι n)/CellField K ι n)) (P : ↑(solutions (geometricCell K ι n) a m)),
+        d (((geometricAction K n m a) σ) P) = ((geometricAction K n k a') (ψ σ)) (d P)) ∧
+      (∀ (σ : Gal(AlgebraicClosure (CellField K ι n)/CellField K ι n))
+          (y : GeoPoints (schubertMap K n m a) (AlgebraicClosure (CellField K ι n))),
+          c (((incidenceAction K n m a) σ) y) = ((incidenceAction K n k a') (ψ σ)) (c y)) ∧
+        (∀ (y : GeoPoints (schubertMap K n m a) (Duality.CellClosure K ι n)),
+            (fieldLifts ⋯ ⋯) (c y) = d ((fieldLifts ⋯ hn) y)) ∧
+          (∀ (b : ↥(Spec ↧(CellRing K ι n))) (σ : Gal(Duality.CellClosure K ι n/CellField K ι n)),
+              I b σ ↔ I (Duality.dualCenter K b) (ψ σ)) ∧
+            (∀ (b : ↥(Spec ↧(CellRing K ι n))) (σ : Gal(Duality.CellClosure K ι n/CellField K ι n)),
+                I b σ ↔ I (Duality.dualCenter K b) (ψ.symm σ)) ∧
+              (∀ (σ : Gal(Generic K ι n/CellField K ι n)), σ ∈ Inertia K ι n ↔ ψ σ ∈ Inertia K ι n) ∧
+                ∀ (σ : Gal(Generic K ι n/CellField K ι n)), σ ∈ Inertia K ι n ↔ ψ.symm σ ∈ Inertia K ι n
+ThreePlane.Moving.fiber_duality_all {K L ι : Type} [Field K] [CharZero K] [Field L] [Algebra K L] [IsAlgClosed L]
+  [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ} {x : ↑(strictIndices ι n) → L} (s : Shape a n m)
+  (p : ∃ H, Solution (geometricCell K ι n) a m H) (ht : (MvPolynomial.aeval x).ker.height = 1) :
+  ∃ e,
+    e.hom ≫ Duality.specialProjection K k (fun i => Duality.transpose m (a i)) (Duality.dualPoint K x) =
+      Duality.specialProjection K m a x
+ThreePlane.Place.nonreduced_divisor_iff_all {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (shape : Shape a n m) (positive : ∃ P, Solution (geometricCell K ι n) a m P) :
+  (∃ L x,
+      ∃ (_ : IsAlgClosed L),
+        ∃ x_2 x_3,
+          (MvPolynomial.aeval x_3).ker.height = 1 ∧
+            ¬AlgebraicGeometry.IsReduced
+                (Limits.pullback (schubertMap K n m a)
+                  (Spec.map (CommRingCat.ofHom (MvPolynomial.aeval x_3).toRingHom)))) ↔
+    1 < Nat.card ↑(solutions (geometricCell K ι n) a m)
+ThreePlane.Place.inertia_pairs {K L ι : Type} [Field K] [CharZero K] [Field L] [IsAlgClosed L] [Algebra K L] [Fintype ι]
+  {n k m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H)
+  {x : ↑(strictIndices ι n) → L} {σ : Gal(Generic K ι n/CellField K ι n)}
+  (hi :
+    DivisorialAt (CellRing K ι n) (CellField K ι n) (Generic K ι n)
+      (Trait.affine_prime (MvPolynomial.aeval x).toRingHom) σ)
+  (ne : (geometricAction K n m a) σ ≠ 1) :
+  have loss := Duality.genericDegree K n m a - Nat.card ↑(solutions (cellFrame (cellOver L x)) a m);
+  Moving.Pairs ((geometricAction K n m a) σ) loss ∧ Moving.Pairs ((incidenceAction K n m a) σ) loss
+ThreePlane.Place.inertia_at_nonreduced {K L ι : Type} [Field K] [CharZero K] [Field L] [IsAlgClosed L] [Algebra K L]
+  [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H)
+  {x : ↑(strictIndices ι n) → L} (ht : (MvPolynomial.aeval x).ker.height = 1)
+  (hr : ¬AlgebraicGeometry.IsReduced (Duality.specialFiber K m a x)) :
+  have loss := Duality.genericDegree K n m a - Nat.card ↑(solutions (cellFrame (cellOver L x)) a m);
+  ∃ σ,
+    DivisorialAt (CellRing K ι n) (CellField K ι n) (Generic K ι n)
+        (Trait.affine_prime (MvPolynomial.aeval x).toRingHom) σ ∧
+      (geometricAction K n m a) σ ≠ 1 ∧
+        Moving.Pairs ((geometricAction K n m a) σ) loss ∧ Moving.Pairs ((incidenceAction K n m a) σ) loss
+ThreePlane.Place.alternating_iff_even {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {n k m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H)
+  [Fintype ↑(solutions (geometricCell K ι n) a m)] [DecidableEq ↑(solutions (geometricCell K ι n) a m)] :
+  (∀ (σ : Gal(AlgebraicClosure (CellField K ι n)/CellField K ι n)), Equiv.Perm.sign ((geometricAction K n m a) σ) = 1) ↔
+    ∀ (L : Type) [inst : Field L] [IsAlgClosed L] [inst_2 : Algebra K L] (x : ↑(strictIndices ι n) → L),
+      (MvPolynomial.aeval x).ker.height = 1 →
+        Even (Duality.genericDegree K n m a - Nat.card ↑(solutions (cellFrame (cellOver L x)) a m))
+ThreePlane.Pair.loss_bound_of_twice {K L ι : Type} [Field K] [CharZero K] [Field L] [Algebra K L] [IsAlgClosed L]
+  [Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ} {x : ↑(strictIndices ι n) → L} (s : Shape a n m)
+  (p : ∃ H, Solution (geometricCell K ι n) a m H) (ht : (MvPolynomial.aeval x).ker.height = 1)
+  (tr : Cover.Twice (geometricAction K n m a)) :
+  Duality.genericDegree K n m a ≤ Nat.card ↑(solutions (cellFrame (cellOver L x)) a m) + 1
+ThreePlane.Place.schubert_symmetric_min {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (shape : Shape a n m) (small : min k (n - k) ≤ 3)
+  (positive : ∃ P, Solution (geometricCell K ι n) a m P) :
+  Function.Surjective ⇑(geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+ThreePlane.Place.schubert_symmetric_of_twice {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H)
+  (tr : Cover.Twice (geometricAction K n m a)) :
+  Function.Surjective ⇑(geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+ThreePlane.Place.symmetric_iff_loss_bound {K ι : Type} [Field K] [CharZero K] [IsAlgClosed K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H) :
+  Function.Surjective ⇑(geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a) ↔
+    ∀ (L : Type) [inst : Field L] [IsAlgClosed L] [inst_2 : Algebra K L] (x : ↑(strictIndices ι n) → L),
+      (MvPolynomial.aeval x).ker.height = 1 →
+        Duality.genericDegree K n m a ≤ Nat.card ↑(solutions (cellFrame (cellOver L x)) a m) + 1
+'ThreePlane.Duality.duality_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Duality.dual_actions_with_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.schubert_symmetric_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.nonreduced_divisor_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.inertia_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.alternating_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Pair.loss_bound_of_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.schubert_symmetric_of_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.symmetric_iff_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Moving.divisorial_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Moving.no_second_lift_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Moving.exists_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Duality.finite_stalk_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@divisorial_fiber : ∀ {K L ι : Type} [inst : Field K] [CharZero K] [inst_2 : Field L] [inst_3 : Algebra K L]
+  [IsAlgClosed L] [inst_5 : Fintype ι] {n k m : ℕ} {a : ι → Fin k → ℕ} {x : ↑(strictIndices ι n) → L},
+  Shape a n m →
+    (∃ H, Solution (geometricCell K ι n) a m H) →
+      (aeval x).ker.height = 1 →
+        have d := genericDegree K n m a;
+        have r := Nat.card ↑(solutions (cellFrame (cellOver L x)) a m);
+        r ≤ d ∧
+          d ≤ 2 * r ∧
+            ∃ e,
+              e.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap L (Blocks L (d - r) (2 * r - d)))) =
+                specialProjection K m a x
+'FiberAudit.arcAudit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiberAudit.arcAuditAtPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedAudit.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedAudit.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.incidence_symmetric_iff_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.symmetric_iff_twice' depends on axioms: [propext, Classical.choice, Quot.sound]

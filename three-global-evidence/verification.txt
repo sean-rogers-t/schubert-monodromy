@@ -1,5 +1,5 @@
 Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
-Compiling 366 modules. Replaying all 366 modules.
+Compiling 452 modules. Replaying all 452 modules.
 check ThreePlane.MinorSpan
 check ThreePlane.JetRing
 check ThreePlane.Jets
@@ -365,10 +365,97 @@ check ThreeGlobal.PairJet
 check ThreeGlobal.PairObstruction
 check ThreeGlobal.PairDouble
 check ThreeGlobal.PairRigidity
+check ThreeGlobal.ProfileLink
+check ThreeGlobal.ProfileEntries
+check ThreeGlobal.ProfileEuler
+check ThreeGlobal.ProfileStable
+check ThreeGlobal.ProfileStableRank
+check ThreeGlobal.ProfileSupportTest
+check ThreeGlobal.ProfilePosition
+check ThreeGlobal.ProfileSupportPlanes
+check Schubert.PenAvoidBasic
+check Schubert.FrameDerivative
+check Schubert.Hyperplane
+check Schubert.SourceTangent
+check Schubert.FrameBase
+check Schubert.Gauge
+check Schubert.NormalizedSlots
+check Schubert.Branch
+check Schubert.Variation
+check Schubert.Blocks
+check Schubert.Frame
+check Schubert.Local
+check Schubert.ActiveImage
+check Schubert.FullSupport
+check Schubert.RowMotion
+check Schubert.Motion
+check Schubert.GenericFiber
+check Schubert.SliceTests
+check Schubert.Generation
+check Schubert.Independent
+check Schubert.Rational
+check Schubert.Transverse
+check Schubert.KernelTransfer
+check Schubert.Transfer
+check Schubert.ChooseFrames
+check Schubert.Multiplicity
+check Schubert.NormalizedDivisor
+check Schubert.Projector
+check Schubert.RowsParam
+check Schubert.UniversalKernel
+check Schubert.Parametrization
+check Schubert.UniquePrime
+check Schubert.PivotRows
+check Schubert.NormalizeParam
+check Schubert.NormalizeRelation
+check Schubert.Specialization
+check Schubert.GenericPoint
+check Schubert.NormalizedPrime
+check Schubert.Decode
+check Schubert.Divisor
+check Schubert.Recovery
+check Schubert.UniqueLift
+check Schubert.BaseRecovery
+check Schubert.RawInputs
+check Schubert.CommonTangent
+check Schubert.RamificationIndex
+check Schubert.OrderTwo
+check Schubert.Adjugate
+check Schubert.Pullback
+check Schubert.PenSimpleGeneric
+check ThreeGlobal.ProfileVelocity
+check ThreeGlobal.ProfileConstraint
+check ThreeGlobal.ProfileEulerFacts
+check ThreeGlobal.ProfileMixed
+check ThreeGlobal.ProfilePath
+check ThreeGlobal.ProfilePositionOrdinary
+check ThreeGlobal.ProfilePositionMarks
+check ThreeGlobal.ProfileRealization
+check ThreeGlobal.ProfileSpecialize
+check ThreeGlobal.ProfileConjugate
+check ThreeGlobal.ProfileExact
+check ThreeGlobal.ProfileOrbit
+check ThreeGlobal.ProfileConsequences
+check ThreeGlobal.ProfileDescent
+check ThreeGlobal.ProfileTransfer
+check ThreeGlobal.ProfileSpecialization
+check ThreeGlobal.ProfileArrowGeneric
+check ThreeGlobal.ProfileFamily
+check ThreeGlobal.ProfileSupportSweep
+check ThreeGlobal.ProfileSupportRealize
+check ThreeGlobal.ProfileSupport
+check ThreeGlobal.ProfileFree
+check ThreeGlobal.ProfileJacobian
+check ThreeGlobal.ProfileJacobianMinor
+check ThreeGlobal.ProfileInteger
+check ThreeGlobal.ProfileCentral
+check ThreeGlobal.ProfileArithmetic
+check ThreeGlobal.ProfileRank
 check ThreeGlobal
 See statements.txt
-Checked dependencies of 3893 theorem declarations in 360 project modules.
-Project modules 366, external imports 146
+See explicit.txt
+Checked dependencies of 4416 theorem declarations in 444 project modules.
+Project modules 452, external imports 155
 replayed ThreePlane.MinorSpan 7
 replayed ThreePlane.JetRing 13
 replayed ThreePlane.Jets 29
@@ -734,6 +821,92 @@ replayed ThreeGlobal.PairJet 3
 replayed ThreeGlobal.PairObstruction 3
 replayed ThreeGlobal.PairDouble 3
 replayed ThreeGlobal.PairRigidity 5
-replayed ThreeGlobal 14
-Passed 366 modules with 5275 constant entries
-Verified 366 modules and 373 fingerprints.
+replayed ThreeGlobal.ProfileLink 4
+replayed ThreeGlobal.ProfileEntries 11
+replayed ThreeGlobal.ProfileEuler 7
+replayed ThreeGlobal.ProfileStable 7
+replayed ThreeGlobal.ProfileStableRank 15
+replayed ThreeGlobal.ProfileSupportTest 11
+replayed ThreeGlobal.ProfilePosition 12
+replayed ThreeGlobal.ProfileSupportPlanes 36
+replayed Schubert.PenAvoidBasic 4
+replayed Schubert.FrameDerivative 11
+replayed Schubert.Hyperplane 2
+replayed Schubert.SourceTangent 11
+replayed Schubert.FrameBase 13
+replayed Schubert.Gauge 23
+replayed Schubert.NormalizedSlots 2
+replayed Schubert.Branch 5
+replayed Schubert.Variation 5
+replayed Schubert.Blocks 7
+replayed Schubert.Frame 2
+replayed Schubert.Local 3
+replayed Schubert.ActiveImage 15
+replayed Schubert.FullSupport 3
+replayed Schubert.RowMotion 1
+replayed Schubert.Motion 12
+replayed Schubert.GenericFiber 13
+replayed Schubert.SliceTests 4
+replayed Schubert.Generation 3
+replayed Schubert.Independent 1
+replayed Schubert.Rational 2
+replayed Schubert.Transverse 4
+replayed Schubert.KernelTransfer 5
+replayed Schubert.Transfer 3
+replayed Schubert.ChooseFrames 6
+replayed Schubert.Multiplicity 3
+replayed Schubert.NormalizedDivisor 4
+replayed Schubert.Projector 6
+replayed Schubert.RowsParam 7
+replayed Schubert.UniversalKernel 5
+replayed Schubert.Parametrization 17
+replayed Schubert.UniquePrime 2
+replayed Schubert.PivotRows 10
+replayed Schubert.NormalizeParam 5
+replayed Schubert.NormalizeRelation 13
+replayed Schubert.Specialization 2
+replayed Schubert.GenericPoint 6
+replayed Schubert.NormalizedPrime 3
+replayed Schubert.Decode 10
+replayed Schubert.Divisor 10
+replayed Schubert.Recovery 3
+replayed Schubert.UniqueLift 2
+replayed Schubert.BaseRecovery 6
+replayed Schubert.RawInputs 4
+replayed Schubert.CommonTangent 3
+replayed Schubert.RamificationIndex 5
+replayed Schubert.OrderTwo 3
+replayed Schubert.Adjugate 1
+replayed Schubert.Pullback 9
+replayed Schubert.PenSimpleGeneric 4
+replayed ThreeGlobal.ProfileVelocity 8
+replayed ThreeGlobal.ProfileConstraint 13
+replayed ThreeGlobal.ProfileEulerFacts 23
+replayed ThreeGlobal.ProfileMixed 27
+replayed ThreeGlobal.ProfilePath 18
+replayed ThreeGlobal.ProfilePositionOrdinary 3
+replayed ThreeGlobal.ProfilePositionMarks 20
+replayed ThreeGlobal.ProfileRealization 15
+replayed ThreeGlobal.ProfileSpecialize 4
+replayed ThreeGlobal.ProfileConjugate 2
+replayed ThreeGlobal.ProfileExact 4
+replayed ThreeGlobal.ProfileOrbit 8
+replayed ThreeGlobal.ProfileConsequences 6
+replayed ThreeGlobal.ProfileDescent 7
+replayed ThreeGlobal.ProfileTransfer 3
+replayed ThreeGlobal.ProfileSpecialization 2
+replayed ThreeGlobal.ProfileArrowGeneric 3
+replayed ThreeGlobal.ProfileFamily 5
+replayed ThreeGlobal.ProfileSupportSweep 11
+replayed ThreeGlobal.ProfileSupportRealize 3
+replayed ThreeGlobal.ProfileSupport 4
+replayed ThreeGlobal.ProfileFree 5
+replayed ThreeGlobal.ProfileJacobian 7
+replayed ThreeGlobal.ProfileJacobianMinor 8
+replayed ThreeGlobal.ProfileInteger 20
+replayed ThreeGlobal.ProfileCentral 16
+replayed ThreeGlobal.ProfileArithmetic 17
+replayed ThreeGlobal.ProfileRank 20
+replayed ThreeGlobal 18
+Passed 452 modules with 5967 constant entries
+Verified 452 modules and 460 fingerprints.

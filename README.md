@@ -18,11 +18,15 @@ of the problem $(2,1,1,1,1)$ on $\operatorname{Gr}(3,5)$.
 
 [Lean proofs of both rows](PencilExample.lean) · [Explicit discriminants](docs/BranchPair.md) · [Compute the numbers](#reproduce-the-example)
 
-**For independent flags in any Grassmannian**, the [ordered-pair theorem](ThreeDuality.md)
-identifies double transitivity with full symmetric monodromy over algebraically
-closed constants of characteristic zero. For arbitrary positive-degree problems
-with $\min(k,n-k)\le 3$, full symmetry holds unconditionally. Both actions
-on solution planes and unmarked incidence lifts are formalized in Lean.
+**Which problems have full symmetric monodromy?** For independent flags in
+any ordinary Grassmannian, [the input partitions decide it](docs/Profiles.md).
+For a positive-degree problem in characteristic zero, the group is $S_d$
+exactly when all pairs of distinct generic solutions meet in one common
+dimension, with the condition vacuous in degree one. The central intersection
+dimension identifies each ordered-pair orbit. This criterion and a finite
+integer determinant test are proved in Lean.
+
+[Proof and literature](docs/Profiles.md) · [Lean statement](ThreeGlobal.lean) · [Faster Python calculator](checks/schubert_profiles.py) · [Independent audit](docs/UniformAudit.md)
 
 **How we work.** Sean Rogers sets the questions and directs the research.
 OpenAI Codex agents propose proofs, try to break them, and formalize statements
@@ -154,15 +158,15 @@ translation of every argument in the papers.
 
 ### Arbitrary partitions and independent flags
 
-**Theorem checked in Lean.** Take a positive-degree problem on
-$\operatorname{Gr}(k,n)$ with $\min(k,n-k)\leq 3$ over algebraically closed constants
-of characteristic zero. Allow arbitrary partitions in the rectangle whose
-total area is $k(n-k)$. Let $d$ be the number of distinct solutions over
-the geometric generic point of the product of full flag cells. Then
-[the Galois action is $S_d$](ThreeGlobal.lean). The theorem
-`ThreePlane.Place.schubert_symmetric_min` covers the solution planes and the
-points of the unmarked incidence scheme. [One automorphism realizes the
-same permutation](checks/ThreeGlobalGuide.lean) under the natural bijection.
+**Theorem checked in Lean.** Take a positive-degree problem in characteristic
+zero with arbitrary partitions of total area $k(n-k)$. The generic
+solutions over the product of full flag cells form a finite set of size
+$d$. Theorem `ThreePlane.Place.classify_schubert` decides full symmetry on
+the solution planes and the unmarked incidence lifts. [One automorphism
+realizes the same permutation](checks/ThreeGlobalGuide.lean) under their
+natural bijection. Distinct dimensions of pair intersections differ by at
+least two. This gives full symmetry for $\min(k,n-k)\le3$ over any
+characteristic-zero constant field.
 
 * [Annihilator duality](ThreeDuality.md) transports both actions, conjugating the
   Galois group by a lift of the change of flag coordinates.
@@ -183,7 +187,7 @@ In every rank the [full geometric fiber at a divisor](ThreeGlobal/MovingDivisor.
 has only simple and double points. The [ordered-pair proof](ThreeGlobal/PairRigidity.lean)
 shows that double transitivity rules out two simultaneous double points.
 This gives the Grassmannian case of [Sottile and Yahl's dichotomy](https://arxiv.org/pdf/2108.07905#page=30).
-See the [proof, limitations and next problem](ThreeDuality.md).
+See the [ramification proof and limitations](ThreeDuality.md).
 
 This result concerns the universal flag family. It does not establish the
 same statement for arbitrary partitions on a one-input pencil or compare
@@ -260,9 +264,9 @@ lake env python -B checks/verify_three_global.py
 ```
 
 The [clean flag-cell build](three-global-evidence/verification.txt) verified
-366 modules against 373 source fingerprints and checked the dependencies
-of 3,893 theorem declarations. The kernel replay covered modules containing
-5,275 constant entries. Counts overlap with the earlier library.
+452 modules against 460 source fingerprints and checked the dependencies
+of 4,416 theorem declarations. The kernel replay covered modules containing
+5,967 constant entries. Counts overlap with the earlier library.
 The [independent internal audit](docs/UniformAudit.md) expands the scheme
 and the two actions, and checks expression dependencies independently.
 

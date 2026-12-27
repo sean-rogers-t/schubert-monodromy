@@ -473,3 +473,78 @@ ThreePlane.Place.symmetric_iff_loss_bound {K ι : Type} [Field K] [CharZero K] [
 'OrderedAudit.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Place.incidence_symmetric_iff_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ThreePlane.Place.symmetric_iff_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreePlane.Profile.orbit_iff_center {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (P Q U V : ↑(solutions (geometricCell K ι n) a m)) :
+  (∃ σ, ((geometricAction K n m a) σ) P = U ∧ ((geometricAction K n m a) σ) Q = V) ↔
+    finrank (Generic K ι n) ↥(↑P ⊓ ↑Q) = finrank (Generic K ι n) ↥(↑U ⊓ ↑V)
+ThreePlane.Profile.profile_gap {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (P Q U V : ↑(solutions (geometricCell K ι n) a m)) (lo : (profile P Q).1 ≤ (profile U V).1 + 1)
+  (hi : (profile U V).1 ≤ (profile P Q).1 + 1) : profile P Q = profile U V
+ThreePlane.Profile.difference_bound {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (P Q U V : ↑(solutions (geometricCell K ι n) a m)) :
+  have d := asInt (expandMarks s (profile P Q)) - asInt (expandMarks s (profile U V));
+  euler d d ≤ 0
+ThreePlane.Profile.orbit_count {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (K : Type) [Field K] [CharZero K]
+  (s : Shape a n m) : Nat.card (_root_.Quotient (pairSetoid K s)) = (centers s).ncard
+ThreePlane.Profile.rank_bound {ι : Type} [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m) :
+  (centers s).ncard ≤ min k m / 2 + 1
+ThreePlane.Profile.swap_pair {K ι : Type} [Field K] {k n m : ℕ} {a : ι → Fin k → ℕ} [CharZero K] [Fintype ι]
+  (s : Shape a n m) (P Q : ↑(solutions (geometricCell K ι n) a m)) :
+  ∃ σ, ((geometricAction K n m a) σ) P = Q ∧ ((geometricAction K n m a) σ) Q = P
+ThreePlane.Profile.invariant_matrices_commute.{u_1} {K ι : Type} [Field K] {k n m : ℕ} {a : ι → Fin k → ℕ} [CharZero K]
+  [Fintype ι] (s : Shape a n m) {R : Type u_1} [CommSemiring R] [Fintype ↑(solutions (geometricCell K ι n) a m)]
+  (A B : Matrix (↑(solutions (geometricCell K ι n) a m)) (↑(solutions (geometricCell K ι n) a m)) R)
+  (hA :
+    ∀ (σ : Gal(AlgebraicClosure (CellField K ι n)/CellField K ι n)) (P Q : ↑(solutions (geometricCell K ι n) a m)),
+      A (((geometricAction K n m a) σ) P) (((geometricAction K n m a) σ) Q) = A P Q)
+  (hB :
+    ∀ (σ : Gal(AlgebraicClosure (CellField K ι n)/CellField K ι n)) (P Q : ↑(solutions (geometricCell K ι n) a m)),
+      B (((geometricAction K n m a) σ) P) (((geometricAction K n m a) σ) Q) = B P Q) :
+  A * B = B * A
+ThreePlane.Profile.centers_iff {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] (K : Type) [Field K] [CharZero K]
+  (s : Shape a n m) (t : ℕ) : t ∈ centers s ↔ ∃ P Q, (profile P Q).1 = t
+ThreePlane.Profile.top_mem_centers_iff {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] (K : Type) [Field K]
+  [CharZero K] (s : Shape a n m) : k ∈ centers s ↔ ∃ P, Solution (geometricCell K ι n) a m P
+ThreePlane.Profile.bounded_iff {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] (s : Shape a n m) (t : ℕ) :
+  t ∈ centers s ↔ ∃ d, (Pass (heights s) k fun v => ↑(d v)) ∧ ↑(d none) = t
+ThreePlane.Profile.mem_centerValues {ι : Type} {k n m : ℕ} {a : ι → Fin k → ℕ} [Fintype ι] [DecidableEq ι]
+  (s : Shape a n m) (t : ℕ) : t ∈ centerValues s ↔ t ∈ centers s
+ThreePlane.Place.classify_schubert {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ} {a : ι → Fin k → ℕ}
+  (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H) :
+  (Function.Surjective ⇑(geometricAction K n m a) ↔ (centers s).ncard ≤ 2) ∧
+    (Function.Surjective ⇑(incidenceAction K n m a) ↔ (centers s).ncard ≤ 2)
+ThreePlane.Place.schubert_symmetric_min_arithmetic {K ι : Type} [Field K] [CharZero K] [Fintype ι] {k n m : ℕ}
+  {a : ι → Fin k → ℕ} (s : Shape a n m) (p : ∃ H, Solution (geometricCell K ι n) a m H) (small : min k (n - k) ≤ 3) :
+  Function.Surjective ⇑(geometricAction K n m a) ∧ Function.Surjective ⇑(incidenceAction K n m a)
+def ThreePlane.Profile.Pass : {ι : Type} →
+  {n : ℕ} → [Fintype ι] → (ι → Fin (n + 1) → ℕ) → ℕ → (ArmVertex ι n → ℕ) → Prop :=
+fun {ι} {n} [Fintype ι] h k d => Feasible h k d ∧ ∃ c, jacobianMinor (integralTemplate h k d) c ≠ 0
+def ThreePlane.Profile.integralTemplate : {ι : Type} →
+  {n : ℕ} → (ι → Fin (n + 1) → ℕ) → ℕ → (ArmVertex ι n → ℕ) → Entry ι n → MvPolynomial (Vars ι n) ℤ :=
+fun {ι} {n} h k d t => sweepMatrix h k d X t.fst t.snd.1 t.snd.2
+def ThreePlane.Profile.sweepMatrix : {ι : Type} →
+  {n : ℕ} →
+    (ι → Fin (n + 1) → ℕ) →
+      ℕ →
+        (ArmVertex ι n → ℕ) →
+          {A : Type} →
+            [CommRing A] →
+              (Vars ι n → A) →
+                (b : ArmArrow ι n) → Matrix (Fin (armDim (armTarget b))) (Fin (armDim (armSource b))) A :=
+fun {ι} {n} h k d {A} [CommRing A] x b =>
+  vertexMatrix x (armTarget b) * sparseMatrix h k d x b * (vertexMatrix x (armSource b)).adjugate
+def ThreePlane.Profile.Allowed : {ι : Type} →
+  {n : ℕ} → (ι → Fin (n + 1) → ℕ) → ℕ → (ArmVertex ι n → ℕ) → Entry ι n → Prop :=
+fun {ι} {n} h k d t =>
+  (leftIndex (armRank h k (armSource t.fst)) ↑t.snd.2 → leftIndex (armRank h k (armTarget t.fst)) ↑t.snd.1) ∧
+    (rightIndex (armRank h k (armSource t.fst)) (d (armSource t.fst)) ↑t.snd.2 →
+      rightIndex (armRank h k (armTarget t.fst)) (d (armTarget t.fst)) ↑t.snd.1)
+def ThreePlane.Profile.jacobianMinor.{u_2, u_3, u_4} : {R : Type u_2} →
+  {α : Type u_3} →
+    {σ : Type u_4} →
+      [inst : CommRing R] → [Fintype α] → [DecidableEq α] → (α → MvPolynomial σ R) → (α → σ) → MvPolynomial σ R :=
+fun {R} {α} {σ} [CommRing R] [Fintype α] [DecidableEq α] p c => (Matrix.of fun i j => (pderiv (c j)) (p i)).det
+'ProfileAudit.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProfileAudit.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Profile.invariant_matrices_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Place.schubert_symmetric_min_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]

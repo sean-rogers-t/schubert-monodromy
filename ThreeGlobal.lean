@@ -5,6 +5,7 @@ public import ThreeGlobal.Fixed
 public import ThreeGlobal.ScaledInfinity
 public import ThreeGlobal.Parity
 public import ThreeGlobal.PairRigidity
+public import ThreeGlobal.ProfileRank
 
 /-!
 # Symmetric Schubert monodromy and the double transitivity criterion
@@ -230,5 +231,53 @@ theorem symmetric_iff_loss_bound :
     symmetric_of_loss_bound s p⟩
 
 end EveryRank
+
+
+section Classification
+
+open ThreePlane.Profile
+
+variable {K ι : Type} [Field K] [CharZero K] [Fintype ι]
+    {k n m : ℕ} {a : ι → Fin k → ℕ} (s : Shape a n m)
+    (p : ∃ H, Solution (geometricCell K ι n) a m H)
+
+include s p
+
+/-- The geometric dichotomy extends to the flag function field over any
+characteristic-zero constant field. The profile orbits are unchanged by
+passing to the algebraic closure of the constants. -/
+theorem symmetric_of_twice_any_constants (t : Twice (geometricAction K n m a)) :
+    Function.Surjective (geometricAction K n m a) ∧
+      Function.Surjective (incidenceAction K n m a) := by
+  obtain ⟨hp,ht,hs⟩ := arithmetic_transfer (K := K) s
+  have g := hs (schubert_symmetric_of_twice s (hp.mp p) (ht t)).1
+  let e := fieldLifts (generic_rows K n m a) s.size
+  exact ⟨g,surjective_of_equivariant e.symm
+    (equivariant_symm e (incidence_equivariant K a s.size)) g⟩
+
+/-- Full symmetry, decided from the partition data by the integer
+determinants in Profile.Pass. The set of centers includes the diagonal. -/
+theorem classify_schubert :
+    (Function.Surjective (geometricAction K n m a) ↔ (centers s).ncard ≤ 2) ∧
+      (Function.Surjective (incidenceAction K n m a) ↔ (centers s).ncard ≤ 2) := by
+  let e := fieldLifts (generic_rows K n m a) s.size
+  have toRank : Function.Surjective (geometricAction K n m a) → (centers s).ncard ≤ 2 :=
+    fun h => (twice_iff_rank K s p).mp (twice_of_surjective h)
+  have both := fun h => symmetric_of_twice_any_constants s p ((twice_iff_rank K s p).mpr h)
+  exact ⟨⟨toRank, fun h => (both h).1⟩, ⟨fun h =>
+    toRank (surjective_of_equivariant (ρ := incidenceAction K n m a)
+      (τ := geometricAction K n m a) e (incidence_equivariant K a s.size) h),
+    fun h => (both h).2⟩⟩
+
+/-- Second proof in small rank, this time through the Euler gap. -/
+theorem schubert_symmetric_min_arithmetic (small : min k (n-k) ≤ 3) :
+    Function.Surjective (geometricAction K n m a) ∧
+      Function.Surjective (incidenceAction K n m a) := by
+  have hi := rank_bound s
+  have hn := s.size
+  have h : (centers s).ncard ≤ 2 := by omega
+  exact ⟨(classify_schubert s p).1.mpr h, (classify_schubert s p).2.mpr h⟩
+
+end Classification
 
 end ThreePlane.Place

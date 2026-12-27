@@ -382,7 +382,12 @@ run_cmd do
   let ker := env.checked.get
   let mut todo : Array Name := #[``ExplicitFlagAudit.raw, ``ExplicitFlagAudit.audit, ``ExplicitFlagAudit.all_presentations,
     ``ThreePlane.Place.schubert_symmetric_min, ``ThreePlane.Place.symmetric_iff_twice,
-    ``ThreePlane.Place.incidence_symmetric_iff_twice]
+    ``ThreePlane.Place.incidence_symmetric_iff_twice,
+    ``ThreePlane.Place.classify_schubert, ``ThreePlane.Profile.orbit_iff_center,
+    ``ThreePlane.Profile.centers_iff, ``ThreePlane.Profile.bounded_iff,
+    ``ThreePlane.Profile.orbit_count, ``ThreePlane.Profile.rank_bound,
+    ``ThreePlane.Profile.invariant_matrices_commute, ``ThreePlane.Profile.centers_gap,
+    ``ThreePlane.Place.schubert_symmetric_min_arithmetic]
   let mut seen : NameSet := {}
   let mut ax : NameSet := {}
   let mut project : NameSet := {}
