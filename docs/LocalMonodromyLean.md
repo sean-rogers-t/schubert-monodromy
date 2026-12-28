@@ -132,3 +132,8 @@ frame tests. No priority claim is intended.
 See `checks/PartitionWindow.lean` for correctness against the
 independent coordinate specification and raw examples, and
 `checks/PartitionExecutable.lean` for executable-code diagnostics.
+
+[The fixed-degree refinement](DegreeMonodromyLean.md) proves the
+exact criterion in terms of factor pairs of the degree. The witnesses
+even preserve joint supports of the prescribed-row ranks of all
+nonempty subtuple intersections.
