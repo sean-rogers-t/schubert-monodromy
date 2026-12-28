@@ -1,0 +1,16 @@
+{
+  "checks/bench_lr.lean": "df2d12c9715f5f1078bb4e8e8020f68dddcbc2ffa8b7973e8789acf297bc3082",
+  "checks/bench_lr.py": "00a17036f55a9eba7c1233121a82f5824bc37cc8a8c407043d7b4b424cccdcd7",
+  "checks/lr_calc.py": "a764a63e1afdbfc2ff1b0ddc4a4343cc6711cac83f1f060eff03c0d60f141b1a",
+  "checks/lr_examples.json": "d1a437d8b6c50a097fe6ee51b98d10e479771fbe4f9933847ce47ea0b8d6bcc2",
+  "checks/test_lr_alternate.cjs": "70b5025c54a8edfa18b7c7b097a510691664e46e5534b382a6832e2571a802b7",
+  "checks/verify_classification_export.py": "dda6782ff37038ce8d3fe1b1340ac3e2053a1221299df9e1f923e9e4c0961619",
+  "checks/verify_lr_export.py": "115031a620c62aec9db9b02f41fc90de00fcc900e07b1bf9957071b2c8ab6676",
+  "lr-evidence/alternate.txt": "9c0941096033ae2c691d7d46c30b10d0ec2c2f0717e558564b75bdcb0728c4eb",
+  "lr-evidence/bench.txt": "a6d78c8cf9770b904bc3161ee3c2044990281b7154aad1071acbb6203d407c11",
+  "lr-evidence/comparisons.txt": "a89cdac637b35ffc658502ab014d3a620ae499ded3f9de4da0d4c0405119c4ee",
+  "lr-evidence/examples.json": "0a388040053cb01ef843cd6dc1b450d23b489c94cd93c6b5be572755a3d37ece",
+  "lr-evidence/export.json": "9568ab40505fb901533003e9588131fc370f692e6ee853fd209d219d12cc7048",
+  "lr-evidence/orbits.json": "2e69fadef63578c5dcd750f8cf4e6a6a7d02638e2cf8d681619d0e3423523a70",
+  "lr-evidence/passed.json": "90c8e8f8918373f3911553152bd30ab41b0611ceaf99ddd82a4d33da63d38691"
+}

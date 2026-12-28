@@ -1,0 +1,3 @@
+'OrdinarySchubert.Partitions.LRExtremal.all_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinarySchubert.Partitions.LRExtremal.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinarySchubert.Partitions.LRExtremal.columns' depends on axioms: [propext, Classical.choice, Quot.sound]

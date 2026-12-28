@@ -1,0 +1,52 @@
+{
+  "checker": "leanchecker-paranoid",
+  "checker_sha256": "0c5661d32e881462a5579b620ea25dde63721df65f352ed9db2c51a7914e388a",
+  "drivers": {
+    "verify_classification_export.py": "dda6782ff37038ce8d3fe1b1340ac3e2053a1221299df9e1f923e9e4c0961619",
+    "verify_lr_export.py": "115031a620c62aec9db9b02f41fc90de00fcc900e07b1bf9957071b2c8ab6676"
+  },
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    },
+    "roots": [
+      "OrdinarySchubert.Partitions.LRExtremal.all_inputs",
+      "OrdinarySchubert.Partitions.LRExtremal.rows",
+      "OrdinarySchubert.Partitions.LRExtremal.columns",
+      "OrdinarySchubert.Partitions.LRFull.positive_iff",
+      "OrdinarySchubert.Partitions.LRFull.incidence",
+      "OrdinarySchubert.Partitions.LRFull.incidence_unique",
+      "ThreePlane.Compute.LR.Pivot.algorithm_eq",
+      "ThreePlane.Compute.LR.Pivot.positive",
+      "ThreePlane.Compute.LR.Pivot.count_active",
+      "ThreePlane.Compute.LR.Pivot.sharp",
+      "ThreePlane.Compute.LR.Pivot.simultaneous",
+      "ThreePlane.Compute.LR.Pivot.grouped_bits",
+      "ThreePlane.Compute.LR.Pivot.split_bits",
+      "ThreePlane.Compute.LR.Trace.combined",
+      "ThreePlane.Compute.LR.Trace.candidates_le",
+      "ThreePlane.Compute.LR.Margins.metric",
+      "ThreePlane.Compute.LR.Slice.factor",
+      "ThreePlane.Compute.LR.Product.coefficient_correct",
+      "ThreePlane.Compute.LR.Profiles.criterion",
+      "ThreePlane.Compute.LR.Positive.nonempty_iff",
+      "ThreePlane.Compute.LR.Product.Hybrid.degree_batched",
+      "ThreePlane.Compute.LR.Orbit.report_iff",
+      "ThreePlane.Compute.LR.Orbit.symmetric",
+      "ThreePlane.Compute.LR.Orbit.levels",
+      "ThreePlane.Compute.LR.Orbit.rank",
+      "ThreePlane.Compute.LR.Orbit.fromTwoStats_eq"
+    ],
+    "sha256": "8681420a9b9f406ff2532a8c50de154cfae760bd222a18c23f0fd8ee902e32c8",
+    "theorems": 80056
+  },
+  "exporter_sha256": "a626e6fcf946d8135f46f95571ff56922a715f5c61d8efce2f2e43541ab24b29",
+  "replay": "passed",
+  "sources_sha256": "6c1a80212f452ac47b58c9e705df9f714df6e7727b0594b6db16702b69f6cf42"
+}

@@ -28,6 +28,24 @@ open ThreePlane.Compute
 ```
 
 Both have six solutions. The first action has order 24, the second 48.
+
+**Can we use Littlewood–Richardson products directly?** The
+[Lean LR solver](docs/LittlewoodRichardsonLean.md) recovers the full action
+from the partitions in any rectangle. Use [`LR.Pivot.algorithm`](ThreeGlobal/ExchangeLRPivotPublic.lean)
+for the ordered levels and [`LR.Orbit.report`](ThreeGlobal/ExchangeLROrbit.lean)
+for the ordered-pair orbits and the full-symmetry test. Both are available
+through the [JSON calculator](checks/run_lr.lean).
+
+In [two rows and two columns](docs/LRTwoRows.md), the group is symmetric
+whenever the degree is positive. A gap is the first row length minus
+the second, after transposing for the two-column calculation.
+Select one gap $A$, and let the remaining
+$r\ge2$ gaps sum to $A+2h$ with $h\ge0$. The degree is at most
+$\binom{h+r-2}{r-2}$, with equality exactly when every remaining gap
+is at least $h$. Only smaller gaps contribute shifts in the signed sum.
+The [verification record](docs/LittlewoodRichardsonChecks.md) separates
+the Lean proofs, arithmetic estimates, and independent tests.
+
 [Counting with two frames](docs/ScalarMonodromyLean.md) and
 [sharp bounds on how many solutions to observe](docs/DegreeMonodromyLean.md)
 give alternative algorithms. All are exact. The general algebraic

@@ -1,0 +1,44 @@
+Matched 1606 inputs and 1583 compiled modules
+Safe entries 23650, generated or excluded entries 112
+Passed 1583 modules with 23762 constant entries
+Project-indexed theorems 17080, distinct stored theorem names 17084
+Dependencies of every safe entry use axioms [Quot.sound, Classical.choice, propext]
+Rechecked 17154 stored theorem bodies under distinct names
+Checked 185 executable definitions and 8 negative controls
+Trial 1
+h=41 degree=945145643202931377570 baseline=2647 pivot=210 baseline_us=9763 pivot_us=2697
+h=410 degree=6591190509432065943793550232162755912917095985556 baseline=24803 pivot=210 baseline_us=76607 pivot_us=728
+h=4100 degree=8430162601391260503386238551133112661700597882126962457481213850730898149295471 baseline=246203 pivot=210 baseline_us=777635 pivot_us=789
+h=41000 degree=8912643563367011441868986465207117192985540528945520560481041724345435645802764653719816892891592367196292654 baseline=2460203 pivot=210 baseline_us=8010341 pivot_us=1062
+box=4x4 input=[[2, 2], [2, 2], [2, 2], [2, 2]] result=ThreePlane.Compute.Answer.positive 6 [(4, 2)] centers=[0, 2, 4] full_us=2678 orbits_us=81605
+box=4x6 input=[[2, 2, 2], [1], [4], [2, 2, 2], [1], [4], [1], [1]] result=ThreePlane.Compute.Answer.positive 6 [(2, 1), (3, 1)] centers=[0, 2, 4] full_us=757 orbits_us=192105
+box=4x6 input=[[1, 1, 1], [2], [5], [1, 1, 1], [2], [5], [2], [2]] result=ThreePlane.Compute.Answer.positive 6 [(3, 1), (2, 1)] centers=[0, 2, 4] full_us=734 orbits_us=181486
+box=6x6 input=[[3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3]] result=ThreePlane.Compute.Answer.positive 20 [(6, 3)] centers=[0, 2, 4, 6] full_us=409 orbits_us=1725829
+Trial 2
+h=41 degree=945145643202931377570 baseline=2647 pivot=210 baseline_us=9850 pivot_us=2708
+h=410 degree=6591190509432065943793550232162755912917095985556 baseline=24803 pivot=210 baseline_us=76810 pivot_us=757
+h=4100 degree=8430162601391260503386238551133112661700597882126962457481213850730898149295471 baseline=246203 pivot=210 baseline_us=775634 pivot_us=819
+h=41000 degree=8912643563367011441868986465207117192985540528945520560481041724345435645802764653719816892891592367196292654 baseline=2460203 pivot=210 baseline_us=7884164 pivot_us=780
+box=4x4 input=[[2, 2], [2, 2], [2, 2], [2, 2]] result=ThreePlane.Compute.Answer.positive 6 [(4, 2)] centers=[0, 2, 4] full_us=2734 orbits_us=79994
+box=4x6 input=[[2, 2, 2], [1], [4], [2, 2, 2], [1], [4], [1], [1]] result=ThreePlane.Compute.Answer.positive 6 [(2, 1), (3, 1)] centers=[0, 2, 4] full_us=751 orbits_us=191448
+box=4x6 input=[[1, 1, 1], [2], [5], [1, 1, 1], [2], [5], [2], [2]] result=ThreePlane.Compute.Answer.positive 6 [(3, 1), (2, 1)] centers=[0, 2, 4] full_us=919 orbits_us=186663
+box=6x6 input=[[3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3]] result=ThreePlane.Compute.Answer.positive 20 [(6, 3)] centers=[0, 2, 4, 6] full_us=405 orbits_us=1707768
+Trial 3
+h=41 degree=945145643202931377570 baseline=2647 pivot=210 baseline_us=9749 pivot_us=2713
+h=410 degree=6591190509432065943793550232162755912917095985556 baseline=24803 pivot=210 baseline_us=77411 pivot_us=759
+h=4100 degree=8430162601391260503386238551133112661700597882126962457481213850730898149295471 baseline=246203 pivot=210 baseline_us=779635 pivot_us=799
+h=41000 degree=8912643563367011441868986465207117192985540528945520560481041724345435645802764653719816892891592367196292654 baseline=2460203 pivot=210 baseline_us=7927130 pivot_us=793
+box=4x4 input=[[2, 2], [2, 2], [2, 2], [2, 2]] result=ThreePlane.Compute.Answer.positive 6 [(4, 2)] centers=[0, 2, 4] full_us=2718 orbits_us=81015
+box=4x6 input=[[2, 2, 2], [1], [4], [2, 2, 2], [1], [4], [1], [1]] result=ThreePlane.Compute.Answer.positive 6 [(2, 1), (3, 1)] centers=[0, 2, 4] full_us=732 orbits_us=194793
+box=4x6 input=[[1, 1, 1], [2], [5], [1, 1, 1], [2], [5], [2], [2]] result=ThreePlane.Compute.Answer.positive 6 [(3, 1), (2, 1)] centers=[0, 2, 4] full_us=764 orbits_us=185396
+box=6x6 input=[[3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3]] result=ThreePlane.Compute.Answer.positive 20 [(6, 3)] centers=[0, 2, 4, 6] full_us=406 orbits_us=1720738
+Medians in microseconds in input order
+9763 2708
+76810 757
+777635 799
+7927130 793
+2718 81015
+751 192105
+764 185396
+406 1720738
+All measurements and independent degrees checked.

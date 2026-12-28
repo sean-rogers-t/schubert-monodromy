@@ -1,0 +1,79 @@
+[
+  {
+    "degree": "6",
+    "inner_first": [
+      [
+        "6",
+        "1"
+      ]
+    ],
+    "outcome": "positive"
+  },
+  {
+    "degree": "6",
+    "inner_first": [
+      [
+        "4",
+        "2"
+      ]
+    ],
+    "outcome": "positive"
+  },
+  {
+    "degree": "6",
+    "inner_first": [
+      [
+        "2",
+        "1"
+      ],
+      [
+        "3",
+        "1"
+      ]
+    ],
+    "outcome": "positive"
+  },
+  {
+    "degree": "6",
+    "inner_first": [
+      [
+        "3",
+        "1"
+      ],
+      [
+        "2",
+        "1"
+      ]
+    ],
+    "outcome": "positive"
+  },
+  {
+    "degree": "9",
+    "inner_first": [
+      [
+        "9",
+        "1"
+      ]
+    ],
+    "outcome": "positive"
+  },
+  {
+    "degree": "84",
+    "inner_first": [
+      [
+        "84",
+        "1"
+      ]
+    ],
+    "outcome": "positive"
+  },
+  {
+    "degree": "0",
+    "outcome": "zero"
+  },
+  {
+    "degree": "1",
+    "inner_first": [],
+    "outcome": "positive"
+  }
+]

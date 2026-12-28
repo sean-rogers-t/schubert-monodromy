@@ -1,0 +1,72 @@
+[
+  {
+    "full_symmetric": true,
+    "intersection_dimensions": [
+      "0",
+      "2"
+    ],
+    "ordered_pair_orbits": "2",
+    "outcome": "positive"
+  },
+  {
+    "full_symmetric": false,
+    "intersection_dimensions": [
+      "0",
+      "2",
+      "4"
+    ],
+    "ordered_pair_orbits": "3",
+    "outcome": "positive"
+  },
+  {
+    "full_symmetric": false,
+    "intersection_dimensions": [
+      "0",
+      "2",
+      "4"
+    ],
+    "ordered_pair_orbits": "3",
+    "outcome": "positive"
+  },
+  {
+    "full_symmetric": false,
+    "intersection_dimensions": [
+      "0",
+      "2",
+      "4"
+    ],
+    "ordered_pair_orbits": "3",
+    "outcome": "positive"
+  },
+  {
+    "full_symmetric": true,
+    "intersection_dimensions": [
+      "0",
+      "2"
+    ],
+    "ordered_pair_orbits": "2",
+    "outcome": "positive"
+  },
+  {
+    "full_symmetric": true,
+    "intersection_dimensions": [
+      "0",
+      "2"
+    ],
+    "ordered_pair_orbits": "2",
+    "outcome": "positive"
+  },
+  {
+    "intersection_dimensions": [],
+    "ordered_pair_orbits": "0",
+    "outcome": "zero"
+  },
+  {
+    "full_symmetric": true,
+    "intersection_dimensions": [
+      "2"
+    ],
+    "ordered_pair_orbits": "1",
+    "outcome": "positive"
+  }
+]

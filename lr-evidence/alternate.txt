@@ -1,0 +1,14 @@
+two rows, widths 0..10 { cases: 38021, zero: 6667, one: 9094, many: 22260 }
+valid jumps, widths 2..12 { jumps: 33597, emptyShort: 1185 }
+0x0 { checked: 1, nonzero: 1, pieri: 1, max: 1n }
+0x3 { checked: 1, nonzero: 1, pieri: 1, max: 1n }
+3x0 { checked: 1, nonzero: 1, pieri: 1, max: 1n }
+2x8 { checked: 2739, nonzero: 1287, pieri: 965, max: 1n }
+3x5 { checked: 5402, nonzero: 2120, pieri: 1297, max: 2n }
+4x4 { checked: 9666, nonzero: 3516, pieri: 1744, max: 3n }
+top multisets, 4x4 { zero: 3101, one: 2413, many: 7286, total: 12800 }
+4x5 { checked: 42783, nonzero: 13704, pieri: 5698, max: 4n }
+top multisets, 4x5 { zero: 26089, one: 13942, many: 81533, total: 121564 }
+5x4 { checked: 42783, nonzero: 13704, pieri: 4940, max: 4n }
+arithmetic fits {"cases":2304,"ambiguous":[[[2,1],[3,1]],[[3,1],[2,1]],[[4,2]]],"unique":[[7,3]]}
+OK { checked: 103376 }

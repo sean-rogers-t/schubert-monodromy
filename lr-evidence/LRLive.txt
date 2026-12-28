@@ -1,0 +1,10 @@
+'ThreePlane.Compute.LR.Live.solve_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Live.width_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Live.measured_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Live.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Live.limited_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Live.capped_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Live.trial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Live.threshold_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Live.choose_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched LR live scan controls

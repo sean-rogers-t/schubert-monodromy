@@ -1,0 +1,176 @@
+Matched 1606 inputs and 1583 compiled modules
+Safe entries 23650, generated or excluded entries 112
+Passed 1583 modules with 23762 constant entries
+Project-indexed theorems 17080, distinct stored theorem names 17084
+Dependencies of every safe entry use axioms [Quot.sound, Classical.choice, propext]
+Rechecked 17154 stored theorem bodies under distinct names
+Checked 185 executable definitions and 8 negative controls
+> checks/verify_lr_independent.py
+rows  2x0     1 cases, 0 zero, 1 one, max 1
+rows  2x1     2 cases, 0 zero, 2 one, max 1
+rows  2x2     8 cases, 1 zero, 6 one, max 2
+rows  2x3    27 cases, 5 zero, 17 one, max 5
+rows  2x4    84 cases, 18 zero, 44 one, max 14
+rows  2x5   240 cases, 53 zero, 107 one, max 42
+rows  2x6   648 cases, 140 zero, 249 one, max 132
+rows  2x7  1652 cases, 341 zero, 546 one, max 429
+top   0x0     1 cases, 0 zero, 1 one, max 1
+top   0x4     1 cases, 0 zero, 1 one, max 1
+top   4x0     1 cases, 0 zero, 1 one, max 1
+top   1x5     7 cases, 0 zero, 7 one, max 1
+top   3x3   186 cases, 47 zero, 79 one, max 42
+top   3x4  1144 cases, 293 zero, 353 one, max 462
+pairs 0x0     1 cases, 0 zero, 1 one, max 1
+pairs 0x4     1 cases, 0 zero, 1 one, max 1
+pairs 4x0     1 cases, 0 zero, 1 one, max 1
+pairs 2x5   456 cases, 204 zero, 252 one, max 1
+pairs 3x3   435 cases, 207 zero, 227 one, max 2
+pairs 3x4  1699 cases, 948 zero, 741 one, max 2
+Matched 6605 fixture entries. Compile checks/LRIndependent.lean to exercise the programs.
+> checks/verify_lr_profiles.py
+Small multisets {'area matched': 2087, 'centers': 1414, 'uncapped arm options': 91219, 'capped arm options': 16667, 'candidates': 47222, 'collisions': 18054, 'ties': 7379, 'direct feasible': 117110985, 'L shortcut': 115, 'H shortcut': 197, 'cases': 269}
+4x4 winning centers (2, 4, 4)
+4x5 winning centers (2, 3, 5)
+4x6 winning centers (2, 4, 4)
+4x6 winning centers (2, 4, 4)
+6x4 winning centers (4, 6, 6)
+4x4 winning centers (1, 3, 6)
+All comparisons passed {'area matched': 2087, 'centers': 1444, 'uncapped arm options': 99596, 'capped arm options': 17328, 'candidates': 50404, 'collisions': 19698, 'ties': 8293, 'direct feasible': 9326898631, 'L shortcut': 117, 'H shortcut': 201, 'cases': 275, 'failed as intended': 5}
+> checks/verify_lr_signed.py
+Small multisets verified against every gap: 3432
+Extra ordered small cases verified against every gap: 128
+{1000000000000: 2, 700000000000: 2, 2000000000000: 1}   S=5400000000000   W=18   degree=245000000001050000000001
+{1000000000007: 1, 2000000000002: 1, 3000000000005: 1, 4000000000004: 1, 5000000000009: 1, 6000000000003: 1}   S=21000000000030   W=64   degree=5437500000063875000000165500000000000
+{1000000000000000001: 8, 2000000000000000003: 6, 3000000000000000005: 6}   S=38000000000000000056   W=441   degree=456079547933839719277036901483382133351993703692711985138214689840564696273163036253054780430423163165259903197644908058997874248695979559280960868131188011759289198534582801159900291535335136789417698638033648570036069243858215318355650682095935746751694460212604674631640651343473246041550625000000064371098
+{5000000000000: 1, 1000000000000: 4}   S=9000000000000   W=10   degree=0
+{4000000000000: 1, 1000000000000: 4}   S=8000000000000   W=10   degree=1
+Even-total 80-bit cases and shuffled versions with a zero gap: 64 pairs
+> checks/verify_lr_live.py
+detected mutation seed (1, 1)
+detected mutation crossover (1, 1, 1, 1)
+detected mutation high (1, 1, 1, 1)
+detected mutation remove (1, 1, 0, 1, 1)
+detected mutation add (1, 1, 2, 1, 1)
+exhaustive {'cases': 19531, 'cuts': 131836, 'trials': 114190, 'stop_width': 26604, 'stop_ok': 73850, 'grouped': 7, 'scan': 19524, 'stop_mass': 13736, 'limited_over_cap': 13589}
+route fixtures, overlaps first family {'cases': 5461, 'cuts': 36409, 'trials': 32293, 'stop_width': 7844, 'stop_ok': 21608, 'grouped': 58, 'scan': 5226, 'stop_mass': 2841, 'limited_over_cap': 2793, 'split': 177}
+additional ordered cases {'cases': 256, 'cuts': 3779, 'trials': 2003, 'stop_ok': 917, 'scan': 256, 'stop_width': 606, 'stop_mass': 480, 'limited_over_cap': 363}
+500 unit weights plus 480, width, degree 11 240804263164378041700
+1000 units, width, charge, degree bits 251 251501 986
+OK
+> checks/verify_lr_meet.py
+{'small': 3003, 'tables': 2352, 'bridge': 10683, 'ordered multiplicities': 16383}
+case p sum work traffic charge route old-charge old-route degree
+empty 0 0 1 2 0 scan 0 meet 1
+zero 0 0 1 2 0 scan 0 meet 1
+lone 1 7 2 3 2 group 2 group 0
+pair 2 4 4 4 8 meet 8 group 0
+double 2 4 3 4 6 group 6 group 1
+below 10 62 1024 64 465 scan 465 scan 21165
+under 10 63 1024 64 475 scan 475 scan 0
+edge 10 64 1024 64 640 meet 485 scan 17846
+above 10 66 1024 64 640 meet 505 scan 14360
+odd 10 65 1024 64 640 meet 495 scan 0
+tie8 8 256 256 32 256 meet 2048 meet 11626022
+tie9 9 432 512 48 432 meet 3888 meet 3839211069
+odd9 9 433 512 48 432 meet 3888 meet 0
+tie12 12 576 576 48 576 meet 6912 meet 301402512403164
+cross12 12 576 576 52 624 meet 6912 group 301854028726574
+padded 10 64 1024 64 640 meet 309 scan 17846
+near 9 454 512 48 432 meet 3888 meet 7
+sat 9 456 512 48 432 meet 3888 meet 1
+over 9 458 512 48 432 meet 3888 meet 0
+wild 10 2361183241434822607106 1024 64 640 meet 6400 meet 9845549
+cluster 10 11805916207174113034286 1024 64 640 meet 6400 meet 776968528078646955391884644974092124531881171033081518368166439533024507621112943074757219607721324053842824724577582527967575951210973027933097625
+repeat 12 14167099448608935641112 576 48 576 meet 6912 meet 834376460244944465233724166785753412512339146059474541582634977279634888717115940229586461828662717593997270021295639990517813776308191807331165278175107822137641254869031760432837987139725
+margin [] 0 0 1
+margin [0, 0] 0 0 1
+margin [0, 2, 0, 5, 3] 4 6 11
+margin [2, 2, 2] 3 3 7
+margin [1, 2, 3] 6 0 1
+margin [1180591620717411303424, 1180591620717411303425, 1180591620717411303426, 1180591620717411303427, 0, 1, 2] 2361183241434822606849 2361183241434822606856 6582018229284824168661690627476646938321302864237982935225991200
+fault step 8 ('tie8', 11626022, 0)
+fault mult 2 ('tie12', 301402512403164, 441109441887173289)
+fault strict 6 ('tie8', 11626022, 11626015)
+fault clip 6 ('tie8', 11626022, 11626023)
+fault edge 1 ('near', 7, 8)
+fault sign 8 ('tie8', 11626022, 16401903754)
+fault index 8 ('tie8', 11626022, 19420982614201190457)
+fault degree 9 ('tie8', 11626022, 18684985470)
+fault parity 1 ('odd9', 0, 7762890628)
+fault left 8 ('tie8', 11626022, 0)
+fault right 6 ('tie8', 11626022, 0)
+fault dedup 7 ('tie8', 11626022, 0)
+fault fuel 5 ('tie8', 11626022, 0)
+Matched generated LRMeet.lean
+> checks/verify_lr_metric.py
+Verified 2219 balanced margins and 1136 signed residues.
+Verified 852 promised and 1708 boundary inputs.
+Matched 6 literal degree fixtures. Use --guards for Lean tests.
+Matched generated LRMetric.lean
+> checks/verify_lr_creation.py
+337 overwide choices
+75 involution pairs
+74 off-diagonal cancellations
+4632 local signed identities
+24059 strip switches
+4632 ordered binary products
+135082 binary coefficients
+11 rectangles
+13375 ordered triples
+25 fixture products and 9 local sign controls
+Catalan 37 = 45950804324621742364 with degree charge 320544
+All comparisons passed. Use --guards to print Lean tests.
+Matched generated LRCreation.lean
+> checks/verify_lr_range.py
+1234 intermediate zeta entries
+94239 independent upper and lower queries
+346 dense interlacing queries
+4434 graded interlacing queries
+29 small rectangles
+3x53 grades 50->72, 234x369 pairs, choose scan on tie, scan 86346, table reserve 86346, observed table units 85845
+10x7 grades 34->35, 734x734 pairs, choose table, scan 538756, table reserve 383118, observed table units 222844
+3x60 grades 89->90, 480x481 pairs, choose table, scan 230880, table reserve 123461, observed table units 122852
+3x60 grades 89->149, 480x96 pairs, choose scan, scan 46080, table reserve 120381, observed table units 120265
+3x60 grades 87->88, 479x480 pairs, choose table, scan 229920, table reserve 123452, observed table units 122840
+3x60 grades 87->87, 479x479 pairs, choose table, scan 229441, table reserve 123444, observed table units 122833
+3x60 grades 88->90, 480x481 pairs, choose table, scan 230880, table reserve 123461, observed table units 122852
+3x60 grades 87->90, 479x481 pairs, choose table, scan 230399, table reserve 123460, observed table units 122851
+481 signed (2,1) outputs checked against tableaux, charge 494779
+All range checks passed.
+> checks/verify_lr_pivot.py
+33 distinct gaps, 0 active shifts, width 42 count 95846086442150951368
+36 distinct gaps, 3 active shifts, width 42 count 945145643202931377570
+20343 ordered inputs
+137992 live cuts
+10194 odd totals
+58251 pivot identities
+71 single tail
+348 negative slack
+1649 maximum pivot, sharp
+1735 binomial chamber
+41735 nonmaximum pivot, strict
+86 nonmaximum pivot, sharp
+47846 repeated shifts
+55293 positive strict cases
+16300 both sides of cutoff
+14777 maximum pivot, strict
+5252 sharp widths above one
+All pivot and live-width checks passed.
+> partition_fixtures
+2 2 Group(degree=0, levels=()) None None
+2 2 Group(degree=1, levels=()) () 1
+4 4 Group(degree=6, levels=((4, 2),)) (4, 1) 24
+4 6 Group(degree=6, levels=((2, 1), (3, 1))) (1, 4) 48
+4 6 Group(degree=6, levels=((3, 1), (2, 1))) (2, 3) 72
+6 4 Group(degree=10, levels=((5, 2),)) (6, 3) 120
+6 6 Group(degree=12, levels=((4, 2), (2, 1))) (4, 1, 6) 1152
+6 6 Group(degree=12, levels=((2, 1), (4, 2))) (1, 8, 2) 1536
+6 6 Group(degree=20, levels=((6, 3),)) (9, 9, 1) 720
+4 5 Group(degree=6, levels=((3, 1), (2, 1))) (2, 3) 72
+Verified decreasing quotient-arm and asymmetric degree controls.
+> test_lr_cli.py
+3112 small problems, 19 distinct answers including empty, 969 degrees > 1
+1716 additional two-row and two-column inputs
+Matched 4835 JSON responses including both nested orders
+Matched 4835 JSON responses --orbits including both nested orders
+All requested comparisons passed.

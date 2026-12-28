@@ -1,0 +1,20 @@
+OrdinarySchubert.Partitions.correct : Correct classify Answer.invalid Answer.zero Answer.positive
+OrdinarySchubert.Partitions.incidence (K : Type) [Field K] [CharZero K] (k m : ℕ) (l : List (List ℕ)) (v : Fits k m l) :
+  (∃ Z i, IsIncidence (padded k l) i) ∧
+    ∀ (Z : Scheme) (i : Z ⟶ BaseProduct K (Fin l.length) (k + m) m),
+      IsIncidence (padded k l) i →
+        Finite (ExplicitFlagAudit.Lift i) ∧
+          Nat.card (ExplicitFlagAudit.Lift i) = Nat.card (Points K k m l) ∧
+            (classify k m l = Answer.zero ↔ IsEmpty (ExplicitFlagAudit.Lift i)) ∧
+              ∀ (d : ℕ) (xs : List (ℕ × ℕ)),
+                classify k m l = Answer.positive d xs ↔
+                  0 < d ∧
+                    Nat.card (ExplicitFlagAudit.Lift i) = d ∧
+                      Indexed (fun p => ∃ g, ∀ (x : ExplicitFlagAudit.Lift i), actsL g x (p x)) xs
+OrdinarySchubert.Partitions.incidence_unique {xs : List (ℕ × ℕ)} (K : Type) [Field K] [CharZero K] (k m : ℕ)
+  (l : List (List ℕ)) {d : ℕ} (h : classify k m l = Answer.positive d xs) {Z : Scheme}
+  (i : Z ⟶ BaseProduct K (Fin l.length) (k + m) m) (hi : IsIncidence (padded k l) i) (ys : List (ℕ × ℕ)) :
+  Indexed (fun p => ∃ g, ∀ (x : ExplicitFlagAudit.Lift i), actsL g x (p x)) ys ↔ ys = xs
+'OrdinarySchubert.Partitions.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinarySchubert.Partitions.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinarySchubert.Partitions.incidence_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
