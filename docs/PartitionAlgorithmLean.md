@@ -85,3 +85,64 @@ The underlying classification and recovery proofs are those in this repository. 
 For a second derivation of the decision step and rank conditions see [alternate proofs](../checks/PartitionAlternate.lean) and [compact conversion](../checks/PartitionCompact.lean). [Controls](../checks/PartitionControls.lean) and [executable tests](../checks/PartitionRun.lean) distinguish malformed certificates, empty problems, degenerate rectangles and order-sensitive decoder inputs. Testing the decoder on a row alone does not compute that row from partitions.
 
 The exhaustive search may be prohibitively slow even on small examples. Neither proof verifies the Littlewood–Richardson implementation of the separate [Python algorithm](Algorithm.md). These are exact computability results with elementary input and output. Practical general computation remains a separate question.
+
+
+## A degree certificate determines the action
+
+This improves the data one needs to supply for independent verification. The additional result is about a **witness for the degree**. The integer $d$ itself cannot distinguish even the two degree-six examples.
+
+[One row](../ThreeGlobal/ExchangeRowSystem.lean) suffices. Build a system $S_c$ for $c$ distinct solution planes using $c$ frames. Omit all distance prescriptions. Along with a proposed $d$, supply
+
+* a positive univariate certificate for $S_d$,
+* a negative polynomial identity for $S_{d+1}$.
+
+[The verifier](../ThreeGlobal/ExchangeDegreeProof.lean) checks these finite data without calling the general solver. For $d>0$ the injection into the solution set is then a bijection. For $d=0$ the negative certificate alone excludes solutions and the row is empty. The two systems use at most $dnk+1$ and $(d+1)nk+1$ unknowns, respectively, before adjoining univariate certificate coordinates. There is no claim of a small upper bound on the lengths of the polynomial identities.
+
+### Why it is legitimate to read the distances
+
+Even a verified witness need not have an irreducible or squarefree modulus $h$. The rank of a matrix evaluated in the quotient need not be determined by testing whether each minor is zero as an element of that quotient. For $h=X^2(X-1)$, the tests $X=0$ and $X=1$ can each succeed at a root, yet never together. With $h=X^2$, $X$ is nonzero modulo $h$ and vanishes at every root.
+
+To answer a zero test for $u$, [compute a polynomial](../ThreeGlobal/ExchangeUniMeet.lean) with the common roots of the current $h$ and $u$. For nonzero $p,q$ with $\deg p\ge\deg q>0$ replace $p$ by
+
+$$
+ \operatorname{lc}(q)p-\operatorname{lc}(p)X^{\deg p-\deg q}q.
+$$
+
+This preserves common roots and [strictly lowers the degree](../ThreeGlobal/ExchangeUniCancel.lean) of the selected polynomial, using the actual leading term after [coefficient collection](../ThreeGlobal/ExchangeUniDegree.lean). A zero polynomial or a nonzero constant terminates the process. Since the starting modulus is nonzero, the common-root polynomial is nonzero.
+
+If the intersection polynomial has positive degree, retain it and answer true. Otherwise retain the previous modulus and answer false. At every step **every** root still available gives the answer just recorded. Positive degree guarantees at least one root over the algebraic closure. [Simultaneous evaluation](../ThreeGlobal/ExchangeUniBatch.lean) and [projection from the auxiliary equation](../ThreeGlobal/ExchangeUniInspect.lean) establish this for arbitrary finite families of Boolean tests. Thus [one pass through the rank tests](../ThreeGlobal/ExchangeReadRow.lean) yields the exact list of distances at a single first solution. The other rows have the same distribution by transitivity.
+
+The data-only generator and the verifier are separate. The full raw function `ThreePlane.Compute.Row.fromDegree` uses the general solver only for degree thresholds. [The first version](../ThreeGlobal/ExchangeRowCertificate.lean) searched for a consistent prescribed row as well. Its comparison theorem supplies a second proof step. [A hand-constructed witness](../checks/PartitionWitness.lean) exercises the stronger version with a repeated, reducible modulus and a genuine upper-bound identity. [Root tests](../checks/PartitionRootTests.lean) guard against treating incompatible solutions as one.
+
+## Fast paths and how to run them
+
+```lean
+import ThreeGlobal.ExchangePartitionMethods
+open ThreePlane.Compute
+
+#eval accelerated 2 2 [[2], [1,1]]
+#eval accelerated 4 4 (List.replicate 4 [2,2])
+#eval statistics (accelerated 4 6 [[2,2,2],[1],[4],[2,2,2],[1],[4],[1],[1]])
+```
+
+[The combined classifier](../ThreeGlobal/ExchangeAccelerated.lean) validates the raw data before removing trailing zero rows. It has the same answer as the reference function on every input.
+
+* [Opposite flags](../ThreeGlobal/ExchangeOpposite.lean) yield a zero test when two different labels violate $\lambda_i+\mu_{k+1-i}\le m$. This works even in the presence of additional labels. With at most two nonempty conditions, the area condition and these inequalities force the complementary case and give a unique point. Passing all pairwise tests is not claimed sufficient with more flags.
+* For a positive residual problem in a $k\times m$ rectangle, adjoin two copies of $((m+w)^j)$ and two of $(w^{k+j})$ with $j,w>0$. [The result](../ThreeGlobal/ExchangeAlgorithmWrapFour.lean) in the $(k+2j)\times(m+2w)$ rectangle acquires the outer level $(j+w,\min(j,w))$. The procedure tests its guess by matching the actual list up to permutation. The reverse implication needed by the accelerator is restricted to positive residual answers. If that check fails the implementation uses the general solver. [Completeness for iterated constructions](../ThreeGlobal/ExchangeAlgorithmWrapComplete.lean) proves that no fallback is needed starting from a valid degenerate rectangle, including relabeling and both aspect ratios. In particular every valid abstract tower can be encoded and recovered by this fast method.
+* Separately, [the integer Jacobian test](../ThreeGlobal/ExchangeJacobianCodeClassify.lean) computes exactly which intersection dimensions occur. Its executable symbolic rank uses [fraction-free elimination](../ThreeGlobal/ExchangeJacobianCodeElim.lean) checked against all maximal minors. It distinguishes zero, one and many points and can skip the unoccupied bins. It does not by itself count an occupied bin. Even a support calculation can be expensive.
+
+The order is the order of the permutation image. [The statistics theorem](../ThreeGlobal/ExchangeAccelerated.lean) identifies it for both actions and identifies the ordered counts with the off-diagonal quotients of the actual pair histogram. Some executable [raw-input tests](../checks/PartitionExamples.lean) and their [independent Python LR checks](../checks/partition_fixtures.py) follow.
+
+| Rectangle | Degree | Ordered row | Inner-first levels | Order |
+|---|---:|---|---|---:|
+| $4\times 4$ | 6 | 4, 1 | (4,2) | 24 |
+| $4\times 6$ | 6 | 1, 4 | (2,1), (3,1) | 48 |
+| $4\times 6$ | 6 | 2, 3 | (3,1), (2,1) | 72 |
+| $6\times 4$ | 10 | 6, 3 | (5,2) | 120 |
+| $6\times 6$ | 12 | 4, 1, 6 | (4,2), (2,1) | 1,152 |
+| $6\times 6$ | 12 | 1, 8, 2 | (2,1), (4,2) | 1,536 |
+| $6\times 6$ | 20 | 9, 9, 1 | (6,3) | 720 |
+
+The Python controls also check the nonmonotone quotient dimensions in the $\operatorname{Gr}(4,9)$ example of [Algorithm §2](Algorithm.md) and the $(10,10,5)$ adjacent degrees. These are checks of the separate implementation. The fixed-star Lean route needs no arm reset.
+
+The [label comparison](../checks/PartitionLabels.lean) works in the standalone interface of the earlier classification verification with arbitrary finite label types. The [packet compactness check](../checks/PartitionPacketSize.lean) bounds the number of systems per query. These bounds do not control the algebraic sizes of the systems. For example, for four lines in $\operatorname{Gr}(2,4)$ the initial unpruned packet search space alone has $5^{21}$ elements.
