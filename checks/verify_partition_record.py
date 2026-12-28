@@ -55,7 +55,7 @@ def main():
     active = project.fingerprints(modules)
     tests = summary["consumers"]
     checks = root / "checks"
-    expected = {p.stem for p in checks.glob("Partition*.lean") if project.key(p) in hashes}
+    expected = {p.stem for p in checks.glob("Partition*.lean")}
     expected.update(["ClassificationStatement", "ThreeGlobalRaw"])
     require(len(tests) == len(expected) and set(tests) == expected, "Changed consumer list")
     for f in [checks / (t + ".lean") for t in tests + ["ClassificationBodies"]] + [
@@ -65,8 +65,28 @@ def main():
                if active.get(k) != hashes.get(k)]
     require(not changed, f"Changed build inputs {changed}")
     require(len(active) == summary["inputs"], "Different input count")
+    ext = json.loads((record / "examples.json").read_bytes())
+    paths = ["OptimalRectangle.lean", "ForgetEmpty.lean", "RectangleGrow.lean",
+             "RectangleSearch.lean", "RectangleInverse.lean", "RunPartitions.lean",
+             "ClassificationBodies.lean", "PartitionExecutable.lean",
+             "run_partitions.py", "verify_partition_examples.py", "degree_limits.py"]
+    more = {project.key(checks / f): run.sha(checks / f) for f in paths}
+    require(ext["sources"] == more, "Changed supplemental example inputs")
+    require(re.fullmatch(r"Rechecked [1-9]\d* stored theorem bodies under distinct names",
+                         ext["bodies"][-1]), "Missing supplemental body check")
+    require(ext["executable"] == "Checked 11 executable definitions and 8 negative controls",
+            "Missing supplemental executable checks")
+    require([out["outcome"] for out in ext["outputs"]] ==
+            ["invalid", "zero", "positive", "positive", "positive", "polynomial"],
+            "Missing example cases")
+    require([out["group_order"] for out in ext["outputs"][3:5]] == [24, 48],
+            "Incorrect degree-six example orders")
+    diagnostic = (record / "PartitionExecutable.txt").read_text(encoding="utf-8")
+    require(diagnostic.splitlines()[-1] ==
+            "Checked 129 executable definitions and 8 negative controls",
+            "Incomplete executable audit")
     if args.index:
-        check_index(active)
+        check_index(active | more)
 
     replay = (record / "replay.txt").read_text(encoding="utf-8")
     rows = re.findall(r"^replayed (\S+) (\d+)$", replay, re.M)
@@ -89,6 +109,9 @@ def main():
     print(f"Matched {len(active)} files, {len(modules)} modules, {len(tests)} consumers.")
     print(summary["replay"])
     print("\n".join(parts))
+    print("Additional rectangle proofs:", ext["bodies"][-1])
+    print(ext["executable"])
+    print("Matched the six recorded command results and executable audit summary.")
     if args.index:
         print("Matched all recorded source bytes in the Git index.")
 

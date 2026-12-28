@@ -22,6 +22,11 @@ The [public root](../ThreeGlobal/ExchangePartitionMethods.lean) is separate from
 
 The recommended entry point is now `ThreePlane.Compute.byPartitions`. It adds elementary formulas and dimension reduction, with equality to `classify` on every raw input. For an independently bounded computation see `ThreePlane.Compute.Eliminate.measuredRaw`.
 
+[Calculator and verification instructions](PartitionChecks.md) include
+the exact recorded checks. See also the [polynomial with the same action
+on its roots](SchubertEquationLean.md) and the [inverse problem for a
+prescribed action on all rectangles](OptimalRectangle.md).
+
 ## Why the counting procedure terminates
 
 ### Passing from frames to distinct pairs

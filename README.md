@@ -34,6 +34,19 @@ give alternative algorithms. All are exact. The general algebraic
 fallback can be prohibitively slow. The Lean proofs and checks on this
 branch are separate from the workflow badge for `main` above.
 
+[Run the calculator and reproduce the checks](docs/PartitionChecks.md).
+The same partitions also yield an [irreducible equation](docs/SchubertEquationLean.md)
+over the generic flag field in positive degree, with this action on its roots.
+
+**On which Grassmannians can a prescribed action occur?** For an ordered
+tower of subset actions $(N_i,j_i)$, the smallest attainable value of
+$\min(k,m)$ is $2\sum_i j_i$. Every larger value occurs. The
+[inverse algorithm](docs/OptimalRectangle.md) computes one finite table
+deciding all rectangles for that tower. It also computes the least
+ambient dimension and the minimum flag count on each specified rectangle.
+These are existence and computability results. The general search can
+be very expensive.
+
 **How much of a Schubert problem has to move to permute all its solutions?**
 For special Schubert problems on complex Grassmannians, one input suffices.
 Choose any input, fix the others generally, and move the chosen one along a

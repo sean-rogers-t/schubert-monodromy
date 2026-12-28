@@ -1,4 +1,4 @@
-import ThreeGlobal.ExchangeRootSets
+import ThreeGlobal.ExchangeResolventAction
 import Lean.Compiler.ImplementedByAttr
 import Lean.Compiler.ExternAttr
 import Lean.Compiler.NoncomputableAttr
@@ -64,7 +64,14 @@ private def entries : Array Name := #[
   ``Separate.trials, ``Separate.linear, ``Separate.genericLinear,
   ``Scalar.countLine, ``Scalar.countValues, ``Scalar.count, ``Scalar.genericCount,
   ``Scalar.cellCount, ``Scalar.binCount, ``Scalar.byProjection, ``Scalar.byScalar,
-  ``Scalar.cardinality, ``Scalar.rootBin, ``Scalar.rootDegree, ``Scalar.byRootSets
+  ``Scalar.cardinality, ``Scalar.rootBin, ``Scalar.rootDegree, ``Scalar.byRootSets,
+  -- Sparse arithmetic, finite images and univariate Schubert equation
+  ``Code.Normal.norm, ``Code.Compact.gcd, ``Code.Compact.quot, ``Code.Compact.minus,
+  ``Code.Compact.evaluate, ``Code.Compact.proportional, ``Code.Compact.inter,
+  ``Code.Compact.read, ``Code.Compact.result, ``Code.Compact.equation,
+  ``Scalar.compact, ``Scalar.compactBin, ``Scalar.byCompact, ``Resolvent.atSlope,
+  ``Resolvent.seek, ``Resolvent.slope, ``Resolvent.polynomial, ``Resolvent.schubert,
+  ``Resolvent.fromPartitions
 ]
 
 private def project (src : Name) : Bool :=

@@ -2,9 +2,9 @@
   "lean": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
   "roots": [
     "ThreeGlobal",
-    "ThreeGlobal.ExchangeRootSets"
+    "ThreeGlobal.ExchangeResolventAction"
   ],
-  "modules": 1369,
+  "modules": 1380,
   "consumers": [
     "ClassificationStatement",
     "PartitionStatement",
@@ -42,14 +42,17 @@
     "PartitionLimit",
     "PartitionMeets",
     "PartitionScalar",
-    "PartitionRootSets"
+    "PartitionRootSets",
+    "PartitionCompactPoints",
+    "PartitionPolynomial",
+    "PartitionResolvent"
   ],
-  "inputs": 1416,
-  "sources_sha256": "cd15370a63f6e179b9dc58efb597c4f8a9d91ae10137bbf9bb8661791743e7d3",
-  "replay": "Passed 1369 modules with 19018 constant entries",
+  "inputs": 1430,
+  "sources_sha256": "c6f9850b68dab40865fa231d6b3a18d8f28a587b3e7e8e6814365f691379a038",
+  "replay": "Passed 1380 modules with 19370 constant entries",
   "bodies": [
-    "Project-indexed theorems 14444, distinct stored theorem names 14448",
+    "Project-indexed theorems 14704, distinct stored theorem names 14708",
     "Dependencies of every safe entry use axioms [Quot.sound, Classical.choice, propext]",
-    "Rechecked 14538 stored theorem bodies under distinct names"
+    "Rechecked 14799 stored theorem bodies under distinct names"
   ]
 }

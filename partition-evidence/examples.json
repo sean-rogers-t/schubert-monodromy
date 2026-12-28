@@ -1,0 +1,98 @@
+{
+  "sources": {
+    "checks/OptimalRectangle.lean": "4771cb4efa44b18ea319888db71cb78089e59087813e0bb9625e46b1140eda03",
+    "checks/ForgetEmpty.lean": "3c58355f9ca1cb623cc336fd62ee4658632556ee2649a050e189ba6b3050dfe2",
+    "checks/RectangleGrow.lean": "14c910e16d63a7df4157ef77578a71bab3420bea5f246cebb9ea2b7631242262",
+    "checks/RectangleSearch.lean": "caecb62d07cf8cda7027d3a9d52d3ebb2b7f2e04ee5a6b9297a0ede8e69e5688",
+    "checks/RectangleInverse.lean": "ef3b80ad3453feca2ad34f66b17fe7b0d3aa67acfa6d65c391b65185807a3064",
+    "checks/RunPartitions.lean": "1944b197df348a2bbcb066d05ffaec8eddafab917cae6e0564037fb5c14864a9",
+    "checks/ClassificationBodies.lean": "95cfa7d3a9e9d2fc88a2b865524ddf8a8462a0b4661832c46c277316bbbb9090",
+    "checks/PartitionExecutable.lean": "1e62679c98e67b9e83d9b28c637da47751b4199760681296b32c4dcb47480d7c",
+    "checks/run_partitions.py": "9a23d0710ae677eefb244098b9ed4bbc1784b37886cb275fbfda12167b8dc1e3",
+    "checks/verify_partition_examples.py": "5b9cd364062b076386194ec1a6a0b00f22d667e7270645706feba8413088ef05",
+    "checks/degree_limits.py": "d5db54ebeb1c67185044d1c6b6fa83f9b80ede721c2cb26c608638415aff6574"
+  },
+  "bodies": [
+    "Project-indexed theorems 124, distinct stored theorem names 124",
+    "Dependencies of every safe entry use axioms [Quot.sound, Classical.choice, propext]",
+    "Rechecked 124 stored theorem bodies under distinct names"
+  ],
+  "outputs": [
+    {
+      "failure": {
+        "actual": 3,
+        "label": 0,
+        "maximum": 2,
+        "row": 0,
+        "test": "width"
+      },
+      "outcome": "invalid"
+    },
+    {
+      "degree": 0,
+      "outcome": "zero"
+    },
+    {
+      "degree": 1,
+      "group_order": 1,
+      "inner_first": [],
+      "ordered_counts": [],
+      "outcome": "positive"
+    },
+    {
+      "degree": 6,
+      "group_order": 24,
+      "inner_first": [
+        [
+          4,
+          2
+        ]
+      ],
+      "ordered_counts": [
+        4,
+        1
+      ],
+      "outcome": "positive"
+    },
+    {
+      "degree": 6,
+      "group_order": 48,
+      "inner_first": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "ordered_counts": [
+        1,
+        4
+      ],
+      "outcome": "positive"
+    },
+    {
+      "outcome": "polynomial",
+      "terms": [
+        {
+          "denominator": [
+            {
+              "integer": 1,
+              "variables": []
+            }
+          ],
+          "numerator": [
+            {
+              "integer": 1,
+              "variables": []
+            }
+          ],
+          "power": 1
+        }
+      ]
+    }
+  ],
+  "executable": "Checked 11 executable definitions and 8 negative controls"
+}

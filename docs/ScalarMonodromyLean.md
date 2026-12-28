@@ -186,3 +186,8 @@ foundations. The [comparisons](../checks/PartitionScalar.lean) and
 interfaces independently. This work does not prove correctness of
 the separate Python Littlewood–Richardson implementation or claim
 external validation or priority.
+
+The [polynomial construction](SchubertEquationLean.md) also gives
+a compressed solver using minimal equations for finite root sets and
+a separating integer over the original flag field. See the
+[reproduction instructions](PartitionChecks.md).

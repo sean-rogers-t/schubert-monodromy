@@ -1,4 +1,4 @@
-Executable roots 110: [ThreePlane.Compute.classify,
+Executable roots 129: [ThreePlane.Compute.classify,
  ThreePlane.Compute.accelerated,
  ThreePlane.Compute.statistics,
  ThreePlane.Compute.classifyOpposite,
@@ -107,17 +107,36 @@ Executable roots 110: [ThreePlane.Compute.classify,
  ThreePlane.Compute.Scalar.cardinality,
  ThreePlane.Compute.Scalar.rootBin,
  ThreePlane.Compute.Scalar.rootDegree,
- ThreePlane.Compute.Scalar.byRootSets]
-Kernel dependencies in project 7762, noncomputable 313
+ ThreePlane.Compute.Scalar.byRootSets,
+ ThreePlane.Compute.Code.Normal.norm,
+ ThreePlane.Compute.Code.Compact.gcd,
+ ThreePlane.Compute.Code.Compact.quot,
+ ThreePlane.Compute.Code.Compact.minus,
+ ThreePlane.Compute.Code.Compact.evaluate,
+ ThreePlane.Compute.Code.Compact.proportional,
+ ThreePlane.Compute.Code.Compact.inter,
+ ThreePlane.Compute.Code.Compact.read,
+ ThreePlane.Compute.Code.Compact.result,
+ ThreePlane.Compute.Code.Compact.equation,
+ ThreePlane.Compute.Scalar.compact,
+ ThreePlane.Compute.Scalar.compactBin,
+ ThreePlane.Compute.Scalar.byCompact,
+ ThreePlane.Compute.Resolvent.atSlope,
+ ThreePlane.Compute.Resolvent.seek,
+ ThreePlane.Compute.Resolvent.slope,
+ ThreePlane.Compute.Resolvent.polynomial,
+ ThreePlane.Compute.Resolvent.schubert,
+ ThreePlane.Compute.Resolvent.fromPartitions]
+Kernel dependencies in project 7810, noncomputable 313
 Generated constructor tags 5: [ThreePlane.Compute.Term.ctorIdx,
  ThreePlane.Exchange.Simplify.Move.ctorIdx,
  ThreePlane.Compute.QF.ctorIdx,
  ThreePlane.Compute.Code.Cut.ctorIdx,
  ThreePlane.Compute.Answer.ctorIdx]
-IR dependencies in project 3537, helpers 3338, external 149
+IR dependencies in project 3809, helpers 3589, external 151
 Generated unreachable helpers 4: [ThreePlane.Exchange.Simplify.Common.table._lam_0,
  ThreePlane.Compute.Jacobian.full._redArg._lam_0,
  ThreePlane.Compute.Jacobian.rowFull._redArg._lam_0,
  ThreePlane.Compute.Jacobian.rowFull._at_.ThreePlane.Compute.Jacobian.passes._at_.ThreePlane.Compute.Jacobian.markedTest._at_.ThreePlane.Compute.Jacobian.values._at_.ThreePlane.Compute.Jacobian.report.spec_0.spec_1.spec_4.spec_9._lam_3]
 Library roots [Init, Batteries, Mathlib]
-Checked 110 executable definitions and 8 negative controls
+Checked 129 executable definitions and 8 negative controls

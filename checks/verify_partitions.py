@@ -16,7 +16,7 @@ import verify_three_global as project
 ROOT = project.ROOT
 LIB = ROOT / ".lake" / "partition-check"
 BASE = "ThreeGlobal"
-TARGET = "ThreeGlobal.ExchangeRootSets"
+TARGET = "ThreeGlobal.ExchangeResolventAction"
 
 
 def sha(path):
@@ -67,11 +67,23 @@ def main():
              "PartitionInterval", "PartitionExecutable", "PartitionAdjacent",
              "PartitionDoubling", "PartitionLocal", "PartitionSharp", "PartitionTruncate",
              "PartitionTables", "PartitionGap", "PartitionWindow",
-             "PartitionLimit", "PartitionMeets", "PartitionScalar", "PartitionRootSets"]
+             "PartitionLimit", "PartitionMeets", "PartitionScalar", "PartitionRootSets",
+             "PartitionCompactPoints", "PartitionPolynomial", "PartitionResolvent"]
+    if len(tests) != len(set(tests)):
+        raise ValueError("Duplicate test name")
+    available = {p.stem for p in (ROOT / "checks").glob("Partition*.lean")}
+    if available != {t for t in tests if t.startswith("Partition")}:
+        raise ValueError(f"Mismatch in partition test coverage {sorted(available ^ set(tests))}")
     extra = [ROOT / "checks" / (s + ".lean") for s in tests]
     extra.extend([ROOT / "checks" / "ClassificationBodies.lean",
                   ROOT / "checks" / "verify_partitions.py"])
     inputs = {project.key(p): sha(p) for p in extra}
+    for i, t in enumerate(tests):
+        body = extra[i].read_text(encoding="utf-8")
+        refs = {n.removeprefix("checks.") for n in project.IMPORT.findall(body)
+                if n.startswith("checks.")}
+        if not refs <= set(tests[:i]):
+            raise ValueError(f"Out-of-order test imports {t} {refs - set(tests[:i])}")
 
     roots = [BASE] if args.baseline else [BASE, TARGET]
     src = project.sources(*roots)
@@ -168,7 +180,7 @@ def main():
                     path.write_text("{}", encoding="utf-8")
             reuse_tests = False
         txt = run("-o", str(dest), f"checks/{t}.lean")
-        if t == "PartitionExecutable" and "Checked 110 executable definitions and 8 negative controls" not in txt:
+        if t == "PartitionExecutable" and "Checked 129 executable definitions and 8 negative controls" not in txt:
             raise ValueError("Missing executability report")
         if "sorryAx" in txt or "ofReduceBool" in txt:
             raise ValueError("Unexpected axiom in " + t)
