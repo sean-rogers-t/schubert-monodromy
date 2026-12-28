@@ -20,6 +20,8 @@ Read the list from the right, starting at one point. Each level replaces every p
 
 The [public root](../ThreeGlobal/ExchangePartitionMethods.lean) is separate from the earlier classification root to keep its archived checks reproducible. The theorem concerns generic problems. It does not supply solution coordinates, the group of a specialized numerical problem, or an efficiency guarantee.
 
+The recommended entry point is now `ThreePlane.Compute.byPartitions`. It adds elementary formulas and dimension reduction, with equality to `classify` on every raw input. For an independently bounded computation see `ThreePlane.Compute.Eliminate.measuredRaw`.
+
 ## Why the counting procedure terminates
 
 ### Passing from frames to distinct pairs
@@ -146,3 +148,62 @@ The order is the order of the permutation image. [The statistics theorem](../Thr
 The Python controls also check the nonmonotone quotient dimensions in the $\operatorname{Gr}(4,9)$ example of [Algorithm §2](Algorithm.md) and the $(10,10,5)$ adjacent degrees. These are checks of the separate implementation. The fixed-star Lean route needs no arm reset.
 
 The [label comparison](../checks/PartitionLabels.lean) works in the standalone interface of the earlier classification verification with arbitrary finite label types. The [packet compactness check](../checks/PartitionPacketSize.lean) bounds the number of systems per query. These bounds do not control the algebraic sizes of the systems. For example, for four lines in $\operatorname{Gr}(2,4)$ the initial unpruned packet search space alone has $5^{21}$ elements.
+
+## A bounded algorithm independent of the certificate race
+
+[Eliminate.classifyBounded](../ThreeGlobal/ExchangeEliminate.lean) and [Eliminate.measuredRaw](../ThreeGlobal/ExchangeEliminateCost.lean) compute the same answer. Neither enumerates polynomial certificates. All loops are bounded by explicit finite data. The second implementation also returns the number of threshold calls. Neither is a recommendation for speed.
+
+### Eliminating one scalar
+
+Fix values for all other unknowns. In a conjunction write $J=(f_i)\subset E[X]$ for the equations and $g\ne0$ for the product of the inequations. Choose a syntactic bound $D\ge1$ for the degrees of the $f_i$ and of **the product** $g$. The following are two independent membership tests, proved equivalent for every specialization in algebraically closed characteristic zero.
+
+* The [power test](../ThreeGlobal/ExchangeEliminateRoots.lean) says there is no acceptable point precisely when $g^D\in J$. If $J$ has a nonzero generator $h$, each root of $h$ has multiplicity at most $D$. The power catches all multiplicities. If $J=0$, absence means $g$ vanishes identically. [Reducing multipliers](../ThreeGlobal/ExchangeEliminateBound.lean) modulo a nonzero equation gives the sufficient degree bound $M=\max(D^2,2D)$. It suffices to evaluate the resulting polynomial identity at $M+D+1$ distinct integers.
+* The [derivative test](../ThreeGlobal/ExchangeDerivativeRoots.lean) used in the executable projection treats $J=0$ separately. For $J\ne0$, absence is equivalent to $g f_i'\in J$ for **every** $i$. By the product rule this tests whether $g\,d/dX$ preserves $J=(h)$. At any root of multiplicity $e$, differentiation lowers the multiplicity to $e-1$. For the target $g f_i'$ reduce the multipliers modulo $f_i$ itself. If the derivative vanishes the zero identity suffices. Otherwise the corrected [multipliers have degree less than $D$](../ThreeGlobal/ExchangeDerivativeBound.lean). Only $2D$ grid rows and $D$ columns per equation are needed. Filtering terms independent of $X$ and checking them separately preserves the assertion.
+
+The grid tests polynomial **identities**. The sought root need not lie on it. Membership means consistency of a linear system. A rank increase after adjoining a target proves existence, with a separate zero-ideal branch for the derivative test. [Projection](../ThreeGlobal/ExchangeEliminateProject.lean) distributes over disjunctions and eliminates the variables one at a time. This works even after leading coefficients cancel. Only the last polynomial identity check uses independence of the flag variables.
+
+### A cap from the partitions
+
+Normalize each full-rank frame to the identity on some tuple of pivot rows. Each plane has at least one normalized frame, and for a fixed tuple at most one. Thus the resulting set of frames is finite. Project this set to each scalar coordinate by the elimination just proved. Off the zeros of the specialized nonzero atoms in that one variable, the truth value is constant. Because the projection is finite and the field infinite, that value must be false. The sum of the syntactic degree bounds of all atoms therefore bounds the size of the projection. Multiply these bounds over coordinates, with empty product one. The result $B$ satisfies [degree $\le B$](../ThreeGlobal/ExchangeEliminateDegree.lean).
+
+Overlapping charts can worsen $B$. They never contribute to the exact threshold counts, which use plane distinctness. An [independent proof and overlap test](../checks/PartitionBounded.lean) verifies this distinction. The measured solver first determines $d$ up to $B$ and then tests $C_b\ge td$ for each $b>0$, searching up to $d-1$ if $d>0$. Its total number of threshold calls is at most
+
+$$
+ \operatorname{log2}(B)+1+k\big(\operatorname{log2}(d-1)+1\big),
+$$
+
+where subtraction is truncated and $\operatorname{log2}(0)=0$. This counts calls, not the cost of forming $B$ or of expanding disjunctions and minors.
+
+## A common line and a closed four-weight formula
+
+[Compute.byPartitions](../ThreeGlobal/ExchangePractical.lean) is the combined solver. It retains invalid inputs, tries the small-rank tests directly, and validates before trimming zeros. It alternates dimension reduction with recognition of the four-rectangle construction, then retries the elementary tests. For $\min(k,m)\le3$, and also for at most three flags with $\min(k,m)\le5$, the [depth bound forces a single natural symmetric level](../ThreeGlobal/ExchangePieriLow.lean) in every degree $d>1$. Even if the quick tests fail here, an ordinary degree computation suffices. Outside this range the general procedure remains available.
+
+### Arbitrary rank
+
+In a $k\times m$ rectangle with $k>0$ mark one **one-based** row $r_i$ per flag and require $\sum_i(k-r_i)=k-1$. Set $s=\sum_i\lambda^i_{r_i}$. Each solution meets the marked flag steps in codimensions totaling at most $k-1$, so the common intersection contains a line in that solution. Ambient codimensions total $k-1+s$. Independent flags rule out $s>m$. At $s=m$ there is a unique common line and every solution contains it. Quotient by the line and delete precisely the marked row in every partition.
+The independence assertion for the smaller flags needs proof. Recover the original matrices from the projected columns, removed coordinates, common direction and its expressions at the marked steps. The number of recorded scalars equals the number of original independent entries. Recovery forces independence, including the nonvanishing needed to recover omitted columns. Extra independent parameters do not change the action. The [formal comparison](../ThreeGlobal/ExchangeSimplifyCommonAction.lean) gives equality of classification and degree and transports the geometric and incidence actions. Transposition allows column removal as well. A [dynamic program](../ThreeGlobal/ExchangeSimplifyOptimize.lean) maximizes $s$ at the prescribed cost. It finds a maximizing witness when one exists. A stopped reduction proves neither nonemptiness nor irreducibility of an action. Different witnesses may have different downstream costs.
+
+### Two planes and the dual problem
+
+For a valid two-row input put
+
+$$
+ w=m-\sum_i \lambda^i_2,\qquad
+ a_i=\lambda^i_1-\lambda^i_2,\qquad A=\{i:a_i>0\}.
+$$
+
+Then $\sum_i a_i=2w$. Empty partitions and equal rows are allowed. In the dual case use the two column lengths. The [geometric trichotomy](../ThreeGlobal/ExchangePieriGeometry.lean) has no bound on the number of labels.
+
+* Degree is zero if and only if some $a_i>w$.
+* With all $a_i\le w$, degree is one if and only if $|A|\le3$ or some $a_i=w$.
+* Otherwise the two actual actions are both the natural action of $S_d$ on $d>1$ points.
+
+The formal proof uses [first-order interpolation for existence](../ThreeGlobal/ExchangePieriJet.lean), [uniqueness arguments](../ThreeGlobal/ExchangePieriUnique.lean), and [two solutions for the same independent tuple of flags](../ThreeGlobal/ExchangePieriMany.lean) in the strict case. At four active labels the numerical computation is also elementary. For $|A|=4$ with all $a_i\le w$,
+
+$$
+ d=1+\min_{i\in A}\min(a_i,w-a_i).
+$$
+
+[The proof](../ThreeGlobal/ExchangeFourThreshold.lean) compares $d>t$ for positive integer $t$ with all the inequalities $t\le a_i\le w-t$ on the active set. In the strict case delete full columns first, preserving all weights and $w$. If two weights sum to more than $w$, use the dual common-line relation to lower both by one and lower $w$ by one. The complementary pair sums to less than $w$. This preserves all four simultaneous bounds in both directions. Otherwise complementary pairs force every weight to equal $b=w/2$. The problem with four equal rows is the [one-level realization on $b+1$ letters](../ThreeGlobal/ExchangeFourEqual.lean), including the extra independent empty labels.
+
+[An independent Lean consumer](../checks/PartitionInterval.lean) proves agreement with the two-pair interval count in every ordering. For instance $a=(4,3,3,2)$ and $w=6$ give $d=3$, also after adding full columns and extra flags. [Executable controls](../checks/PartitionFour.lean) include the transposed instance and four equal rows of length 500,000 in width 1,000,000. No Littlewood–Richardson comparison theorem is assumed. The interval identity is classical combinatorics. This construction verifies its geometric interpretation here and does not assert priority for it or for the symmetric-group conclusion.
