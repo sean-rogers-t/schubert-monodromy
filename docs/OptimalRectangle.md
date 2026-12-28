@@ -192,6 +192,50 @@ shortcuts. `search k m X` produces an actual list by enumeration.
 `grid X` returns the finite table. The inverse routines are Lean
 interfaces. They are separate from the forward JSON calculator.
 
+## How many lists have to be tested?
+
+The [canonical witness lemma](../checks/RectangleSearch.lean) applies
+to **each** flag budget, including budgets below $km$. Take a shortest
+witness for a fixed degree and ordered tower. Remove trailing zeros
+after validation. This preserves the number of labels. Any zero-area
+label now contradicts minimality by the empty-label argument. Sort the
+labels in weak lexicographic order and apply the relabeling theorem.
+Repeats remain independent. In particular four single boxes are still
+admissible. The original order of the tower is kept throughout.
+
+Every prefix still has these three properties. The executable search
+checks them before descending to a child. The completeness induction
+uses the properties on the entire candidate list and then restricts
+them to each extended prefix. This also preserves minimum flag counts.
+Only the proof chooses a shortest witness. The search uses no
+minimality oracle.
+
+For the full budget $B=km$, let $P$ be the set of positive trimmed
+partitions in the rectangle. The number of visited lists of area $a$
+in an exhaustive miss is the coefficient of $z^a$ in
+
+$$
+             \prod_{p\in P}(1-z^{|p|})^{-1}.
+$$
+
+Each multiplicity has a unique sorted spelling. Positivity ensures
+length at most $B$ through degree $B$. For comparison the earlier
+search used $\sum_{i=0}^B C(z)^i$, where $C$ counts all spellings
+of a single label, with empty partitions and optional trailing zeros.
+
+| Rectangle | Earlier full-area lists | Current full-area lists | Current recursive visits |
+| --- | ---: | ---: | ---: |
+| 2 by 2 | 1,458 | 8 | 17 |
+| 2 by 3 | 194,703 | 27 | 62 |
+| 4 by 4 | 238,454,066,434,925,493,766 | 12,800 | 31,985 |
+
+These are [independent combinatorial counts](../checks/rectangle_counts.py),
+separate from the Lean proofs. They count a single unsuccessful full
+search. Early success changes the count. Extensions rejected before
+recursion still cost work. Minimum-label computation visits multiple
+budgets. At 6 by 6, even the new search can see 641,278,588 full-area
+lists. There is no claim of practicality at arbitrary rank.
+
 ## Limits
 
 The inverse theorem proves decidability and gives exact optima by
@@ -205,10 +249,5 @@ bound leaves only the natural action. This particular numerical
 degree is a written check. The existing Lean window example starts
 with five supplied.
 
-The current search can revisit many permutations of a list and
-many choices of trailing zeros. It is useful as an exact
-specification, with no claim that large searches are practical.
-A faster search could order the labels canonically, retain their
-multiplicities and suppress zero padding after validation.
 See also the separate [size argument](Size.md), which has its
 own hypotheses. No claim of external validation or priority is made.

@@ -125,7 +125,7 @@ entry points and eight negative controls.
 The [supplemental script](../checks/verify_partition_examples.py)
 separately builds the five rectangle proof files and the JSON
 adapter in a temporary directory above that library. It rechecks
-the stored theorem bodies of the five proof files, audits 11
+127 stored theorem bodies of the five proof files, audits 11
 additional executable entry points and checks six parser and formatter
 results. See the [separate record](../partition-evidence/examples.json).
 Its proof count is additional to the 14,799 above. Both dependency
@@ -145,13 +145,15 @@ For independent finite checks run
 python -B -m checks.partition_fixtures
 python -B -m checks.verify_valencies quick
 python -B checks/degree_limits.py
+python -B checks/rectangle_counts.py
 ~~~
 
 The first checks the examples against the separate Python calculator,
 including the marked-row reset and an adjacent degree which does not
 decrease. The other checks include synthetic arm tests, independently
-enumerated distances and the small-degree arity threshold. These
-calculations are diagnostic. None supplies a runtime hypothesis to
+enumerated distances, the small-degree arity threshold and exact counts
+of inverse-search candidates. These calculations are diagnostic.
+None supplies a runtime hypothesis to
 the Lean classifier. There is no general Lean correctness theorem for
 the separate Python Littlewood–Richardson implementation.
 

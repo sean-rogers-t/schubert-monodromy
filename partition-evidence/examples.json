@@ -3,7 +3,7 @@
     "checks/OptimalRectangle.lean": "4771cb4efa44b18ea319888db71cb78089e59087813e0bb9625e46b1140eda03",
     "checks/ForgetEmpty.lean": "3c58355f9ca1cb623cc336fd62ee4658632556ee2649a050e189ba6b3050dfe2",
     "checks/RectangleGrow.lean": "14c910e16d63a7df4157ef77578a71bab3420bea5f246cebb9ea2b7631242262",
-    "checks/RectangleSearch.lean": "caecb62d07cf8cda7027d3a9d52d3ebb2b7f2e04ee5a6b9297a0ede8e69e5688",
+    "checks/RectangleSearch.lean": "bb9c991abf4e950bbcb734505a7c972e474bb39e7cf78b0f1d476b5daa56eadc",
     "checks/RectangleInverse.lean": "ef3b80ad3453feca2ad34f66b17fe7b0d3aa67acfa6d65c391b65185807a3064",
     "checks/RunPartitions.lean": "1944b197df348a2bbcb066d05ffaec8eddafab917cae6e0564037fb5c14864a9",
     "checks/ClassificationBodies.lean": "95cfa7d3a9e9d2fc88a2b865524ddf8a8462a0b4661832c46c277316bbbb9090",
@@ -13,9 +13,9 @@
     "checks/degree_limits.py": "d5db54ebeb1c67185044d1c6b6fa83f9b80ede721c2cb26c608638415aff6574"
   },
   "bodies": [
-    "Project-indexed theorems 124, distinct stored theorem names 124",
+    "Project-indexed theorems 127, distinct stored theorem names 127",
     "Dependencies of every safe entry use axioms [Quot.sound, Classical.choice, propext]",
-    "Rechecked 124 stored theorem bodies under distinct names"
+    "Rechecked 127 stored theorem bodies under distinct names"
   ],
   "outputs": [
     {
