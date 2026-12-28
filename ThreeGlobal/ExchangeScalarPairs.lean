@@ -1,0 +1,73 @@
+module
+
+public import ThreeGlobal.ExchangeScalarFinite
+public import ThreeGlobal.ExchangeCanonicalPair
+public import ThreeGlobal.ExchangeClassifier
+
+/-!
+# A classifier counting the solutions to each distance test directly
+
+The geometry uses just a pair of canonical frames, or a single
+canonical frame for the ordinary degree. No tuple grows with degree.
+The Boolean formulas may still grow substantially under projection.
+-/
+
+@[expose] public section
+namespace ThreePlane.Compute.Scalar
+
+open ThreePlane.Frame ThreePlane.Profile ThreePlane.Bridge ThreePlane.Place
+open ThreePlane.Duality ThreePlane.Exchange.Wreath
+
+variable {ι : Type} [Fintype ι] [Encodable ι] {n k m : ℕ} {a : ι → Fin k → ℕ}
+
+attribute [local instance] ThreePlane.Compute.strictEncodable ThreePlane.Compute.strictDecidable
+
+private theorem independent {K L E T : Type} [Field K] [CharZero K]
+    [Field L] [Field E] [Algebra K L] [Algebra L E]
+    {x : T → L} (h : AlgebraicIndependent K x) :
+    AlgebraicIndependent ℤ ((algebraMap L E) ∘ x) := by
+  have h' : AlgebraicIndependent ℤ x := h.restrictScalars
+    (show Function.Injective (algebraMap ℤ K) from Int.cast_injective)
+  let f := (algebraMap L E).toIntAlgHom
+  exact h'.map (f := f) f.injective.injOn
+
+def degree (n m : ℕ) (a : ι → Fin k → ℕ) : ℕ :=
+  count (Normal.singleModel n m a)
+
+def pairs (n m : ℕ) (a : ι → Fin k → ℕ) (b : ℕ) : ℕ :=
+  count (Normal.pairModel n m a b)
+
+theorem degree_correct (K : Type) [Field K] [CharZero K] (s : Shape a n m) :
+    degree n m a = genericDegree K n m a :=
+  (count_eq _ (independent (E := Generic K ι n) (cellVariables_independent K ι n))
+    _ (Normal.singleModel_finite K s)).trans (Normal.singleModel_card K s)
+
+theorem pairs_correct (K : Type) [Field K] [CharZero K] (s : Shape a n m) (b : ℕ) :
+    pairs n m a b = pairCount K n m a b :=
+  (count_eq _ (independent (E := Generic K ι n) (cellVariables_independent K ι n))
+    _ (Normal.pairModel_finite K s b)).trans (Normal.pairModel_card K s b)
+
+def solve (n m : ℕ) (a : ι → Fin k → ℕ) : Answer :=
+  answer (decodePairs k (pairs n m a))
+
+theorem solve_eq (s : Shape a n m) : solve n m a = answer (compute s) := by
+  apply congrArg answer
+  apply decodePairs_congr
+  intro b _
+  exact (pairs_correct ℚ s b).trans (Compute.count_eq ℚ s b).symm
+
+def byProjection (k m : ℕ) (l : List (List ℕ)) : Answer :=
+  match validate k m l with
+  | some e => .invalid e
+  | none => solve (k+m) m (rows k l)
+
+theorem byProjection_eq (k m : ℕ) (l : List (List ℕ)) :
+    byProjection k m l = classify k m l := by
+  rw [byProjection]
+  split
+  next e h => exact ((classify_invalid ..).mpr h).symm
+  next h =>
+    rw [classify_valid ((validate_iff_validInput ..).mp h)]
+    exact solve_eq _
+
+end ThreePlane.Compute.Scalar

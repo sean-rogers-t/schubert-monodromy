@@ -1,4 +1,4 @@
-import ThreeGlobal.ExchangeLocalMonodromy
+import ThreeGlobal.ExchangeRootSets
 import Lean.Compiler.ImplementedByAttr
 import Lean.Compiler.ExternAttr
 import Lean.Compiler.NoncomputableAttr
@@ -54,7 +54,17 @@ private def entries : Array Name := #[
   ``LocalTests.survey, ``LocalTests.window, ``LocalTests.signature, ``LocalTests.symbols,
   ``Wreath.Local.fits, ``Wreath.Local.letters, ``Wreath.Local.parse, ``Wreath.Local.recover,
   ``Wreath.Local.neededArity, ``Wreath.Local.full, ``Wreath.Local.read,
-  ``ThreePlane.Compute.Star.byStars, ``Eliminate.double
+  ``ThreePlane.Compute.Star.byStars, ``Eliminate.double,
+  -- Exact degree-dependent bound
+  ``Wreath.Local.degreeLimit, ``Wreath.Local.repair, ``Wreath.Local.decodeView,
+  ``LocalTests.byDegreeWindow, ``LocalTests.observeAt, ``LocalTests.withDegree,
+  -- Finite affine counting with a single tuple or pair
+  ``Code.rootCount, ``Code.sieve, ``Code.removeRoots, ``Code.Cut.read, ``Code.Cut.result,
+  ``ThreePlane.Compute.Normal.singleModel, ``ThreePlane.Compute.Normal.pairModel,
+  ``Separate.trials, ``Separate.linear, ``Separate.genericLinear,
+  ``Scalar.countLine, ``Scalar.countValues, ``Scalar.count, ``Scalar.genericCount,
+  ``Scalar.cellCount, ``Scalar.binCount, ``Scalar.byProjection, ``Scalar.byScalar,
+  ``Scalar.cardinality, ``Scalar.rootBin, ``Scalar.rootDegree, ``Scalar.byRootSets
 ]
 
 private def project (src : Name) : Bool :=

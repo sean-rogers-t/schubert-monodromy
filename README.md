@@ -12,6 +12,28 @@ lifts to the incidence scheme have this action.
 
 [Mathlib-only statement](checks/ClassificationStatement.lean) · [Public theorems](ThreeGlobal.lean) · [Proof guide](docs/ClassificationLean.md) · [Verification and limits](docs/ClassificationChecks.md)
 
+**Can we compute this action just from the partitions?** Yes.
+[The verified partition algorithms](docs/PartitionAlgorithmLean.md) take
+the number of rows, the width and a list of partitions. They distinguish
+invalid input, no solutions and a positive degree with its unique ordered
+tower. No degree or geometric data have to be supplied. For example,
+
+```lean
+import ThreeGlobal.ExchangePartitionMethods
+open ThreePlane.Compute
+
+#guard byPartitions 4 4 (List.replicate 4 [2,2]) == .positive 6 [(4,2)]
+#guard byPartitions 4 6 [[2,2,2],[1],[4],[2,2,2],[1],[4],[1],[1]] ==
+  .positive 6 [(2,1),(3,1)]
+```
+
+Both have six solutions. The first action has order 24, the second 48.
+[Counting with two frames](docs/ScalarMonodromyLean.md) and
+[sharp bounds on how many solutions to observe](docs/DegreeMonodromyLean.md)
+give alternative algorithms. All are exact. The general algebraic
+fallback can be prohibitively slow. The Lean proofs and checks on this
+branch are separate from the workflow badge for `main` above.
+
 **How much of a Schubert problem has to move to permute all its solutions?**
 For special Schubert problems on complex Grassmannians, one input suffices.
 Choose any input, fix the others generally, and move the chosen one along a
@@ -104,10 +126,11 @@ $j\ge 2$. This is optimal even for adaptive access to individual triple ranks.
 The same formula gives the index of monodromy in the group preserving all
 pair dimensions. Each such parent doubles the index.
 
-**Further results in written proofs.** The [algorithm](docs/Algorithm.md)
-also computes the group directly from the input partitions. The [general
-pencil theorem](docs/BranchLevels.md) finds a single moving flag step
-realizing the entire group. These two arguments remain outside Lean.
+**Further results in written proofs.** The [compressed recursion](docs/Algorithm.md)
+used in the Python calculator has a separate written proof. The Lean
+algorithms use other counting methods. The [general pencil theorem](docs/BranchLevels.md)
+finds a single moving flag step realizing the entire group. The general
+pencil argument also remains outside Lean.
 
 [Results, literature and open work](docs/ClassificationAudit.md) · [Adversarial review](docs/AdversarialReview.md) · [One-box proof](docs/OneBox.md)
 

@@ -215,3 +215,10 @@ enumerating all ordered pairs. It proves exactly which information
 survives if one only observes the distance tables that occur on at most
 $L$ solutions. The resulting classifier reads the same input, recovers
 the same two actions and needs no prior degree.
+
+[Recovery at fixed degree](DegreeMonodromyLean.md) gives the sharp
+uniform arity for every degree, with matching examples. [Two-frame
+counting](ScalarMonodromyLean.md) goes in a different direction.
+A single pair of canonical frames and a scalar projection suffice
+to count each distance bin directly, with no dependence on a prior
+degree or on thresholds for tuples of growing size.
