@@ -207,3 +207,11 @@ $$
 [The proof](../ThreeGlobal/ExchangeFourThreshold.lean) compares $d>t$ for positive integer $t$ with all the inequalities $t\le a_i\le w-t$ on the active set. In the strict case delete full columns first, preserving all weights and $w$. If two weights sum to more than $w$, use the dual common-line relation to lower both by one and lower $w$ by one. The complementary pair sums to less than $w$. This preserves all four simultaneous bounds in both directions. Otherwise complementary pairs force every weight to equal $b=w/2$. The problem with four equal rows is the [one-level realization on $b+1$ letters](../ThreeGlobal/ExchangeFourEqual.lean), including the extra independent empty labels.
 
 [An independent Lean consumer](../checks/PartitionInterval.lean) proves agreement with the two-pair interval count in every ordering. For instance $a=(4,3,3,2)$ and $w=6$ give $d=3$, also after adding full columns and extra flags. [Executable controls](../checks/PartitionFour.lean) include the transposed instance and four equal rows of length 500,000 in width 1,000,000. No Littlewood–Richardson comparison theorem is assumed. The interval identity is classical combinatorics. This construction verifies its geometric interpretation here and does not assert priority for it or for the symmetric-group conclusion.
+
+## Recovering the group from bounded configurations
+
+[Local monodromy](LocalMonodromyLean.md) gives a second way to avoid
+enumerating all ordered pairs. It proves exactly which information
+survives if one only observes the distance tables that occur on at most
+$L$ solutions. The resulting classifier reads the same input, recovers
+the same two actions and needs no prior degree.
