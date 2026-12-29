@@ -1,0 +1,2 @@
+All-price comparison and pruned price list verified on 12800 balanced 4x4 problems
+All-price sparse checks including simultaneous crossings 497

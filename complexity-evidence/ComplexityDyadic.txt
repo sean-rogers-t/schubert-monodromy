@@ -1,0 +1,18 @@
+'ThreePlane.Compute.LR.Product.Sweep.horizontal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Sweep.visits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Sweep.reads_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Grade.tabulate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Grade.telescope_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Grade.query_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Grade.visits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Dyadic.budget_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Dyadic.common_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Dyadic.query_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Dyadic.key_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Dyadic.budget_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Dyadic.transitionWithCost_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreePlane.Compute.LR.Product.Dyadic.degreeWithCost_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Score.Dyadic.algorithm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Score.Dyadic.positive' depends on axioms: [propext, Classical.choice, Quot.sound]

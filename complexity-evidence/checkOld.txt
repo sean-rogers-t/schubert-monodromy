@@ -1,0 +1,10 @@
+Matched export replay of 26 roots and 80056 theorem bodies including dependencies
+Matched 1606 inputs and records for 1583 modules
+Safe entries 23650, generated or excluded entries 112
+Passed 1583 modules with 23762 constant entries
+Project-indexed theorems 17080, distinct stored theorem names 17084
+Dependencies of every safe entry use axioms [Quot.sound, Classical.choice, propext]
+Rechecked 17154 stored theorem bodies under distinct names
+Checked 185 executable definitions and 8 negative controls
+Matched both CLI reports on 4835 problems per mode.
+Archive consistency only. No proof objects were loaded.

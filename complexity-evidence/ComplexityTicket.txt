@@ -1,0 +1,7 @@
+'OrdinarySchubert.Partitions.LRTicket.all_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinarySchubert.Partitions.LRTicket.sparse_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Packed.pick_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Packed.trace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Packed.menuBound_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Packed.round_le_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matched ticket compression and public action controls

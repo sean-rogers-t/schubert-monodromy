@@ -1,0 +1,6 @@
+'ThreePlane.Compute.LR.Separation.euler_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.counted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.step_scans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.actual_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.no_uniform_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]

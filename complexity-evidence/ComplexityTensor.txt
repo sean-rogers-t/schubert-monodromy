@@ -1,0 +1,5 @@
+'ThreePlane.Compute.LR.Product.Atlas.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Atlas.Exact.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Atlas.Exact.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Atlas.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Product.Atlas.tests_le' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+All arms in boxes through 6 x 6 {'subsets': 148863, 'negative scores': 18320, 'maxima': 21021, 'strict gains': 4382, 'tied cutoffs': 6692}
+Unordered 4 x 4 census, pass counts restricted to degree > 1 {'problems': 12800, 'many': 7286, 'sorted pass': 4919, 'separate pass': 4541, 'vacuous pass': 28, 'one profile, declined': 2353, 'zero': 3101, 'multiple profiles': 14, 'one': 2413}
+Lean matched 77 batches including 25 solver answers

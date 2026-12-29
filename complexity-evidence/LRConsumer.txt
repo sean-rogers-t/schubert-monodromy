@@ -1,0 +1,6 @@
+'OrdinarySchubert.Partitions.LRCheck.all_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinarySchubert.Partitions.LRCheck.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinarySchubert.Partitions.LRCheck.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.tableaux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.positive' depends on axioms: [propext, Classical.choice, Quot.sound]

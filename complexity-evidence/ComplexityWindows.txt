@@ -1,0 +1,11 @@
+'ThreePlane.Compute.LR.Separation.marks_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.Saving.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.greedy_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.orbit_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.cuts_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.trace_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Complexity.Joint.charge_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.quick_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.level_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreePlane.Compute.LR.Separation.strengthened_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Window controls passed

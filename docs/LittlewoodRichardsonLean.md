@@ -2,6 +2,7 @@
 
 Given the partitions alone, which permutations of the solutions occur as the flags move? Even knowing the exact number of solutions leaves several possibilities. This note describes a Lean algorithm that distinguishes them.
 
+* [Arbitrary rank, row tests and structural complexity bounds](LRComplexity.md)
 * [Two rows, two columns and the running-time question](LRTwoRows.md)
 * [How the multiplier uses batched horizontal strips](LRMultiplication.md)
 * [How much information is in the degree?](LRCounting.md)

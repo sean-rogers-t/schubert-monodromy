@@ -1,0 +1,14 @@
+0x0: 1 triples, max 1, 1 dense, 1 exact visits
+0x5: 1 triples, max 1, 1 dense, 1 exact visits
+4x0: 1 triples, max 1, 31 dense, 6 exact visits
+1x5: 216 triples, max 1, 864 dense, 93 exact visits
+2x3: 1000 triples, max 1, 10000 dense, 1577 exact visits
+3x2: 1000 triples, max 1, 19000 dense, 3277 exact visits
+3x3: 8000 triples, max 2, 152000 dense, 22407 exact visits
+4x3: 42875 triples, max 2, 1329125 dense, 179240 exact visits
+2x6: 21952 triples, max 1, 219520 dense, 22018 exact visits
+6x2: 21952 triples, max 1, 1404928 dense, 170978 exact visits
+3x4: 42875 triples, max 2, 814625 dense, 104515 exact visits
+5x3: 175616 triples, max 2, 8078336 dense, 993042 exact visits
+4x4: 343000 triples, max 3, 10633000 dense, 1278446 exact visits
+Both recurrences match tableaux on 658489 triples. Lean fixtures match.

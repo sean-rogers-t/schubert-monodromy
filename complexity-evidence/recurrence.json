@@ -1,0 +1,33 @@
+{
+  "audit": "'BlockRecurrence.c_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BlockRecurrence.moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BlockRecurrence.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BlockRecurrence.Quadratic.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BlockRecurrence.Quadratic.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BlockRecurrence.Quadratic.progress' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BlockRecurrence.Quadratic.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "checker_sha256": "0c5661d32e881462a5579b620ea25dde63721df65f352ed9db2c51a7914e388a",
+  "compiler": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    },
+    "roots": [
+      "BlockRecurrence.c_card",
+      "BlockRecurrence.moment",
+      "BlockRecurrence.recurrence",
+      "BlockRecurrence.boundary",
+      "BlockRecurrence.progress",
+      "BlockRecurrence.evaluate_eq",
+      "BlockRecurrence.Quadratic.recurrence",
+      "BlockRecurrence.Quadratic.boundary",
+      "BlockRecurrence.Quadratic.progress",
+      "BlockRecurrence.Quadratic.run_eq"
+    ],
+    "sha256": "cd8abedc1d99803a940371152cd2864dc51df1db7f5f07b20dd461b4bf91397e",
+    "theorems": 3230
+  },
+  "exporter_sha256": "a626e6fcf946d8135f46f95571ff56922a715f5c61d8efce2f2e43541ab24b29",
+  "replay": "passed",
+  "source_sha256": "34d6401aa51364f2b1217962baf0b38f903c0bf4ed8bc06cf53a0f0c93135e94"
+}

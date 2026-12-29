@@ -1,0 +1,33 @@
+{
+  "audit": "'ThreePlane.Compute.LR.Separation.Saving.suffix_rebate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreePlane.Compute.LR.Separation.Saving.admissible_of_suffix' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ThreePlane.Compute.LR.Separation.Saving.prune_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreePlane.Compute.LR.Separation.Saving.admissible_of_high' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreePlane.Compute.LR.Separation.Saving.admissible_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ThreePlane.Compute.LR.Separation.Saving.admissible_before_gap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ThreePlane.Compute.LR.Separation.Saving.admissible_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]\n4 by 6, degree 60, one interval at 3/2\n",
+  "base": "6d3e5d7a9b4eedc8619ca20b26733b2b2ac1bd9a13bc6cbf9082b40357a220d4",
+  "checker_sha256": "0c5661d32e881462a5579b620ea25dde63721df65f352ed9db2c51a7914e388a",
+  "compiler": "Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "example_sha256": "09d261887c1a6c41cd330337a280187298fc6964acdb28665df9ca4e0cf62665",
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    },
+    "roots": [
+      "ThreePlane.Compute.LR.Separation.Saving.suffix_rebate",
+      "ThreePlane.Compute.LR.Separation.Saving.rebateAt_nonneg",
+      "ThreePlane.Compute.LR.Separation.Saving.admissible_of_suffix",
+      "ThreePlane.Compute.LR.Separation.Saving.admissible_of_high",
+      "ThreePlane.Compute.LR.Separation.Saving.admissible_of_gap",
+      "ThreePlane.Compute.LR.Separation.Saving.admissible_before_gap",
+      "ThreePlane.Compute.LR.Separation.Saving.admissible_vertical",
+      "ThreePlane.Compute.LR.Separation.Saving.prune_iff"
+    ],
+    "sha256": "dca5da364c9ebc26ac6c112f28c54f5da5ced9df52087a49a62dcfeefacf3fa8",
+    "theorems": 2612
+  },
+  "exporter_sha256": "a626e6fcf946d8135f46f95571ff56922a715f5c61d8efce2f2e43541ab24b29",
+  "replay": "passed",
+  "source_sha256": "28389bf5de35dd4bc5cf537ad4fdda606bdc118316629f18e88306ddefdbdd1f"
+}

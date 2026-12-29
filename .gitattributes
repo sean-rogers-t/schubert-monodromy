@@ -6,3 +6,6 @@
 verification-genus/* -text whitespace=cr-at-eol
 verification-history/* -text whitespace=cr-at-eol
 verification-genus.txt -text whitespace=cr-at-eol
+
+# Preserve the exact screen audit script bound to the LR complexity run.
+checks/verify_complexity_screen.py -text whitespace=cr-at-eol
